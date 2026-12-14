@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
@@ -68,7 +69,7 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, mob
       >
         <div className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-4">
           <Link href={ROLE_LANDING[roleKey as Role] ?? '/'} className="flex items-center gap-3" onClick={onCloseMobile}>
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-cfo-green text-sm font-black tracking-tight text-white shadow-cfo-inset">PA</span>
+            <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white"><Image src="/brand/pluck-agro-symbol.jpg" width={44} height={44} alt="" className="h-full w-full object-contain" /></span>
             <span className="leading-tight">
               <span className="block text-[13px] font-bold tracking-wide text-white">PLUCK AGRO</span>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Allied Limited</span>
@@ -89,7 +90,7 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, mob
             return (
               <div key={section.id} className="mb-4">
                 <button type="button" onClick={() => setCollapsed((p) => ({ ...p, [section.id]: !isCollapsed }))} aria-expanded={!isCollapsed} className="group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left">
-                  <SectionIcon size={12} className={sectionHasActive ? 'text-cfo-green' : 'text-slate-500 group-hover:text-slate-300'} />
+                  <SectionIcon size={12} className={sectionHasActive ? 'text-emerald-300' : 'text-slate-500 group-hover:text-slate-300'} />
                   <span className={['flex-1 text-[10px] font-bold uppercase tracking-[0.16em]', sectionHasActive ? 'text-slate-200' : 'text-slate-500 group-hover:text-slate-300'].join(' ')}>{section.title}</span>
                   <span className={['text-[10px] text-slate-600 transition-transform', isCollapsed ? '' : 'rotate-90'].join(' ')} aria-hidden>▸</span>
                 </button>
@@ -110,8 +111,8 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, mob
                               active ? 'bg-emerald-400/15 text-white ring-1 ring-inset ring-emerald-300/20' : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
                             ].join(' ')}
                           >
-                            <span aria-hidden className={['absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-cfo-green transition-opacity', active ? 'opacity-100' : 'opacity-0'].join(' ')} />
-                            <Icon size={14} className={active ? 'text-cfo-green' : 'text-slate-500 group-hover:text-slate-300'} aria-hidden />
+                            <span aria-hidden className={['absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-300 transition-opacity', active ? 'opacity-100' : 'opacity-0'].join(' ')} />
+                            <Icon size={14} className={active ? 'text-emerald-300' : 'text-slate-500 group-hover:text-slate-300'} aria-hidden />
                             <span className="truncate">{item.label}</span>
                           </Link>
                         </li>

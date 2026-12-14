@@ -104,7 +104,7 @@ export default async function ProfilePage({
               <div className="flex items-center gap-3.5">
                 <span
                   className="grid h-14 w-14 place-items-center rounded-2xl text-[18px] font-bold text-white"
-                  style={{ background: 'linear-gradient(135deg, #0b1220, #152238)' }}
+                  style={{ background: 'linear-gradient(135deg, #1d3218, #314a27)' }}
                   aria-hidden
                 >
                   {initials(res.data.fullName)}

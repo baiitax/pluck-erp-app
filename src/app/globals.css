@@ -9,27 +9,27 @@
 
 @theme {
   /* ---- Core executive palette ---- */
-  --color-cfo-navy: #0b1220;
-  --color-cfo-navy-2: #111c2f;
-  --color-cfo-blue: #2563eb;
-  --color-cfo-green: #059669;
+  --color-cfo-navy: #1d3218;
+  --color-cfo-navy-2: #293d23;
+  --color-cfo-blue: #306646;
+  --color-cfo-green: #167437;
   --color-cfo-red: #dc2626;
   --color-cfo-orange: #d97706;
-  --color-cfo-bg: #f5f7fb;
+  --color-cfo-bg: #f6f7f0;
 
   /* ---- Supporting neutrals ---- */
-  --color-cfo-ink: #0f172a;
-  --color-cfo-muted: #64748b;
-  --color-cfo-line: #e2e8f0;
-  --color-cfo-line-2: #cbd5e1;
+  --color-cfo-ink: #202f1b;
+  --color-cfo-muted: #697965;
+  --color-cfo-line: #e1e8dc;
+  --color-cfo-line-2: #c8d4c3;
   --color-cfo-surface: #ffffff;
-  --color-cfo-surface-2: #f8fafc;
+  --color-cfo-surface-2: #f5f8f2;
 
   /* ---- Semantic tints for pills, callouts & variance chips ---- */
-  --color-cfo-green-soft: #ecfdf5;
+  --color-cfo-green-soft: #eaf6eb;
   --color-cfo-red-soft: #fef2f2;
   --color-cfo-orange-soft: #fffbeb;
-  --color-cfo-blue-soft: #eff6ff;
+  --color-cfo-blue-soft: #edf5ed;
 
   /* ---- Typography ---- */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -326,7 +326,7 @@
   }
 
   .cfo-card {
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid #c8d4c3 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     break-inside: avoid;
@@ -364,7 +364,7 @@
   }
 
   .cfo-table tbody td {
-    border-bottom: 1px solid #e2e8f0 !important;
+    border-bottom: 1px solid #e1e8dc !important;
   }
 
   /* ---- 6. Links print as plain text with their URL ---- */
@@ -464,12 +464,12 @@
   place-items: center;
   width: 11mm;
   height: 11mm;
-  border: 1.5pt solid #0b1220;
+  border: 1.5pt solid #1d3218;
   border-radius: 2mm;
   font-size: 10pt;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #0b1220;
+  color: #1d3218;
 }
 
 .report-company-name {
@@ -495,3 +495,22 @@
   font-size: 8pt;
   color: #475569;
 }
+
+/* Pluck Agro branded page and initial-load indicator. */
+.brand-loader { display:flex; align-items:center; justify-content:center; background:#f7f9f3; color:#203719; text-align:center; }
+.brand-loader--overlay { position:fixed; inset:0; z-index:9999; animation:brand-loader-failsafe 6s step-end forwards; }
+.brand-loader--route { min-height: min(64vh, 620px); border-radius:1.25rem; }
+.brand-loader__content { display:flex; flex-direction:column; align-items:center; padding:2rem; }
+.brand-loader__logo-wrap { width:190px; height:190px; position:relative; display:grid; place-items:center; }
+.brand-loader__logo { width:156px; height:156px; object-fit:contain; border-radius:50%; box-shadow:0 12px 36px rgba(32,55,25,.08); animation:brand-logo-breathe 1.8s ease-in-out infinite; }
+.brand-loader__orbit { position:absolute; inset:0; border:1px solid #dce8d8; border-top:3px solid #169044; border-radius:50%; animation:brand-spin 1.5s linear infinite; }
+.brand-loader__title { margin:1.5rem 0 0; font-size:.76rem; font-weight:800; letter-spacing:.23em; }
+.brand-loader__label { margin:.45rem 0 1rem; color:#687c64; font-size:.8rem; }
+.brand-loader__track { display:block; width:116px; height:3px; overflow:hidden; border-radius:100px; background:#dbe9d9; }
+.brand-loader__track span { display:block; width:42%; height:100%; border-radius:inherit; background:#169044; animation:brand-progress 1.4s ease-in-out infinite; }
+@keyframes brand-spin { to { transform:rotate(360deg); } }
+@keyframes brand-logo-breathe { 50% { transform:scale(.96); } }
+@keyframes brand-progress { 0% { transform:translateX(-110%); } 100% { transform:translateX(280%); } }
+@keyframes brand-loader-failsafe { to { visibility:hidden; pointer-events:none; } }
+@media (prefers-reduced-motion:reduce) { .brand-loader__orbit,.brand-loader__logo,.brand-loader__track span { animation:none; } .brand-loader--overlay { animation-duration:1ms; } }
+@media print { .brand-loader { display:none!important; } }

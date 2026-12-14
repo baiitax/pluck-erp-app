@@ -2,7 +2,7 @@
 
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
-const COLORS = ['#0b1220', '#2563eb', '#d97706', '#059669', '#dc2626'];
+const COLORS = ['#1d3218', '#306646', '#d97706', '#168643', '#dc2626'];
 
 export default function InventoryDoughnut({ data }: { data: Array<{ name: string; value: number }> }) {
   return (

@@ -52,7 +52,7 @@ export default function ValuationBridgeCard({
       {/* ---------------- Hero ---------------- */}
       <article
         className="flex flex-col justify-between rounded-[18px] p-6 text-white shadow-cfo-card print:rounded-none print:border print:border-gray-900 print:p-3 print:shadow-none"
-        style={{ background: 'linear-gradient(135deg, #0b1220, #152238)' }}
+        style={{ background: 'linear-gradient(135deg, #1d3218, #314a27)' }}
       >
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">

@@ -12,7 +12,7 @@ export default function DashboardShell({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-[#f4f7f6]">
+    <div className="min-h-screen bg-cfo-bg">
       <Sidebar userName={userName} userRole={userRole} roleKey={roleKey} allowedHrefs={allowedHrefs} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
       <div className="flex min-h-screen flex-col lg:pl-[17rem]">
         <Topbar onOpenMobile={() => setMobileOpen(true)} />

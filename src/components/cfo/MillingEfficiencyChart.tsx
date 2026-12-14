@@ -54,7 +54,7 @@ export default function MillingEfficiencyChart({ data }: { data: MillingPoint[] 
             contentStyle={{ borderRadius: 10, border: '1px solid #e5e7eb', fontSize: 12 }}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} />
-          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#059669" radius={[0, 0, 0, 0]} maxBarSize={54} />
+          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#168643" radius={[0, 0, 0, 0]} maxBarSize={54} />
           <Bar dataKey="recoverableWastePct" name="Recoverable Waste %" stackId="a" fill="#d97706" maxBarSize={54} />
           <Bar dataKey="unseenLossPct" name="Unseen / Moisture Loss %" stackId="a" fill="#dc2626" radius={[4, 4, 0, 0]} maxBarSize={54} />
         </BarChart>

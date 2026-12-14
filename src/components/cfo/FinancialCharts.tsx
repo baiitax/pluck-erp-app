@@ -95,7 +95,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             type="monotone"
             dataKey="revenue"
             name="Net Export Revenue"
-            stroke="#2563eb"
+            stroke="#306646"
             strokeWidth={2.5}
             dot={{ r: 2.5 }}
             activeDot={{ r: 4 }}
@@ -113,7 +113,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             type="monotone"
             dataKey="grossProfit"
             name="Gross Profit"
-            stroke="#059669"
+            stroke="#168643"
             strokeWidth={2.5}
             dot={false}
           />
@@ -127,7 +127,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
 //  InventoryCompositionChart — doughnut by product category / stage
 // ---------------------------------------------------------------------------
 
-const DONUT_COLORS = ['#0b1220', '#2563eb', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#64748b'];
+const DONUT_COLORS = ['#1d3218', '#306646', '#168643', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#64748b'];
 
 export interface InventoryCompositionChartProps {
   data: DonutSlice[];

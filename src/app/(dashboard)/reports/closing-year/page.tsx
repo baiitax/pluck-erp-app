@@ -199,7 +199,7 @@ function ClosingBody({ data }: { data: ClosingYearData }) {
         <div className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-3 print:grid-cols-3 print:gap-2 print:p-2">
           <article
             className="rounded-[14px] p-4 text-white print:rounded-none print:border print:border-gray-900 print:p-2"
-            style={{ background: 'linear-gradient(135deg, #0b1220, #152238)' }}
+            style={{ background: 'linear-gradient(135deg, #1d3218, #314a27)' }}
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Enterprise Value — Opening</p>
             <p className="mt-1.5 text-[18px] font-bold tabular text-white">{moneyNGN(exec.openingEvNgn)}</p>
@@ -210,7 +210,7 @@ function ClosingBody({ data }: { data: ClosingYearData }) {
           </article>
           <article
             className="rounded-[14px] p-4 text-white print:rounded-none print:border print:border-gray-900 print:p-2"
-            style={{ background: 'linear-gradient(135deg, #0b1220, #152238)' }}
+            style={{ background: 'linear-gradient(135deg, #1d3218, #314a27)' }}
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Enterprise Value — Closing</p>
             <p className={`mt-1.5 text-[18px] font-bold tabular ${exec.closingEvNgn.startsWith('-') ? 'text-rose-300' : 'text-white'}`}>
