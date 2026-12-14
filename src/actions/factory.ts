@@ -1,0 +1,208 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+
+import { db } from '@/lib/db';
+import { writeAudit } from '@/lib/audit';
+import { requireActionSession } from '@/lib/session';
+import { money, toDecimal, toKgString, toMoneyString } from '@/lib/money';
+import { cleaningLogSchema, powderMillingSchema, reconciliationSchema, stockCountSchema, transferSchema, expenseCategorySchema } from '@/schemas';
+
+export interface ActionState { error?: string; ok?: boolean; message?: string }
+
+async function refOf(prefix: string, count: number): Promise<string> {
+  return `${prefix}-${new Date().getUTCFullYear()}-${String(count + 1).padStart(4, '0')}`;
+}
+
+export async function createCleaningLogAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('cleaning.capture'); } catch (e) { return { error: (e as Error).message }; }
+
+  const payload = Object.fromEntries(formData.entries());
+  for (const field of ['redGumKg', 'dangerKg', 'stoneGumKg', 'tsakiKg', 'dustKg', 'grade3Kg', 'powderKg', 'grade2SpecialKg']) {
+    if (payload[field] === '' || payload[field] === undefined) payload[field] = '0';
+  }
+  const parsed = cleaningLogSchema.safeParse(payload);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+  const d = parsed.data;
+
+  const waste = [d.redGumKg, d.dangerKg, d.stoneGumKg, d.tsakiKg, d.dustKg, d.grade3Kg, d.powderKg, d.grade2SpecialKg].reduce((sum, value) => sum.plus(value), toDecimal('0'));
+  const unseenLoss = toDecimal(d.rawUsedKg).minus(d.cleanOutputKg).minus(waste);
+  const logRef = await refOf('CLN', await db.dailyCleaningLog.count());
+  await db.$transaction(async (tx) => {
+    const log = await tx.dailyCleaningLog.create({
+      data: {
+        logRef, productId: d.productId, productionDate: new Date(d.productionDate),
+        rawUsedKg: toKgString(d.rawUsedKg), cleanOutputKg: toKgString(d.cleanOutputKg),
+        redGumKg: toKgString(d.redGumKg), dangerKg: toKgString(d.dangerKg), stoneGumKg: toKgString(d.stoneGumKg),
+        tsakiKg: toKgString(d.tsakiKg), dustKg: toKgString(d.dustKg), grade3Kg: toKgString(d.grade3Kg),
+        powderKg: toKgString(d.powderKg), grade2SpecialKg: toKgString(d.grade2SpecialKg), unseenLossKg: toKgString(unseenLoss),
+        status: 'SUBMITTED', notes: d.notes || null, recordedById: session.userId,
+      },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: log.id, action: 'CREATE', after: { logRef, rawUsedKg: toKgString(d.rawUsedKg), cleanOutputKg: toKgString(d.cleanOutputKg) } });
+  });
+  revalidatePath('/inventory/daily-cleaning');
+  revalidatePath('/inventory/daily-cleaning/approve');
+  revalidatePath('/');
+  revalidatePath('/dashboard/stock');
+  return { ok: true, message: `Cleaning log ${logRef} submitted for approval.` };
+}
+
+export async function approveCleaningLogAction(formData: FormData): Promise<void> {
+  const session = await requireActionSession('cleaning.approve');
+  const id = String(formData.get('id') ?? '');
+  const decision = String(formData.get('decision') ?? 'APPROVED');
+  if (!id) return;
+
+  if (!['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid cleaning log decision.');
+  await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM daily_cleaning_logs WHERE id = ${id}::uuid FOR UPDATE`;
+    const before = await tx.dailyCleaningLog.findUniqueOrThrow({ where: { id } });
+    if (before.status !== 'SUBMITTED') return;
+    await tx.$queryRaw`SELECT id FROM products WHERE id = ${before.productId}::uuid FOR UPDATE`;
+    const output = [before.cleanOutputKg, before.redGumKg, before.dangerKg, before.stoneGumKg, before.tsakiKg, before.dustKg, before.grade3Kg, before.powderKg, before.grade2SpecialKg].reduce((sum, value) => sum.plus(value.toString()), toDecimal('0'));
+    if (decision === 'APPROVED' && (output.gt(before.rawUsedKg.toString()) || !toDecimal(before.rawUsedKg.toString()).minus(output).eq(before.unseenLossKg.toString()))) throw new Error('MASS_BALANCE_EXCEEDED_OR_UNSEEN_LOSS_MISMATCH');
+    await tx.dailyCleaningLog.update({
+      where: { id },
+      data: { status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED', ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}) },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'CANCEL', before: { status: before.status }, after: { status: decision } });
+  });
+  revalidatePath('/inventory/daily-cleaning');
+  revalidatePath('/inventory/daily-cleaning/approve');
+  revalidatePath('/');
+  revalidatePath('/dashboard/stock');
+}
+
+export async function createTransferAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('transfers.capture'); } catch (e) { return { error: (e as Error).message }; }
+  const parsed = transferSchema.safeParse(Object.fromEntries(formData.entries()));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+  const d = parsed.data;
+  const transferRef = await refOf('TRF', await db.cleanProductTransfer.count());
+  await db.$transaction(async (tx) => {
+    const t = await tx.cleanProductTransfer.create({
+      data: { transferRef, fromProductId: d.fromProductId, toProductId: d.toProductId, qtyKg: toKgString(d.qtyKg), transferDate: new Date(d.transferDate), reason: d.reason || null, createdById: session.userId },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CLEAN_PRODUCT_TRANSFER', entityId: t.id, action: 'CREATE', after: { transferRef, qtyKg: toKgString(d.qtyKg) } });
+  });
+  revalidatePath('/inventory/transfers');
+  return { ok: true, message: `Transfer ${transferRef} posted.` };
+}
+
+export async function createPowderMillingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('transfers.capture'); } catch (e) { return { error: (e as Error).message }; }
+  const parsed = powderMillingSchema.safeParse(Object.fromEntries(formData.entries()));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+  const d = parsed.data;
+  const input = toDecimal(d.inputKg); const output = toDecimal(d.outputKg);
+  if (output.gt(input)) return { error: 'Output cannot exceed input.' };
+  const millingRef = await refOf('PWD', await db.powderMillingLog.count());
+  await db.$transaction(async (tx) => {
+    const m = await tx.powderMillingLog.create({
+      data: { millingRef, fromProductId: d.fromProductId, toProductId: d.toProductId, millingDate: new Date(d.millingDate), inputKg: toKgString(input), outputKg: toKgString(output), lossKg: toKgString(input.minus(output)), notes: d.notes || null, recordedById: session.userId },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'POWDER_MILLING_LOG', entityId: m.id, action: 'CREATE', after: { millingRef } });
+  });
+  revalidatePath('/inventory/transfers');
+  return { ok: true, message: `Powder milling ${millingRef} posted.` };
+}
+
+export async function createStockCountAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('reconciliation.capture'); } catch (e) { return { error: (e as Error).message }; }
+  const parsed = stockCountSchema.safeParse(Object.fromEntries(formData.entries()));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+  const d = parsed.data;
+  const system = toDecimal(d.systemQtyKg); const counted = toDecimal(d.countedQtyKg);
+  const countRef = await refOf('SC', await db.stockCount.count());
+  await db.$transaction(async (tx) => {
+    const c = await tx.stockCount.create({
+      data: {
+        countRef, productId: d.productId, stage: d.stage, countDate: new Date(d.countDate),
+        warehouseSection: d.warehouseSection, counterName: d.counterName, fiscalYear: new Date(d.countDate).getUTCFullYear(),
+        systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(counted.minus(system)),
+        status: 'SUBMITTED', notes: d.notes || null, countedById: session.userId,
+      },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: c.id, action: 'CREATE', after: { countRef } });
+  });
+  revalidatePath('/inventory/stock-counts');
+  return { ok: true, message: `Stock count ${countRef} submitted.` };
+}
+
+export async function verifyStockCountAction(formData: FormData): Promise<void> {
+  const session = await requireActionSession('reconciliation.read');
+  if (!['DIRECTOR', 'CFO', 'HOD'].includes(session.role)) throw new Error('FORBIDDEN: stock count verification');
+  const id = String(formData.get('id') ?? '');
+  if (!id) return;
+  await db.$transaction(async (tx) => {
+    const c = await tx.stockCount.findUniqueOrThrow({ where: { id } });
+    if (c.status === 'SUBMITTED' || c.status === 'COUNTED') {
+      await tx.stockCount.update({ where: { id }, data: { status: 'VERIFIED', verifiedById: session.userId, verifiedAt: new Date() } });
+      await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: id, action: 'VERIFY', before: { status: c.status }, after: { status: 'VERIFIED' } });
+    }
+  });
+  revalidatePath('/inventory/stock-counts');
+  revalidatePath('/inventory/reconciliation');
+}
+
+export async function createReconciliationAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('reconciliation.approve'); } catch (e) { return { error: (e as Error).message }; }
+  const parsed = reconciliationSchema.safeParse({ stockCountId: formData.get('stockCountId'), adjustmentValueNgn: formData.get('adjustmentValueNgn') || '', reason: formData.get('reason') });
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+
+  const count = await db.stockCount.findUnique({ where: { id: parsed.data.stockCountId } });
+  if (!count) return { error: 'Stock count not found.' };
+  if (count.status !== 'VERIFIED') return { error: 'Stock count must be VERIFIED before posting a reconciliation.' };
+  if (toDecimal(count.varianceKg.toString()).isZero()) return { error: 'A zero variance needs no reconciliation.' };
+
+  const reconciliationRef = await refOf('REC', await db.stockReconciliation.count());
+  await db.$transaction(async (tx) => {
+    const r = await tx.stockReconciliation.create({
+      data: {
+        reconciliationRef, stockCountId: count.id, productId: count.productId, stage: count.stage,
+        adjustmentQtyKg: toKgString(count.varianceKg.toString()),
+        adjustmentValueNgn: parsed.data.adjustmentValueNgn ? toMoneyString(parsed.data.adjustmentValueNgn) : null,
+        reason: parsed.data.reason, status: 'PENDING', createdById: session.userId,
+      },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: r.id, action: 'CREATE', after: { reconciliationRef, adjustmentQtyKg: toKgString(count.varianceKg.toString()) } });
+  });
+  revalidatePath('/inventory/reconciliation');
+  return { ok: true, message: `Reconciliation ${reconciliationRef} created (PENDING).` };
+}
+
+export async function postReconciliationAction(formData: FormData): Promise<void> {
+  const session = await requireActionSession('reconciliation.approve');
+  const id = String(formData.get('id') ?? '');
+  const decision = String(formData.get('decision') ?? 'POSTED');
+  if (!id) return;
+  await db.$transaction(async (tx) => {
+    const r = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
+    if (r.status !== 'PENDING') return;
+    await tx.stockReconciliation.update({
+      where: { id },
+      data: { status: decision === 'POSTED' ? 'POSTED' : 'REJECTED', approvedById: session.userId, approvedAt: new Date(), ...(decision === 'POSTED' ? { postedAt: new Date() } : {}) },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: id, action: decision === 'POSTED' ? 'POST' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision } });
+  });
+  revalidatePath('/inventory/reconciliation');
+}
+
+export async function createExpenseCategoryAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('master.write'); } catch (e) { return { error: (e as Error).message }; }
+  const parsed = expenseCategorySchema.safeParse(Object.fromEntries(formData.entries()));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
+  const exists = await db.expenseCategory.findUnique({ where: { name: parsed.data.name } });
+  if (exists) return { error: 'A category with that name already exists.' };
+  const c = await db.expenseCategory.create({ data: { name: parsed.data.name, costBucket: parsed.data.costBucket, description: parsed.data.description || null } });
+  await writeAudit(db, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE_CATEGORY', entityId: c.id, action: 'CREATE', after: { name: c.name, costBucket: c.costBucket } });
+  revalidatePath('/finance/expenses');
+  return { ok: true, message: `Category "${c.name}" mapped to ${c.costBucket}.` };
+}

@@ -1,0 +1,1316 @@
+// ============================================================================
+//  PLUCK AGRO ALLIED LIMITED — ERP SCHEMA (PHASE 1 FOUNDATION)
+//  ---------------------------------------------------------------------------
+//  Target      : PostgreSQL 18
+//  ORM         : Prisma ORM 7 (rust-free `prisma-client` generator)
+//  Conventions :
+//    * Every table is snake_case (@@map) — matches the raw SQL constraint
+//      migration in prisma/migrations/0001_financial_constraints.sql.
+//    * All money totals   -> NUMERIC(20, 2)      (@db.Decimal(20, 2))
+//    * All unit prices/FX -> NUMERIC(18, 4)      (@db.Decimal(18, 4))
+//    * All physical mass  -> NUMERIC(15, 3) in canonical KILOGRAMS
+//    * All rates/per-kg NRV -> NUMERIC(12, 2) / (15,4) as documented per field
+//    * ZERO Float / Double columns exist in this schema. Ever.
+//    * Ledger -> master relations: ON UPDATE CASCADE / ON DELETE RESTRICT
+//    * Audit columns (created_at / updated_at) are TIMESTAMPTZ(6).
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+//  ENUMS
+// ============================================================================
+
+/// RBAC roles. DIRECT0R => unrestricted; CFO => treasury/reporting authority;
+/// HOD => departmental approval; OPERATIONS_STAFF => data capture only.
+enum Role {
+  DIRECTOR
+  CFO
+  HOD
+  OPERATIONS_STAFF
+}
+
+/// Legacy `product_category` grades sold by Pluck Agro.
+/// GR_I = "GR-I", GR_II = "GR-II", PP = "PP", GR_II_SPECIAL = "GR-II Special".
+enum ProductGrade {
+  GR_I
+  GR_II
+  PP
+  GR_II_SPECIAL
+}
+
+/// Currency for any monetary document.
+enum Currency {
+  NGN
+  USD
+}
+
+/// Approval lifecycle shared by physical procurement documents.
+enum PurchaseStatus {
+  PENDING
+  APPROVED
+  CANCELLED
+}
+
+/// Supplier advance ledger entry kinds. REFUND entries may carry a NEGATIVE
+/// amount (clawback of cash from a buying agent).
+enum AdvanceEntryType {
+  DISBURSEMENT
+  REFUND
+  ADJUSTMENT
+}
+
+/// Factory production log lifecycle.
+enum ProductionLogStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  CANCELLED
+}
+
+/// Inventory stage used by stock counts & reconciliations.
+enum StockStage {
+  RAW
+  CLEAN
+  WASTE
+}
+
+/// Stock count lifecycle.
+enum StockCountStatus {
+  DRAFT
+  COUNTED
+  SUBMITTED
+  VERIFIED
+  APPROVED
+  CANCELLED
+}
+
+/// Export container shipment lifecycle.
+enum ExportStatus {
+  OPEN
+  SHIPPED
+  CLOSED
+  CANCELLED
+}
+
+/// Stock reconciliation (variance posting) lifecycle.
+enum ReconciliationStatus {
+  PENDING
+  POSTED
+  REJECTED
+}
+
+/// Incoterms supported on export purchase orders.
+enum Incoterms {
+  FOB
+  CIF
+  CFR
+  EXW
+}
+
+/// Settlement state of a purchase order, derived from customer_payments.
+enum PaymentStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+}
+
+/// Commercial lifecycle of a purchase order.
+enum PurchaseOrderStatus {
+  PENDING
+  APPROVED
+  COMPLETED
+  CANCELLED
+}
+
+/// Physical dispatch (waybill / export container) lifecycle.
+enum DispatchStatus {
+  IN_TRANSIT
+  OFFLOADED
+  DELIVERED
+  CANCELLED
+}
+
+/// By-product grades monetised through waste_sales. Maps 1:1 to the physical
+/// by-product columns on daily_cleaning_logs.
+enum WasteGrade {
+  RED_GUM
+  DANGER
+  STONE_GUM
+  TSAKI
+  DUST
+  GRADE_3
+  POWDER
+  GRADE_2_SPECIAL
+  UNSEEN_LOSS
+}
+
+/// Treasury instruction types.
+enum InstructionType {
+  INTERNAL_TRANSFER
+  SUPPLIER_PAYMENT
+  CUSTOMER_REFUND
+  PAYABLE_SETTLEMENT
+  IMPREST_FUNDING
+  FX_PURCHASE
+  CASH_WITHDRAWAL
+  OTHER
+}
+
+enum InstructionStatus {
+  PENDING
+  APPROVED
+  SENT
+  PROCESSED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+/// Petty-cash (imprest) ledger entry kinds.
+enum ImprestEntryType {
+  FUNDING
+  WASTE_SALE_REPAYMENT
+  REPAYMENT_TO_OFFICE
+  ADJUSTMENT
+}
+
+/// IAS 2-aware expense classification. DIRECT_FACTORY costs are capitalised
+/// into clean-product conversion cost.
+enum CostBucket {
+  DIRECT_FACTORY
+  EXPORT_LOGISTICS
+  ADMIN_OVERHEAD
+  DIRECTOR_DRAW
+  OTHER_REVENUE_OFFSET
+}
+
+enum ExpenseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PAID
+  CANCELLED
+}
+
+/// Corporate / investor payable lifecycle.
+enum PayableStatus {
+  OUTSTANDING
+  PARTIALLY_SETTLED
+  SETTLED
+  WRITTEN_OFF
+  CANCELLED
+}
+
+/// Fixed-asset register lifecycle.
+enum FixedAssetStatus {
+  ACTIVE
+  IMPAIRED
+  FULLY_DEPRECIATED
+  DISPOSED
+}
+
+enum InvestmentAssetType {
+  SHARES
+  REAL_ESTATE
+  BONDS
+  COMMODITIES
+  CRYPTO
+  OTHER
+}
+
+enum InvestmentStatus {
+  ACTIVE
+  LIQUIDATED
+}
+
+/// Internal approval ticket categories (legacy `ticket` table).
+enum TicketType {
+  ADVANCE_REQUEST
+  PAYMENT_REQUEST
+  EXPENSE_REQUEST
+  BANK_INSTRUCTION
+  OTHER
+}
+
+enum TicketStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+/// Purchase-order fulfilment lifecycle (separate from contract approval).
+enum FulfillmentStatus {
+  UNFULFILLED
+  PARTIALLY_DISPATCHED
+  FULFILLED
+}
+
+/// Petty-cash custodian / imprest account lifecycle.
+enum ImprestAccountStatus {
+  ACTIVE
+  CLOSED
+}
+
+/// Fiscal tracking scope for counts and reports.
+enum FiscalPeriodType {
+  MAIN_SEASON
+  OFF_SEASON
+  FULL_YEAR
+}
+
+/// Warehouse section for physical stock counts.
+enum WarehouseSection {
+  KANO_MAIN
+  KANO_MILLING
+  LAGOS_PORT
+  TRANSIT
+  OTHER
+}
+
+/// Attachment kinds stored in the export document vault.
+enum ExportDocumentType {
+  BILL_OF_LADING
+  FORM_NXP
+  PHYTOSANITARY
+  CERTIFICATE_OF_ORIGIN
+  COMMERCIAL_INVOICE
+  PACKING_LIST
+  OTHER
+}
+
+// ============================================================================
+//  A. IDENTITY & RBAC
+// ============================================================================
+
+/// Maps legacy `employee_table`.
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  staffCode    String   @unique @map("staff_code") @db.VarChar(32)
+  fullName     String   @map("full_name") @db.VarChar(160)
+  email        String   @unique @db.VarChar(160)
+  phone        String?  @db.VarChar(40)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         Role     @default(OPERATIONS_STAFF)
+  isActive     Boolean  @default(true) @map("is_active")
+  /// TRUE for accounts migrated from a legacy plaintext password: the holder
+  /// must set a new password at next sign-in.
+  mustChangePassword Boolean @default(false) @map("must_change_password")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  requestedTickets            ApprovalTicket[]       @relation("TicketRequester")
+  decidedTickets              ApprovalTicket[]       @relation("TicketDecider")
+  createdStockPurchases       StockPurchase[]        @relation("StockPurchaseCreatedBy")
+  approvedStockPurchases      StockPurchase[]        @relation("StockPurchaseApprovedBy")
+  recordedSupplierAdvances    SupplierAdvance[]      @relation("SupplierAdvanceRecordedBy")
+  recordedCleaningLogs        DailyCleaningLog[]     @relation("CleaningLogRecordedBy")
+  approvedCleaningLogs        DailyCleaningLog[]     @relation("CleaningLogApprovedBy")
+  createdTransfers            CleanProductTransfer[] @relation("TransferCreatedBy")
+  countedStockCounts          StockCount[]           @relation("StockCountCountedBy")
+  approvedStockCounts         StockCount[]           @relation("StockCountApprovedBy")
+  createdReconciliations      StockReconciliation[]  @relation("ReconciliationCreatedBy")
+  approvedReconciliations     StockReconciliation[]  @relation("ReconciliationApprovedBy")
+  createdPurchaseOrders       PurchaseOrder[]        @relation("PurchaseOrderCreatedBy")
+  approvedPurchaseOrders      PurchaseOrder[]        @relation("PurchaseOrderApprovedBy")
+  recordedCustomerPayments    CustomerPayment[]      @relation("CustomerPaymentRecordedBy")
+  createdDispatches           Dispatch[]             @relation("DispatchCreatedBy")
+  recordedWasteSales          WasteSale[]            @relation("WasteSaleRecordedBy")
+  createdBankInstructions     BankInstruction[]      @relation("InstructionCreatedBy")
+  approvedBankInstructions    BankInstruction[]      @relation("InstructionApprovedBy")
+  recordedImprestTransactions ImprestTransaction[]   @relation("ImprestRecordedBy")
+  recordedExpenses            Expense[]              @relation("ExpenseRecordedBy")
+  approvedExpenses            Expense[]              @relation("ExpenseApprovedBy")
+  createdCorporatePayables    CorporatePayable[]     @relation("PayableCreatedBy")
+  approvedCorporatePayables   CorporatePayable[]     @relation("PayableApprovedBy")
+  recordedPayableSettlements  PayableSettlement[]    @relation("SettlementRecordedBy")
+  registeredFixedAssets       FixedAsset[]           @relation("FixedAssetRegisteredBy")
+  managedInvestments          Investment[]           @relation("InvestmentManagedBy")
+  createdFxRates              FxRate[]               @relation("FxRateCreatedBy")
+  recordedClosingBalances     BankClosingBalance[]   @relation("ClosingBalanceRecordedBy")
+  approvedFxRates             FxRate[]               @relation("FxRateApprovedBy")
+  auditLogs                   AuditLog[]             @relation("AuditActor")
+  passwordResetTokens         PasswordResetToken[]
+  verifiedStockCounts         StockCount[]           @relation("StockCountVerifiedBy")
+  powderMillingLogs           PowderMillingLog[]     @relation("PowderLogRecordedBy")
+  imprestAccounts             ImprestAccount[]       @relation("ImprestCustodian")
+  uploadedExportDocuments     ExportDocument[]       @relation("ExportDocumentUploadedBy")
+  createdExportLedgerEntries  ExportLedger[]         @relation("ExportLedgerCreatedBy")
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+/// Maps legacy `ticket` — internal advance / payment approval requests.
+model ApprovalTicket {
+  id            String       @id @default(uuid()) @db.Uuid
+  ticketRef     String       @unique @map("ticket_ref") @db.VarChar(40)
+  ticketType    TicketType   @map("ticket_type")
+  title         String       @db.VarChar(200)
+  description   String?      @db.Text
+  amountNgn     Decimal?     @map("amount_ngn") @db.Decimal(20, 2)
+  amountUsd     Decimal?     @map("amount_usd") @db.Decimal(20, 2)
+  requestedById String       @map("requested_by_id") @db.Uuid
+  decidedById   String?      @map("decided_by_id") @db.Uuid
+  status        TicketStatus @default(PENDING)
+  decisionNote  String?      @map("decision_note") @db.Text
+  requestedAt   DateTime     @default(now()) @map("requested_at") @db.Timestamptz(6)
+  decidedAt     DateTime?    @map("decided_at") @db.Timestamptz(6)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  requestedBy User  @relation("TicketRequester", fields: [requestedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  decidedBy   User? @relation("TicketDecider", fields: [decidedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  bankInstructions BankInstruction[] @relation("InstructionTicket")
+
+  @@index([status, requestedAt])
+  @@index([requestedById, requestedAt])
+  @@map("approval_tickets")
+}
+
+// ============================================================================
+//  B. MASTER DATA & COSTING TEMPLATES
+// ============================================================================
+
+/// Maps legacy `product_category`. `legacyCode` preserves the old string key
+/// (e.g. "Plck-Prd-0001") for Phase 2 ETL mapping.
+model Product {
+  id                   String       @id @default(uuid()) @db.Uuid
+  legacyCode           String       @unique @map("legacy_code") @db.VarChar(40)
+  grade                ProductGrade
+  name                 String       @db.VarChar(120)
+  description          String?      @db.Text
+  /// Net realisable value per kg used to credit by-product recoveries
+  /// against clean-product conversion cost under IAS 2.
+  defaultWasteNrvPerKg Decimal      @default(0) @map("default_waste_nrv_per_kg") @db.Decimal(12, 2)
+  isActive             Boolean      @default(true) @map("is_active")
+  createdAt            DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  cleanPrices         ProductCleanPrice[]
+  costTemplates       ProductCostTemplate[]
+  stockPurchases      StockPurchase[]
+  supplierAdvances    SupplierAdvance[]
+  cleaningLogs        DailyCleaningLog[]
+  transfersOut        CleanProductTransfer[] @relation("TransferFromProduct")
+  transfersIn         CleanProductTransfer[] @relation("TransferToProduct")
+  stockCounts         StockCount[]
+  reconciliations     StockReconciliation[]
+  purchaseOrders      PurchaseOrder[]
+  dispatches          Dispatch[]
+  wasteSales          WasteSale[]
+  powderLogsAsSource  PowderMillingLog[]     @relation("PowderSourceProduct")
+  powderLogsAsTarget  PowderMillingLog[]     @relation("PowderTargetProduct")
+  exportLedgerEntries ExportLedger[]
+
+  @@index([grade, isActive])
+  @@map("products")
+}
+
+/// Maps legacy `cleanprice_table` — historical benchmark clean prices.
+model ProductCleanPrice {
+  id            String   @id @default(uuid()) @db.Uuid
+  productId     String   @map("product_id") @db.Uuid
+  currency      Currency @default(NGN)
+  pricePerKg    Decimal  @map("price_per_kg") @db.Decimal(18, 4)
+  effectiveDate DateTime @map("effective_date") @db.Date
+  sourceNote    String?  @map("source_note") @db.VarChar(200)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@unique([productId, currency, effectiveDate])
+  @@index([productId, effectiveDate(sort: Desc)])
+  @@map("product_clean_prices")
+}
+
+/// Maps legacy `cost_calculator` — standard per-container / per-tonnage cost
+/// benchmarks applied when costing a clean-product lot.
+model ProductCostTemplate {
+  id                  String   @id @default(uuid()) @db.Uuid
+  productId           String   @map("product_id") @db.Uuid
+  templateName        String   @map("template_name") @db.VarChar(120)
+  containerCount      Int      @default(1) @map("container_count")
+  tonnagePerContainer Decimal  @map("tonnage_per_container") @db.Decimal(12, 3)
+  currency            Currency @default(NGN)
+  cleaningCost        Decimal  @default(0) @map("cleaning_cost") @db.Decimal(20, 2)
+  gradingCost         Decimal  @default(0) @map("grading_cost") @db.Decimal(20, 2)
+  sackCost            Decimal  @default(0) @map("sack_cost") @db.Decimal(20, 2)
+  innerBagCost        Decimal  @default(0) @map("inner_bag_cost") @db.Decimal(20, 2)
+  transportCost       Decimal  @default(0) @map("transport_cost") @db.Decimal(20, 2)
+  supervisorCost      Decimal  @default(0) @map("supervisor_cost") @db.Decimal(20, 2)
+  loadingCost         Decimal  @default(0) @map("loading_cost") @db.Decimal(20, 2)
+  exportCharges       Decimal  @default(0) @map("export_charges") @db.Decimal(20, 2)
+  carriageInward      Decimal  @default(0) @map("carriage_inward") @db.Decimal(20, 2)
+  escortCost          Decimal  @default(0) @map("escort_cost") @db.Decimal(20, 2)
+  miscellaneousCost   Decimal  @default(0) @map("miscellaneous_cost") @db.Decimal(20, 2)
+  effectiveDate       DateTime @map("effective_date") @db.Date
+  isActive            Boolean  @default(true) @map("is_active")
+  notes               String?  @db.Text
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@unique([productId, templateName, effectiveDate])
+  @@index([productId, effectiveDate(sort: Desc)])
+  @@map("product_cost_templates")
+}
+
+/// Maps legacy `supplier_sheet`.
+model Supplier {
+  id                 String   @id @default(uuid()) @db.Uuid
+  legacySupplierCode String?  @unique @map("legacy_supplier_code") @db.VarChar(40)
+  name               String   @db.VarChar(160)
+  contactName        String?  @map("contact_name") @db.VarChar(160)
+  phone              String?  @db.VarChar(40)
+  email              String?  @db.VarChar(160)
+  addressLine1       String?  @map("address_line1") @db.VarChar(200)
+  addressLine2       String?  @map("address_line2") @db.VarChar(200)
+  city               String?  @db.VarChar(80)
+  state              String?  @db.VarChar(80)
+  country            String   @default("Nigeria") @db.VarChar(80)
+  bankName           String?  @map("bank_name") @db.VarChar(160)
+  bankAccountName    String?  @map("bank_account_name") @db.VarChar(160)
+  bankAccountNumber  String?  @map("bank_account_number") @db.VarChar(40)
+  bankSortCode       String?  @map("bank_sort_code") @db.VarChar(20)
+  isActive           Boolean  @default(true) @map("is_active")
+  notes              String?  @db.Text
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  stockPurchases   StockPurchase[]
+  supplierAdvances SupplierAdvance[]
+
+  @@index([name])
+  @@index([isActive])
+  @@map("suppliers")
+}
+
+/// Maps legacy `customer_sheet`.
+model Customer {
+  id                 String   @id @default(uuid()) @db.Uuid
+  legacyCustomerCode String?  @unique @map("legacy_customer_code") @db.VarChar(40)
+  buyerName          String   @map("buyer_name") @db.VarChar(160)
+  companyName        String?  @map("company_name") @db.VarChar(200)
+  email              String?  @db.VarChar(160)
+  phone              String?  @db.VarChar(40)
+  addressLine1       String?  @map("address_line1") @db.VarChar(200)
+  addressLine2       String?  @map("address_line2") @db.VarChar(200)
+  city               String?  @db.VarChar(80)
+  state              String?  @db.VarChar(80)
+  country            String   @default("Nigeria") @db.VarChar(80)
+  isActive           Boolean  @default(true) @map("is_active")
+  notes              String?  @db.Text
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  purchaseOrders      PurchaseOrder[]
+  dispatches          Dispatch[]
+  exportLedgerEntries ExportLedger[]
+
+  @@index([buyerName])
+  @@index([companyName])
+  @@index([isActive])
+  @@map("customers")
+}
+
+// ============================================================================
+//  C. PROCUREMENT & SUPPLIER FINANCING
+// ============================================================================
+
+/// Maps legacy `stock_sheet`. Physical raw-material intake in canonical KG.
+/// Financed independently from supplier_advances (which track cash only).
+model StockPurchase {
+  id             String         @id @default(uuid()) @db.Uuid
+  stockRef       String         @unique @map("stock_ref") @db.VarChar(40)
+  supplierId     String?        @map("supplier_id") @db.Uuid
+  productId      String         @map("product_id") @db.Uuid
+  qtyKg          Decimal        @map("qty_kg") @db.Decimal(15, 3)
+  bagsCount      Int?           @map("bags_count")
+  unitCostNgn    Decimal        @map("unit_cost_ngn") @db.Decimal(18, 4)
+  totalNgn       Decimal        @map("total_ngn") @db.Decimal(20, 2)
+  purchaseDate   DateTime       @map("purchase_date") @db.Date
+  status         PurchaseStatus @default(PENDING)
+  isOpeningStock Boolean        @default(false) @map("is_opening_stock")
+  notes          String?        @db.Text
+  createdById    String         @map("created_by_id") @db.Uuid
+  approvedById   String?        @map("approved_by_id") @db.Uuid
+  approvedAt     DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  supplier   Supplier? @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  product    Product   @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy  User      @relation("StockPurchaseCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?     @relation("StockPurchaseApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([productId, purchaseDate])
+  @@index([supplierId, purchaseDate])
+  @@index([status, purchaseDate])
+  @@index([purchaseDate])
+  @@map("stock_purchases")
+}
+
+/// Maps legacy `credit_sheet`. Cash advanced to buying agents. Entries with
+/// entry_type = REFUND or ADJUSTMENT may be negative (cash clawback).
+/// Deliberately NOT linked 1:1 to stock_purchases — physical stock is booked
+/// on its own evidence (weighbridge / warehouse receipt).
+model SupplierAdvance {
+  id              String           @id @default(uuid()) @db.Uuid
+  transactionRef  String           @unique @map("transaction_ref") @db.VarChar(40)
+  supplierId      String           @map("supplier_id") @db.Uuid
+  productId       String?          @map("product_id") @db.Uuid
+  bankAccountId   String?          @map("bank_account_id") @db.Uuid
+  entryType       AdvanceEntryType @map("entry_type")
+  amountNgn       Decimal          @map("amount_ngn") @db.Decimal(20, 2)
+  description     String?          @db.Text
+  transactionDate DateTime         @map("transaction_date") @db.Date
+  recordedById    String           @map("recorded_by_id") @db.Uuid
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  supplier    Supplier     @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  product     Product?     @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount BankAccount? @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy  User         @relation("SupplierAdvanceRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([supplierId, transactionDate])
+  @@index([productId, transactionDate])
+  @@index([entryType, transactionDate])
+  @@map("supplier_advances")
+}
+
+// ============================================================================
+//  D. FACTORY PROCESSING, INTER-GRADE TRANSFERS & STOCK AUDITS
+// ============================================================================
+
+/// Maps legacy `daily_log_sheet`. All weights are non-negative canonical KG
+/// (CHECK constraints in 0001_financial_constraints.sql). Negative variances
+/// belong in stock_reconciliations — never here.
+model DailyCleaningLog {
+  id                         String              @id @default(uuid()) @db.Uuid
+  logRef                     String              @unique @map("log_ref") @db.VarChar(40)
+  productId                  String              @map("product_id") @db.Uuid
+  productionDate             DateTime            @map("production_date") @db.Date
+  rawUsedKg                  Decimal             @map("raw_used_kg") @db.Decimal(15, 3)
+  cleanOutputKg              Decimal             @map("clean_output_kg") @db.Decimal(15, 3)
+  redGumKg                   Decimal             @default(0) @map("red_gum_kg") @db.Decimal(15, 3)
+  dangerKg                   Decimal             @default(0) @map("danger_kg") @db.Decimal(15, 3)
+  stoneGumKg                 Decimal             @default(0) @map("stone_gum_kg") @db.Decimal(15, 3)
+  tsakiKg                    Decimal             @default(0) @map("tsaki_kg") @db.Decimal(15, 3)
+  dustKg                     Decimal             @default(0) @map("dust_kg") @db.Decimal(15, 3)
+  grade3Kg                   Decimal             @default(0) @map("grade_3_kg") @db.Decimal(15, 3)
+  powderKg                   Decimal             @default(0) @map("powder_kg") @db.Decimal(15, 3)
+  grade2SpecialKg            Decimal             @default(0) @map("grade_2_special_kg") @db.Decimal(15, 3)
+  unseenLossKg               Decimal             @default(0) @map("unseen_loss_kg") @db.Decimal(15, 3)
+  /// True only for audit-approved adjustment rows; production rows stay false.
+  isReconciliationAdjustment Boolean             @default(false) @map("is_reconciliation_adjustment")
+  status                     ProductionLogStatus @default(DRAFT)
+  notes                      String?             @db.Text
+  recordedById               String              @map("recorded_by_id") @db.Uuid
+  approvedById               String?             @map("approved_by_id") @db.Uuid
+  approvedAt                 DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdAt                  DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product    Product @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy User    @relation("CleaningLogRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?   @relation("CleaningLogApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([productId, productionDate])
+  @@index([status, productionDate])
+  @@index([productionDate])
+  @@map("daily_cleaning_logs")
+}
+
+/// Maps legacy `clean_product_transfer` — re-grading / blending between
+/// finished grades (e.g. GR-II -> GR-I Special). Moves mass, not value.
+model CleanProductTransfer {
+  id            String   @id @default(uuid()) @db.Uuid
+  transferRef   String   @unique @map("transfer_ref") @db.VarChar(40)
+  fromProductId String   @map("from_product_id") @db.Uuid
+  toProductId   String   @map("to_product_id") @db.Uuid
+  qtyKg         Decimal  @map("qty_kg") @db.Decimal(15, 3)
+  transferDate  DateTime @map("transfer_date") @db.Date
+  reason        String?  @db.Text
+  createdById   String   @map("created_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  fromProduct Product @relation("TransferFromProduct", fields: [fromProductId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  toProduct   Product @relation("TransferToProduct", fields: [toProductId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy   User    @relation("TransferCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([fromProductId, transferDate])
+  @@index([toProductId, transferDate])
+  @@map("clean_product_transfers")
+}
+
+/// Physical warehouse count per stage. `variance_kg` = counted - system
+/// (signed), enforced by CHECK in the companion SQL migration.
+model StockCount {
+  id               String           @id @default(uuid()) @db.Uuid
+  countRef         String           @unique @map("count_ref") @db.VarChar(40)
+  productId        String           @map("product_id") @db.Uuid
+  stage            StockStage
+  countDate        DateTime         @map("count_date") @db.Date
+  warehouseSection WarehouseSection @default(KANO_MAIN) @map("warehouse_section")
+  counterName      String?          @map("counter_name") @db.VarChar(160)
+  fiscalYear       Int?             @map("fiscal_year")
+  systemQtyKg      Decimal          @map("system_qty_kg") @db.Decimal(15, 3)
+  countedQtyKg     Decimal          @map("counted_qty_kg") @db.Decimal(15, 3)
+  varianceKg       Decimal          @map("variance_kg") @db.Decimal(15, 3)
+  status           StockCountStatus @default(DRAFT)
+  notes            String?          @db.Text
+  countedById      String           @map("counted_by_id") @db.Uuid
+  verifiedById     String?          @map("verified_by_id") @db.Uuid
+  verifiedAt       DateTime?        @map("verified_at") @db.Timestamptz(6)
+  approvedById     String?          @map("approved_by_id") @db.Uuid
+  approvedAt       DateTime?        @map("approved_at") @db.Timestamptz(6)
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product        Product              @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  countedBy      User                 @relation("StockCountCountedBy", fields: [countedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  verifiedBy     User?                @relation("StockCountVerifiedBy", fields: [verifiedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy     User?                @relation("StockCountApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  reconciliation StockReconciliation?
+
+  @@index([productId, stage, countDate])
+  @@index([status, countDate])
+  @@map("stock_counts")
+}
+
+/// Signed variance posting arising from a physical stock count. This is the
+/// ONLY place negative physical movements are permitted.
+model StockReconciliation {
+  id                 String               @id @default(uuid()) @db.Uuid
+  reconciliationRef  String               @unique @map("reconciliation_ref") @db.VarChar(40)
+  /// NULL for opening-stock / legacy ETL postings that do not arise from a
+  /// physical stock count.
+  stockCountId       String?              @unique @map("stock_count_id") @db.Uuid
+  productId          String               @map("product_id") @db.Uuid
+  stage              StockStage
+  /// By-product grade for WASTE-stage postings (opening stone gum etc.).
+  wasteGrade         WasteGrade?          @map("waste_grade")
+  /// TRUE when the adjustment establishes an opening balance rather than
+  /// correcting a physical count variance.
+  isOpeningStock     Boolean              @default(false) @map("is_opening_stock")
+  adjustmentQtyKg    Decimal              @map("adjustment_qty_kg") @db.Decimal(15, 3)
+  adjustmentValueNgn Decimal?             @map("adjustment_value_ngn") @db.Decimal(20, 2)
+  reason             String               @db.Text
+  status             ReconciliationStatus @default(PENDING)
+  createdById        String               @map("created_by_id") @db.Uuid
+  approvedById       String?              @map("approved_by_id") @db.Uuid
+  approvedAt         DateTime?            @map("approved_at") @db.Timestamptz(6)
+  postedAt           DateTime?            @map("posted_at") @db.Timestamptz(6)
+  createdAt          DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  stockCount StockCount? @relation(fields: [stockCountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  product    Product     @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy  User       @relation("ReconciliationCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?      @relation("ReconciliationApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([productId, stage, postedAt])
+  @@index([status])
+  @@map("stock_reconciliations")
+}
+
+// ============================================================================
+//  E. SALES, EXPORT DISPATCHES & BY-PRODUCT MONETISATION
+// ============================================================================
+
+/// Maps legacy `purchase_order` (customer export contract).
+model PurchaseOrder {
+  id                String              @id @default(uuid()) @db.Uuid
+  poNumber          String              @unique @map("po_number") @db.VarChar(60)
+  poDate            DateTime            @map("po_date") @db.Date
+  customerId        String              @map("customer_id") @db.Uuid
+  productId         String              @map("product_id") @db.Uuid
+  receivingBankId   String?             @map("receiving_bank_id") @db.Uuid
+  qtyKg             Decimal             @map("qty_kg") @db.Decimal(15, 3)
+  bagsCount         Int?                @map("bags_count")
+  bagSizeKg         Decimal?            @map("bag_size_kg") @db.Decimal(15, 3)
+  unitPrice         Decimal             @map("unit_price") @db.Decimal(18, 4)
+  currency          Currency            @default(USD)
+  freightAmount     Decimal             @default(0) @map("freight_amount") @db.Decimal(20, 2)
+  totalAmount       Decimal             @map("total_amount") @db.Decimal(20, 2)
+  incoterms         Incoterms           @default(FOB)
+  paymentStatus     PaymentStatus       @default(UNPAID) @map("payment_status")
+  fulfillmentStatus FulfillmentStatus   @default(UNFULFILLED) @map("fulfillment_status")
+  status            PurchaseOrderStatus @default(PENDING)
+  approvedById      String?             @map("approved_by_id") @db.Uuid
+  approvedAt        DateTime?           @map("approved_at") @db.Timestamptz(6)
+  notes             String?             @db.Text
+  createdById       String              @map("created_by_id") @db.Uuid
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  customer            Customer          @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  product             Product           @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  receivingBank       BankAccount?      @relation("PurchaseOrderReceivingBank", fields: [receivingBankId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy          User?             @relation("PurchaseOrderApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy           User              @relation("PurchaseOrderCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customerPayments    CustomerPayment[]
+  dispatches          Dispatch[]
+  exportLedgerEntries ExportLedger[]
+
+  @@index([customerId, poDate])
+  @@index([productId, poDate])
+  @@index([status, poDate])
+  @@index([paymentStatus, poDate])
+  @@index([currency, poDate])
+  @@map("purchase_orders")
+}
+
+/// Customer receipts against an approved purchase order. Segregated from
+/// investor / corporate debt repayments (see PayableSettlement).
+model CustomerPayment {
+  id              String   @id @default(uuid()) @db.Uuid
+  paymentRef      String   @unique @map("payment_ref") @db.VarChar(60)
+  purchaseOrderId String   @map("purchase_order_id") @db.Uuid
+  bankAccountId   String   @map("bank_account_id") @db.Uuid
+  amount          Decimal  @db.Decimal(20, 2)
+  currency        Currency @default(USD)
+  /// FX rate (NGN per USD) prevailing at the moment of receipt. Must be > 0.
+  fxRateAtReceipt Decimal  @default(1) @map("fx_rate_at_receipt") @db.Decimal(18, 4)
+  receiptDate     DateTime @map("receipt_date") @db.Date
+  bankReference   String?  @map("bank_reference") @db.VarChar(120)
+  notes           String?  @db.Text
+  recordedById    String   @map("recorded_by_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount   BankAccount   @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy    User          @relation("CustomerPaymentRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([purchaseOrderId, receiptDate])
+  @@index([bankAccountId, receiptDate])
+  @@index([receiptDate])
+  @@map("customer_payments")
+}
+
+/// Maps legacy `dispatch_sheet` + `export_ledger`. A physical movement of
+/// finished goods (inland haulage Kano-Lagos or container loading).
+model Dispatch {
+  id                  String         @id @default(uuid()) @db.Uuid
+  trackingRef         String         @unique @map("tracking_ref") @db.VarChar(60)
+  productId           String         @map("product_id") @db.Uuid
+  customerId          String         @map("customer_id") @db.Uuid
+  purchaseOrderId     String?        @map("purchase_order_id") @db.Uuid
+  containerNo         String?        @map("container_no") @db.VarChar(30)
+  batchNo             String         @map("batch_no") @db.VarChar(40)
+  waybillNo           String         @map("waybill_no") @db.VarChar(60)
+  bagsCount           Int            @map("bags_count")
+  qtyKg               Decimal        @map("qty_kg") @db.Decimal(15, 3)
+  truckNo             String         @map("truck_no") @db.VarChar(40)
+  agentName           String         @map("agent_name") @db.VarChar(160)
+  agentPhone          String         @map("agent_phone") @db.VarChar(40)
+  driverName          String         @map("driver_name") @db.VarChar(160)
+  driverPhone         String         @map("driver_phone") @db.VarChar(40)
+  escortName          String?        @map("escort_name") @db.VarChar(160)
+  escortPhone         String?        @map("escort_phone") @db.VarChar(40)
+  dispatchDate        DateTime       @map("dispatch_date") @db.Date
+  expectedArrivalDate DateTime?      @map("expected_arrival_date") @db.Date
+  shippingDocUrl      String?        @map("shipping_doc_url") @db.VarChar(500)
+  status              DispatchStatus @default(IN_TRANSIT)
+  notes               String?        @db.Text
+  createdById         String         @map("created_by_id") @db.Uuid
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product             Product        @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customer            Customer       @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  purchaseOrder       PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy           User           @relation("DispatchCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  exportLedgerEntries ExportLedger[]
+
+  @@index([productId, dispatchDate])
+  @@index([customerId, dispatchDate])
+  @@index([purchaseOrderId, dispatchDate])
+  @@index([status, dispatchDate])
+  @@index([dispatchDate])
+  @@map("dispatches")
+}
+
+/// Maps legacy `waste_sales` — monetisation of by-products (red gum, danger,
+/// stone gum, tsaki, dust, grade 3, powder, grade 2 special).
+model WasteSale {
+  id             String     @id @default(uuid()) @db.Uuid
+  salesRef       String     @unique @map("sales_ref") @db.VarChar(40)
+  saleDate       DateTime   @map("sale_date") @db.Date
+  productId      String     @map("product_id") @db.Uuid
+  wasteGrade     WasteGrade @map("waste_grade")
+  qtyKg          Decimal    @map("qty_kg") @db.Decimal(15, 3)
+  unitPriceNgn   Decimal    @map("unit_price_ngn") @db.Decimal(18, 4)
+  totalAmountNgn Decimal    @map("total_amount_ngn") @db.Decimal(20, 2)
+  customerName   String     @map("customer_name") @db.VarChar(160)
+  notes          String?    @db.Text
+  recordedById   String     @map("recorded_by_id") @db.Uuid
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product           Product              @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy        User                 @relation("WasteSaleRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  imprestRepayments ImprestTransaction[]
+
+  @@index([productId, saleDate])
+  @@index([wasteGrade, saleDate])
+  @@index([saleDate])
+  @@map("waste_sales")
+}
+
+// ============================================================================
+//  F. TREASURY, BANKING & FX
+// ============================================================================
+
+/// Maps legacy `dollar_rate`.
+model FxRate {
+  id            String    @id @default(uuid()) @db.Uuid
+  rateNgnPerUsd Decimal   @map("rate_ngn_per_usd") @db.Decimal(15, 4)
+  effectiveDate DateTime  @map("effective_date") @db.Date
+  source        String?   @db.VarChar(120)
+  createdById   String?   @map("created_by_id") @db.Uuid
+  approvedById  String?   @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime? @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy  User? @relation("FxRateCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy User? @relation("FxRateApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([effectiveDate(sort: Desc)])
+  @@index([effectiveDate, createdAt(sort: Desc)])
+  @@map("fx_rates")
+}
+
+/// Maps legacy `bank_info`.
+model BankAccount {
+  id               String   @id @default(uuid()) @db.Uuid
+  legacyBankCode   String?  @unique @map("legacy_bank_code") @db.VarChar(40)
+  bankName         String   @map("bank_name") @db.VarChar(160)
+  accountName      String   @map("account_name") @db.VarChar(160)
+  accountNumber    String   @map("account_number") @db.VarChar(40)
+  currency         Currency @default(NGN)
+  swiftCode        String?  @map("swift_code") @db.VarChar(20)
+  sortCode         String?  @map("sort_code") @db.VarChar(20)
+  intermediaryBank String?  @map("intermediary_bank") @db.VarChar(200)
+  isActive         Boolean  @default(true) @map("is_active")
+  notes            String?  @db.Text
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  closingBalances           BankClosingBalance[]
+  customerPayments          CustomerPayment[]
+  supplierAdvances          SupplierAdvance[]
+  payableSettlements        PayableSettlement[]
+  imprestTransactions       ImprestTransaction[]
+  instructionsFrom          BankInstruction[]    @relation("InstructionSourceBank")
+  receivablesPurchaseOrders PurchaseOrder[]      @relation("PurchaseOrderReceivingBank")
+
+  @@unique([accountNumber, bankName])
+  @@index([currency, isActive])
+  @@map("bank_accounts")
+}
+
+/// Maps legacy `bank_closing_balance` — weekly statement checkpoints.
+model BankClosingBalance {
+  id             String   @id @default(uuid()) @db.Uuid
+  bankAccountId  String   @map("bank_account_id") @db.Uuid
+  closingBalance Decimal  @map("closing_balance") @db.Decimal(20, 2)
+  weekEnding     DateTime @map("week_ending") @db.Date
+  recordedById   String?  @map("recorded_by_id") @db.Uuid
+  notes          String?  @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bankAccount BankAccount @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy  User?       @relation("ClosingBalanceRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([bankAccountId, weekEnding])
+  @@index([weekEnding])
+  @@map("bank_closing_balances")
+}
+
+/// Unifies legacy `bank_instructions` & `bank_instructions_logs`.
+model BankInstruction {
+  id                 String            @id @default(uuid()) @db.Uuid
+  instructionRef     String            @unique @map("instruction_ref") @db.VarChar(60)
+  sourceBankId       String?           @map("source_bank_id") @db.Uuid
+  instructionType    InstructionType   @map("instruction_type")
+  beneficiaryName    String            @map("beneficiary_name") @db.VarChar(200)
+  beneficiaryAccount String?           @map("beneficiary_account") @db.VarChar(40)
+  beneficiaryBank    String?           @map("beneficiary_bank") @db.VarChar(200)
+  amount             Decimal           @db.Decimal(20, 2)
+  currency           Currency          @default(NGN)
+  fxRate             Decimal?          @map("fx_rate") @db.Decimal(18, 4)
+  purpose            String?           @db.Text
+  status             InstructionStatus @default(PENDING)
+  approvalTicketId   String?           @map("approval_ticket_id") @db.Uuid
+  createdById        String            @map("created_by_id") @db.Uuid
+  approvedById       String?           @map("approved_by_id") @db.Uuid
+  processedAt        DateTime?         @map("processed_at") @db.Timestamptz(6)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sourceBank     BankAccount?    @relation("InstructionSourceBank", fields: [sourceBankId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvalTicket ApprovalTicket? @relation("InstructionTicket", fields: [approvalTicketId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy      User            @relation("InstructionCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy     User?           @relation("InstructionApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([instructionType, createdAt])
+  @@index([sourceBankId, createdAt])
+  @@map("bank_instructions")
+}
+
+/// Maps legacy `impress_sheet` — petty cash funding and waste-sale cash
+/// repayments.
+model ImprestTransaction {
+  id               String           @id @default(uuid()) @db.Uuid
+  transactionRef   String           @unique @map("transaction_ref") @db.VarChar(40)
+  entryType        ImprestEntryType @map("entry_type")
+  amountNgn        Decimal          @map("amount_ngn") @db.Decimal(20, 2)
+  transactionDate  DateTime         @map("transaction_date") @db.Date
+  bankAccountId    String?          @map("bank_account_id") @db.Uuid
+  imprestAccountId String?          @map("imprest_account_id") @db.Uuid
+  wasteSaleId      String?          @map("waste_sale_id") @db.Uuid
+  description      String?          @db.Text
+  recordedById     String           @map("recorded_by_id") @db.Uuid
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bankAccount    BankAccount?    @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  imprestAccount ImprestAccount? @relation(fields: [imprestAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  wasteSale      WasteSale?      @relation(fields: [wasteSaleId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy     User            @relation("ImprestRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([entryType, transactionDate])
+  @@index([bankAccountId, transactionDate])
+  @@map("imprest_transactions")
+}
+
+// ============================================================================
+//  G. EXPENSES, CORPORATE PAYABLES, FIXED ASSETS & INVESTMENTS
+// ============================================================================
+
+/// Maps legacy `expense_cat`, hardened with a mandatory CostBucket.
+model ExpenseCategory {
+  id          String     @id @default(uuid()) @db.Uuid
+  name        String     @unique @db.VarChar(120)
+  costBucket  CostBucket @map("cost_bucket")
+  description String?    @db.Text
+  isActive    Boolean    @default(true) @map("is_active")
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  expenses Expense[]
+
+  @@index([costBucket, isActive])
+  @@map("expense_categories")
+}
+
+/// Unifies legacy `general_expenses` + `logistics_expenses`.
+/// `costBucket` is snapshotted from the category at capture time so historic
+/// IAS 2 allocations survive later category re-classification.
+model Expense {
+  id            String        @id @default(uuid()) @db.Uuid
+  expenseRef    String        @unique @map("expense_ref") @db.VarChar(40)
+  categoryId    String        @map("category_id") @db.Uuid
+  costBucket    CostBucket    @map("cost_bucket")
+  description   String        @db.Text
+  amountNgn     Decimal       @map("amount_ngn") @db.Decimal(20, 2)
+  expenseDate   DateTime      @map("expense_date") @db.Date
+  vendorName    String?       @map("vendor_name") @db.VarChar(160)
+  truckNo       String?       @map("truck_no") @db.VarChar(40)
+  bankAccountId String?       @map("bank_account_id") @db.Uuid
+  status        ExpenseStatus @default(PENDING)
+  receiptUrl    String?       @map("receipt_url") @db.VarChar(500)
+  notes         String?       @db.Text
+  expenseById   String        @map("expense_by_id") @db.Uuid
+  approvedById  String?       @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime?     @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  category   ExpenseCategory @relation(fields: [categoryId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  expenseBy  User            @relation("ExpenseRecordedBy", fields: [expenseById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?           @relation("ExpenseApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([costBucket, expenseDate])
+  @@index([categoryId, expenseDate])
+  @@index([status, expenseDate])
+  @@index([expenseDate])
+  @@map("expenses")
+}
+
+/// Maps legacy `payables` — corporate / investor funding with markup.
+/// Legacy column `mackup` is normalised to `markup_ngn`.
+model CorporatePayable {
+  id           String        @id @default(uuid()) @db.Uuid
+  payableRef   String        @unique @map("payable_ref") @db.VarChar(60)
+  creditorName String        @map("creditor_name") @db.VarChar(200)
+  description  String?       @db.Text
+  principalNgn Decimal       @map("principal_ngn") @db.Decimal(20, 2)
+  markupNgn    Decimal       @default(0) @map("markup_ngn") @db.Decimal(20, 2)
+  dueDate      DateTime?     @map("due_date") @db.Date
+  status       PayableStatus @default(OUTSTANDING)
+  notes        String?       @db.Text
+  createdById  String        @map("created_by_id") @db.Uuid
+  approvedById String?       @map("approved_by_id") @db.Uuid
+  approvedAt   DateTime?     @map("approved_at") @db.Timestamptz(6)
+  settledAt    DateTime?     @map("settled_at") @db.Timestamptz(6)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy   User                @relation("PayableCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy  User?               @relation("PayableApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  settlements PayableSettlement[]
+
+  @@index([status, dueDate])
+  @@index([creditorName])
+  @@map("corporate_payables")
+}
+
+/// Investor / corporate debt repayments. Strictly segregated from
+/// customer_payments — never conflated with trade receipts.
+model PayableSettlement {
+  id                 String   @id @default(uuid()) @db.Uuid
+  settlementRef      String   @unique @map("settlement_ref") @db.VarChar(60)
+  corporatePayableId String   @map("corporate_payable_id") @db.Uuid
+  bankAccountId      String   @map("bank_account_id") @db.Uuid
+  amountNgn          Decimal  @map("amount_ngn") @db.Decimal(20, 2)
+  settlementDate     DateTime @map("settlement_date") @db.Date
+  notes              String?  @db.Text
+  recordedById       String   @map("recorded_by_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  corporatePayable CorporatePayable @relation(fields: [corporatePayableId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount      BankAccount      @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy       User             @relation("SettlementRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([corporatePayableId, settlementDate])
+  @@index([bankAccountId, settlementDate])
+  @@index([settlementDate])
+  @@map("payable_settlements")
+}
+
+/// Maps legacy `asset`. Net book value is stored and CHECK-enforced as
+/// acquisition_cost - accumulated_depreciation - impairment.
+model FixedAsset {
+  id                         String           @id @default(uuid()) @db.Uuid
+  assetCode                  String           @unique @map("asset_code") @db.VarChar(40)
+  assetName                  String           @map("asset_name") @db.VarChar(200)
+  category                   String?          @db.VarChar(80)
+  purchaseDate               DateTime         @map("purchase_date") @db.Date
+  acquisitionCostNgn         Decimal          @map("acquisition_cost_ngn") @db.Decimal(20, 2)
+  accumulatedDepreciationNgn Decimal          @default(0) @map("accumulated_depreciation_ngn") @db.Decimal(20, 2)
+  impairmentNgn              Decimal          @default(0) @map("impairment_ngn") @db.Decimal(20, 2)
+  netBookValueNgn            Decimal          @map("net_book_value_ngn") @db.Decimal(20, 2)
+  usefulLifeMonths           Int?             @map("useful_life_months")
+  status                     FixedAssetStatus @default(ACTIVE)
+  disposalDate               DateTime?        @map("disposal_date") @db.Date
+  disposalProceedsNgn        Decimal?         @map("disposal_proceeds_ngn") @db.Decimal(20, 2)
+  notes                      String?          @db.Text
+  registeredById             String?          @map("registered_by_id") @db.Uuid
+  createdAt                  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  registeredBy User? @relation("FixedAssetRegisteredBy", fields: [registeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([status, purchaseDate])
+  @@index([category])
+  @@map("fixed_assets")
+}
+
+/// Maps legacy `investments`.
+model Investment {
+  id                String              @id @default(uuid()) @db.Uuid
+  assetName         String              @map("asset_name") @db.VarChar(200)
+  assetType         InvestmentAssetType @map("asset_type")
+  currency          Currency            @default(NGN)
+  quantity          Decimal?            @db.Decimal(18, 4)
+  purchaseDate      DateTime            @map("purchase_date") @db.Date
+  purchaseUnitPrice Decimal?            @map("purchase_unit_price") @db.Decimal(18, 4)
+  purchaseCost      Decimal             @map("purchase_cost") @db.Decimal(20, 2)
+  currentUnitPrice  Decimal?            @map("current_unit_price") @db.Decimal(18, 4)
+  currentValue      Decimal             @map("current_value") @db.Decimal(20, 2)
+  description       String?             @db.Text
+  status            InvestmentStatus    @default(ACTIVE)
+  disposedAt        DateTime?           @map("disposed_at") @db.Timestamptz(6)
+  managedById       String?             @map("managed_by_id") @db.Uuid
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  managedBy User? @relation("InvestmentManagedBy", fields: [managedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([assetType, status])
+  @@index([purchaseDate])
+  @@map("investments")
+}
+
+// ============================================================================
+//  H. PHASE 2 EXTENSIONS — GOVERNANCE, TRACEABILITY & EXPORT VAULT
+// ============================================================================
+
+/// Immutable append-only audit trail. Every approval and financial mutation
+/// writes one row inside the same Prisma transaction as the change itself.
+/// No UPDATE or DELETE grants are issued to the application role; rows are
+/// insert-only.
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  actorRole  Role?    @map("actor_role")
+  entityType String   @map("entity_type") @db.VarChar(60)
+  entityId   String   @map("entity_id") @db.VarChar(80)
+  action     String   @db.VarChar(60)
+  beforeJson Json?    @map("before_json")
+  afterJson  Json?    @map("after_json")
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([entityType, entityId, createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@index([action, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+/// Single-use password reset tokens. Only the SHA-256 hash of the token is
+/// stored; the raw token exists only in the emailed link.
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("password_reset_tokens")
+}
+
+/// Maps legacy `powder_product_tonnage`: clean gum milled down into powder
+/// (PP grade). Mirrors clean_product_transfers but is kept separate because
+/// powder milling carries its own yield and cost treatment.
+model PowderMillingLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  millingRef    String   @unique @map("milling_ref") @db.VarChar(40)
+  fromProductId String   @map("from_product_id") @db.Uuid
+  toProductId   String   @map("to_product_id") @db.Uuid
+  millingDate   DateTime @map("milling_date") @db.Date
+  inputKg       Decimal  @map("input_kg") @db.Decimal(15, 3)
+  outputKg      Decimal  @map("output_kg") @db.Decimal(15, 3)
+  lossKg        Decimal  @default(0) @map("loss_kg") @db.Decimal(15, 3)
+  notes         String?  @db.Text
+  recordedById  String   @map("recorded_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  fromProduct Product @relation("PowderSourceProduct", fields: [fromProductId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  toProduct   Product @relation("PowderTargetProduct", fields: [toProductId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy  User    @relation("PowderLogRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([fromProductId, millingDate])
+  @@index([toProductId, millingDate])
+  @@map("powder_milling_logs")
+}
+
+/// Maps legacy `export_ledger`: container-level export registry. One row per
+/// shipped container, linked to the dispatch and export PO, carrying the
+/// transaction FX rate and the NGN valuation booked at shipment.
+model ExportLedger {
+  id              String       @id @default(uuid()) @db.Uuid
+  containerNo     String       @unique @map("container_no") @db.VarChar(30)
+  dispatchId      String?      @map("dispatch_id") @db.Uuid
+  purchaseOrderId String?      @map("purchase_order_id") @db.Uuid
+  productId       String       @map("product_id") @db.Uuid
+  customerId      String       @map("customer_id") @db.Uuid
+  sealNo          String?      @map("seal_no") @db.VarChar(40)
+  vesselName      String?      @map("vessel_name") @db.VarChar(160)
+  billOfLadingNo  String?      @map("bill_of_lading_no") @db.VarChar(60)
+  portOfLoading   String       @default("Lagos, Nigeria") @map("port_of_loading") @db.VarChar(120)
+  portOfDischarge String?      @map("port_of_discharge") @db.VarChar(120)
+  qtyKg           Decimal      @map("qty_kg") @db.Decimal(15, 3)
+  usdValue        Decimal      @map("usd_value") @db.Decimal(20, 2)
+  fxRate          Decimal      @map("fx_rate") @db.Decimal(18, 4)
+  ngnValue        Decimal      @map("ngn_value") @db.Decimal(20, 2)
+  shipmentDate    DateTime     @map("shipment_date") @db.Date
+  status          ExportStatus @default(OPEN)
+  notes           String?      @db.Text
+  createdById     String       @map("created_by_id") @db.Uuid
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  dispatch      Dispatch?        @relation(fields: [dispatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  purchaseOrder PurchaseOrder?   @relation(fields: [purchaseOrderId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  product       Product          @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customer      Customer         @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy     User             @relation("ExportLedgerCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  documents     ExportDocument[]
+
+  @@index([customerId, shipmentDate])
+  @@index([productId, shipmentDate])
+  @@index([purchaseOrderId])
+  @@index([shipmentDate])
+  @@map("export_ledger")
+}
+
+/// Document vault rows: Bill of Lading, Form NXP, phytosanitary certificate,
+/// certificate of origin, commercial invoice, packing list.
+model ExportDocument {
+  id             String             @id @default(uuid()) @db.Uuid
+  exportLedgerId String             @map("export_ledger_id") @db.Uuid
+  documentType   ExportDocumentType @map("document_type")
+  documentNo     String?            @map("document_no") @db.VarChar(80)
+  fileUrl        String             @map("file_url") @db.VarChar(600)
+  fileSizeBytes  Int?               @map("file_size_bytes")
+  uploadedById   String             @map("uploaded_by_id") @db.Uuid
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  exportLedger ExportLedger @relation(fields: [exportLedgerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  uploadedBy   User         @relation("ExportDocumentUploadedBy", fields: [uploadedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([exportLedgerId, documentType])
+  @@map("export_documents")
+}
+
+/// Named petty-cash custodian accounts. Each account's running balance is
+/// derived from imprest_transactions; this table holds the custodian identity
+/// and the float ceiling.
+model ImprestAccount {
+  id              String               @id @default(uuid()) @db.Uuid
+  accountCode     String               @unique @map("account_code") @db.VarChar(30)
+  custodianName   String               @map("custodian_name") @db.VarChar(160)
+  location        String               @default("Kano Factory") @db.VarChar(120)
+  floatCeilingNgn Decimal              @default(0) @map("float_ceiling_ngn") @db.Decimal(20, 2)
+  status          ImprestAccountStatus @default(ACTIVE)
+  custodianId     String?              @map("custodian_id") @db.Uuid
+  notes           String?              @db.Text
+  createdAt       DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  custodian    User?                @relation("ImprestCustodian", fields: [custodianId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  transactions ImprestTransaction[]
+
+  @@index([status])
+  @@map("imprest_accounts")
+}

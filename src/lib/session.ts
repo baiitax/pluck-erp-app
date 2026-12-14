@@ -1,0 +1,82 @@
+/**
+ * ============================================================================
+ *  SERVER-SIDE SESSION GUARDS
+ *  ---------------------------------------------------------------------------
+ *  Combines the signed cookie + database user (`auth.ts`) with the RBAC
+ *  matrix (`rbac.ts`) and the Phase-3 route policy (`route-access.ts`).
+ *
+ *  Page guards redirect; Server Action guards throw. The database row is
+ *  authoritative for role, `is_active` and `must_change_password`, so the
+ *  layout and every page enforce the same policy as the request proxy even
+ *  if a stale cookie survives a role change.
+ * ============================================================================
+ */
+
+import { redirect } from 'next/navigation';
+
+import { getCurrentUser, type CurrentUser } from '@/lib/auth';
+import { can, type Permission, type Role } from '@/lib/rbac';
+import { ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
+
+export type Session = CurrentUser;
+
+/** Returns the signed-in user or null — never redirects. */
+export async function currentSession(): Promise<Session | null> {
+  return getCurrentUser();
+}
+
+/**
+ * For (dashboard) pages: resolve the database-backed user, redirect to
+ * `/login?callbackUrl=…` when absent, and confine accounts flagged
+ * `must_change_password` to `/profile` until the password is rotated.
+ */
+export async function requireUserOrRedirect(callbackUrl?: string): Promise<Session> {
+  const user = await getCurrentUser();
+  if (!user) {
+    const target = callbackUrl ? `/login?callbackUrl=${encodeURIComponent(safeCallbackUrl(callbackUrl))}` : '/login';
+    redirect(target);
+  }
+  if (user.mustChangePassword) redirect('/profile?forcePasswordReset=1');
+  return user;
+}
+
+/** For (dashboard) pages: require the session (kept for existing pages). */
+export async function requireSessionOrRedirect(): Promise<Session> {
+  return requireUserOrRedirect();
+}
+
+/** Require one of `allowedRoles`; other roles are sent to their landing page. */
+export async function requireRoleOrRedirect(allowedRoles: readonly Role[]): Promise<Session> {
+  const user = await requireUserOrRedirect();
+  if (!allowedRoles.includes(user.role)) redirect(ROLE_LANDING[user.role]);
+  return user;
+}
+
+/** Financial control pages: DIRECTOR and CFO only. */
+export async function requireFinanceOrRedirect(): Promise<Session> {
+  return requireRoleOrRedirect(['DIRECTOR', 'CFO']);
+}
+
+/** For (dashboard) pages: redirect to the role's landing page when denied. */
+export async function requirePermissionOrRedirect(permission: Permission): Promise<Session> {
+  const user = await requireUserOrRedirect();
+  if (!can(user.role, permission)) redirect(ROLE_LANDING[user.role]);
+  return user;
+}
+
+/** For Server Actions: throws instead of redirecting. */
+export async function requireActionSession(permission?: Permission): Promise<Session> {
+  const user = await getCurrentUser();
+  if (!user) throw new Error('UNAUTHENTICATED');
+  if (user.mustChangePassword && permission !== undefined) {
+    throw new Error('PASSWORD_CHANGE_REQUIRED');
+  }
+  if (permission && !can(user.role, permission)) throw new Error(`FORBIDDEN: ${permission}`);
+  return user;
+}
+
+export function sessionCan(session: Session | null, permission: Permission): boolean {
+  return can(session?.role ?? null, permission);
+}
+
+export type { Role };

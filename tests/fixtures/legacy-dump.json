@@ -1,0 +1,75 @@
+{
+  "employee_table": [
+    { "id": "E01", "full_name": "Alhaji Umar Farouk ", "email": "director@pluckagro.ng", "phone": "08031000001", "role": "Director", "password": "$2y$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUVWXYZ01234", "staff_code": "PLK-EMP-0001", "is_active": 1 },
+    { "id": "E02", "full_name": "Aisha Bello", "email": "cfo@pluckagro.ng", "phone": "08031000002", "role": "Director -- 2", "password": "LegacyPassword2024", "staff_code": "PLK-EMP-0002", "is_active": 1 },
+    { "id": "E03", "full_name": "Ibrahim Musa", "email": "hod@pluckagro.ng", "role": "Head of Department", "password": "$2y$10$zyxwvutsrqponmlkjihgfeDCBAJIHGFEDCBA9876543210zyxwvutsrqponmlk", "staff_code": "PLK-EMP-0003", "is_active": 1 },
+    { "id": "E04", "full_name": "Grace Okonkwo", "email": "ops@pluckagro.ng", "role": "Operation Staff", "password": "plaintext123", "staff_code": "PLK-EMP-0004", "is_active": 1 }
+  ],
+  "product_category": [
+    { "id": "Plck-Prd-0001", "name": "GR-I" },
+    { "id": "Plck-Prd-0002", "name": "GR-II" },
+    { "id": "Plck-Prd-0003", "name": "GR-II Special" },
+    { "id": "Plck-Prd-0004", "name": "PP" }
+  ],
+  "supplier_sheet": [
+    { "id": "Plck-Spl-0001", "name": "Abba Kucici ", "phone": "0803-000-0001", "bank_name": "TAJ BANK ", "account_number": "0011223344" },
+    { "id": "Plck-Spl-0002", "name": "MU\\'AZU Trading", "phone": "0803-000-0002" }
+  ],
+  "customer_sheet": [
+    { "id": "Plc-Cust-0001", "buyer_name": "Global Gum BV", "company_name": "Global Gum BV", "email": "buy@globalgum.nl", "country": "Netherlands" },
+    { "id": "Plc-Cust-0002", "buyer_name": "Al Noor Foods", "company_name": "Al Noor Foods LLC", "email": "po@alnoor.ae", "country": "UAE" }
+  ],
+  "bank_accounts": [
+    { "id": "Pluck-Acc-0001", "bank_name": "TAJ BANK ", "account_name": "Pluck Agro Allied Ltd", "account_number": "0011223344", "currency": "NGN" },
+    { "id": "Pluck-Acc-0002", "bank_name": "GTBank", "account_name": "Pluck Agro Allied Ltd", "account_number": "0099887766", "currency": "USD" }
+  ],
+  "stock_sheet": [
+    { "id": "STK-LEG-0001", "date": "2025-08-01", "supplier_id": "Plck-Spl-0001", "product_id": "Plck-Prd-0002", "description": "Raw gum delivery", "qty": "40000", "unit": "kg", "unit_cost": "11500", "total": "460000000", "status": "approved" },
+    { "id": "STK-LEG-0002", "date": "2025-08-10", "supplier_id": "Manuwa - NO Credit", "product_id": "Plck-Prd-0001", "description": "Direct delivery, no credit terms", "qty": "25000", "unit_cost": "12000", "total": "300000000", "status": "approved" },
+    { "id": "STK-LEG-0003", "date": "2025-08-14", "supplier_id": "Alh Kabiru Usman Sara -- B4 CR", "product_id": "Plck-Prd-0003", "description": "Raw grade II special", "qty": "18000", "unit_cost": "11800", "total": "212400000", "status": "approved" },
+    { "id": "STK-LEG-0004", "date": "0000-00-00", "supplier_id": "NILL", "product_id": "Plck-Prd-0001", "description": "Closing Stock -- Clean", "qty": "4000", "unit_cost": "15000", "total": "60000000", "status": "approved" },
+    { "id": "STK-LEG-0005", "date": "0000-00-00", "supplier_id": "NILL", "product_id": "Plck-Prd-0001", "description": "Closing Stock -- Stone Gum", "qty": "1350", "unit_cost": "800", "total": "1080000", "status": "approved" }
+  ],
+  "daily_log_sheet": [
+    { "id": "LOG-260105-780", "date": "2025-08-31", "product_id": "Plck-Prd-0001", "raw_qty": "0", "clean_qty": "0", "danger": "-45", "stone_gum": "-80", "grade_3": "-200", "unseen": "-15" },
+    { "id": "LOG-2025-0002", "date": "2025-08-20", "product_id": "Plck-Prd-0002", "raw_qty": "40000", "clean_qty": "32000", "red_gum": "500", "danger": "200", "stone_gum": "1400", "tsaki": "300", "dust": "900", "grade_3": "1200", "powder": "300", "grade_2_special": "500", "unseen": "700", "status": "approved" },
+    { "id": "LOG-2025-0003", "date": "2025-08-25", "product_id": "Plck-Prd-0001", "raw_qty": "12000", "clean_qty": "9600", "dust": "400", "grade_3": "300", "unseen": "200", "status": "approved" }
+  ],
+  "credit_sheet": [
+    { "id": "PLC-CRD-8D261F", "date": "2025-08-05", "supplier_id": "Plck-Spl-0001", "amount": "-20000000.00", "description": "Agent cash refund clawback" },
+    { "id": "PLC-CRD-0002", "date": "2025-08-02", "supplier_id": "Plck-Spl-0001", "amount": "50000000.00", "description": "Advance for raw gum buying" },
+    { "id": "PLC-CRD-0003", "date": "2025-08-03", "supplier_id": "Recociliation", "amount": "15000000.00", "description": "Advance to reconciliation agent" }
+  ],
+  "purchase_order": [
+    { "id": "PO-1", "po_number": "7558", "po_date": "2025-09-01", "customer_id": "Plc-Cust-0001", "product_id": "Plck-Prd-0001", "qty": "10000", "unit_price": "14.5", "currency": "USD", "total": "145000", "status": "approved" },
+    { "id": "PO-2", "po_number": "7713", "po_date": "2025-09-10", "customer_id": "Plc-Cust-0002", "product_id": "Plck-Prd-0002", "qty": "8000", "unit_price": "13.0", "currency": "USD", "total": "104000", "status": "approved" },
+    { "id": "PO-3", "po_number": "2026-25-55", "po_date": "2025-10-01", "customer_id": "Plc-Cust-0001", "product_id": "Plck-Prd-0001", "qty": "11000", "unit_price": "14.1575", "currency": "USD", "total": "155732.00", "status": "approved" },
+    { "id": "PO-4", "po_number": "2026-001", "po_date": "2025-10-15", "customer_id": "Plc-Cust-0002", "product_id": "Plck-Prd-0003", "qty": "5000", "unit_price": "15000", "currency": "NGN", "total": "75000000", "status": "approved" }
+  ],
+  "payment_records": [
+    { "id": "PAY-1", "date": "2025-09-15", "payable_id": "7558", "amount": "145000", "currency": "USD" },
+    { "id": "PAY-2", "date": "2025-09-20", "payable_id": "7713/000", "amount": "50000", "currency": "USD" },
+    { "id": "PAY-3", "date": "2025-10-20", "payable_id": "2026-25-55", "amount": "108147", "currency": "USD" },
+    { "id": "PAY-4", "date": "2025-10-25", "payable_id": "26-12897/0", "amount": "10000000", "currency": "NGN" },
+    { "id": "PAY-5", "date": "2025-10-26", "payable_id": "Inv-2024-001", "amount": "12000000", "currency": "NGN" },
+    { "id": "PAY-6", "date": "2025-10-27", "payable_id": "7556-000", "amount": "20000", "currency": "USD" }
+  ],
+  "expense_cat": [
+    { "id": 1, "name": "Checking & Scaling" },
+    { "id": 2, "name": "Checking & Scalling" },
+    { "id": 3, "name": "Repairs and Maintainace" },
+    { "id": 4, "name": "Data Subscription" },
+    { "id": 5, "name": "Data Subscription & Bandwidth" },
+    { "id": 6, "name": "Staff -- Welfare " }
+  ],
+  "general_expenses": [
+    { "id": "GEX-1", "date": "2025-08-12", "category": "Checking & Scalling", "amount": "1850000", "description": "Casual labour for checking and scaling", "status": "approved" },
+    { "id": "GEX-2", "date": "2025-08-13", "category": "Repairs and Maintainace", "amount": "640000", "description": "Mill bearing replacement", "status": "approved" },
+    { "id": "GEX-3", "date": "2025-08-22", "category": "Data Subscription & Bandwidth", "amount": "85000", "description": "Office internet", "status": "approved" },
+    { "id": "GEX-4", "date": "2025-08-28", "category": "Staff -- Welfare ", "amount": "420000", "description": "Factory staff welfare", "status": "approved" }
+  ],
+  "logistics_expenses": [
+    { "id": "LEX-1", "date": "2025-09-02", "category": "Transport & Haulage", "amount": "2200000", "truck_no": "KMC-441-XA", "description": "Kano to Lagos haulage" },
+    { "id": "LEX-2", "date": "2025-09-18", "category": "Port Charges", "amount": "3400000", "description": "Terminal handling for export container" }
+  ]
+}
