@@ -92,6 +92,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Payables & Sukuk', href: '/finance/payables', icon: 'payable', permission: 'payables.read' },
       { label: 'Approval Tickets', href: '/governance/tickets', icon: 'ticket', permission: 'tickets.create' },
       { label: 'Users & Audit', href: '/settings/users', roles: ['DIRECTOR', 'CFO'], icon: 'users', permission: 'reports.audit_view' },
+      { label: 'Database & Exports', href: '/settings/database', roles: ['DIRECTOR'], icon: 'export' },
     ],
   },
 ] as const;
