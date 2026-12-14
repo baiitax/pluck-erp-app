@@ -54,7 +54,7 @@ export default async function LoginPage({
         </span>
       </div>
 
-      <div className="mt-6 rounded-xl border border-cfo-line bg-cfo-surface-2 px-4 py-3 text-[11px] leading-relaxed text-cfo-muted">
+      {process.env.NODE_ENV === 'development' && <div className="mt-6 rounded-xl border border-cfo-line bg-cfo-surface-2 px-4 py-3 text-[11px] leading-relaxed text-cfo-muted">
         <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-cfo-ink">Demo accounts</p>
         <div className="grid grid-cols-1 gap-0.5 font-mono text-[10.5px]">
           <p>director@pluckagro.ng / Director@2026</p>
@@ -62,7 +62,7 @@ export default async function LoginPage({
           <p>hod@pluckagro.ng / Hod@2026</p>
           <p>ops@pluckagro.ng / Ops@2026</p>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

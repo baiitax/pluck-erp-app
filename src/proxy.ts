@@ -25,7 +25,6 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { verifySessionToken } from '@/lib/session-token';
 import {
-  ROLE_LANDING,
   decideAuthenticatedRoute,
   isBypassPath,
   isPublicPath,
@@ -40,16 +39,9 @@ export function proxy(request: NextRequest): NextResponse {
   const token = request.cookies.get('pluck_session')?.value;
   const session = verifySessionToken(token);
 
-  // ---- 1. Public auth pages -------------------------------------------------
-  if (isPublicPath(pathname)) {
-    if (session && pathname === '/login') {
-      const target = session.mustChangePassword === true
-        ? '/profile?forcePasswordReset=1'
-        : ROLE_LANDING[session.role];
-      return NextResponse.redirect(new URL(target, request.url));
-    }
-    return NextResponse.next();
-  }
+  // A stale or deactivated cookie must never trap a user in a login/landing
+  // redirect loop. The login page remains available for reauthentication.
+  if (isPublicPath(pathname)) return NextResponse.next();
 
   // ---- 2. Everything else requires a session --------------------------------
   if (!session) {

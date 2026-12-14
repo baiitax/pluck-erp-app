@@ -6,7 +6,7 @@
  *  client that also performs the financial mutation, so the audit row and the
  *  change commit or roll back together. The `audit_logs` table is append-only
  *  (BEFORE UPDATE/DELETE + BEFORE TRUNCATE triggers raise in
- *  prisma/migrations/0003_phase2_constraints.sql), so an audit row can never
+ *  prisma/migrations/0003_phase2_constraints/migration.sql), so an audit row can never
  *  be rewritten after the fact.
  *
  *  `src/lib/audit.ts#writeAudit` is the thin internal wrapper used by the

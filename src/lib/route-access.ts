@@ -105,6 +105,10 @@ export function loginRedirectFor(pathname: string, search: string): string {
 /** Sanitise a `callbackUrl` value: only same-origin absolute paths are honoured. */
 export function safeCallbackUrl(raw: string | null | undefined, fallback = '/'): string {
   if (!raw) return fallback;
-  if (!raw.startsWith('/') || raw.startsWith('//')) return fallback;
-  return raw;
+  if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001f\u007f]/.test(raw)) return fallback;
+  try {
+    const base = 'https://callback.invalid';
+    const parsed = new URL(raw, base);
+    return parsed.origin === base ? `${parsed.pathname}${parsed.search}${parsed.hash}` : fallback;
+  } catch { return fallback; }
 }

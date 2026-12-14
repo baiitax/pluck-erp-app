@@ -14,6 +14,8 @@ import {
 import type { IconType } from 'react-icons';
 
 import { NAV_SECTIONS, type NavIconName } from '@/lib/nav';
+import { ROLE_LANDING } from '@/lib/route-access';
+import type { Role } from '@/lib/rbac';
 
 const ICONS: Record<NavIconName, IconType> = {
   dashboard: BsSpeedometer2, stock: BsBoxSeam, milling: BsDroplet, liquidity: BsWater,
@@ -42,13 +44,14 @@ export interface SidebarProps {
   onCloseMobile?: () => void;
 }
 
-export default function Sidebar({ userName, userRole, allowedHrefs, mobileOpen = false, onCloseMobile }: SidebarProps) {
+export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, mobileOpen = false, onCloseMobile }: SidebarProps) {
   const pathname = usePathname() ?? '/';
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const allowed = new Set(allowedHrefs);
 
   const sections = NAV_SECTIONS.map((s) => ({ ...s, items: s.items.filter((i) => allowed.has(i.href)) })).filter((s) => s.items.length > 0);
 
+  const activeHref = sections.flatMap((s) => s.items).filter((i) => isActive(pathname, i.href) || (i.href !== '/' && pathname.startsWith(`${i.href}/`))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const initials = userName.split(' ').map((p) => p[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'PA';
 
   return (
@@ -64,7 +67,7 @@ export default function Sidebar({ userName, userRole, allowedHrefs, mobileOpen =
         ].join(' ')}
       >
         <div className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-4">
-          <Link href="/" className="flex items-center gap-3" onClick={onCloseMobile}>
+          <Link href={ROLE_LANDING[roleKey as Role] ?? '/'} className="flex items-center gap-3" onClick={onCloseMobile}>
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-cfo-green text-sm font-black tracking-tight text-white shadow-cfo-inset">PA</span>
             <span className="leading-tight">
               <span className="block text-[13px] font-bold tracking-wide text-white">PLUCK AGRO</span>
@@ -76,11 +79,12 @@ export default function Sidebar({ userName, userRole, allowedHrefs, mobileOpen =
           </button>
         </div>
 
-        <nav aria-label="Primary" className="cfo-scrollbar flex-1 overflow-y-auto px-3 py-3">
+        <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300/80">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>
+        <nav aria-label="Primary" className="cfo-scrollbar flex-1 overflow-y-auto px-3 py-4">
           {sections.map((section) => {
             const SectionIcon = ICONS[section.icon];
             const isCollapsed = collapsed[section.id] ?? false;
-            const sectionHasActive = section.items.some((item) => pathname === item.href);
+            const sectionHasActive = section.items.some((item) => activeHref === item.href);
 
             return (
               <div key={section.id} className="mb-4">
@@ -94,7 +98,7 @@ export default function Sidebar({ userName, userRole, allowedHrefs, mobileOpen =
                   <ul className="mt-1 space-y-0.5">
                     {section.items.map((item) => {
                       const Icon = ICONS[item.icon];
-                      const active = pathname === item.href;
+                      const active = activeHref === item.href;
                       return (
                         <li key={item.href}>
                           <Link
@@ -103,7 +107,7 @@ export default function Sidebar({ userName, userRole, allowedHrefs, mobileOpen =
                             aria-current={active ? 'page' : undefined}
                             className={[
                               'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[12.5px] font-medium transition-colors',
-                              active ? 'bg-white/[0.07] text-white' : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
+                              active ? 'bg-emerald-400/15 text-white ring-1 ring-inset ring-emerald-300/20' : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
                             ].join(' ')}
                           >
                             <span aria-hidden className={['absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-cfo-green transition-opacity', active ? 'opacity-100' : 'opacity-0'].join(' ')} />

@@ -34,7 +34,8 @@ import {
 } from '@/lib/auth';
 import { hashPassword, verifyPassword } from '@/lib/password';
 import { requireActionSession } from '@/lib/session';
-import { ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
+import { ROLE_LANDING, safeCallbackUrl, canRoleAccessPath } from '@/lib/route-access';
+import { NAV_SECTIONS, visibleNavigation } from '@/lib/nav';
 import { ROLE_LABEL } from '@/lib/rbac';
 import { recordAuditLog } from '@/services/audit-service';
 import {
@@ -112,9 +113,14 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
   if (check.mustChangePassword) redirect('/profile?forcePasswordReset=1');
 
   const callbackUrl = safeCallbackUrl(formData.get('callbackUrl')?.toString(), ROLE_LANDING[user.role]);
-  // Role landing wins over an arbitrary callback when the role cannot access it.
   const landing = ROLE_LANDING[user.role];
-  const target = user.role === 'HOD' || user.role === 'OPERATIONS_STAFF' ? landing : callbackUrl;
+  const path = callbackUrl.split(/[?#]/, 1)[0] ?? '/';
+  const visible = visibleNavigation(user.role).flatMap((section) => section.items);
+  const matched = NAV_SECTIONS.flatMap((section) => section.items)
+    .filter((item) => path === item.href || (item.href !== '/' && path.startsWith(`${item.href}/`)))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+  const matchesItem = matched && visible.some((item) => item.href === matched.href);
+  const target = (path === '/profile' || matchesItem) && canRoleAccessPath(user.role, path) ? callbackUrl : landing;
   redirect(target);
 }
 

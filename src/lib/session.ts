@@ -25,6 +25,15 @@ export async function currentSession(): Promise<Session | null> {
   return getCurrentUser();
 }
 
+/** Resolve an active database-backed session without enforcing password rotation.
+ * Only the shared shell and the password-change profile may use this guard.
+ */
+export async function requireProfileSessionOrRedirect(): Promise<Session> {
+  const user = await getCurrentUser();
+  if (!user) redirect('/login');
+  return user;
+}
+
 /**
  * For (dashboard) pages: resolve the database-backed user, redirect to
  * `/login?callbackUrl=…` when absent, and confine accounts flagged

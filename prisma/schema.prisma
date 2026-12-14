@@ -5,7 +5,7 @@
 //  ORM         : Prisma ORM 7 (rust-free `prisma-client` generator)
 //  Conventions :
 //    * Every table is snake_case (@@map) — matches the raw SQL constraint
-//      migration in prisma/migrations/0001_financial_constraints.sql.
+//      migration in prisma/migrations/0001_financial_constraints/migration.sql.
 //    * All money totals   -> NUMERIC(20, 2)      (@db.Decimal(20, 2))
 //    * All unit prices/FX -> NUMERIC(18, 4)      (@db.Decimal(18, 4))
 //    * All physical mass  -> NUMERIC(15, 3) in canonical KILOGRAMS

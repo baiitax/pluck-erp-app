@@ -6,7 +6,7 @@ The suite is **skipped** unless `TEST_DATABASE_URL` is supplied. It refuses prod
 
 ## Setup and run
 
-On an isolated local PostgreSQL server (example port 55433), create an empty database named `pluck_concurrency_test`. Apply, in this order, `prisma/migrations/0000_init_schema/migration.sql`, `prisma/migrations/0001_financial_constraints.sql`, `prisma/migrations/0002_phase2_extensions/migration.sql`, `prisma/migrations/0003_phase2_constraints.sql`, and `prisma/migrations/0004_legacy_etl_support/migration.sql` with `psql -v ON_ERROR_STOP=1`. Replace the user and port in the URL as appropriate:
+On an isolated local PostgreSQL server (example port 55433), create an empty database named `pluck_concurrency_test`. Apply, in this order, `prisma/migrations/0000_init_schema/migration.sql`, `prisma/migrations/0001_financial_constraints/migration.sql`, `prisma/migrations/0002_phase2_extensions/migration.sql`, `prisma/migrations/0003_phase2_constraints/migration.sql`, and `prisma/migrations/0004_legacy_etl_support/migration.sql` with `psql -v ON_ERROR_STOP=1`. Replace the user and port in the URL as appropriate:
 
 ```sh
 TEST_DATABASE_URL='postgresql://user@127.0.0.1:55433/pluck_concurrency_test?sslmode=disable' \

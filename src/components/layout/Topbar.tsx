@@ -9,13 +9,11 @@ import { NAV_SECTIONS } from '@/lib/nav';
 /** Resolve the section + item label for the current route (breadcrumb). */
 function useBreadcrumb(): { section: string; page: string } {
   const pathname = usePathname() ?? '/';
-  for (const section of NAV_SECTIONS) {
-    for (const item of section.items) {
-      const match =
-        item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
-      if (match) return { section: section.title, page: item.label };
-    }
-  }
+  const matches = NAV_SECTIONS.flatMap((section) => section.items.map((item) => ({ section, item })))
+    .filter(({ item }) => item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`))
+    .sort((a, b) => b.item.href.length - a.item.href.length);
+  if (matches[0]) return { section: matches[0].section.title, page: matches[0].item.label };
+  if (pathname === '/profile') return { section: 'Your account', page: 'My profile' };
   return { section: 'Pluck Agro ERP', page: 'Workspace' };
 }
 

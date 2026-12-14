@@ -218,9 +218,9 @@ pluck-agro-erp/
 │   ├── seed.ts                           # idempotent RBAC/masters + mass-balanced demo ledger
 │   └── migrations/
 │       ├── 0000_init_schema/migration.sql
-│       ├── 0001_financial_constraints.sql
+│       ├── 0001_financial_constraints/migration.sql
 │       ├── 0002_phase2_extensions/migration.sql
-│       ├── 0003_phase2_constraints.sql
+│       ├── 0003_phase2_constraints/migration.sql
 │       └── 0004_legacy_etl_support/migration.sql
 ├── scripts/
 │   ├── etl-mysql-to-pg.ts                # forensic MySQL → PostgreSQL ETL (idempotent)

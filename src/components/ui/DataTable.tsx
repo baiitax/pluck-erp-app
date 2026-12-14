@@ -21,11 +21,11 @@ export default function DataTable<T>({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="cfo-card px-4 py-10 text-center text-[12px] text-cfo-muted">{empty}</div>
+      <div className="cfo-card border-dashed px-6 py-14 text-center text-sm text-cfo-muted">{empty}</div>
     );
   }
   return (
-    <div className="cfo-card overflow-x-auto">
+    <div className="cfo-card overflow-x-auto rounded-2xl ring-1 ring-slate-900/[0.03]">
       <table className="cfo-table">
         <thead>
           <tr>

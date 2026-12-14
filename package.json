@@ -18,10 +18,10 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
-    "db:constraints": "prisma db execute --file prisma/migrations/0001_financial_constraints.sql",
+    "db:constraints": "prisma db execute --file prisma/migrations/0001_financial_constraints/migration.sql",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma generate && prisma migrate deploy && npm run db:constraints && npm run db:seed",
-    "db:constraints:p2": "prisma db execute --file prisma/migrations/0003_phase2_constraints.sql",
+    "db:constraints:p2": "prisma db execute --file prisma/migrations/0003_phase2_constraints/migration.sql",
     "etl:legacy": "tsx scripts/etl-mysql-to-pg.ts",
     "etl:legacy:dry": "tsx scripts/etl-mysql-to-pg.ts --dry-run",
     "test:engines": "vitest run tests"

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import DashboardShell from '@/components/layout/DashboardShell';
-import { requireUserOrRedirect } from '@/lib/session';
-import { NAV_SECTIONS } from '@/lib/nav';
-import { can, ROLE_LABEL } from '@/lib/rbac';
+import { requireProfileSessionOrRedirect } from '@/lib/session';
+import { visibleNavigation } from '@/lib/nav';
+import { ROLE_LABEL } from '@/lib/rbac';
 
 export const metadata: Metadata = {
   title: { default: 'Pluck Agro Allied Limited — Executive ERP', template: '%s · Pluck Agro ERP' },
@@ -22,10 +22,9 @@ export const metadata: Metadata = {
  * access on the next render even while an old signed cookie is still valid.
  */
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const user = await requireUserOrRedirect();
-  const allowedHrefs = NAV_SECTIONS.flatMap((s) => s.items)
-    .filter((i) => !i.permission || can(user.role, i.permission))
-    .map((i) => i.href);
+  const user = await requireProfileSessionOrRedirect();
+  // Each protected page enforces the rotation flag using its own server guard.
+  const allowedHrefs = user.mustChangePassword ? [] : visibleNavigation(user.role).flatMap((s) => s.items.map((i) => i.href));
 
   return (
     <DashboardShell

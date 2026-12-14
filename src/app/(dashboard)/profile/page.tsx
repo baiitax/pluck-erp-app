@@ -6,7 +6,7 @@ import FormShell from '@/components/forms/FormShell';
 import { Field, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
 import { updateProfileAction, changePasswordAction } from '@/actions/auth-actions';
-import { requireSessionOrRedirect } from '@/lib/session';
+import { requireProfileSessionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { ROLE_LABEL } from '@/lib/rbac';
@@ -23,7 +23,7 @@ export default async function ProfilePage({
 }: {
   searchParams: Promise<{ forcePasswordReset?: string }>;
 }) {
-  const session = await requireSessionOrRedirect();
+  const session = await requireProfileSessionOrRedirect();
   const sp = await searchParams;
   const forced = sp.forcePasswordReset === '1';
 
