@@ -453,8 +453,10 @@ function ControlCenterBody({
           </div>
         </section>
 
-        {/* Supplier credit / prepaid advances */}
-        <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        {/* Supplier credit / prepaid advances — full width: the table carries
+            seven columns (credit, delivery, refunds, utilisation, position) and
+            a half-width card clipped the last three. */}
+        <section className="cfo-card overflow-hidden xl:col-span-2 print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
               Supplier Credit / Prepaid Advances
