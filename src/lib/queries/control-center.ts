@@ -616,8 +616,11 @@ export async function getControlCenterData(
   const payableRowFor = (p: (typeof payablesPosition.positions)[number]) => {
     seenPayables.add(p.payableRef);
     const now = todayByRef.get(p.payableRef);
-    const settledToday = now ? now.settledNgn : p.settledNgn;
-    const outstandingToday = now ? now.outstandingNgn : p.outstandingNgn;
+    // A payable missing from today's position is no longer carrying a balance:
+    // it was settled (or written off / cancelled) after the reporting date, so
+    // nothing is owed on it now even though it was open at the period end.
+    const settledToday = now ? now.settledNgn : p.totalObligationNgn;
+    const outstandingToday = now ? now.outstandingNgn : new Decimal(0);
     return {
       kind: 'CORPORATE' as const,
       ref: p.payableRef,
