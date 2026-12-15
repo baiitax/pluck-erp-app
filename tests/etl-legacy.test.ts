@@ -318,13 +318,39 @@ describe('ETL — payment_records split (payable settlements vs customer receipt
   });
 
   it('matches PO refs with normalised prefixes/suffixes', () => {
-    expect(classifyPaymentRecord('7558', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-7558', via: 'EXACT' });
+    expect(classifyPaymentRecord('7558', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-7558', via: 'RAW' });
     expect(classifyPaymentRecord('7556-000', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-7556' });
     expect(classifyPaymentRecord('7713/000', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-7713' });
     expect(classifyPaymentRecord('26-12897/0', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-12897' });
-    expect(classifyPaymentRecord('2026-001', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-2026-001', via: 'EXACT' });
-    expect(classifyPaymentRecord('2026-25-55', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-25-55', via: 'EXACT' });
+    expect(classifyPaymentRecord('2026-001', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-2026-001', via: 'RAW' });
+    expect(classifyPaymentRecord('2026-25-55', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-25-55', via: 'RAW' });
     expect(classifyPaymentRecord('PO 7558', payableRefs, poMatcher)).toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-7558' });
+  });
+
+  it('never collapses look-alike PO numbers that normalise to the same key', () => {
+    // Real case: Nexira has POs `CFL261135` (GR-I, 104,500) and `CFL261135-`
+    // (GR-II, 27,600). Both normalise to `CFL261135` and both reduce to the
+    // digits `261135`, so "last key wins" booked USD 132,100 of receipts
+    // against the 27,600 PO and left the 104,500 one looking unpaid.
+    const matcher = buildPoMatcher([
+      { id: 'po-nexira-gri', poNumber: 'CFL261135' },
+      { id: 'po-nexira-grii', poNumber: 'CFL261135-' },
+    ]);
+    expect(matcher.exact.has('CFL261135')).toBe(false);
+    expect(matcher.digits.size).toBe(0);
+    expect(classifyPaymentRecord('CFL261135', payableRefs, matcher))
+      .toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-nexira-gri', via: 'RAW' });
+    expect(classifyPaymentRecord('CFL261135-', payableRefs, matcher))
+      .toMatchObject({ kind: 'CUSTOMER_PAYMENT', targetId: 'po-nexira-grii', via: 'RAW' });
+  });
+
+  it('an ambiguous suffix-stripped reference is UNMATCHED rather than guessed', () => {
+    const matcher = buildPoMatcher([
+      { id: 'po-a', poNumber: '9001' },
+      { id: 'po-b', poNumber: '9001-000' },
+    ]);
+    // `9001-000` strips to `9001`, which po-a also owns.
+    expect(classifyPaymentRecord('9001-001', payableRefs, matcher).targetId).toBeNull();
   });
 
   it('an unknown reference is UNMATCHED (no guesswork)', () => {
