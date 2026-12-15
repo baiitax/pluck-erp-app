@@ -589,6 +589,9 @@ function ControlCenterBody({
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
             <span className="cfo-pill cfo-pill-orange">Corporate {moneyCompact(data.payableTotals.corporateNgn, 'NGN')}</span>
             <span className="cfo-pill cfo-pill-red">Overdue {moneyCompact(data.payableTotals.overdueNgn, 'NGN')}</span>
+            <span className="cfo-pill cfo-pill-green" title={`Settlement record as at ${data.period.today}`}>
+              Unpaid today {moneyCompact(data.payableTotals.corporateTodayNgn, 'NGN')}
+            </span>
           </div>
         </header>
 
@@ -627,7 +630,14 @@ function ControlCenterBody({
                   <td className="cfo-num font-bold">{moneyNGN(p.outstandingNgn)}</td>
                   <td className="text-[11px] tabular">{p.dueDate ?? '—'}</td>
                   <td>
-                    {p.overdue ? (
+                    {Number(p.outstandingTodayNgn) === 0 && Number(p.settledAfterReportingNgn) > 0 ? (
+                      <span
+                        className="cfo-pill cfo-pill-slate"
+                        title={`${moneyNGN(p.settledAfterReportingNgn)} settled after ${data.period.reportingDate}`}
+                      >
+                        Paid after period
+                      </span>
+                    ) : p.overdue ? (
                       <span
                         className="cfo-pill cfo-pill-red"
                         title={p.daysPastDue !== null ? `${p.daysPastDue} days past due` : undefined}
@@ -641,14 +651,23 @@ function ControlCenterBody({
                 </tr>
               ))}
               {data.payables.length > 0 && (
-                <tr className="bg-cfo-surface-2 font-bold">
-                  <td colSpan={4}>
-                    Total outstanding payables · {data.payables.length} obligor
-                    {data.payables.length === 1 ? '' : 's'}
-                  </td>
-                  <td className="cfo-num">{moneyNGN(data.payableTotals.corporateNgn)}</td>
-                  <td colSpan={2} />
-                </tr>
+                <>
+                  <tr className="bg-cfo-surface-2 font-bold">
+                    <td colSpan={4}>
+                      Outstanding at {data.period.reportingDate} · {data.payables.length} obligor
+                      {data.payables.length === 1 ? '' : 's'}
+                    </td>
+                    <td className="cfo-num">{moneyNGN(data.payableTotals.corporateNgn)}</td>
+                    <td colSpan={2} />
+                  </tr>
+                  <tr className="bg-cfo-surface-2 font-bold">
+                    <td colSpan={4}>
+                      Still unpaid today ({data.period.today}) · {moneyNGN(data.payableTotals.settledAfterReportingNgn)} settled since the reporting date
+                    </td>
+                    <td className="cfo-num">{moneyNGN(data.payableTotals.corporateTodayNgn)}</td>
+                    <td colSpan={2} />
+                  </tr>
+                </>
               )}
             </tbody>
           </table>

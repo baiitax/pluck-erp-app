@@ -57,7 +57,7 @@ function ExecutiveContent({ data, actions, season, year }: { data: ControlCenter
     { label: 'Cash & equivalents', value: cashIncomplete ? 'Unavailable' : money(data.balanceSheet.cashNgn), detail: 'Bank closing balances', icon: LuWallet, href: '/treasury/banks' },
     { label: 'Trade receivables', value: money(data.balanceSheet.tradeReceivablesNgn), detail: 'Outstanding customer positions', icon: LuArrowUpRight, href: '/sales/customer-payments' },
     { label: 'Inventory valuation', value: money(data.balanceSheet.totalInventoriesNgn), detail: 'Raw, clean and by-product', icon: LuLayers3, href: '/dashboard/stock' },
-    { label: 'Payables', value: money(data.balanceSheet.totalPayablesNgn), detail: 'Corporate and trade obligations', icon: LuLandmark, href: '/finance/payables' },
+    { label: 'Payables', value: money(data.balanceSheet.totalPayablesNgn), detail: `Corporate and trade, at ${data.period.reportingDate}`, icon: LuLandmark, href: '/finance/payables' },
   ];
   const maxRevenue = data.monthly.reduce((max, row) => Decimal.max(max, toDecimal(row.revenueNgn).abs()), new Decimal(0));
   const hasRawInput = toDecimal(data.chain.rawProcessedKg).gt(0);
