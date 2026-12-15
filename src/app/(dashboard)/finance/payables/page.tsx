@@ -32,7 +32,7 @@ export default async function PayablesPage() {
         },
       }),
       db.$queryRawUnsafe<Array<{ payable_ref: string; outstanding_ngn: string }>>(
-        `SELECT payable_ref, outstanding_ngn::text FROM v_corporate_payable_position`,
+        `SELECT payable_ref, outstanding_ngn::text FROM public.v_corporate_payable_position`,
       ),
       db.bankAccount.findMany({ where: { isActive: true, currency: 'NGN' }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountNumber: true } }),
     ]);

@@ -24,14 +24,14 @@ export async function getCostPool(
 ): Promise<CostPool> {
   const rows = await db.$queryRawUnsafe<Array<{ category: string; amount: string }>>(
     `SELECT ec.name AS category, COALESCE(SUM(e.amount_ngn),0)::text AS amount
-     FROM expenses e JOIN expense_categories ec ON ec.id = e.category_id
+     FROM public.expenses e JOIN public.expense_categories ec ON ec.id = e.category_id
      WHERE e.status IN ('APPROVED','PAID') AND e.cost_bucket = 'DIRECT_FACTORY'
        AND e.expense_date >= $1::date AND e.expense_date < $2::date
      GROUP BY ec.name ORDER BY SUM(e.amount_ngn) DESC`,
     periodStart, periodEnd,
   );
   const outRows = await db.$queryRawUnsafe<Array<{ kg: string }>>(
-    `SELECT COALESCE(SUM(clean_output_kg),0)::text AS kg FROM daily_cleaning_logs
+    `SELECT COALESCE(SUM(clean_output_kg),0)::text AS kg FROM public.daily_cleaning_logs
      WHERE status = 'APPROVED' AND is_reconciliation_adjustment = FALSE
        AND production_date >= $1::date AND production_date < $2::date`,
     periodStart, periodEnd,
@@ -51,7 +51,7 @@ export async function getExpenseBuckets(periodStart: Date, periodEnd: Date) {
   const rows = await db.$queryRawUnsafe<Array<{ month: string; cost_bucket: string; total: string; entries: number }>>(
     `SELECT to_char(date_trunc('month', expense_date), 'YYYY-MM') AS month, cost_bucket,
             COALESCE(SUM(amount_ngn),0)::text AS total, COUNT(*)::int AS entries
-     FROM expenses WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date
+     FROM public.expenses WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date
      GROUP BY 1, 2 ORDER BY 1, 2`,
     periodStart, periodEnd,
   );
@@ -61,7 +61,7 @@ export async function getExpenseBuckets(periodStart: Date, periodEnd: Date) {
 export async function getCorporatePayables() {
   const rows = await db.$queryRawUnsafe<
     Array<{ id: string; payable_ref: string; creditor_name: string; status: string; due_date: string | null; principal_ngn: string; markup_ngn: string; total_obligation_ngn: string; total_settled_ngn: string; outstanding_ngn: string }>
-  >(`SELECT id, payable_ref, creditor_name, status::text, due_date::text, principal_ngn::text, markup_ngn::text, total_obligation_ngn::text, total_settled_ngn::text, outstanding_ngn::text FROM v_corporate_payable_position ORDER BY (status IN ('SETTLED','WRITTEN_OFF','CANCELLED')), due_date NULLS LAST`);
+  >(`SELECT id, payable_ref, creditor_name, status::text, due_date::text, principal_ngn::text, markup_ngn::text, total_obligation_ngn::text, total_settled_ngn::text, outstanding_ngn::text FROM public.v_corporate_payable_position ORDER BY (status IN ('SETTLED','WRITTEN_OFF','CANCELLED')), due_date NULLS LAST`);
   return rows.map((r) => ({
     id: r.id,
     payableRef: r.payable_ref,
@@ -92,7 +92,7 @@ export async function getCustomerAging() {
       SELECT purchase_order_id,
              SUM(CASE WHEN currency = 'NGN' THEN amount ELSE amount * fx_rate_at_receipt END) AS ngn_received,
              SUM(amount) AS raw_amount
-      FROM customer_payments GROUP BY purchase_order_id
+      FROM public.customer_payments GROUP BY purchase_order_id
     )
     SELECT c.id AS customer_id, COALESCE(c.company_name, c.buyer_name) AS company_name, c.buyer_name,
            c.legacy_customer_code, po.currency::text,
@@ -100,8 +100,8 @@ export async function getCustomerAging() {
            COALESCE(SUM(COALESCE(pay.raw_amount, 0)),0)::text AS received,
            GREATEST(SUM(po.total_amount) - COALESCE(SUM(COALESCE(pay.raw_amount, 0)),0), 0)::text AS outstanding,
            MIN(po.po_date)::text AS oldest_po_date
-    FROM purchase_orders po
-    JOIN customers c ON c.id = po.customer_id
+    FROM public.purchase_orders po
+    JOIN public.customers c ON c.id = po.customer_id
     LEFT JOIN pay ON pay.purchase_order_id = po.id
     WHERE po.status IN ('APPROVED','COMPLETED') AND po.payment_status <> 'PAID'
     GROUP BY c.id, c.company_name, c.buyer_name, c.legacy_customer_code, po.currency

@@ -414,6 +414,7 @@ export const ModelName = {
   CustomerPayment: 'CustomerPayment',
   Dispatch: 'Dispatch',
   WasteSale: 'WasteSale',
+  ProductWasteNrvRate: 'ProductWasteNrvRate',
   FxRate: 'FxRate',
   BankAccount: 'BankAccount',
   BankClosingBalance: 'BankClosingBalance',
@@ -446,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1705,6 +1706,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WasteSaleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WasteSaleCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProductWasteNrvRate: {
+      payload: Prisma.$ProductWasteNrvRatePayload<ExtArgs>
+      fields: Prisma.ProductWasteNrvRateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductWasteNrvRateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductWasteNrvRateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        findFirst: {
+          args: Prisma.ProductWasteNrvRateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductWasteNrvRateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        findMany: {
+          args: Prisma.ProductWasteNrvRateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>[]
+        }
+        create: {
+          args: Prisma.ProductWasteNrvRateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        createMany: {
+          args: Prisma.ProductWasteNrvRateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductWasteNrvRateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>[]
+        }
+        delete: {
+          args: Prisma.ProductWasteNrvRateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        update: {
+          args: Prisma.ProductWasteNrvRateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductWasteNrvRateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductWasteNrvRateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductWasteNrvRateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductWasteNrvRateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWasteNrvRatePayload>
+        }
+        aggregate: {
+          args: Prisma.ProductWasteNrvRateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductWasteNrvRate>
+        }
+        groupBy: {
+          args: Prisma.ProductWasteNrvRateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductWasteNrvRateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductWasteNrvRateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductWasteNrvRateCountAggregateOutputType> | number
         }
       }
     }
@@ -3379,6 +3454,19 @@ export const WasteSaleScalarFieldEnum = {
 export type WasteSaleScalarFieldEnum = (typeof WasteSaleScalarFieldEnum)[keyof typeof WasteSaleScalarFieldEnum]
 
 
+export const ProductWasteNrvRateScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  effectiveDate: 'effectiveDate',
+  pricePerKg: 'pricePerKg',
+  evidence: 'evidence',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductWasteNrvRateScalarFieldEnum = (typeof ProductWasteNrvRateScalarFieldEnum)[keyof typeof ProductWasteNrvRateScalarFieldEnum]
+
+
 export const FxRateScalarFieldEnum = {
   id: 'id',
   rateNgnPerUsd: 'rateNgnPerUsd',
@@ -4416,6 +4504,7 @@ export type GlobalOmitConfig = {
   customerPayment?: Prisma.CustomerPaymentOmit
   dispatch?: Prisma.DispatchOmit
   wasteSale?: Prisma.WasteSaleOmit
+  productWasteNrvRate?: Prisma.ProductWasteNrvRateOmit
   fxRate?: Prisma.FxRateOmit
   bankAccount?: Prisma.BankAccountOmit
   bankClosingBalance?: Prisma.BankClosingBalanceOmit

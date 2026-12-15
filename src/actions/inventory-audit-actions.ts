@@ -83,8 +83,8 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
         `SELECT sp.purchase_date, sp.stock_ref, s.name AS supplier, sp.bags_count,
                 sp.qty_kg::text AS qty_kg, sp.unit_cost_ngn::text AS unit_cost_ngn,
                 sp.total_ngn::text AS total_ngn
-         FROM stock_purchases sp
-         LEFT JOIN suppliers s ON s.id = sp.supplier_id
+         FROM public.stock_purchases sp
+         LEFT JOIN public.suppliers s ON s.id = sp.supplier_id
          WHERE sp.status = 'APPROVED' AND sp.product_id = $1::uuid
            AND sp.purchase_date >= $2::date AND sp.purchase_date < $3::date
          ORDER BY sp.purchase_date, sp.stock_ref`,
@@ -103,7 +103,7 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
                 l.tsaki_kg::text AS tsaki_kg, l.dust_kg::text AS dust_kg,
                 l.grade_3_kg::text AS grade_3_kg, l.powder_kg::text AS powder_kg,
                 l.grade_2_special_kg::text AS grade_2_special_kg
-         FROM daily_cleaning_logs l
+         FROM public.daily_cleaning_logs l
          WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
            AND l.product_id = $1::uuid
            AND l.production_date >= $2::date AND l.production_date < $3::date
@@ -113,9 +113,9 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
       db.$queryRawUnsafe<Array<{ transfer_date: Date; transfer_ref: string; from_code: string; to_code: string; qty_kg: string; reason: string | null }>>(
         `SELECT t.transfer_date, t.transfer_ref, fp.legacy_code AS from_code,
                 tp.legacy_code AS to_code, t.qty_kg::text AS qty_kg, t.reason
-         FROM clean_product_transfers t
-         JOIN products fp ON fp.id = t.from_product_id
-         JOIN products tp ON tp.id = t.to_product_id
+         FROM public.clean_product_transfers t
+         JOIN public.products fp ON fp.id = t.from_product_id
+         JOIN public.products tp ON tp.id = t.to_product_id
          WHERE t.from_product_id = $1::uuid
            AND t.transfer_date >= $2::date AND t.transfer_date < $3::date
          ORDER BY t.transfer_date, t.transfer_ref`,
@@ -124,9 +124,9 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
       db.$queryRawUnsafe<Array<{ transfer_date: Date; transfer_ref: string; from_code: string; to_code: string; qty_kg: string; reason: string | null }>>(
         `SELECT t.transfer_date, t.transfer_ref, fp.legacy_code AS from_code,
                 tp.legacy_code AS to_code, t.qty_kg::text AS qty_kg, t.reason
-         FROM clean_product_transfers t
-         JOIN products fp ON fp.id = t.from_product_id
-         JOIN products tp ON tp.id = t.to_product_id
+         FROM public.clean_product_transfers t
+         JOIN public.products fp ON fp.id = t.from_product_id
+         JOIN public.products tp ON tp.id = t.to_product_id
          WHERE t.to_product_id = $1::uuid
            AND t.transfer_date >= $2::date AND t.transfer_date < $3::date
          ORDER BY t.transfer_date, t.transfer_ref`,
@@ -138,8 +138,8 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
         `SELECT d.dispatch_date, d.tracking_ref, d.waybill_no,
                 COALESCE(c.company_name, c.buyer_name) AS customer, d.truck_no,
                 d.qty_kg::text AS qty_kg, d.status::text AS status
-         FROM dispatches d
-         JOIN customers c ON c.id = d.customer_id
+         FROM public.dispatches d
+         JOIN public.customers c ON c.id = d.customer_id
          WHERE d.status <> 'CANCELLED' AND d.product_id = $1::uuid
            AND d.dispatch_date >= $2::date AND d.dispatch_date < $3::date
          ORDER BY d.dispatch_date, d.tracking_ref`,
@@ -151,7 +151,7 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
         `SELECT w.sale_date, w.sales_ref, w.waste_grade::text AS waste_grade, w.customer_name,
                 w.qty_kg::text AS qty_kg, w.unit_price_ngn::text AS unit_price_ngn,
                 w.total_amount_ngn::text AS total_amount_ngn
-         FROM waste_sales w
+         FROM public.waste_sales w
          WHERE w.product_id = $1::uuid
            AND w.sale_date >= $2::date AND w.sale_date < $3::date
          ORDER BY w.sale_date, w.sales_ref`,

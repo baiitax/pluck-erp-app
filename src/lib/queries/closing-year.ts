@@ -208,7 +208,7 @@ export async function getClosingYearData(year: number, period: PeriodBounds): Pr
               impairment_ngn::text AS impairment_ngn,
               net_book_value_ngn::text AS net_book_value_ngn,
               useful_life_months, status::text AS status
-       FROM fixed_assets
+       FROM public.fixed_assets
        WHERE status IN ('ACTIVE','IMPAIRED','FULLY_DEPRECIATED','DISPOSED')
          AND purchase_date <= $1::date
        ORDER BY category NULLS LAST, asset_code`,
@@ -440,23 +440,23 @@ async function loadOpeningBalanceSheet(openingDay: Date, closingFx: Decimal): Pr
   const [ppeRow, investmentRows, bankRows, receivables, payables, suppliers, openingCosting] = await Promise.all([
     db.$queryRawUnsafe<Array<{ nbv: string }>>(
       `SELECT COALESCE(SUM(net_book_value_ngn), 0)::text AS nbv
-       FROM fixed_assets
+       FROM public.fixed_assets
        WHERE status IN ('ACTIVE','IMPAIRED','FULLY_DEPRECIATED')
          AND purchase_date < $1::date`,
       openingDay,
     ),
     db.$queryRawUnsafe<Array<{ currency: string; value: string }>>(
       `SELECT currency::text AS currency, COALESCE(SUM(current_value), 0)::text AS value
-       FROM investments
+       FROM public.investments
        WHERE status = 'ACTIVE' AND purchase_date < $1::date
        GROUP BY 1`,
       openingDay,
     ),
     db.$queryRawUnsafe<Array<{ currency: string; closing_balance: string | null }>>(
       `SELECT b.currency::text AS currency, cb.closing_balance::text AS closing_balance
-       FROM bank_accounts b
+       FROM public.bank_accounts b
        LEFT JOIN LATERAL (
-         SELECT x.closing_balance FROM bank_closing_balances x
+         SELECT x.closing_balance FROM public.bank_closing_balances x
          WHERE x.bank_account_id = b.id AND x.week_ending < $1::date
          ORDER BY x.week_ending DESC LIMIT 1
        ) cb ON TRUE
@@ -468,14 +468,14 @@ async function loadOpeningBalanceSheet(openingDay: Date, closingFx: Decimal): Pr
     db.$queryRawUnsafe<Array<{ ngn: string; usd: string }>>(
       `WITH po AS (
          SELECT po.id, po.currency::text AS currency, po.total_amount
-         FROM purchase_orders po
+         FROM public.purchase_orders po
          WHERE po.status IN ('PENDING','APPROVED','COMPLETED') AND po.po_date < $1::date
        ),
        paid AS (
          SELECT purchase_order_id,
                 COALESCE(SUM(CASE WHEN currency = 'NGN' THEN amount ELSE 0 END), 0) AS paid_ngn,
                 COALESCE(SUM(CASE WHEN currency = 'USD' THEN amount ELSE 0 END), 0) AS paid_usd
-         FROM customer_payments
+         FROM public.customer_payments
          WHERE receipt_date < $1::date
          GROUP BY purchase_order_id
        )

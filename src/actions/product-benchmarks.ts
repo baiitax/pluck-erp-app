@@ -37,7 +37,7 @@ export async function saveProductBenchmarkAction(_prev: State, form: FormData): 
   const d = parsed.data;
   try {
     await db.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM products WHERE id = ${d.productId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${d.productId}::uuid FOR UPDATE`;
       const product = await tx.product.findUnique({ where: { id: d.productId }, select: { id: true, isActive: true } });
       if (!product || !product.isActive) throw new BenchmarkError('An active product is required.');
       const before = d.priceId ? await tx.productCleanPrice.findUnique({ where: { id: d.priceId } }) : null;

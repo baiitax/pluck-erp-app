@@ -57,10 +57,10 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
 
   if (!['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid cleaning log decision.');
   await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM daily_cleaning_logs WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.daily_cleaning_logs WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.dailyCleaningLog.findUniqueOrThrow({ where: { id } });
     if (before.status !== 'SUBMITTED') return;
-    await tx.$queryRaw`SELECT id FROM products WHERE id = ${before.productId}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${before.productId}::uuid FOR UPDATE`;
     const output = [before.cleanOutputKg, before.redGumKg, before.dangerKg, before.stoneGumKg, before.tsakiKg, before.dustKg, before.grade3Kg, before.powderKg, before.grade2SpecialKg].reduce((sum, value) => sum.plus(value.toString()), toDecimal('0'));
     if (decision === 'APPROVED' && (output.gt(before.rawUsedKg.toString()) || !toDecimal(before.rawUsedKg.toString()).minus(output).eq(before.unseenLossKg.toString()))) throw new Error('MASS_BALANCE_EXCEEDED_OR_UNSEEN_LOSS_MISMATCH');
     await tx.dailyCleaningLog.update({
@@ -140,7 +140,7 @@ export async function verifyStockCountAction(formData: FormData): Promise<void> 
   const id = String(formData.get('id') ?? '');
   if (!id) return;
   await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM stock_counts WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.stock_counts WHERE id = ${id}::uuid FOR UPDATE`;
     const c = await tx.stockCount.findUniqueOrThrow({ where: { id } });
     if (c.status === 'SUBMITTED' || c.status === 'COUNTED') {
       await tx.stockCount.update({ where: { id }, data: { status: 'VERIFIED', verifiedById: session.userId, verifiedAt: new Date() } });
@@ -184,7 +184,7 @@ export async function postReconciliationAction(formData: FormData): Promise<void
   const decision = String(formData.get('decision') ?? 'POSTED');
   if (!id || !['POSTED', 'REJECTED'].includes(decision)) throw new Error('Invalid reconciliation decision.');
   await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM stock_reconciliations WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.stock_reconciliations WHERE id = ${id}::uuid FOR UPDATE`;
     const r = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
     if (r.status !== 'PENDING') return;
     await tx.stockReconciliation.update({

@@ -39,7 +39,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       }),
       db.expenseCategory.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, select: { id: true, name: true, costBucket: true } }),
       db.$queryRawUnsafe<Array<{ cost_bucket: string; total: string }>>(
-        `SELECT cost_bucket, COALESCE(SUM(amount_ngn),0)::text AS total FROM expenses
+        `SELECT cost_bucket, COALESCE(SUM(amount_ngn),0)::text AS total FROM public.expenses
          WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date GROUP BY cost_bucket ORDER BY 2 DESC`,
         period.start, period.end,
       ),

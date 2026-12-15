@@ -85,8 +85,8 @@ export async function getStockDashboardData(periodStart: Date, periodEnd: Date):
               COALESCE(SUM(l.red_gum_kg + l.danger_kg + l.stone_gum_kg + l.tsaki_kg
                          + l.dust_kg + l.grade_3_kg + l.powder_kg + l.grade_2_special_kg), 0)::text AS waste_kg,
               COALESCE(SUM(l.unseen_loss_kg), 0)::text AS unseen_kg
-       FROM daily_cleaning_logs l
-       JOIN products p ON p.id = l.product_id
+       FROM public.daily_cleaning_logs l
+       JOIN public.products p ON p.id = l.product_id
        WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
          AND l.production_date >= $1::date AND l.production_date < $2::date
        GROUP BY l.product_id, p.legacy_code, p.name

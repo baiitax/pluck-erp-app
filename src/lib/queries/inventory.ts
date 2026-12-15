@@ -224,7 +224,7 @@ export async function getRawAvcoByProduct(periodStart: Date, periodEnd: Date) {
       SELECT sp.product_id,
              SUM(sp.qty_kg) AS qty,
              SUM(sp.total_ngn) AS value
-      FROM stock_purchases sp
+      FROM public.stock_purchases sp
       WHERE sp.status = 'APPROVED' AND sp.purchase_date < $1::date
       GROUP BY sp.product_id
     ),
@@ -232,13 +232,13 @@ export async function getRawAvcoByProduct(periodStart: Date, periodEnd: Date) {
       SELECT sp.product_id,
              SUM(sp.qty_kg) AS qty,
              SUM(sp.total_ngn) AS value
-      FROM stock_purchases sp
+      FROM public.stock_purchases sp
       WHERE sp.status = 'APPROVED'
         AND sp.purchase_date >= $1::date AND sp.purchase_date < $2::date
       GROUP BY sp.product_id
     ),
     allp AS (
-      SELECT p.id AS product_id FROM products p
+      SELECT p.id AS product_id FROM public.products p
       UNION SELECT product_id FROM open
       UNION SELECT product_id FROM period
     )
@@ -256,7 +256,7 @@ export async function getRawAvcoByProduct(periodStart: Date, periodEnd: Date) {
         THEN ROUND((COALESCE(o.value, 0) + COALESCE(pr.value, 0)) / (COALESCE(o.qty, 0) + COALESCE(pr.qty, 0)), 4)
         ELSE 0 END::text AS avco_per_kg
     FROM allp
-    JOIN products p ON p.id = allp.product_id
+    JOIN public.products p ON p.id = allp.product_id
     LEFT JOIN open o ON o.product_id = p.id
     LEFT JOIN period pr ON pr.product_id = p.id
     ORDER BY p.legacy_code

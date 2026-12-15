@@ -267,6 +267,7 @@ export type UserWhereInput = {
   imprestAccounts?: Prisma.ImprestAccountListRelationFilter
   uploadedExportDocuments?: Prisma.ExportDocumentListRelationFilter
   createdExportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -318,6 +319,7 @@ export type UserOrderByWithRelationInput = {
   imprestAccounts?: Prisma.ImprestAccountOrderByRelationAggregateInput
   uploadedExportDocuments?: Prisma.ExportDocumentOrderByRelationAggregateInput
   createdExportLedgerEntries?: Prisma.ExportLedgerOrderByRelationAggregateInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -372,6 +374,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   imprestAccounts?: Prisma.ImprestAccountListRelationFilter
   uploadedExportDocuments?: Prisma.ExportDocumentListRelationFilter
   createdExportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
 }, "id" | "staffCode" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -457,6 +460,7 @@ export type UserCreateInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -508,6 +512,7 @@ export type UserUncheckedCreateInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUpdateInput = {
@@ -559,6 +564,7 @@ export type UserUpdateInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -610,6 +616,7 @@ export type UserUncheckedUpdateInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -992,6 +999,20 @@ export type UserUpdateOneRequiredWithoutRecordedWasteSalesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedWasteSalesInput, Prisma.UserUpdateWithoutRecordedWasteSalesInput>, Prisma.UserUncheckedUpdateWithoutRecordedWasteSalesInput>
 }
 
+export type UserCreateNestedOneWithoutRecordedWasteNrvRatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedCreateWithoutRecordedWasteNrvRatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedWasteNrvRatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedWasteNrvRatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedCreateWithoutRecordedWasteNrvRatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedWasteNrvRatesInput
+  upsert?: Prisma.UserUpsertWithoutRecordedWasteNrvRatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedWasteNrvRatesInput, Prisma.UserUpdateWithoutRecordedWasteNrvRatesInput>, Prisma.UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput>
+}
+
 export type UserCreateNestedOneWithoutCreatedFxRatesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFxRatesInput, Prisma.UserUncheckedCreateWithoutCreatedFxRatesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFxRatesInput
@@ -1326,6 +1347,7 @@ export type UserCreateWithoutRequestedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedTicketsInput = {
@@ -1376,6 +1398,7 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedTicketsInput = {
@@ -1431,6 +1454,7 @@ export type UserCreateWithoutDecidedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutDecidedTicketsInput = {
@@ -1481,6 +1505,7 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutDecidedTicketsInput = {
@@ -1547,6 +1572,7 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
@@ -1597,6 +1623,7 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutDecidedTicketsInput = {
@@ -1658,6 +1685,7 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
@@ -1708,6 +1736,7 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedStockPurchasesInput = {
@@ -1758,6 +1787,7 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
@@ -1808,6 +1838,7 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockPurchasesInput = {
@@ -1863,6 +1894,7 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
@@ -1913,6 +1945,7 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockPurchasesInput = {
@@ -1979,6 +2012,7 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
@@ -2029,6 +2063,7 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockPurchasesInput = {
@@ -2090,6 +2125,7 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
@@ -2140,6 +2176,7 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedSupplierAdvancesInput = {
@@ -2190,6 +2227,7 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
@@ -2240,6 +2278,7 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedSupplierAdvancesInput = {
@@ -2306,6 +2345,7 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
@@ -2356,6 +2396,7 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCleaningLogsInput = {
@@ -2406,6 +2447,7 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
@@ -2456,6 +2498,7 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCleaningLogsInput = {
@@ -2511,6 +2554,7 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
@@ -2561,6 +2605,7 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCleaningLogsInput = {
@@ -2627,6 +2672,7 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
@@ -2677,6 +2723,7 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCleaningLogsInput = {
@@ -2738,6 +2785,7 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
@@ -2788,6 +2836,7 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTransfersInput = {
@@ -2838,6 +2887,7 @@ export type UserCreateWithoutCreatedTransfersInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTransfersInput = {
@@ -2888,6 +2938,7 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTransfersInput = {
@@ -2954,6 +3005,7 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
@@ -3004,6 +3056,7 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCountedStockCountsInput = {
@@ -3054,6 +3107,7 @@ export type UserCreateWithoutCountedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCountedStockCountsInput = {
@@ -3104,6 +3158,7 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCountedStockCountsInput = {
@@ -3159,6 +3214,7 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
@@ -3209,6 +3265,7 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedStockCountsInput = {
@@ -3264,6 +3321,7 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
@@ -3314,6 +3372,7 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
@@ -3380,6 +3439,7 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
@@ -3430,6 +3490,7 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedStockCountsInput = {
@@ -3491,6 +3552,7 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
@@ -3541,6 +3603,7 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockCountsInput = {
@@ -3602,6 +3665,7 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
@@ -3652,6 +3716,7 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedReconciliationsInput = {
@@ -3702,6 +3767,7 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
@@ -3752,6 +3818,7 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedReconciliationsInput = {
@@ -3807,6 +3874,7 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
@@ -3857,6 +3925,7 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedReconciliationsInput = {
@@ -3923,6 +3992,7 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
@@ -3973,6 +4043,7 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedReconciliationsInput = {
@@ -4034,6 +4105,7 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
@@ -4084,6 +4156,7 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutApprovedPurchaseOrdersInput = {
@@ -4134,6 +4207,7 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
@@ -4184,6 +4258,7 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedPurchaseOrdersInput = {
@@ -4239,6 +4314,7 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
@@ -4289,6 +4365,7 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPurchaseOrdersInput = {
@@ -4355,6 +4432,7 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
@@ -4405,6 +4483,7 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedPurchaseOrdersInput = {
@@ -4466,6 +4545,7 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
@@ -4516,6 +4596,7 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCustomerPaymentsInput = {
@@ -4566,6 +4647,7 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
@@ -4616,6 +4698,7 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCustomerPaymentsInput = {
@@ -4682,6 +4765,7 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
@@ -4732,6 +4816,7 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedDispatchesInput = {
@@ -4782,6 +4867,7 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -4832,6 +4918,7 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -4898,6 +4985,7 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -4948,6 +5036,7 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteSalesInput = {
@@ -4998,6 +5087,7 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
@@ -5048,6 +5138,7 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteSalesInput = {
@@ -5114,6 +5205,7 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
@@ -5144,6 +5236,227 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutRecordedWasteNrvRatesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedWasteNrvRatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedCreateWithoutRecordedWasteNrvRatesInput>
+}
+
+export type UserUpsertWithoutRecordedWasteNrvRatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedCreateWithoutRecordedWasteNrvRatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedWasteNrvRatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedWasteNrvRatesInput, Prisma.UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput>
+}
+
+export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
   createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5214,6 +5527,7 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
@@ -5264,6 +5578,7 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFxRatesInput = {
@@ -5319,6 +5634,7 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
@@ -5369,6 +5685,7 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFxRatesInput = {
@@ -5435,6 +5752,7 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
@@ -5485,6 +5803,7 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFxRatesInput = {
@@ -5546,6 +5865,7 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
@@ -5596,6 +5916,7 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedClosingBalancesInput = {
@@ -5646,6 +5967,7 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
@@ -5696,6 +6018,7 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedClosingBalancesInput = {
@@ -5762,6 +6085,7 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
@@ -5812,6 +6136,7 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBankInstructionsInput = {
@@ -5862,6 +6187,7 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
@@ -5912,6 +6238,7 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBankInstructionsInput = {
@@ -5967,6 +6294,7 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
@@ -6017,6 +6345,7 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBankInstructionsInput = {
@@ -6083,6 +6412,7 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
@@ -6133,6 +6463,7 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBankInstructionsInput = {
@@ -6194,6 +6525,7 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
@@ -6244,6 +6576,7 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedImprestTransactionsInput = {
@@ -6294,6 +6627,7 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
@@ -6344,6 +6678,7 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedImprestTransactionsInput = {
@@ -6410,6 +6745,7 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
@@ -6460,6 +6796,7 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedExpensesInput = {
@@ -6510,6 +6847,7 @@ export type UserCreateWithoutRecordedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedExpensesInput = {
@@ -6560,6 +6898,7 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedExpensesInput = {
@@ -6615,6 +6954,7 @@ export type UserCreateWithoutApprovedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedExpensesInput = {
@@ -6665,6 +7005,7 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedExpensesInput = {
@@ -6731,6 +7072,7 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
@@ -6781,6 +7123,7 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedExpensesInput = {
@@ -6842,6 +7185,7 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
@@ -6892,6 +7236,7 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCorporatePayablesInput = {
@@ -6942,6 +7287,7 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
@@ -6992,6 +7338,7 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCorporatePayablesInput = {
@@ -7047,6 +7394,7 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
@@ -7097,6 +7445,7 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCorporatePayablesInput = {
@@ -7163,6 +7512,7 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
@@ -7213,6 +7563,7 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCorporatePayablesInput = {
@@ -7274,6 +7625,7 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
@@ -7324,6 +7676,7 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRecordedPayableSettlementsInput = {
@@ -7374,6 +7727,7 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
@@ -7424,6 +7778,7 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPayableSettlementsInput = {
@@ -7490,6 +7845,7 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
@@ -7540,6 +7896,7 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutRegisteredFixedAssetsInput = {
@@ -7590,6 +7947,7 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
@@ -7640,6 +7998,7 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRegisteredFixedAssetsInput = {
@@ -7706,6 +8065,7 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
@@ -7756,6 +8116,7 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutManagedInvestmentsInput = {
@@ -7806,6 +8167,7 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
@@ -7856,6 +8218,7 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutManagedInvestmentsInput = {
@@ -7922,6 +8285,7 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
@@ -7972,6 +8336,7 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -8022,6 +8387,7 @@ export type UserCreateWithoutAuditLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -8072,6 +8438,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -8138,6 +8505,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -8188,6 +8556,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -8238,6 +8607,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -8288,6 +8658,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -8354,6 +8725,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -8404,6 +8776,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutPowderMillingLogsInput = {
@@ -8454,6 +8827,7 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
@@ -8504,6 +8878,7 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutPowderMillingLogsInput = {
@@ -8570,6 +8945,7 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
@@ -8620,6 +8996,7 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -8670,6 +9047,7 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -8720,6 +9098,7 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExportLedgerEntriesInput = {
@@ -8786,6 +9165,7 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
@@ -8836,6 +9216,7 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutUploadedExportDocumentsInput = {
@@ -8886,6 +9267,7 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
@@ -8936,6 +9318,7 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedExportDocumentsInput = {
@@ -9002,6 +9385,7 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
@@ -9052,6 +9436,7 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutImprestAccountsInput = {
@@ -9102,6 +9487,7 @@ export type UserCreateWithoutImprestAccountsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutImprestAccountsInput = {
@@ -9152,6 +9538,7 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutImprestAccountsInput = {
@@ -9218,6 +9605,7 @@ export type UserUpdateWithoutImprestAccountsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImprestAccountsInput = {
@@ -9268,6 +9656,7 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 
@@ -9313,6 +9702,7 @@ export type UserCountOutputType = {
   imprestAccounts: number
   uploadedExportDocuments: number
   createdExportLedgerEntries: number
+  recordedWasteNrvRates: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9353,6 +9743,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   imprestAccounts?: boolean | UserCountOutputTypeCountImprestAccountsArgs
   uploadedExportDocuments?: boolean | UserCountOutputTypeCountUploadedExportDocumentsArgs
   createdExportLedgerEntries?: boolean | UserCountOutputTypeCountCreatedExportLedgerEntriesArgs
+  recordedWasteNrvRates?: boolean | UserCountOutputTypeCountRecordedWasteNrvRatesArgs
 }
 
 /**
@@ -9624,6 +10015,13 @@ export type UserCountOutputTypeCountCreatedExportLedgerEntriesArgs<ExtArgs exten
   where?: Prisma.ExportLedgerWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedWasteNrvRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWasteNrvRateWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9674,6 +10072,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   imprestAccounts?: boolean | Prisma.User$imprestAccountsArgs<ExtArgs>
   uploadedExportDocuments?: boolean | Prisma.User$uploadedExportDocumentsArgs<ExtArgs>
   createdExportLedgerEntries?: boolean | Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>
+  recordedWasteNrvRates?: boolean | Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -9758,6 +10157,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   imprestAccounts?: boolean | Prisma.User$imprestAccountsArgs<ExtArgs>
   uploadedExportDocuments?: boolean | Prisma.User$uploadedExportDocumentsArgs<ExtArgs>
   createdExportLedgerEntries?: boolean | Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>
+  recordedWasteNrvRates?: boolean | Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -9803,6 +10203,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     imprestAccounts: Prisma.$ImprestAccountPayload<ExtArgs>[]
     uploadedExportDocuments: Prisma.$ExportDocumentPayload<ExtArgs>[]
     createdExportLedgerEntries: Prisma.$ExportLedgerPayload<ExtArgs>[]
+    recordedWasteNrvRates: Prisma.$ProductWasteNrvRatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10251,6 +10652,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   imprestAccounts<T extends Prisma.User$imprestAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$imprestAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImprestAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedExportDocuments<T extends Prisma.User$uploadedExportDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedExportDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdExportLedgerEntries<T extends Prisma.User$createdExportLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedWasteNrvRates<T extends Prisma.User$recordedWasteNrvRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductWasteNrvRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11569,6 +11971,30 @@ export type User$createdExportLedgerEntriesArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.ExportLedgerScalarFieldEnum | Prisma.ExportLedgerScalarFieldEnum[]
+}
+
+/**
+ * User.recordedWasteNrvRates
+ */
+export type User$recordedWasteNrvRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductWasteNrvRate
+   */
+  select?: Prisma.ProductWasteNrvRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductWasteNrvRate
+   */
+  omit?: Prisma.ProductWasteNrvRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductWasteNrvRateInclude<ExtArgs> | null
+  where?: Prisma.ProductWasteNrvRateWhereInput
+  orderBy?: Prisma.ProductWasteNrvRateOrderByWithRelationInput | Prisma.ProductWasteNrvRateOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWasteNrvRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductWasteNrvRateScalarFieldEnum | Prisma.ProductWasteNrvRateScalarFieldEnum[]
 }
 
 /**

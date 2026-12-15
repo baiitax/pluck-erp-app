@@ -73,10 +73,10 @@ export async function approveStockPurchaseAction(formData: FormData): Promise<vo
 
   if (!['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid stock purchase decision.');
   await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM stock_purchases WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.stock_purchases WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.stockPurchase.findUniqueOrThrow({ where: { id } });
     if (before.status !== 'PENDING') return;
-    await tx.$queryRaw`SELECT id FROM products WHERE id = ${before.productId}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${before.productId}::uuid FOR UPDATE`;
     const computed = money(toDecimal(before.qtyKg.toString()).times(before.unitCostNgn.toString()));
     if (decision === 'APPROVED' && !computed.eq(before.totalNgn.toString())) throw new Error('STOCK_PURCHASE_ARITHMETIC_MISMATCH');
     await tx.stockPurchase.update({

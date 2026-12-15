@@ -425,14 +425,14 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     getInventoryPosition(periodStart, periodEnd),
     db.$queryRawUnsafe<CostingPurchaseRow[]>(
       `SELECT sp.product_id, SUM(sp.qty_kg)::text AS qty_kg, SUM(sp.total_ngn)::text AS total_ngn
-       FROM stock_purchases sp
+       FROM public.stock_purchases sp
        WHERE sp.status = 'APPROVED' AND sp.purchase_date < $1::date
        GROUP BY sp.product_id`,
       periodEnd,
     ),
     db.$queryRawUnsafe<Array<{ total: string }>>(
       `SELECT COALESCE(SUM(e.amount_ngn), 0)::text AS total
-       FROM expenses e
+       FROM public.expenses e
        WHERE e.status IN ('APPROVED','PAID') AND e.cost_bucket = 'DIRECT_FACTORY'
          AND e.expense_date >= $1::date AND e.expense_date < $2::date`,
       periodStart,
@@ -440,7 +440,7 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     ),
     db.$queryRawUnsafe<Array<{ product_id: string; kg: string }>>(
       `SELECT d.product_id, COALESCE(SUM(d.qty_kg), 0)::text AS kg
-       FROM dispatches d
+       FROM public.dispatches d
        WHERE d.status <> 'CANCELLED' AND d.dispatch_date >= $1::date AND d.dispatch_date < $2::date
        GROUP BY d.product_id`,
       periodStart,
@@ -448,9 +448,9 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     ),
     db.$queryRawUnsafe<Array<{ id: string; po_number: string; product_id: string; qty_kg: string; status: string }>>(
       `SELECT po.id, po.po_number, po.product_id, po.qty_kg::text AS qty_kg, po.fulfillment_status::text AS status
-       FROM purchase_orders po
+       FROM public.purchase_orders po
        WHERE po.status IN ('APPROVED','COMPLETED') AND po.po_date >= $1::date AND po.po_date < $2::date
-         AND NOT EXISTS (SELECT 1 FROM dispatches d WHERE d.purchase_order_id = po.id AND d.status <> 'CANCELLED')`,
+         AND NOT EXISTS (SELECT 1 FROM public.dispatches d WHERE d.purchase_order_id = po.id AND d.status <> 'CANCELLED')`,
       periodStart,
       periodEnd,
     ),
@@ -482,7 +482,7 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   const nrvByProduct = new Map<string, Decimal>();
   {
     const nrvRows = await db.$queryRawUnsafe<Array<{ id: string; default_waste_nrv_per_kg: string }>>(
-      `SELECT id, default_waste_nrv_per_kg::text AS default_waste_nrv_per_kg FROM products`,
+      `SELECT id, default_waste_nrv_per_kg::text AS default_waste_nrv_per_kg FROM public.products`,
     );
     for (const r of nrvRows) nrvByProduct.set(r.id, toDecimal(r.default_waste_nrv_per_kg));
   }

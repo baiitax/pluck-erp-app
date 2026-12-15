@@ -8,6 +8,7 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts',
   },
   datasource: {
-    url: env('DATABASE_URL'),
+    // See the note in src/lib/db.ts: the Neon integration owns DATABASE_URL.
+    url: process.env.PLUCK_DATABASE_URL?.trim() || env('DATABASE_URL'),
   },
 });

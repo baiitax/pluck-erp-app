@@ -344,6 +344,7 @@ model User {
   imprestAccounts             ImprestAccount[]       @relation("ImprestCustodian")
   uploadedExportDocuments     ExportDocument[]       @relation("ExportDocumentUploadedBy")
   createdExportLedgerEntries  ExportLedger[]         @relation("ExportLedgerCreatedBy")
+  recordedWasteNrvRates       ProductWasteNrvRate[]  @relation("WasteNrvRecordedBy")
 
   @@index([role, isActive])
   @@map("users")
@@ -411,6 +412,7 @@ model Product {
   powderLogsAsSource  PowderMillingLog[]     @relation("PowderSourceProduct")
   powderLogsAsTarget  PowderMillingLog[]     @relation("PowderTargetProduct")
   exportLedgerEntries ExportLedger[]
+  wasteNrvRates       ProductWasteNrvRate[]
 
   @@index([grade, isActive])
   @@map("products")
@@ -725,6 +727,7 @@ model StockReconciliation {
 
   @@index([productId, stage, postedAt])
   @@index([status])
+  @@index([stage, wasteGrade], map: "idx_reconciliations_stage_grade")
   @@map("stock_reconciliations")
 }
 
@@ -878,6 +881,27 @@ model WasteSale {
 // ============================================================================
 
 /// Maps legacy `dollar_rate`.
+/// Audited by-product (waste) net-realisable-value registry. One rate per
+/// product per effective date; supersedes `products.default_waste_nrv_per_kg`
+/// for IAS 2 by-product credits from the effective date onward.
+model ProductWasteNrvRate {
+  id            String   @id @default(uuid()) @db.Uuid
+  productId     String   @map("product_id") @db.Uuid
+  effectiveDate DateTime @map("effective_date") @db.Date
+  pricePerKg    Decimal  @map("price_per_kg") @db.Decimal(12, 2)
+  /// Audit evidence reference (>= 3 characters) for the quoted rate.
+  evidence      String   @db.VarChar(500)
+  recordedById  String   @map("recorded_by_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  product    Product @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy User    @relation("WasteNrvRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@unique([productId, effectiveDate])
+  @@index([productId, effectiveDate(sort: Desc)])
+  @@map("product_waste_nrv_rates")
+}
+
 model FxRate {
   id            String    @id @default(uuid()) @db.Uuid
   rateNgnPerUsd Decimal   @map("rate_ngn_per_usd") @db.Decimal(15, 4)
@@ -894,6 +918,7 @@ model FxRate {
 
   @@index([effectiveDate(sort: Desc)])
   @@index([effectiveDate, createdAt(sort: Desc)])
+  @@index([effectiveDate(sort: Desc), createdAt(sort: Desc)], map: "idx_fx_rates_latest")
   @@map("fx_rates")
 }
 
@@ -942,6 +967,7 @@ model BankClosingBalance {
 
   @@unique([bankAccountId, weekEnding])
   @@index([weekEnding])
+  @@index([bankAccountId, weekEnding(sort: Desc)], map: "idx_bank_closing_balances_latest")
   @@map("bank_closing_balances")
 }
 
@@ -1231,6 +1257,7 @@ model PowderMillingLog {
 
   @@index([fromProductId, millingDate])
   @@index([toProductId, millingDate])
+  @@index([millingDate(sort: Desc)], map: "idx_powder_milling_date")
   @@map("powder_milling_logs")
 }
 

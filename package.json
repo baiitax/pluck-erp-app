@@ -2,14 +2,14 @@
   "name": "pluck-agro-erp",
   "version": "1.0.0-phase.1",
   "private": true,
-  "description": "Pluck Agro Allied Limited — audit-grade ERP foundation (Next.js 16 + PostgreSQL + Prisma + Decimal.js)",
+  "description": "Pluck Agro Allied Limited \u2014 audit-grade ERP foundation (Next.js 16 + PostgreSQL + Prisma + Decimal.js)",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -24,7 +24,9 @@
     "db:constraints:p2": "prisma db execute --file prisma/migrations/0003_phase2_constraints/migration.sql",
     "etl:legacy": "tsx scripts/etl-mysql-to-pg.ts",
     "etl:legacy:dry": "tsx scripts/etl-mysql-to-pg.ts --dry-run",
-    "test:engines": "vitest run tests"
+    "test:engines": "vitest run tests",
+    "db:refresh-archive": "tsx scripts/archive-to-json.ts",
+    "sql:qualify": "python3 scripts/qualify-sql-schema.py src"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

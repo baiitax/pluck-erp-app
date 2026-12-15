@@ -1,5 +1,10 @@
 node_modules/
 .next/
+
+# Local Vercel project link (project/org ids) and the offline ETL source dump
+# (contains real customer/supplier records) must never be committed.
+.vercel/
+.etl/
 # Environment files and database dumps may contain production credentials.
 .env*
 !.env.example
@@ -7,5 +12,6 @@ __pycache__/
 *.sql
 !prisma/migrations/**/*.sql
 !prisma/sql/0001_security_and_constraints.sql
+!prisma/etl/**/*.sql
 *.log
 tsconfig.tsbuildinfo

@@ -68,6 +68,7 @@ export const ModelName = {
   CustomerPayment: 'CustomerPayment',
   Dispatch: 'Dispatch',
   WasteSale: 'WasteSale',
+  ProductWasteNrvRate: 'ProductWasteNrvRate',
   FxRate: 'FxRate',
   BankAccount: 'BankAccount',
   BankClosingBalance: 'BankClosingBalance',
@@ -475,6 +476,19 @@ export const WasteSaleScalarFieldEnum = {
 } as const
 
 export type WasteSaleScalarFieldEnum = (typeof WasteSaleScalarFieldEnum)[keyof typeof WasteSaleScalarFieldEnum]
+
+
+export const ProductWasteNrvRateScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  effectiveDate: 'effectiveDate',
+  pricePerKg: 'pricePerKg',
+  evidence: 'evidence',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductWasteNrvRateScalarFieldEnum = (typeof ProductWasteNrvRateScalarFieldEnum)[keyof typeof ProductWasteNrvRateScalarFieldEnum]
 
 
 export const FxRateScalarFieldEnum = {

@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model FxRate
- * Maps legacy `dollar_rate`.
+ * 
  */
 export type FxRateModel = runtime.Types.Result.DefaultSelection<Prisma.$FxRatePayload>
 

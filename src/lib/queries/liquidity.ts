@@ -147,10 +147,10 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
     db.$queryRawUnsafe<BankRow[]>(
       `SELECT b.bank_name, b.currency::text AS currency,
               cb.closing_balance::text AS closing_balance
-       FROM bank_accounts b
+       FROM public.bank_accounts b
        LEFT JOIN LATERAL (
          SELECT x.closing_balance
-         FROM bank_closing_balances x
+         FROM public.bank_closing_balances x
          WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
          ORDER BY x.week_ending DESC
          LIMIT 1
@@ -165,7 +165,7 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
     db.$queryRawUnsafe<Array<{ month: string; total: string }>>(
       `SELECT to_char(date_trunc('month', expense_date), 'YYYY-MM') AS month,
               COALESCE(SUM(amount_ngn), 0)::text AS total
-       FROM expenses
+       FROM public.expenses
        WHERE status IN ('APPROVED','PAID')
          AND cost_bucket::text IN ('DIRECT_FACTORY','EXPORT_LOGISTICS','ADMIN_OVERHEAD')
          AND expense_date >= $1::date AND expense_date <= $2::date
@@ -176,8 +176,8 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
       `SELECT ia.account_code, ia.custodian_name, ia.float_ceiling_ngn::text AS float_ceiling_ngn,
               COALESCE(SUM(CASE WHEN t.entry_type::text = 'FUNDING' THEN t.amount_ngn ELSE 0 END), 0)::text AS funding_ngn,
               COALESCE(SUM(CASE WHEN t.entry_type::text IN ('WASTE_SALE_REPAYMENT','REPAYMENT_TO_OFFICE') THEN t.amount_ngn ELSE 0 END), 0)::text AS repaid_ngn
-       FROM imprest_accounts ia
-       LEFT JOIN imprest_transactions t ON t.imprest_account_id = ia.id AND t.transaction_date <= $1::date
+       FROM public.imprest_accounts ia
+       LEFT JOIN public.imprest_transactions t ON t.imprest_account_id = ia.id AND t.transaction_date <= $1::date
        GROUP BY ia.account_code, ia.custodian_name, ia.float_ceiling_ngn
        ORDER BY ia.account_code`,
       asOf,
@@ -393,8 +393,8 @@ function toUtcDay(d: Date): Date {
 async function loadPoCustomers(poIds: string[]): Promise<Map<string, string>> {
   const rows = await db.$queryRawUnsafe<Array<{ id: string; name: string }>>(
     `SELECT po.id, COALESCE(c.company_name, c.buyer_name) AS name
-     FROM purchase_orders po
-     JOIN customers c ON c.id = po.customer_id
+     FROM public.purchase_orders po
+     JOIN public.customers c ON c.id = po.customer_id
      WHERE po.id = ANY($1::uuid[])`,
     poIds,
   );
