@@ -216,57 +216,85 @@ export default async function ReconciliationPage({
           >
             <DataTable
               columns={[
-                { key: 'ref', header: 'Ref', render: (r) => <span className="font-mono text-[11px] font-semibold">{r.reconciliationRef}</span> },
+                {
+                  key: 'ref',
+                  header: 'Ref',
+                  render: (r) => (
+                    <span className="block whitespace-nowrap font-mono text-[11px] font-semibold">{r.reconciliationRef}</span>
+                  ),
+                },
                 {
                   key: 'date',
                   header: 'Count date',
-                  render: (r) => (r.countDate ? r.countDate.toLocaleDateString('en-GB') : r.createdAt.toLocaleDateString('en-GB')),
-                },
-                { key: 'product', header: 'Product', render: (r) => <span className="font-semibold text-cfo-ink">{r.product.name}</span> },
-                {
-                  key: 'stage',
-                  header: 'Stage',
                   render: (r) => (
-                    <span className="inline-flex flex-wrap items-center gap-1">
-                      <span className="cfo-pill cfo-pill-slate">{r.stage}</span>
-                      {r.wasteGrade && <span className="text-[10.5px] text-cfo-muted">{wasteGradeLabel(r.wasteGrade)}</span>}
+                    <span className="whitespace-nowrap text-[11px]">
+                      {(r.countDate ?? r.createdAt).toLocaleDateString('en-GB')}
                     </span>
                   ),
                 },
-                { key: 'system', header: 'System kg', num: true, render: (r) => (r.systemQtyKg ? kgFormat(r.systemQtyKg.toFixed(3)) : '—') },
-                { key: 'counted', header: 'Counted kg', num: true, render: (r) => (r.countedQtyKg ? kgFormat(r.countedQtyKg.toFixed(3)) : '—') },
+                {
+                  key: 'product',
+                  header: 'Product · stage',
+                  render: (r) => (
+                    <>
+                      <span className="block whitespace-nowrap font-semibold text-cfo-ink">{r.product.name}</span>
+                      <span className="block whitespace-nowrap text-[10.5px] text-cfo-muted">
+                        {r.stage}
+                        {r.wasteGrade ? ` · ${wasteGradeLabel(r.wasteGrade)}` : ''}
+                      </span>
+                    </>
+                  ),
+                },
+                {
+                  key: 'qty',
+                  header: 'System → counted (kg)',
+                  num: true,
+                  render: (r) => (
+                    <span className="whitespace-nowrap tabular-nums">
+                      {r.systemQtyKg ? kgFormat(r.systemQtyKg.toFixed(3)) : '—'}
+                      <span className="text-cfo-muted"> → </span>
+                      {r.countedQtyKg ? kgFormat(r.countedQtyKg.toFixed(3)) : '—'}
+                    </span>
+                  ),
+                },
                 {
                   key: 'adj',
                   header: 'Adjustment kg',
                   num: true,
                   render: (r) => (
-                    <span className={`font-bold tabular-nums ${r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg' : r.adjustmentQtyKg.gt(0) ? 'cfo-variance-pos' : 'text-cfo-muted'}`}>
+                    <span
+                      className={`whitespace-nowrap font-bold tabular-nums ${r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg' : r.adjustmentQtyKg.gt(0) ? 'cfo-variance-pos' : 'text-cfo-muted'}`}
+                    >
                       {r.adjustmentQtyKg.gt(0) ? '+' : ''}
                       {kgFormat(r.adjustmentQtyKg.toFixed(3))}
+                      {r.adjustmentValueNgn && (
+                        <span className="mt-0.5 block text-[10px] font-normal text-cfo-muted">{moneyNGN(r.adjustmentValueNgn)}</span>
+                      )}
                     </span>
                   ),
                 },
-                { key: 'value', header: 'Value', num: true, render: (r) => (r.adjustmentValueNgn ? moneyNGN(r.adjustmentValueNgn) : '—') },
                 {
                   key: 'reason',
                   header: 'Reason',
                   render: (r) => (
-                    <span className="block max-w-[240px] text-[11px] leading-snug text-cfo-muted" title={r.reason}>
+                    <span
+                      className="block max-w-[260px] truncate text-[11px] text-cfo-muted"
+                      title={`${r.reason}\n\nCaptured: ${r.createdBy.fullName}${r.approvedBy ? ` · Approved: ${r.approvedBy.fullName}` : ''}`}
+                    >
                       {r.reason}
                     </span>
                   ),
                 },
                 {
-                  key: 'who',
-                  header: 'Captured / approved',
+                  key: 'status',
+                  header: 'Status',
                   render: (r) => (
-                    <span className="block text-[10.5px] text-cfo-muted">
-                      {r.createdBy.fullName}
-                      {r.approvedBy ? ` → ${r.approvedBy.fullName}` : ''}
-                    </span>
+                    <>
+                      <Pill status={r.status} />
+                      <span className="mt-0.5 block whitespace-nowrap text-[10px] text-cfo-muted">{r.createdBy.fullName}</span>
+                    </>
                   ),
                 },
-                { key: 'status', header: 'Status', render: (r) => <Pill status={r.status} /> },
                 {
                   key: 'actions',
                   header: '',
