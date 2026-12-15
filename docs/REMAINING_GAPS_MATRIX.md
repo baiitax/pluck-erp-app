@@ -22,7 +22,7 @@
 | C2 | `/procurement/stock-purchases` | PARTIAL | PENDING and server Decimal total exist; live Decimal form, requested reference, bags/weight sanity checks and complete filters missing. |
 | C2 | `/procurement/stock-purchases/approve` | PARTIAL | Decision action now locks purchase and product rows and checks stored arithmetic; real PostgreSQL concurrent same-purchase approval test passes; mandatory rejection reason, batch approval, AVCO/variance and supplier context remain missing. |
 | C2 | `/procurement/supplier-advances` | PARTIAL | Record/ledger exists; role-limited page, bank validation, filtered summaries, exact references and concurrency/audit tests needed. |
-| D1 | `/inventory/products` | PARTIAL | Read master exists; controlled updates of NRV/prices, sparkline and benchmark comparison absent. |
+| D1 | `/inventory/products` | PARTIAL | Clean benchmark create/edit now uses CFO/Director authorization, product-row locking, unique date/currency guard and transactional before/after audit; historical edits require a reason. Unit tests cover authorization, validation and error handling with mocks. Browser and real PostgreSQL concurrency/rollback verification remain outstanding. Product create/edit/deactivation, controlled NRV, cost templates, sparkline and benchmark comparison remain absent. |
 | D1 | `/inventory/daily-cleaning` | PARTIAL | Server computes Decimal mass balance/unseen loss and client validates; live stock availability, gauge component, reference, filters, period totals and concurrent tests remain. |
 | D1 | `/inventory/daily-cleaning/approve` | PARTIAL | Decision path now locks log and product and revalidates mass balance; stock sufficiency/deficit audit, historical-yield comparison and concurrency tests missing. |
 | D2 | `/inventory/transfers` | PARTIAL | Transfers and powder entries exist, but permissions, source availability, parent/product locks, shared concurrency protocol and powder stock accounting need verification. |
@@ -112,3 +112,7 @@
 ## Phase 4 completion boundary and recommended next four slices
 
 No Phase 4 vertical slice has been promoted to COMPLETE in this iteration. In particular, the passing same-purchase race is only one control within the still-partial stock-purchase workflow. To honor the no-partial-files requirement, no incomplete new page or component was added or represented as complete. The recommended completion order is: (1) blind stock counts plus authorized reconciliation as one inseparable slice, (2) stock purchase creation and approvals, (3) daily cleaning and approvals, and (4) supplier 360/statement. Each still needs its complete route, server actions, shared locking and audit protocol, role and browser-level checks, and end-to-end tests before its status can change. This list is a prioritization, not evidence that any slice is finished.
+
+## Product benchmark increment
+
+Dated clean-price create/edit is available on the product registry for CFO/Director, with input precision checks, audit snapshots and a product lock. It is a limited increment: no product master CRUD, NRV editor, cost template editor, real-database race/rollback test or browser accessibility verification was completed. `/inventory/products` remains PARTIAL.
