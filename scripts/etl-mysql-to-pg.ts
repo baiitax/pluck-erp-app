@@ -459,7 +459,9 @@ async function migrateProducts(conn: mysql.Connection | null): Promise<void> {
   let seq = 0;
   for (const r of rows) {
     seq += 1;
-    const legacyCode = cleanText(firstCell(r, ['id', 'legacy_code', 'code', 'product_code', 'category_id']));
+    // `product_category.product_id` (e.g. `Plck-Prd-0001`) is the code every
+    // other legacy table references; the numeric `id` must not become the key.
+    const legacyCode = cleanText(firstCell(r, ['legacy_code', 'product_code', 'product_id', 'code', 'category_id', 'id']));
     const nameRaw = cleanText(firstCell(r, ['name', 'product_name', 'category', 'product', 'title']));
     if (!legacyCode && !nameRaw) {
       reject('products', `row#${seq}`, 'No legacy code or product name.');
@@ -734,7 +736,11 @@ async function migrateBankAccounts(conn: mysql.Connection | null): Promise<void>
 }
 
 /** Bank account resolver: legacy id → exact account → first NGN account. */
-async function ensureBank(rawId: string | null, currency: 'NGN' | 'USD'): Promise<string | null> {
+async function ensureBank(
+  rawId: string | null,
+  currency: 'NGN' | 'USD',
+  opts: { allowFallback?: boolean } = {},
+): Promise<string | null> {
   const id = cleanText(rawId);
   if (id) {
     const hit = bankByLegacy.get(id);
@@ -755,9 +761,17 @@ async function ensureBank(rawId: string | null, currency: 'NGN' | 'USD'): Promis
       }
     }
   }
-  const fallback = await db.bankAccount.findFirst({ where: { isActive: true }, orderBy: [{ currency: 'desc' }, { createdAt: 'asc' }] });
-  const pick = fallback ?? (await db.bankAccount.findFirst({ where: { isActive: true }, orderBy: { createdAt: 'asc' } }));
-  void currency;
+  // No reference at all. Inventing an account is only acceptable where the
+  // column is NOT NULL and something must be recorded; for nullable columns the
+  // honest answer is "unknown", so callers can opt out of the fallback.
+  if (opts.allowFallback === false) return null;
+
+  // Prefer an account in the requested currency. The previous ordering
+  // (`currency desc`) sorted USD ahead of NGN, which booked every NGN expense
+  // and supplier advance onto the USD domiciliary account.
+  const pick =
+    (await db.bankAccount.findFirst({ where: { isActive: true, currency }, orderBy: { createdAt: 'asc' } })) ??
+    (await db.bankAccount.findFirst({ where: { isActive: true }, orderBy: { createdAt: 'asc' } }));
   return pick?.id ?? null;
 }
 
@@ -1248,7 +1262,9 @@ async function migrateCreditSheet(conn: mysql.Connection | null): Promise<void> 
     }
     const createdBy = resolveActor(firstCell(r, ['recorded_by', 'created_by', 'staff_id'])) ?? (await firstUserId());
     const productId = await resolveProduct(cleanText(firstCell(r, ['product_id', 'product'])), null);
-    const bankId = await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank', 'bank_id'])), 'NGN');
+    // `credit_sheet` carries no bank reference, so leave it unassigned rather
+    // than attributing NGN advances to whichever account sorts first.
+    const bankId = await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank', 'bank_id'])), 'NGN', { allowFallback: false });
 
     await db.supplierAdvance.create({
       data: {
@@ -1354,6 +1370,14 @@ async function migratePurchaseOrders(conn: mysql.Connection | null): Promise<Arr
       (await resolveProduct(cleanText(firstCell(r, ['product_id', 'product'])), cleanText(firstCell(r, ['product_name', 'product', 'category', 'grade'])))) ??
       (await ensureProduct(null, cleanText(firstCell(r, ['product_name', 'product', 'category', 'grade'])) ?? 'GR-II'));
 
+    // `purchase_order` carries `bank_id_fk` (the receiving/collection account);
+    // it was never mapped, so every PO showed no bank.
+    const receivingBankId = await ensureBank(
+      cleanText(firstCell(r, ['bank_id_fk', 'bank_id', 'bank_account_id', 'bank'])),
+      currency,
+      { allowFallback: false },
+    );
+
     const existing = await db.purchaseOrder.findUnique({ where: { poNumber } });
     const createdBy = resolveActor(firstCell(r, ['created_by', 'recorded_by', 'staff_id'])) ?? (await firstUserId());
     const rec = existing
@@ -1362,6 +1386,7 @@ async function migratePurchaseOrders(conn: mysql.Connection | null): Promise<Arr
           data: {
             poDate, customerId, productId, qtyKg: qtyKg.toFixed(3), unitPrice: unitPriceFinal.toFixed(4),
             currency, freightAmount: freight.toFixed(2), totalAmount: total.toFixed(2), status: status as never,
+            ...(receivingBankId ? { receivingBankId } : {}),
           },
         })
       : await db.purchaseOrder.create({
@@ -1369,6 +1394,7 @@ async function migratePurchaseOrders(conn: mysql.Connection | null): Promise<Arr
             poNumber, poDate, customerId, productId, qtyKg: qtyKg.toFixed(3), unitPrice: unitPriceFinal.toFixed(4),
             currency, freightAmount: freight.toFixed(2), totalAmount: total.toFixed(2),
             status: status as never,
+            receivingBankId,
             approvedById: status === 'PENDING' ? null : actorId,
             approvedAt: status === 'PENDING' ? null : poDate,
             createdById: createdBy,
@@ -1614,7 +1640,11 @@ async function migrateGeneralExpenses(conn: mysql.Connection | null): Promise<vo
       reject('general_expenses', ref, `Non-positive expense amount (${amount.toFixed(2)}).`);
       continue;
     }
-    const description = cleanText(firstCell(r, ['description', 'narration', 'details', 'particulars', 'purpose'])) ?? `Legacy expense ${legacyId || seq}`;
+    // The legacy column is `expense_name`; without it every row fell through to
+    // the "Legacy expense N" placeholder and the real description was lost.
+    const description =
+      cleanText(firstCell(r, ['expense_name', 'description', 'narration', 'details', 'particulars', 'purpose'])) ??
+      `Legacy expense ${legacyId || seq}`;
     if (DRY_RUN) {
       tally('expenses', 'skipped');
       continue;
@@ -1636,7 +1666,9 @@ async function migrateGeneralExpenses(conn: mysql.Connection | null): Promise<vo
         expenseDate: date,
         vendorName: cleanText(firstCell(r, ['vendor', 'vendor_name', 'payee', 'supplier'])),
         truckNo: cleanText(firstCell(r, ['truck_no', 'truck', 'vehicle'])),
-        bankAccountId: await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank'])), 'NGN'),
+        // `general_expenses` / `logistics_expenses` carry no bank column:
+        // leave unassigned rather than booking onto a USD account.
+        bankAccountId: await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank'])), 'NGN', { allowFallback: false }),
         status: status as 'PENDING' | 'APPROVED' | 'REJECTED' | 'PAID' | 'CANCELLED',
         notes: cleanText(firstCell(r, ['notes', 'note', 'remarks'])),
         expenseById: createdBy,
@@ -1696,7 +1728,9 @@ async function migrateLogisticsExpenses(conn: mysql.Connection | null): Promise<
         expenseDate: date,
         vendorName: cleanText(firstCell(r, ['vendor', 'vendor_name', 'payee', 'transporter'])),
         truckNo: cleanText(firstCell(r, ['truck_no', 'truck', 'vehicle', 'truck_number'])),
-        bankAccountId: await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank'])), 'NGN'),
+        // `general_expenses` / `logistics_expenses` carry no bank column:
+        // leave unassigned rather than booking onto a USD account.
+        bankAccountId: await ensureBank(cleanText(firstCell(r, ['bank_account_id', 'bank'])), 'NGN', { allowFallback: false }),
         status: status as 'PENDING' | 'APPROVED' | 'REJECTED' | 'PAID' | 'CANCELLED',
         notes: `Unified from legacy logistics_expenses${legacyId ? ` (id ${legacyId})` : ''}. Bucket: ${costBucket}.`,
         expenseById: createdBy,
