@@ -35,6 +35,8 @@ import {
   legacyDecimal,
   mapLegacyRole,
   mapProductGrade,
+  hasExplicitGrade,
+  legacyCodeDigits,
   normaliseAdvanceEntry,
   normaliseBcryptPrefix,
   parseLegacyDate,
@@ -394,5 +396,30 @@ describe('ETL — expense category & cost-bucket normalisation', () => {
     const c = canonicalCategory('miscellaneous items');
     expect(c.name).toBe('Miscellaneous Items');
     expect(c.costBucket).toBe('ADMIN_OVERHEAD');
+  });
+});
+
+// ---------------------------------------------------------------------------
+//  Grade resolution — a product CODE is not a grade
+// ---------------------------------------------------------------------------
+
+describe('grade resolution does not invent GR-II', () => {
+  it('a product code carries no grade token', () => {
+    // mapProductGrade answers GR_II for anything unrecognised. That fallback is
+    // how 634,288 kg of GR-I / GR-II / GR-II Special stock was all booked to GR-II.
+    expect(mapProductGrade('Plck-Prd-0001')).toBe('GR_II');
+    expect(hasExplicitGrade('Plck-Prd-0001')).toBe(false);
+  });
+
+  it('real grade labels are recognised', () => {
+    for (const label of ['GR-I', 'GR-II', 'GR-II Special', 'Grade 2', 'Grade 1', 'PP']) {
+      expect(hasExplicitGrade(label)).toBe(true);
+    }
+  });
+
+  it('trailing digits let a code resolve against the legacy id', () => {
+    expect(legacyCodeDigits('Plck-Prd-0001')).toBe('1');
+    expect(legacyCodeDigits('Plck-Prd-0412')).toBe('412');
+    expect(legacyCodeDigits('GR-II Special')).toBe(null);
   });
 });

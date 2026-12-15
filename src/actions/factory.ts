@@ -90,7 +90,7 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
       const available = toDecimal(raw?.available_kg ?? '0');
       if (toDecimal(before.rawUsedKg.toString()).gt(available)) {
         throw new Error(
-          `RAW_STOCK_INSUFFICIENT: this log debits ${before.rawUsedKg.toString()} kg of raw stock but only ${available.toFixed(3)} kg is available for this product. Post a stock reconciliation (or correct the log) first.`,
+          `RAW_STOCK_INSUFFICIENT: this log debits ${before.rawUsedKg.toString()} kg of raw stock but only ${available.toFixed(3)} kg is on hand for this product. Record the stock intake (stock purchase) for this grade, or post a stock reconciliation, before approving the cleaning log.`,
         );
       }
     }

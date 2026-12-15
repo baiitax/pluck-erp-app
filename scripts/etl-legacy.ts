@@ -223,6 +223,26 @@ export function mapProductGrade(rawName: unknown, rawCode?: unknown): ProductGra
   return 'GR_II';
 }
 
+/**
+ * Does the text actually name a grade? `mapProductGrade` falls back to GR_II for
+ * anything it does not recognise, which is fine for display but dangerous when
+ * mapping data: a product *code* ("Plck-Prd-0001") has no grade in it, so the
+ * fallback silently booked 634,288 kg of stock — every grade — onto GR-II.
+ * Callers that must not guess should gate on this first.
+ */
+export function hasExplicitGrade(...parts: unknown[]): boolean {
+  const hay = parts.map((p) => cleanTextOrEmpty(p)).join(' ').toUpperCase();
+  return /GR[\s_-]*II[\s_-]*SPECIAL|GRADE[\s_-]*2[\s_-]*SPECIAL|G2S|GR[\s_-]*II\b|GRADE[\s_-]*2\b|GRADE[\s_-]*II\b|GR[\s_-]*I\b|GRADE[\s_-]*1\b|GRADE[\s_-]*I\b|HASHAB|\bPP\b|POWDER/.test(
+    hay,
+  );
+}
+
+/** Trailing digits of a legacy product code: "Plck-Prd-0001" -> "1". */
+export function legacyCodeDigits(raw: unknown): string | null {
+  const m = cleanTextOrEmpty(raw).match(/(\d+)\s*$/);
+  return m ? String(Number(m[1])) : null;
+}
+
 /** Canonical product display name from a grade. */
 export function productNameForGrade(grade: ProductGradeCode): string {
   switch (grade) {
