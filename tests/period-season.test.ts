@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { parseSeason, parseYear, resolvePeriod, seasonBoundsOf, seasonLabel, seasonYearOf, yearOptions } from '@/lib/period';
 
 // ---------------------------------------------------------------------------
 //  The trading season runs 1 November → 31 October, and it is the default view.
@@ -71,5 +71,33 @@ describe('OFF_SEASON and FULL_YEAR are unchanged', () => {
     const p = resolvePeriod('FULL_YEAR', 2026, new Date('2026-08-01T00:00:00Z'));
     expect(iso(p.start)).toBe('2026-01-01');
     expect(iso(p.lastDay)).toBe('2026-12-31');
+  });
+});
+
+// ---------------------------------------------------------------------------
+//  Which season a single day belongs to — the question the opening-stock page
+//  asks of every entry date, so a baseline can never land in the wrong season.
+// ---------------------------------------------------------------------------
+
+describe('seasonYearOf maps a day to the season that closes it', () => {
+  it('1 November opens the season that closes the NEXT October', () => {
+    expect(seasonYearOf(new Date('2026-11-01T00:00:00Z'))).toBe(2027);
+    expect(seasonYearOf(new Date('2026-12-15T00:00:00Z'))).toBe(2027);
+  });
+
+  it('31 October still belongs to the season closing that same day', () => {
+    expect(seasonYearOf(new Date('2026-10-31T00:00:00Z'))).toBe(2026);
+    expect(seasonYearOf(new Date('2025-11-01T00:00:00Z'))).toBe(2026);
+    expect(seasonYearOf(new Date('2026-03-10T00:00:00Z'))).toBe(2026);
+  });
+
+  it('seasonBoundsOf brackets the season inclusively', () => {
+    const { start, end } = seasonBoundsOf(2027);
+    expect(iso(start)).toBe('2026-11-01');
+    expect(iso(end)).toBe('2027-10-31');
+  });
+
+  it('seasonLabel names the season and its window', () => {
+    expect(seasonLabel(2027)).toBe('Season 2027 · 01/11/2026 → 31/10/2027');
   });
 });
