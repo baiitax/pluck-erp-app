@@ -73,6 +73,8 @@ import {
   legacyDecimal,
   mapLegacyRole,
   mapProductGrade,
+  hasExplicitGrade,
+  legacyCodeDigits,
   mintLegacyCode,
   normaliseAdvanceEntry,
   normaliseBcryptPrefix,
@@ -859,9 +861,21 @@ async function resolveProduct(rawId: string | null, rawName: string | null): Pro
   const name = cleanText(rawName);
   if (id && productByLegacy.has(id)) return productByLegacy.get(id)!;
   if (name && productByKey.has(entityKey(name))) return productByKey.get(entityKey(name))!;
-  if (id || name) {
-    const existing = id ? await db.product.findUnique({ where: { legacyCode: id } }) : null;
+  if (id) {
+    const existing = await db.product.findUnique({ where: { legacyCode: id } });
     if (existing) return existing.id;
+  }
+  // A code such as "Plck-Prd-0001" carries the legacy id in its trailing digits.
+  for (const candidate of [legacyCodeDigits(id), legacyCodeDigits(name)]) {
+    if (!candidate) continue;
+    if (productByLegacy.has(candidate)) return productByLegacy.get(candidate)!;
+    const existing = await db.product.findUnique({ where: { legacyCode: candidate } });
+    if (existing) return existing.id;
+  }
+  // Only fall back to grade matching when the text actually names a grade.
+  // `mapProductGrade` answers GR_II for anything unrecognised, so an unknown
+  // code used to be booked onto GR-II instead of being rejected.
+  if ((id || name) && hasExplicitGrade(name, id)) {
     const grade = mapProductGrade(name, id);
     if (productByGrade.has(grade)) return productByGrade.get(grade)!;
   }
@@ -982,7 +996,10 @@ async function migrateStockSheet(conn: mysql.Connection | null): Promise<void> {
     // `stock_sheet` also carries the human name next to the code; keep both so a
     // new supplier is registered as "Lawan Babaldu" and not "Plck-Spl-8086-1296".
     const supplierName = cleanText(firstCell(r, ['supplier_name', 'supplier', 'supplier_id']));
-    const productCell = cleanText(firstCell(r, ['product_id', 'product', 'product_name', 'category']));
+    const productCell = cleanText(firstCell(r, ['product_id', 'product']));
+    // `stock_sheet` carries the grade in `product_name` ("GR-I", "GR-II",
+    // "GR-II Special"); passing only `product_id` threw that away.
+    const productNameCell = cleanText(firstCell(r, ['product_name', 'product', 'category', 'grade', 'grade_name']));
     const description = cleanText(firstCell(r, ['description', 'narration', 'details', 'remarks', 'note']));
     const rawQty = legacyDecimal(firstCell(r, ['qty', 'quantity', 'qty_kg', 'weight', 'tonnage', 'kg'], 0));
     const qtyKg = rawQty.gt(1000) && /ton/i.test(cleanTextOrEmpty(firstCell(r, ['unit', 'uom']))) ? rawQty.times(1000) : rawQty;
@@ -1044,7 +1061,7 @@ async function migrateStockSheet(conn: mysql.Connection | null): Promise<void> {
       tally('stock_purchases', 'skipped');
       continue;
     }
-    const productId = await resolveProduct(productCell, productCell);
+    const productId = await resolveProduct(productCell, productNameCell ?? productCell);
     if (!productId) {
       reject('stock_sheet', ref, 'No matching product.');
       continue;
