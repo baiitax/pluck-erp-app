@@ -354,8 +354,10 @@ function ControlCenterBody({
       {/* 8 — Expandable inventory ledger */}
       <ExpandableInventoryLedger products={data.ledger} season={season} year={year} />
 
-      {/* 9 — Customer & supplier exposure */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      {/* 9 — Customer & supplier exposure. Single column: both tables are now
+          wide (the supplier table carries seven columns), so a two-up grid left
+          half the row empty. */}
+      <div className="grid grid-cols-1 gap-5">
         {/* Trade receivables */}
         <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
