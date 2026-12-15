@@ -123,7 +123,16 @@ async function resolveCheck(
           : 'That product and stage could not be resolved on the stock register.',
     };
   }
-  return { cell, delta: computeReconciliationDelta(counted, cell.onHandKg) };
+  const delta = computeReconciliationDelta(counted, cell.onHandKg);
+  if (delta.adjustmentKg.isZero()) {
+    // `chk_reconciliations_nonzero` forbids a no-op posting, and rightly so: a
+    // zero adjustment is a statement that the store and the books agree, which
+    // needs no movement. Say it plainly instead of letting a constraint speak.
+    return {
+      error: `${cell.label} already reads ${cell.onHandKg.toFixed(3)} kg and the store counted the same. There is nothing to adjust, so no record was created.`,
+    };
+  }
+  return { cell, delta };
 }
 
 // ---------------------------------------------------------------------------
@@ -200,6 +209,9 @@ export async function createStoreCheckAction(
     const message = (e as Error).message;
     if (message.includes('uq_reconciliation_count_raw_clean') || message.includes('uq_reconciliation_count_waste')) {
       return { error: 'That product, stage and date already has a live check. Edit that record instead of adding a second one.' };
+    }
+    if (message.includes('chk_reconciliations_nonzero')) {
+      return { error: 'The count matches the books, so there is nothing to adjust. No record was created.' };
     }
     return { error: message };
   }
