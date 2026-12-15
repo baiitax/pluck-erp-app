@@ -116,6 +116,9 @@ export type OverrideDecision =
 /** Shortest written reason accepted when one person both captures and approves. */
 export const MIN_SELF_APPROVAL_REASON = 12;
 
+/** Minimum length of the written justification on a season opening balance. */
+export const MIN_OPENING_REASON = 12;
+
 /**
  * Separation of duties, as a rule rather than a comment.
  *

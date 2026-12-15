@@ -60,6 +60,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Grade Transfers', href: '/inventory/transfers', icon: 'transfer', permission: 'transfers.read' },
       { label: 'Stock Counts', href: '/inventory/stock-counts', icon: 'count', permission: 'reconciliation.read' },
       { label: 'Stock Reconciliation', href: '/inventory/reconciliation', roles: ['DIRECTOR', 'CFO'], icon: 'reconcile', permission: 'reconciliation.read' },
+      { label: 'Opening Stock', href: '/inventory/opening-stock', roles: ['DIRECTOR', 'CFO'], icon: 'count', permission: 'reconciliation.read' },
       { label: 'Cost Calculator', href: '/tools/cost-calculator', icon: 'calculator', permission: 'reports.view' },
     ],
   },

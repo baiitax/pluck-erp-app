@@ -211,7 +211,20 @@ export default async function ReconciliationPage({
           >
             <DataTable
               columns={[
-                { key: 'ref', header: 'Ref', render: (r) => <span className="block whitespace-nowrap font-mono text-[11px] font-semibold">{r.reconciliationRef}</span> },
+                {
+                  key: 'ref',
+                  header: 'Ref',
+                  render: (r) => (
+                    <span className="block whitespace-nowrap font-mono text-[11px] font-semibold">
+                      {r.reconciliationRef}
+                      {r.reason.startsWith('[BOOKS RESET') && (
+                        <span className="ml-1 rounded bg-cfo-surface-2 px-1 py-0.5 text-[9px] font-bold tracking-wide text-cfo-muted" title="A books reset posting: the cell was zeroed, not counted.">
+                          RESET
+                        </span>
+                      )}
+                    </span>
+                  ),
+                },
                 {
                   key: 'date',
                   header: 'Count date',

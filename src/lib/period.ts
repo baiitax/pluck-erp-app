@@ -112,6 +112,29 @@ export function yearOptions(current: number, from = 2023): number[] {
   return years;
 }
 
+/**
+ * The season a single day falls in, expressed as the closing year: anything
+ * from 1 November belongs to the season that closes the following October.
+ */
+export function seasonYearOf(date: Date): number {
+  return date.getUTCMonth() >= 10 ? date.getUTCFullYear() + 1 : date.getUTCFullYear();
+}
+
+/** Inclusive bounds of a season: 1 November [year-1] → 31 October [year]. */
+export function seasonBoundsOf(year: number): { start: Date; end: Date } {
+  return {
+    start: new Date(Date.UTC(year - 1, 10, 1)),
+    end: new Date(Date.UTC(year, 9, 31)),
+  };
+}
+
+/** `Season 2027 · 01/11/2026 → 31/10/2027` — the label used on screen. */
+export function seasonLabel(year: number): string {
+  const { start, end } = seasonBoundsOf(year);
+  const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+  return `Season ${year} · ${fmt(start)} → ${fmt(end)}`;
+}
+
 /** Month buckets across [start, end) for trend charts and monthly packs. */
 export function monthsBetween(start: Date, end: Date): Array<{ key: string; label: string; start: Date; end: Date }> {
   const out: Array<{ key: string; label: string; start: Date; end: Date }> = [];
