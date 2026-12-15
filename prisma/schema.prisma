@@ -709,6 +709,15 @@ model StockReconciliation {
   /// TRUE when the adjustment establishes an opening balance rather than
   /// correcting a physical count variance.
   isOpeningStock     Boolean              @default(false) @map("is_opening_stock")
+  /// The date the store was physically checked.
+  countDate          DateTime?            @map("count_date") @db.Date
+  /// What the ERP believed was on hand when the check was captured. Snapshotted
+  /// so the variance stays provable after later movements change the balance.
+  systemQtyKg        Decimal?             @map("system_qty_kg") @db.Decimal(15, 3)
+  /// What the store actually counted.
+  countedQtyKg       Decimal?             @map("counted_qty_kg") @db.Decimal(15, 3)
+  /// counted_qty_kg − system_qty_kg, signed. Equal to adjustment_qty_kg for a
+  /// store check; NULL for legacy postings that never had a count.
   adjustmentQtyKg    Decimal              @map("adjustment_qty_kg") @db.Decimal(15, 3)
   adjustmentValueNgn Decimal?             @map("adjustment_value_ngn") @db.Decimal(20, 2)
   reason             String               @db.Text

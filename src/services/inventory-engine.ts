@@ -399,6 +399,15 @@ WITH mv AS (
   UNION ALL
   SELECT 'WASTE', w.product_id, w.waste_grade::text, -w.qty_kg
   FROM public.waste_sales w WHERE w.sale_date < $1::date
+  UNION ALL
+  -- Store checks posted before the period opens are opening stock too. RAW and
+  -- WASTE were missing here while CLEAN was not, so a reconciliation posted
+  -- against raw or a by-product grade vanished from every opening balance.
+  SELECT r.stage::text, r.product_id, COALESCE(r.waste_grade::text, ''), r.adjustment_qty_kg
+  FROM public.stock_reconciliations r
+  WHERE r.status = 'POSTED'
+    AND r.stage IN ('RAW', 'WASTE')
+    AND COALESCE(r.posted_at::date, r.created_at::date) < $1::date
 )
 SELECT stage, product_id, waste_grade, SUM(qty) AS opening_qty_kg
 FROM mv

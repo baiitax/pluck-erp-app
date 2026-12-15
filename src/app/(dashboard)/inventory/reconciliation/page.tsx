@@ -1,102 +1,322 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { BsArrowCounterclockwise, BsCheckLg, BsPencilSquare, BsPlusCircle, BsTrash, BsX } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
 import Section from '@/components/ui/Section';
-import DecisionForm from '@/components/forms/DecisionForm';
 import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
-import { createReconciliationAction, postReconciliationAction } from '@/actions/factory';
-import { requireFinanceOrRedirect, sessionCan } from '@/lib/session';
-import { runQuery } from '@/lib/data-result';
+import {
+  createStoreCheckAction,
+  deleteStoreCheckAction,
+  postStoreCheckAction,
+  updateStoreCheckAction,
+  voidStoreCheckAction,
+} from '@/actions/stock-reconciliation';
 import { db } from '@/lib/db';
+import { runQuery } from '@/lib/data-result';
 import { kgFormat, moneyNGN } from '@/lib/money';
+import { requireFinanceOrRedirect, sessionCan } from '@/lib/session';
+import {
+  WASTE_GRADES,
+  getStockOnHand,
+  wasteGradeLabel,
+  type ReconStage,
+} from '@/services/stock-reconciliation-engine';
 
 export const metadata: Metadata = { title: 'Stock Reconciliation' };
 
-export default async function ReconciliationPage() {
+const STAGES: Array<{ value: ReconStage; label: string; hint: string }> = [
+  { value: 'RAW', label: 'Raw material', hint: 'Unprocessed gum received from agents' },
+  { value: 'CLEAN', label: 'Clean material', hint: 'Finished clean gum grades' },
+  { value: 'WASTE', label: 'Waste / by-product', hint: 'One of the eight by-product grades' },
+];
+
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export default async function ReconciliationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ edit?: string }>;
+}) {
   const session = await requireFinanceOrRedirect();
   const canCapture = sessionCan(session, 'reconciliation.capture');
   const canApprove = sessionCan(session, 'reconciliation.approve');
+  const params = await searchParams;
 
   const res = await runQuery(async () => {
-    const [recs, verifiedCounts] = await Promise.all([
+    const today = new Date(`${todayIso()}T00:00:00.000Z`);
+    const [onHand, recs, products] = await Promise.all([
+      getStockOnHand(today),
       db.stockReconciliation.findMany({
         orderBy: [{ createdAt: 'desc' }],
-        take: 150,
+        take: 200,
         select: {
-          id: true, reconciliationRef: true, stage: true, adjustmentQtyKg: true, adjustmentValueNgn: true, reason: true, status: true, isOpeningStock: true, createdAt: true,
+          id: true,
+          productId: true,
+          reconciliationRef: true,
+          stage: true,
+          wasteGrade: true,
+          adjustmentQtyKg: true,
+          adjustmentValueNgn: true,
+          systemQtyKg: true,
+          countedQtyKg: true,
+          countDate: true,
+          reason: true,
+          status: true,
+          isOpeningStock: true,
+          createdAt: true,
           product: { select: { legacyCode: true, name: true } },
-          stockCount: { select: { countRef: true, countDate: true } },
           createdBy: { select: { fullName: true } },
           approvedBy: { select: { fullName: true } },
         },
       }),
-      db.stockCount.findMany({
-        where: { status: 'VERIFIED', reconciliation: null },
-        orderBy: { countDate: 'desc' },
-        select: { id: true, countRef: true, countDate: true, stage: true, varianceKg: true, product: { select: { legacyCode: true, name: true } } },
+      db.product.findMany({
+        where: { isActive: true },
+        orderBy: { name: 'asc' },
+        select: { id: true, name: true, legacyCode: true },
       }),
     ]);
-    return { recs, verifiedCounts: verifiedCounts.filter((c) => c.varianceKg.abs().gt(0)) };
+    return { onHand, recs, products };
   }, 'Reconciliation');
+
+  const editing = res.ok && params.edit ? res.data.recs.find((r) => r.id === params.edit && r.status === 'PENDING') ?? null : null;
+
+  // Only cells that carry something, or that a checker would want to see (raw and clean always).
+  const visibleCells = res.ok ? res.data.onHand.filter((c) => c.stage !== 'WASTE' || !c.onHandKg.isZero()) : [];
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Milling & Warehouse"
         title="Stock Reconciliation"
-        description="Verified physical counts with a non-zero variance are reconciled here. Posted reconciliation records are the source of signed inventory adjustments."
+        description="What the store counts is the truth; the ERP follows it. Nothing is edited or deleted — the difference between the count and the books is posted as a signed adjustment, so purchases, cleaning logs and dispatches stay exactly as they were and every report picks the correction up."
       />
+
       {!res.ok ? (
         <DataUnavailable message="Reconciliation ledger could not be loaded." detail={res.error} />
       ) : (
         <>
-          <DataTable
-            columns={[
-              { key: 'ref', header: 'Ref', render: (r) => <span className="font-mono text-[11px] font-semibold">{r.reconciliationRef}</span> },
-              { key: 'count', header: 'Stock count', render: (r) => r.stockCount ? <>{r.stockCount.countRef}<span className="block text-[10.5px] text-cfo-muted">{r.stockCount.countDate.toLocaleDateString('en-GB')}</span></> : <span className="cfo-pill cfo-pill-blue">{r.isOpeningStock ? 'Opening stock' : 'No count'}</span> },
-              { key: 'product', header: 'Product', render: (r) => `${r.product.legacyCode} · ${r.product.name}` },
-              { key: 'stage', header: 'Stage', render: (r) => <span className="cfo-pill cfo-pill-slate">{r.stage}</span> },
-              { key: 'adj', header: 'Adjustment kg', num: true, render: (r) => <span className={r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg font-semibold' : 'cfo-variance-pos font-semibold'}>{kgFormat(r.adjustmentQtyKg)}</span> },
-              { key: 'val', header: 'Value', num: true, render: (r) => r.adjustmentValueNgn ? moneyNGN(r.adjustmentValueNgn) : '—' },
-              { key: 'reason', header: 'Reason', render: (r) => <span className="block max-w-[220px] truncate text-[11px] text-cfo-muted">{r.reason}</span> },
-              { key: 'status', header: 'Status', render: (r) => <Pill status={r.status} /> },
-              { key: 'action', header: '', render: (r) => r.status === 'PENDING' && canApprove ? <DecisionForm action={postReconciliationAction} id={r.id} approveValue="POSTED" approveLabel="Post" rejectValue="REJECTED" rejectLabel="Reject" /> : null },
-            ]}
-            rows={res.data.recs}
-            rowKey={(r) => r.id}
-            empty="No reconciliations recorded."
-          />
-
           {canCapture && (
-            <Section title="Create Reconciliation from Verified Count" description="Only VERIFIED counts with a non-zero variance appear in the selector.">
-              {res.data.verifiedCounts.length === 0 ? (
-                <p className="text-[12px] text-cfo-muted">No verified counts with a variance are awaiting reconciliation.</p>
-              ) : (
-                <FormShell action={createReconciliationAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <Field label="Verified stock count">
-                    <Select name="stockCountId" required defaultValue="">
-                      <option value="" disabled>Select count…</option>
-                      {res.data.verifiedCounts.map((c) => (
-                        <option key={c.id} value={c.id}>{c.countRef} · {c.product.legacyCode} · {c.stage} · variance {kgFormat(c.varianceKg)}</option>
-                      ))}
-                    </Select>
-                  </Field>
-                  <Field label="Adjustment value (NGN)" hint="Optional carrying value of the adjustment">
-                    <TextInput name="adjustmentValueNgn" type="number" step="0.01" min="0" />
-                  </Field>
-                  <Field label="Reason" hint="Minimum 4 characters — auditable explanation">
-                    <TextArea name="reason" required placeholder="e.g. Moisture loss confirmed by re-weighing" />
-                  </Field>
-                  <div className="flex items-end"><SubmitButton>Create Reconciliation</SubmitButton></div>
-                </FormShell>
-              )}
+            <Section
+              title={editing ? `Edit ${editing.reconciliationRef}` : 'Record a store check'}
+              description={
+                editing
+                  ? 'Only a pending record can be edited. Change the count, the date or the reason — the system quantity and the adjustment are recomputed from the live position.'
+                  : 'Enter what the store actually counted. The system quantity is read from the live position as at the count date and snapshotted onto the record, so the variance stays provable later.'
+              }
+            >
+              <FormShell
+                action={editing ? updateStoreCheckAction : createStoreCheckAction}
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {editing && <input type="hidden" name="id" value={editing.id} />}
+                <Field label="Product">
+                  <Select name="productId" required defaultValue={editing?.productId ?? ''}>
+                    <option value="" disabled>
+                      Select…
+                    </option>
+                    {res.data.products.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="Stage being checked">
+                  <Select name="stage" defaultValue={editing?.stage ?? 'RAW'}>
+                    {STAGES.map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="By-product grade" hint="Waste stage only — leave blank for raw or clean">
+                  <Select name="wasteGrade" defaultValue={editing?.wasteGrade ?? ''}>
+                    <option value="">— not applicable —</option>
+                    {WASTE_GRADES.map((g) => (
+                      <option key={g} value={g}>
+                        {wasteGradeLabel(g)}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field label="Counted quantity (kg)" hint="What the store actually has">
+                  <TextInput
+                    name="countedKg"
+                    type="number"
+                    step="0.001"
+                    min="0"
+                    required
+                    defaultValue={editing?.countedQtyKg?.toString() ?? ''}
+                    placeholder="0.000"
+                  />
+                </Field>
+                <Field label="Count date">
+                  <TextInput name="countDate" type="date" required defaultValue={editing?.countDate ? editing.countDate.toISOString().slice(0, 10) : todayIso()} />
+                </Field>
+                <Field label="Value of the adjustment (NGN)" hint="Optional — valuation is recomputed from the quantity">
+                  <TextInput name="adjustmentValueNgn" type="number" step="0.01" min="0" defaultValue={editing?.adjustmentValueNgn?.toString() ?? ''} />
+                </Field>
+                <Field label="Why does the store differ?">
+                  <TextArea name="reason" required defaultValue={editing?.reason ?? ''} placeholder="e.g. Re-weighed at the bin — 335 kg of dust recovered" />
+                </Field>
+                <div className="flex items-end gap-2">
+                  <SubmitButton>
+                    {editing ? <BsArrowCounterclockwise size={13} aria-hidden /> : <BsPlusCircle size={13} aria-hidden />}
+                    {editing ? 'Save changes' : 'Capture check'}
+                  </SubmitButton>
+                  {editing && (
+                    <Link href="/inventory/reconciliation" className="text-[12px] font-semibold text-cfo-muted hover:underline">
+                      Cancel
+                    </Link>
+                  )}
+                </div>
+              </FormShell>
             </Section>
           )}
+
+          <Section
+            title="What the ERP holds today"
+            description="The balance each store check is measured against. Posting a reconciliation adds or removes the difference — the stock position, valuation, costing, dashboards and every report move with it."
+          >
+            <DataTable
+              columns={[
+                { key: 'product', header: 'Product', render: (c) => <span className="font-semibold text-cfo-ink">{c.productName}</span> },
+                { key: 'code', header: 'Legacy code', render: (c) => <span className="font-mono text-[10.5px] text-cfo-muted">{c.legacyCode}</span> },
+                { key: 'stage', header: 'Stage', render: (c) => <span className={`cfo-pill ${c.stage === 'RAW' ? 'cfo-pill-blue' : c.stage === 'CLEAN' ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{c.stage}</span> },
+                { key: 'grade', header: 'Grade', render: (c) => (c.wasteGrade ? wasteGradeLabel(c.wasteGrade) : '—') },
+                {
+                  key: 'onhand',
+                  header: 'On hand (kg)',
+                  num: true,
+                  render: (c) => (
+                    <span className={`font-bold tabular-nums ${c.onHandKg.lt(0) ? 'text-cfo-red' : 'text-cfo-ink'}`}>
+                      {kgFormat(c.onHandKg.toFixed(3))}
+                    </span>
+                  ),
+                },
+              ]}
+              rows={visibleCells}
+              rowKey={(c) => c.key}
+              empty="No stock cells returned."
+            />
+          </Section>
+
+          <Section
+            title="Reconciliation register"
+            description="Every store check, what the books said, what the store counted and the adjustment between them. Posting applies it; voiding withdraws it and leaves the reason on the record. A posted record can be voided but never deleted."
+          >
+            <DataTable
+              columns={[
+                { key: 'ref', header: 'Ref', render: (r) => <span className="font-mono text-[11px] font-semibold">{r.reconciliationRef}</span> },
+                {
+                  key: 'date',
+                  header: 'Count date',
+                  render: (r) => (r.countDate ? r.countDate.toLocaleDateString('en-GB') : r.createdAt.toLocaleDateString('en-GB')),
+                },
+                { key: 'product', header: 'Product', render: (r) => <span className="font-semibold text-cfo-ink">{r.product.name}</span> },
+                {
+                  key: 'stage',
+                  header: 'Stage',
+                  render: (r) => (
+                    <span className="inline-flex flex-wrap items-center gap-1">
+                      <span className="cfo-pill cfo-pill-slate">{r.stage}</span>
+                      {r.wasteGrade && <span className="text-[10.5px] text-cfo-muted">{wasteGradeLabel(r.wasteGrade)}</span>}
+                    </span>
+                  ),
+                },
+                { key: 'system', header: 'System kg', num: true, render: (r) => (r.systemQtyKg ? kgFormat(r.systemQtyKg.toFixed(3)) : '—') },
+                { key: 'counted', header: 'Counted kg', num: true, render: (r) => (r.countedQtyKg ? kgFormat(r.countedQtyKg.toFixed(3)) : '—') },
+                {
+                  key: 'adj',
+                  header: 'Adjustment kg',
+                  num: true,
+                  render: (r) => (
+                    <span className={`font-bold tabular-nums ${r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg' : r.adjustmentQtyKg.gt(0) ? 'cfo-variance-pos' : 'text-cfo-muted'}`}>
+                      {r.adjustmentQtyKg.gt(0) ? '+' : ''}
+                      {kgFormat(r.adjustmentQtyKg.toFixed(3))}
+                    </span>
+                  ),
+                },
+                { key: 'value', header: 'Value', num: true, render: (r) => (r.adjustmentValueNgn ? moneyNGN(r.adjustmentValueNgn) : '—') },
+                {
+                  key: 'reason',
+                  header: 'Reason',
+                  render: (r) => (
+                    <span className="block max-w-[240px] text-[11px] leading-snug text-cfo-muted" title={r.reason}>
+                      {r.reason}
+                    </span>
+                  ),
+                },
+                {
+                  key: 'who',
+                  header: 'Captured / approved',
+                  render: (r) => (
+                    <span className="block text-[10.5px] text-cfo-muted">
+                      {r.createdBy.fullName}
+                      {r.approvedBy ? ` → ${r.approvedBy.fullName}` : ''}
+                    </span>
+                  ),
+                },
+                { key: 'status', header: 'Status', render: (r) => <Pill status={r.status} /> },
+                {
+                  key: 'actions',
+                  header: '',
+                  render: (r) =>
+                    !canApprove ? null : (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {r.status === 'PENDING' && (
+                          <>
+                            <form action={postStoreCheckAction}>
+                              <input type="hidden" name="id" value={r.id} />
+                              <button type="submit" className="inline-flex items-center gap-1 rounded-lg bg-cfo-green px-2.5 py-1.5 text-[11px] font-bold text-white">
+                                <BsCheckLg size={11} aria-hidden /> Post
+                              </button>
+                            </form>
+                            {canCapture && (
+                              <Link
+                                href={`/inventory/reconciliation?edit=${r.id}`}
+                                className="inline-flex items-center gap-1 rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11px] font-bold text-cfo-ink"
+                              >
+                                <BsPencilSquare size={11} aria-hidden /> Edit
+                              </Link>
+                            )}
+                          </>
+                        )}
+                        {(r.status === 'PENDING' || r.status === 'POSTED') && (
+                          <form action={voidStoreCheckAction}>
+                            <input type="hidden" name="id" value={r.id} />
+                            <input type="hidden" name="note" value="withdrawn from the reconciliation register" />
+                            <button type="submit" className="inline-flex items-center gap-1 rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11px] font-bold text-cfo-orange">
+                              <BsX size={13} aria-hidden /> Void
+                            </button>
+                          </form>
+                        )}
+                        {(r.status === 'PENDING' || r.status === 'REJECTED') && (
+                          <form action={deleteStoreCheckAction}>
+                            <input type="hidden" name="id" value={r.id} />
+                            <button type="submit" className="inline-flex items-center gap-1 rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11px] font-bold text-cfo-red">
+                              <BsTrash size={11} aria-hidden /> Delete
+                            </button>
+                          </form>
+                        )}
+                      </div>
+                    ),
+                },
+              ]}
+              rows={res.data.recs}
+              rowKey={(r) => r.id}
+              empty="No store checks recorded yet."
+            />
+          </Section>
         </>
       )}
     </div>
