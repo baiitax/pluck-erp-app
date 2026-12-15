@@ -223,6 +223,7 @@ export default async function OpeningStockPage({
               {
                 key: 'ref',
                 header: 'Ref',
+                className: 'whitespace-nowrap',
                 render: (r) => <span className="font-mono text-[11px] font-semibold">{r.reconciliationRef}</span>,
               },
               {
@@ -231,7 +232,9 @@ export default async function OpeningStockPage({
                 render: (r) => (
                   <span>
                     {r.countDate ? r.countDate.toLocaleDateString('en-GB', { timeZone: 'UTC' }) : '—'}
-                    <span className="ml-1 text-[10px] text-cfo-muted">S{seasonYearOf(r.countDate ?? r.createdAt)}</span>
+                    {r.countDate && (
+                      <span className="ml-1 text-[10px] text-cfo-muted">S{seasonYearOf(r.countDate)}</span>
+                    )}
                   </span>
                 ),
               },
@@ -246,7 +249,12 @@ export default async function OpeningStockPage({
                   </span>
                 ),
               },
-              { key: 'system', header: 'Books before kg', num: true, render: (r) => kgFormat(r.systemQtyKg ?? '0') },
+              {
+                key: 'system',
+                header: 'Books before kg',
+                num: true,
+                render: (r) => (r.systemQtyKg === null ? <span className="text-cfo-muted">—</span> : kgFormat(r.systemQtyKg)),
+              },
               {
                 key: 'opening',
                 header: 'Opening kg',
@@ -340,11 +348,12 @@ export default async function OpeningStockPage({
 
           <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-cfo-muted">
             <BsCheckLg size={12} className="mt-0.5 shrink-0 text-cfo-green" aria-hidden />
-            Every entry above is a posted reconciliation of the opening kind, so it flows through stock position, valuation,
-            costing and every report. The audit log holds each add (<span className="font-mono">POST_OPENING</span>), revision
-            (<span className="font-mono">REVISE_OPENING</span>), withdrawal (<span className="font-mono">VOID_OPENING</span>),
-            restoration (<span className="font-mono">RESTORE_OPENING</span>) and deletion
-            (<span className="font-mono">DELETE_OPENING</span>) with the actor, the IP and the figures either side of the change.
+            <span>
+              Every entry above is a posted reconciliation of the opening kind, so it flows through stock position,
+              valuation, costing and every report. The audit log holds each add (POST_OPENING), revision
+              (REVISE_OPENING), withdrawal (VOID_OPENING), restoration (RESTORE_OPENING) and deletion (DELETE_OPENING)
+              with the actor, the IP and the figures either side of the change.
+            </span>
           </p>
         </>
       )}

@@ -17,12 +17,12 @@ export default function FormShell({
   return (
     <form action={formAction} className={className}>
       {state.error && (
-        <p className="mb-3 flex items-center gap-1.5 rounded-lg bg-cfo-red-soft px-3 py-2 text-[12px] font-semibold text-cfo-red">
+        <p className="col-span-full mb-3 flex items-center gap-1.5 rounded-lg bg-cfo-red-soft px-3 py-2 text-[12px] font-semibold text-cfo-red">
           <BsExclamationCircle size={13} aria-hidden /> {state.error}
         </p>
       )}
       {state.ok && state.message && (
-        <p className="mb-3 flex items-center gap-1.5 rounded-lg bg-cfo-green-soft px-3 py-2 text-[12px] font-semibold text-cfo-green">
+        <p className="col-span-full mb-3 flex items-center gap-1.5 rounded-lg bg-cfo-green-soft px-3 py-2 text-[12px] font-semibold text-cfo-green">
           <BsCheckCircle size={13} aria-hidden /> {state.message}
         </p>
       )}
