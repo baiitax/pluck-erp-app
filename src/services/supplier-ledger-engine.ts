@@ -105,7 +105,12 @@ export function computeSupplierLedger(
   let totalDelivered = new Decimal(0);
   let totalDeliveredKg = new Decimal(0);
 
-  for (const a of advances) totalAdvancesNet = totalAdvancesNet.plus(toDecimal(a.amountNgn));
+  // A REFUND is cash coming BACK from the buying agent, so it must reduce the
+  // advance. The legacy ledger stores refunds as a POSITIVE amount and marks
+  // the direction with `entry_type` (the importer re-signs negative legacy
+  // cells into REFUND), so summing `amount_ngn` alone would ADD a clawback to
+  // the advance instead of subtracting it.
+  for (const a of advances) totalAdvancesNet = totalAdvancesNet.plus(signedAdvance(a));
   for (const d of approvedDeliveries) {
     totalDelivered = totalDelivered.plus(toDecimal(d.totalNgn));
     totalDeliveredKg = totalDeliveredKg.plus(toDecimal(d.qtyKg));
@@ -146,8 +151,16 @@ export function computeSupplierLedger(
 
   for (const ev of events) {
     if (ev.kind === 'ADVANCE') {
-      const delta = toDecimal(ev.row.amountNgn);
+      const delta = signedAdvance(ev.row);
       runningAdvance = runningAdvance.plus(delta);
+      // A refund larger than the outstanding advance does not create a negative
+      // "advance" — it means the agent is owed, so the excess becomes a creditor.
+      // Without this the statement's running balance disagreed with the position
+      // totals (advance −10M vs creditor +10M for the same ledger).
+      if (runningAdvance.lt(0)) {
+        runningCreditor = runningCreditor.minus(runningAdvance);
+        runningAdvance = new Decimal(0);
+      }
       statement.push({
         date: ev.date,
         kind: 'ADVANCE',
@@ -200,6 +213,19 @@ export function computeSupplierLedger(
 //  grouped queries (one for the advance ledger, one for deliveries) and folds
 //  them into per-supplier positions in memory — never a query per supplier.
 // ============================================================================
+
+/**
+ * Signed contribution of one advance-ledger row.
+ *
+ * DISBURSEMENT / ADJUSTMENT move cash TO the agent (positive). REFUND moves it
+ * back (negative). The magnitude is taken from the row so the sign is decided
+ * by `entry_type` alone, whether the source stored the amount as positive
+ * (the modern convention) or negative (some legacy cells).
+ */
+export function signedAdvance(row: Pick<AdvanceRow, 'entryType' | 'amountNgn'>): Decimal {
+  const amount = toDecimal(row.amountNgn);
+  return row.entryType === 'REFUND' ? amount.abs().negated() : amount;
+}
 
 export interface SupplierPositionSummary {
   supplierId: string;
