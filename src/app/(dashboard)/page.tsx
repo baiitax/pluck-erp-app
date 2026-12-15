@@ -473,7 +473,7 @@ function ControlCenterBody({
                   <th className="text-right">Stock Delivered</th>
                   <th className="text-right">Refunds</th>
                   <th className="text-left">Credit Applied</th>
-                  <th className="text-right">Net Advance Asset</th>
+                  <th className="text-right">Net Position (₦)</th>
                   <th className="text-left">Position</th>
                 </tr>
               </thead>
@@ -488,10 +488,12 @@ function ControlCenterBody({
                 {data.suppliers.map((s) => {
                   const funded = toDecimal(s.cashFundedNgn);
                   const delivered = toDecimal(s.stockDeliveredNgn);
-                  const net = toDecimal(s.netAdvanceNgn);
+                  // Signed: positive = cash still sitting with the agent (asset),
+                  // negative = stock received beyond the cash advanced (creditor).
+                  const net = toDecimal(s.netAdvanceNgn).minus(toDecimal(s.tradeCreditorNgn));
                   const rawPct = funded.gt(0) ? delivered.div(funded).times(100) : toDecimal(0);
                   const appliedPct = Math.min(100, Math.max(0, rawPct.toDecimalPlaces(0).toNumber()));
-                  const overApplied = funded.gt(0) && delivered.gt(funded);
+                  const overApplied = net.lt(0);
                   const tone = net.gt(0) ? 'cfo-pill-green' : overApplied ? 'cfo-pill-orange' : 'cfo-pill-slate';
                   const label = net.gt(0) ? 'Prepaid' : overApplied ? 'Over-delivered' : 'Fully applied';
                   return (
@@ -520,8 +522,10 @@ function ControlCenterBody({
                           />
                         </span>
                       </td>
-                      <td className={`cfo-num font-bold ${net.gt(0) ? 'text-cfo-green' : 'text-cfo-muted'}`}>
-                        {moneyNGN(s.netAdvanceNgn)}
+                      <td
+                        className={`cfo-num font-bold ${net.gt(0) ? 'text-cfo-green' : net.lt(0) ? 'text-cfo-orange' : 'text-cfo-muted'}`}
+                      >
+                        {moneyNGN(net.toFixed(2))}
                       </td>
                       <td>
                         <span className={`cfo-pill ${tone}`}>{label}</span>
@@ -530,14 +534,21 @@ function ControlCenterBody({
                   );
                 })}
                 {data.suppliers.length > 0 && (
-                  <tr className="bg-cfo-surface-2 font-bold">
-                    <td colSpan={5}>
-                      Total prepaid advance asset · {data.suppliers.length} credited supplier
-                      {data.suppliers.length === 1 ? '' : 's'}
-                    </td>
-                    <td className="cfo-num">{moneyNGN(bs.supplierCreditNgn)}</td>
-                    <td />
-                  </tr>
+                  <>
+                    <tr className="bg-cfo-surface-2 font-bold">
+                      <td colSpan={5}>
+                        Prepaid advance asset (suppliers still holding cash) · {data.suppliers.length} credited
+                        supplier{data.suppliers.length === 1 ? '' : 's'}
+                      </td>
+                      <td className="cfo-num text-cfo-green">{moneyNGN(bs.supplierCreditNgn)}</td>
+                      <td />
+                    </tr>
+                    <tr className="bg-cfo-surface-2 font-bold">
+                      <td colSpan={5}>Trade creditor (stock delivered beyond the credit advanced)</td>
+                      <td className="cfo-num text-cfo-orange">{moneyNGN(bs.tradeCreditorsNgn)}</td>
+                      <td />
+                    </tr>
+                  </>
                 )}
               </tbody>
             </table>
