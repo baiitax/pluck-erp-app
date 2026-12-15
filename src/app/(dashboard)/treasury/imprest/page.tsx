@@ -13,7 +13,8 @@ import { createImprestAction } from '@/actions/treasury';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { moneyCompact } from '@/lib/money';
+import { moneyCompact, moneyNGN } from '@/lib/money';
+import { getImprestBridge } from '@/services/imprest-engine';
 
 export const metadata: Metadata = { title: 'Imprest & Petty Cash' };
 
@@ -24,7 +25,7 @@ export default async function ImprestPage() {
   const canCapture = sessionCan(session, 'imprest.capture');
 
   const res = await runQuery(async () => {
-    const [accounts, txns, banks, wasteSales] = await Promise.all([
+    const [accounts, txns, banks, wasteSales, bridge] = await Promise.all([
       db.imprestAccount.findMany({
         orderBy: { accountCode: 'asc' },
         select: { id: true, accountCode: true, custodianName: true, location: true, floatCeilingNgn: true, status: true, custodian: { select: { fullName: true } }, transactions: { select: { entryType: true, amountNgn: true } } },
@@ -36,39 +37,89 @@ export default async function ImprestPage() {
       }),
       db.bankAccount.findMany({ where: { isActive: true, currency: 'NGN' }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountNumber: true } }),
       db.wasteSale.findMany({ orderBy: { saleDate: 'desc' }, take: 30, select: { id: true, salesRef: true, customerName: true, totalAmountNgn: true } }),
+      // The float's own arithmetic: cash in, cash back out, and every approved
+      // general expense the purse paid for.
+      getImprestBridge(new Date(`${today}T00:00:00.000Z`)),
     ]);
-    return { accounts, txns, banks, wasteSales };
+    return { accounts, txns, banks, wasteSales, bridge };
   }, 'Imprest');
   const today = new Date().toISOString().slice(0, 10);
+  const b = res.ok ? res.data.bridge : null;
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Treasury & Capital"
         title="Imprest & Petty Cash Accounts"
-        description="Float accounts held by custodians across Kano and Lagos. FUNDING increases cash with the custodian; WASTE_SALE_REPAYMENT and REPAYMENT_TO_OFFICE reduce it as cash returns to the office."
+        description="Balance available = what the float was given, less what it handed back to the office, less the general expenses it paid. FUNDING puts cash in the custodian's hand; WASTE_SALE_REPAYMENT and REPAYMENT_TO_OFFICE take it back out."
       />
-      {!res.ok ? (
-        <DataUnavailable message="Imprest accounts could not be loaded." detail={res.error} />
+      {!res.ok || !b ? (
+        <DataUnavailable message="Imprest accounts could not be loaded." detail={res.ok ? 'Bridge unavailable' : res.error} />
       ) : (
         <>
+          {/* The bridge: disbursed -> repaid -> expenses -> available */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <article className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">Disbursed to the float</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(b.disbursedNgn, 'NGN')}</p>
+              <p className="text-[10.5px] text-cfo-muted">FUNDING — cash withdrawn into the custodian&apos;s hand</p>
+            </article>
+            <article className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">Repaid to the office</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(b.repaidNgn, 'NGN')}</p>
+              <p className="text-[10.5px] text-cfo-muted">Waste-sale repayments and cash returned</p>
+            </article>
+            <article className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">General expenses paid</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(b.expensesNgn, 'NGN')}</p>
+              <p className="text-[10.5px] text-cfo-muted">
+                {b.expenseCount.toLocaleString('en-GB')} approved expenses
+                {b.firstExpense && b.lastExpense ? ` · ${b.firstExpense} → ${b.lastExpense}` : ''}
+              </p>
+            </article>
+            <article className={`cfo-card cfo-card-pad ${b.overspent ? 'ring-2 ring-cfo-red/30' : ''}`}>
+              <p className="cfo-kpi-label">Balance available</p>
+              <p className={`mt-1 text-[20px] font-bold tabular ${b.overspent ? 'cfo-variance-neg' : 'text-cfo-ink'}`}>
+                {moneyCompact(b.availableNgn, 'NGN')}
+              </p>
+              <p className={`text-[10.5px] ${b.overspent ? 'font-semibold text-cfo-red' : 'text-cfo-muted'}`}>
+                {b.overspent
+                  ? `Float overspent — expenses exceed cash by ${moneyNGN(b.availableNgn.abs(), { code: false })}`
+                  : `Disbursed − repaid − expenses · ${b.utilisedPct}% of the float used`}
+              </p>
+            </article>
+          </div>
+
+          <p className="text-[11px] leading-relaxed text-cfo-muted">
+            <strong className="text-cfo-ink">Balance available</strong> = {moneyNGN(b.disbursedNgn, { code: false })} disbursed
+            − {moneyNGN(b.repaidNgn, { code: false })} repaid − {moneyNGN(b.expensesNgn, { code: false })} general expenses =
+            <strong className={b.overspent ? ' cfo-variance-neg' : ''}> {moneyNGN(b.availableNgn, { code: false })}</strong>{' '}
+            as at {b.asOf}. Every approved expense is charged to the float, director drawings included: the legacy
+            ledger never recorded which purse paid a given expense, so nothing is attributed by guess. A negative figure
+            is a real answer, not an error — it means the float paid out more than it received and the shortfall was
+            funded from somewhere the petty-cash sheet does not name.
+          </p>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {res.data.accounts.map((a) => {
-              const balance = a.transactions.reduce((sum, t) => sum + Number(t.amountNgn.toString()), 0);
-              return (
-                <article key={a.id} className="cfo-card cfo-card-pad">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="text-[12px] font-bold text-cfo-ink">{a.accountCode} · {a.custodianName}</p>
-                      <p className="text-[11px] text-cfo-muted">{a.location} · ceiling {moneyCompact(a.floatCeilingNgn, 'NGN')}</p>
-                    </div>
-                    <span className={`cfo-pill ${a.status === 'ACTIVE' ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{a.status}</span>
+            {res.data.bridge.accounts.map((a) => (
+              <article key={a.code} className="cfo-card cfo-card-pad">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-[12px] font-bold text-cfo-ink">{a.code} · {a.custodian}</p>
+                    <p className="text-[11px] text-cfo-muted">{a.location} · ceiling {moneyCompact(a.floatCeilingNgn, 'NGN')}</p>
                   </div>
-                  <p className="mt-3 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(balance, 'NGN')}</p>
-                  <p className="text-[10.5px] text-cfo-muted">Current float balance</p>
-                </article>
-              );
-            })}
+                  <span className={`cfo-pill ${a.status === 'ACTIVE' ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{a.status}</span>
+                </div>
+                <p className="mt-3 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(a.cashWithCustodianNgn, 'NGN')}</p>
+                <p className="text-[10.5px] text-cfo-muted">
+                  Net cash drawn · {moneyNGN(a.disbursedNgn, { code: false })} funded − {moneyNGN(a.repaidNgn, { code: false })} repaid
+                  {a.lastMovement ? ` · last movement ${a.lastMovement}` : ''}
+                </p>
+                <p className="mt-2 text-[10.5px] text-cfo-muted">
+                  Expenses are charged at the float level — they carry no custodian.
+                </p>
+              </article>
+            ))}
           </div>
 
           <DataTable
