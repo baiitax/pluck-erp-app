@@ -1,10 +1,54 @@
-# Pluck Agro Allied Limited — Executive ERP (Phase 2 complete + Phase 2b engines/ETL)
+# Pluck Agro Allied Limited — Executive ERP
 
-Audit-grade ERP replacing the legacy PHP/MySQL system for an agro-processing and
-Gum Arabic (GR-I / GR-II / GR-II Special / PP) export business. Built as
-Next.js 16 App Router with React 19 Server Components, typed Server Actions
-validated by zod, decimal.js/PostgreSQL NUMERIC financial math, and a pure-TS
-domain engine layer covered by vitest.
+> An audit-grade ERP for agro-processing, Gum Arabic procurement, milling,
+> treasury, finance, and export operations.
+
+This application replaces the legacy PHP/MySQL system used by Pluck Agro Allied
+Limited. It is built with the Next.js App Router, React Server Components,
+typed Server Actions, PostgreSQL, Prisma, and a pure TypeScript domain layer.
+The system is designed around traceable ledgers, explicit approvals, role-based
+access control, immutable audit records, and financial calculations that do not
+silently hide data problems.
+
+## Contents
+
+- [What the system does](#what-the-system-does)
+- [Technology](#technology)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Common workflows](#common-workflows)
+- [Application areas](#application-areas)
+- [Architecture](#architecture)
+- [Security and accounting controls](#security-and-accounting-controls)
+- [Legacy data migration](#legacy-data-migration)
+- [Repository map](#repository-map)
+- [Testing and verification](#testing-and-verification)
+- [Documentation](#documentation)
+- [Deployment notes](#deployment-notes)
+
+## What the system does
+
+The ERP brings the following operational and executive workflows into one
+system:
+
+- executive dashboards, management reporting, closing-year reporting, and
+  liquidity analysis;
+- supplier masters, stock purchases, supplier advances, and approval queues;
+- raw-material receiving, daily cleaning, grade transfers, powder milling,
+  stock counts, and reconciliation;
+- customers, purchase orders, customer receipts, dispatches, export documents,
+  and waste sales;
+- bank accounts, FX rates, bank instructions, imprest, investments, and fixed
+  assets;
+- expenses, corporate payables, approval tickets, users, and audit-log review;
+- A4-ready waybills, purchase orders, supplier statements, bank instructions,
+  and reporting packs.
+
+The application supports Gum Arabic grades **GR-I, GR-II, GR-II Special, and
+PP**, with NGN and USD monetary documents and canonical physical quantities in
+kilograms.
+
+## Technology
 
 | Layer | Choice |
 | --- | --- |
@@ -20,21 +64,188 @@ domain engine layer covered by vitest.
 
 ---
 
-## 1. Quick start
+## Getting started
+
+### Prerequisites
+
+- Node.js `>=20.19.0` (see `engines` in [`package.json`](./package.json)).
+- npm.
+- PostgreSQL 18, or a compatible PostgreSQL instance for development.
+- Git.
+- A database user that can run migrations and create the application schema.
+
+For legacy migration, also provide access to the source MySQL database or an
+offline JSON dump.
+
+### Install and run locally
+
+1. Install dependencies:
 
 ```bash
-cp .env.example .env          # set DATABASE_URL + AUTH_SECRET
 npm install
-npm run db:setup              # prisma generate + migrate deploy + constraints + seed
-npm run dev                   # http://localhost:3000
-
-# Optional: migrate the legacy system (requires MYSQL_* + DATABASE_URL)
-npm run etl:legacy:dry        # classify-only, no writes
-npm run etl:legacy            # idempotent full migration
-npm run test:engines          # the 8 accounting parity scenarios
 ```
 
-### Legacy ETL (`scripts/etl-mysql-to-pg.ts`)
+2. Create the local environment file:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead. Set at least
+`DATABASE_URL`, `DIRECT_DATABASE_URL`, and a strong `AUTH_SECRET` before
+starting the application.
+
+3. Prepare the database and seed reference/demo data:
+
+```bash
+npm run db:setup
+```
+
+This generates the Prisma client, deploys migrations, applies the financial
+constraints, and runs the idempotent seed script.
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The seed creates demo
+accounts listed below; change or remove these credentials before sharing a
+non-development environment.
+
+### Demo accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| DIRECTOR | `director@pluckagro.ng` | `Director@2026` |
+| CFO | `cfo@pluckagro.ng` | `Cfo@2026` |
+| HOD | `hod@pluckagro.ng` | `Hod@2026` |
+| OPERATIONS_STAFF | `ops@pluckagro.ng` | `Ops@2026` |
+
+### Database and Prisma commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run prisma:validate` | Validate the Prisma schema |
+| `npm run prisma:generate` | Generate the client in `src/generated/prisma` |
+| `npm run prisma:migrate` | Create/apply a development migration |
+| `npm run prisma:deploy` | Apply committed migrations |
+| `npm run db:constraints` | Apply the financial constraint SQL |
+| `npm run db:seed` | Seed idempotent reference and demo data |
+| `npm run db:setup` | Run the complete local database setup |
+
+Do not edit files under `src/generated/prisma` directly. Regenerate them from
+the schema when the database model changes.
+
+## Configuration
+
+Copy [`.env.example`](./.env.example) to `.env`. The main settings are:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | Runtime PostgreSQL connection |
+| `DIRECT_DATABASE_URL` | Yes | Direct connection for migrations and transactional ETL |
+| `AUTH_SECRET` | Yes | Secret used for signed sessions; use a random 32+ byte value |
+| `SESSION_TTL_SECONDS` | No | Session lifetime; defaults to the configured application value |
+| `NEXT_PUBLIC_APP_URL` | No | Canonical application URL |
+| `NEXT_PUBLIC_FUNCTIONAL_CURRENCY` | No | Presentation currency, normally `NGN` |
+| `FX_FALLBACK_NGN_PER_USD` | No | Bootstrap-only FX value when the FX table is empty |
+| `ENABLE_DATABASE_BACKUP_DOWNLOAD` | No | Explicit opt-in for database backup downloads |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET` | No | S3-compatible document storage settings |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | No | Document-storage credentials |
+
+Never commit `.env`, production secrets, database URLs, or downloaded backup
+files. The FX fallback is only for an empty table; live reporting must use an
+approved database rate.
+
+### Optional single-connection development database
+
+When using the embedded `pglite-server` development setup, point the database
+URLs at its socket and set the pool size to one:
+
+```bash
+npx pglite-server --host=127.0.0.1 --port=55432 --db=/tmp/pgdata \
+ --shutdown-timeout=86400000 --max-connections=20
+```
+
+Use a normal PostgreSQL deployment for production. The application is not
+intended to use PGlite as its production database.
+
+## Common workflows
+
+### Development and validation
+
+```bash
+npm run dev
+npm run typecheck
+npm test
+npm run prisma:validate
+npm run build
+```
+
+Use `npm run test:engines` for the focused accounting and domain-engine suite.
+Run `npm run test:watch` while developing a change that needs repeated test
+feedback.
+
+### Production
+
+```bash
+npm ci
+npm run prisma:generate
+npm run prisma:deploy
+npm run db:constraints
+npm run build
+npm run start
+```
+
+Run migrations and constraint SQL as a controlled deployment step. Do not run
+the development migration command against production.
+
+## Application areas
+
+The full route-by-route reference is in [Application route map](#application-route-map).
+At a glance, the navigation is organized into:
+
+- **Executive Analytics** — control center, stock and milling, liquidity,
+ management reports, and closing-year pack.
+- **Procurement & Suppliers** — supplier records, purchases, approvals, and
+ advances.
+- **Milling & Warehouse** — product pricing, cleaning, transfers, counts,
+ reconciliation, and cost simulation.
+- **Sales & Export** — customers, purchase orders, payments, dispatches, export
+ ledger, and waste sales.
+- **Treasury & Capital** — banks, FX, instructions, imprest, investments, and
+ fixed assets.
+- **Finance & Governance** — expenses, payables, tickets, users, audit, and
+ database exports.
+
+The sidebar and page/action guards apply the same role and permission model, so
+hidden navigation is not the only access-control mechanism.
+
+## Legacy data migration
+
+The optional migration pipeline is implemented in
+[`scripts/etl-mysql-to-pg.ts`](./scripts/etl-mysql-to-pg.ts) and its pure
+cleansing rules in [`scripts/etl-legacy.ts`](./scripts/etl-legacy.ts).
+
+```bash
+npm run etl:legacy:dry  # classify and report; no writes
+npm run etl:legacy      # idempotent migration
+```
+
+The pipeline requires the relevant MySQL connection variables and a PostgreSQL
+`DATABASE_URL`. Use `--from-json=<file>` to run from an offline dump, such as
+[`tests/fixtures/legacy-dump.json`](./tests/fixtures/legacy-dump.json). Always
+run the dry run first, review anomalies, back up the destination, and execute
+the full migration only in an explicitly selected environment.
+
+The migration normalizes passwords, masters, opening stock, negative
+adjustments, supplier advances, payment destinations, expense categories, and
+orphan supplier references. It is designed to be rerunnable using natural-key
+upserts and reference caches.
+
+### ETL mapping summary
 
 | Step | Legacy source | Destination | Anomaly resolved |
 | --- | --- | --- | --- |
@@ -46,41 +257,13 @@ npm run test:engines          # the 8 accounting parity scenarios
 | 6 | `payment_records` | `payable_settlements` **vs** `customer_payments` | ref match against `Inv-*` payables vs PO numbers (`7558`, `7556-000`, `7713/000`, `26-12897/0`, `2026-001`, `2026-25-55`); PO `payment_status` recomputed (PO `2026-25-55`: $155,732 − $108,147 = **$47,585**) |
 | 7 | `expense_cat`, `general_expenses`, `logistics_expenses` | `expense_categories`, `expenses` | merge spelling variants; deterministic `CostBucket`; unify logistics into `expenses` |
 
-Re-running is idempotent (upserted on natural keys + in-memory ref caches); user passwords are not re-hashed on a second pass. `--from-json=<file>` runs the full pipeline from an offline JSON dump (used by the fixture `tests/fixtures/legacy-dump.json`).
-
-| Script | Purpose |
-| --- | --- |
-| `npm run prisma:validate` | Validate `prisma/schema.prisma` |
-| `npm run prisma:generate` | Generate the client into `src/generated/prisma` |
-| `npm run prisma:migrate` | Create/apply migrations in development |
-| `npm run db:constraints` | Apply `0001_financial_constraints.sql` (CHECKs, partial indexes, views) |
-| `npm run db:seed` | Idempotent reference data + sample documents |
-| `npm run test` | Vitest: Decimal.js money/weight + 5 domain engines (33 tests) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run build` | Production build — **45 routes compile** |
-
-Dev DB note: the sandbox runs PostgreSQL via the embedded `pglite-server`
-socket on `127.0.0.1:55432`. Because PGlite serves one pooled connection at a
-time, `.env` sets `DB_POOL_MAX=1` (default is 10 for a real Postgres 18).
-Start it with a long shutdown delay so it doesn't reap itself between requests:
-
-```bash
-npx pglite-server --host=127.0.0.1 --port=55432 --db=/tmp/pgdata \
-  --shutdown-timeout=86400000 --max-connections=20
-```
-
-Demo logins (shown on `/login`):
-
-| Role | Email | Password |
-| --- | --- | --- |
-| DIRECTOR | `director@pluckagro.ng` | `Director@2026` |
-| CFO | `cfo@pluckagro.ng` | `Cfo@2026` |
-| HOD | `hod@pluckagro.ng` | `Hod@2026` |
-| OPERATIONS_STAFF | `ops@pluckagro.ng` | `Ops@2026` |
+Re-running is idempotent (upserted on natural keys + in-memory reference
+caches); user passwords are not re-hashed on a second pass. The complete
+command reference is in [Common workflows](#common-workflows).
 
 ---
 
-## 2. Route map (45 routes)
+## Application route map
 
 ### (auth) — public
 | Route | Page |
@@ -115,7 +298,7 @@ Demo logins (shown on `/login`):
 
 ---
 
-## 3. Architecture
+## Architecture
 
 ### 3.1 Layers
 
@@ -207,9 +390,38 @@ User form (client component, useActionState)
 - `src/app/(dashboard)/error.tsx` catches thrown render errors with the same message and a Retry button.
 - `loading.tsx` renders skeleton cards during navigation.
 
+## Security and accounting controls
+
+The application treats authorization and accounting integrity as server-side
+concerns:
+
+- **Authentication** uses signed sessions with configurable expiry. Login
+  accepts email or staff code; password reset and forced password-change flows
+  are supported.
+- **Authorization** is enforced at the page, Server Action, and navigation
+  layers through `DIRECTOR`, `CFO`, `HOD`, and `OPERATIONS_STAFF`.
+- **Validation** uses Zod schemas before an action enters a database
+  transaction.
+- **Auditability** records the actor, role, entity, action, and before/after
+  values in the same transaction as the business write. Database triggers
+  prevent audit-log updates, deletes, and truncation.
+- **Financial precision** uses PostgreSQL `NUMERIC` and `decimal.js`; money,
+  FX, and physical quantities are not calculated with JavaScript floating-point
+  arithmetic.
+- **Fail-safe reporting** renders an explicit `DATA UNAVAILABLE` state when a
+  query or required rate is unavailable rather than displaying zero-valued
+  financial data.
+- **Database invariants** enforce positive quantities, currency identities,
+  stock-count variance identities, non-negative asset carrying values, and
+  other ledger constraints in SQL.
+
+Production deployments should use HTTPS, a secret manager, restricted
+database credentials, encrypted backups, least-privilege storage credentials,
+and a separate database from development or migration testing.
+
 ---
 
-## 4. Repository map
+## Repository map
 
 ```
 pluck-agro-erp/
@@ -257,12 +469,12 @@ pluck-agro-erp/
 
 ---
 
-## 5. Verification status
+## Testing and verification
 
 | Check | Result |
 | --- | --- |
 | `prisma validate` | ✅ passes |
-| Migrations 0000–0003 on live DB | ✅ 34 tables, 10 views, audit triggers active |
+| Migrations 0000–0004 on live DB | ✅ 34 tables, 10 views, audit triggers active |
 | Seed (idempotent) | ✅ RAW 671,874 kg · CLEAN 59,810 kg · WASTE 40,461 kg |
 | `vitest run` | ✅ **82/82** (22 financial parity + 27 ETL rules + 17 engines + 16 money) |
 | ETL live run (fixture) | ✅ opening-stock routing, negative-adjustment split, REFUND mapping, payment split, orphan suppliers, category merge, idempotent re-run verified against Postgres (test rows removed, baseline restored) |
@@ -276,7 +488,7 @@ pluck-agro-erp/
 
 ---
 
-## 6. Phase 1 → Phase 2 delta
+## Project history: Phase 1 → Phase 2
 
 - Replaced 16 Phase-1 placeholder pages with the full 45-route business application.
 - Added 5 pure domain engines + vitest coverage; wired them into the Control Center, stock/liquidity dashboards, supplier 360 and closing pack.
@@ -288,7 +500,7 @@ pluck-agro-erp/
 
 ---
 
-## 7. Phase 2b delta (engines, ETL, auth hardening, parity suite)
+## Project history: Phase 2b
 
 - **FX engine**: DB-backed `getClosingFxRate` (throws `DataUnavailableException` instead of falling back to 1) and time-weighted `getPeriodAverageFxRate`.
 - **Inventory engine**: multi-product `computeInventoryPosition` over one grouped CTE (RAW + CLEAN + WASTE, waste by-grade), signed balances never clamped, yield/waste/unaccounted %, `getProductAuditTrail` (paginated).
@@ -299,3 +511,43 @@ pluck-agro-erp/
 - **Auth**: `getCurrentUser`, `requireAuth`, `requireRole`, `authenticateUser` (scrypt + migrated bcrypt, transparent upgrade), `must_change_password` flow; `recordAuditLog` service.
 - **ETL**: `scripts/etl-mysql-to-pg.ts` + pure `scripts/etl-legacy.ts`; migration `0004`.
 - **Tests**: `tests/financial-engines.test.ts` (8 mandatory scenarios + supporting engine assertions) and `tests/etl-legacy.test.ts`; total 82.
+
+## Documentation
+
+The [`docs/`](./docs) directory contains design and audit material that
+explains the implementation in more detail:
+
+- [`PHASE2_BLUEPRINT.md`](./docs/PHASE2_BLUEPRINT.md) — architecture, schema,
+  SQL CTE, RBAC, and delivery blueprint;
+- [`ACCOUNTING_FORMULA_AUDIT.md`](./docs/ACCOUNTING_FORMULA_AUDIT.md) —
+  accounting formula review;
+- [`SYSTEM_AUDIT_FINDINGS.md`](./docs/SYSTEM_AUDIT_FINDINGS.md) — system audit
+  findings and follow-up context;
+- [`REMAINING_GAPS_MATRIX.md`](./docs/REMAINING_GAPS_MATRIX.md) — known gaps
+  and remaining implementation work;
+- [`CONCURRENCY_TESTS.md`](./docs/CONCURRENCY_TESTS.md) — concurrency and
+  locking test notes;
+- [`PO_PAYMENT_FORENSICS.md`](./docs/PO_PAYMENT_FORENSICS.md) — purchase-order
+  and payment reconciliation findings.
+
+When changing a financial rule, update the relevant domain test and the
+associated audit or design document in the same change.
+
+## Deployment notes
+
+1. Provision PostgreSQL and create separate runtime and migration credentials
+   where the hosting model supports it.
+2. Configure secrets from a secret manager; do not copy demo `.env` values
+   into production.
+3. Run `npm ci`, generate Prisma, deploy committed migrations, and apply the
+   financial constraint SQL.
+4. Build the application and start it with `npm run start`.
+5. Verify login, role restrictions, database connectivity, FX-rate
+   availability, report rendering, and print routes before opening access.
+6. Configure encrypted database backups and test restoration separately from
+   the application backup-download feature.
+
+The application expects a writable database connection at startup and does
+not replace an operational backup, monitoring, alerting, or disaster-recovery
+process. Review the current migration and verification status before
+deploying a new release.
