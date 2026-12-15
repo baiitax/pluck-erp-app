@@ -14,14 +14,13 @@
  *  Exports:
  *    loginAction(prev, formData)             corporate sign-in (email OR staff code)
  *    logoutAction()                          clear cookie + USER_LOGOUT audit
- *    requestPasswordResetAction(prev, fd)    issue a time-limited SHA-256 hashed token
- *    resetPasswordAction(prev, fd)           consume token, set password, clear flag
+ *    requestPasswordResetAction(prev, fd)    unavailable pending secure recovery
+ *    resetPasswordAction(prev, fd)           unavailable; existing tokens rejected
  *    updateProfileAction(prev, fd)           update phone (and optionally password)
  *    changePasswordAction(prev, fd)          validate current password + policy, rotate
  * ============================================================================
  */
 
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
@@ -40,21 +39,16 @@ import { ROLE_LABEL } from '@/lib/rbac';
 import { recordAuditLog } from '@/services/audit-service';
 import {
   changePasswordSchema,
-  forgotPasswordSchema,
   loginSchema,
   profileSchema,
-  resetPasswordSchema,
 } from '@/schemas';
 
 export interface ActionState {
   error?: string;
   ok?: boolean;
   message?: string;
-  /** The issued reset token (demo transport only — production emails it). */
-  token?: string;
 }
 
-const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 // ---------------------------------------------------------------------------
 //  SIGN-IN / SIGN-OUT
@@ -144,88 +138,14 @@ export async function logoutAction(): Promise<void> {
 //  PASSWORD RECOVERY (self-service, unauthenticated)
 // ---------------------------------------------------------------------------
 
-/**
- * Issue a single-use reset token. Only the SHA-256 hash is persisted; the raw
- * token is returned to the caller for the demo transport (production would
- * e-mail it and return the generic message only).
- */
-export async function requestPasswordResetAction(prev: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = forgotPasswordSchema.safeParse({ email: formData.get('email') });
-  if (!parsed.success) return { error: 'Enter a valid staff email address.' };
-
-  const email = parsed.data.email.toLowerCase();
-  const user = await db.user.findUnique({ where: { email }, select: { id: true, isActive: true, role: true } });
-
-  // Constant-shape response: never reveal whether the account exists.
-  if (!user || !user.isActive) {
-    return { ok: true, message: 'If that account exists, a single-use reset token has been issued.' };
-  }
-
-  const raw = randomBytes(32).toString('hex');
-  const tokenHash = createHash('sha256').update(raw).digest('hex');
-
-  await db.$transaction(async (tx) => {
-    await tx.passwordResetToken.create({
-      data: { userId: user.id, tokenHash, expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS) },
-    });
-    await recordAuditLog(tx, {
-      actorId: user.id,
-      actorRole: null,
-      entityType: 'USER',
-      entityId: user.id,
-      action: 'PASSWORD_RESET_REQUESTED',
-      after: { expiresInMinutes: RESET_TOKEN_TTL_MS / 60_000 },
-    });
-  });
-
-  return {
-    ok: true,
-    token: raw,
-    message: 'Single-use token issued. It expires in 60 minutes and can be used once.',
-  };
+/** Recovery is disabled until secure delivery and token invalidation exist. */
+export async function requestPasswordResetAction(_prev: ActionState, _formData: FormData): Promise<ActionState> {
+  return { error: 'Self-service recovery is unavailable. Contact your administrator for assistance.' };
 }
 
-/**
- * Consume a reset token and set the new password. Validates the password
- * policy, marks the token used, clears `must_change_password` and writes the
- * audit row — all in one transaction.
- */
-export async function resetPasswordAction(prev: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = resetPasswordSchema.safeParse({
-    token: formData.get('token'),
-    password: formData.get('password'),
-    confirmPassword: formData.get('confirmPassword'),
-  });
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
-
-  const tokenHash = createHash('sha256').update(parsed.data.token.trim()).digest('hex');
-  const rec = await db.passwordResetToken.findUnique({
-    where: { tokenHash },
-    select: { id: true, userId: true, usedAt: true, expiresAt: true },
-  });
-  if (!rec || rec.usedAt || rec.expiresAt < new Date()) {
-    return { error: 'Token is invalid, expired or already used.' };
-  }
-
-  const passwordHash = await hashPassword(parsed.data.password);
-
-  await db.$transaction(async (tx) => {
-    const user = await tx.user.findUniqueOrThrow({ where: { id: rec.userId }, select: { role: true } });
-    await tx.user.update({
-      where: { id: rec.userId },
-      data: { passwordHash, mustChangePassword: false },
-    });
-    await tx.passwordResetToken.update({ where: { id: rec.id }, data: { usedAt: new Date() } });
-    await recordAuditLog(tx, {
-      actorId: rec.userId,
-      actorRole: user.role,
-      entityType: 'USER',
-      entityId: rec.userId,
-      action: 'PASSWORD_RESET_COMPLETED',
-    });
-  });
-
-  redirect('/login?reset=1');
+/** Previously issued tokens may have been exposed and must not be redeemed. */
+export async function resetPasswordAction(_prev: ActionState, _formData: FormData): Promise<ActionState> {
+  return { error: 'Self-service recovery is unavailable. Contact your administrator for assistance.' };
 }
 
 // ---------------------------------------------------------------------------
