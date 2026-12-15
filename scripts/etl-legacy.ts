@@ -539,6 +539,8 @@ export function stripPoSuffix(raw: unknown): string {
  *  - a PO number, possibly with a `/000` suffix or a bare numeric tail.
  */
 export interface PoMatcher {
+  /** verbatim (upper-cased, trimmed) PO number → po id — highest confidence */
+  raw: ReadonlyMap<string, string>;
   /** exact normalised PO number → po id */
   exact: ReadonlyMap<string, string>;
   /** suffix-stripped normalised PO number → po id */
@@ -548,14 +550,39 @@ export interface PoMatcher {
 }
 
 export function buildPoMatcher(pos: ReadonlyArray<{ id: string; poNumber: string }>): PoMatcher {
+  const raw = new Map<string, string>();
   const exact = new Map<string, string>();
   const stripped = new Map<string, string>();
+  const ambiguous = new Set<string>();
   const digitCounts = new Map<string, string[]>();
+
+  /**
+   * Record `key -> id`, but DROP the key as soon as two POs claim it.
+   *
+   * Legacy numbers collide once normalised: `CFL261135` and `CFL261135-` both
+   * reduce to `CFL261135` (`normalizePoNumber` strips the trailing separator),
+   * and `poDigits` reduces both to `261135`. Keeping "last one wins" silently
+   * assigned every Nexira receipt to whichever PO happened to be indexed last,
+   * which is exactly how ₦145m of receipts landed on a 27.6k PO. An ambiguous
+   * key must resolve to nothing so the payment is reported for review.
+   */
+  const record = (map: Map<string, string>, key: string, id: string): void => {
+    if (ambiguous.has(`${map === exact ? 'E' : map === stripped ? 'S' : 'R'}:${key}`)) return;
+    const existing = map.get(key);
+    if (existing === undefined) {
+      map.set(key, id);
+      return;
+    }
+    if (existing !== id) {
+      map.delete(key);
+      ambiguous.add(`${map === exact ? 'E' : map === stripped ? 'S' : 'R'}:${key}`);
+    }
+  };
+
   for (const po of pos) {
-    const n = normalizePoNumber(po.poNumber);
-    exact.set(n, po.id);
-    const s = stripPoSuffix(po.poNumber);
-    if (!stripped.has(s)) stripped.set(s, po.id);
+    record(raw, cleanTextOrEmpty(po.poNumber).toUpperCase(), po.id);
+    record(exact, normalizePoNumber(po.poNumber), po.id);
+    record(stripped, stripPoSuffix(po.poNumber), po.id);
     const d = poDigits(po.poNumber);
     if (d) digitCounts.set(d, [...(digitCounts.get(d) ?? []), po.id]);
   }
@@ -563,14 +590,14 @@ export function buildPoMatcher(pos: ReadonlyArray<{ id: string; poNumber: string
   for (const [d, ids] of digitCounts) {
     if (ids.length === 1) digits.set(d, ids[0]!);
   }
-  return { exact, stripped, digits };
+  return { raw, exact, stripped, digits };
 }
 
 export interface PaymentClassification<P = string> {
   kind: 'PAYABLE_SETTLEMENT' | 'CUSTOMER_PAYMENT' | 'UNMATCHED';
   targetId: string | null;
   /** How the match was made — recorded in the audit trail. */
-  via: 'EXACT' | 'STRIPPED' | 'DIGITS' | 'PAYABLE_REF' | 'NONE';
+  via: 'RAW' | 'EXACT' | 'STRIPPED' | 'DIGITS' | 'PAYABLE_REF' | 'NONE';
   raw: P;
 }
 
@@ -601,7 +628,11 @@ export function classifyPaymentRecord(
   // 1b. Looks like an invoice ref but no payable matched → do NOT treat as a PO.
   if (/^INV[\s._/-]?\d/i.test(raw)) return { kind: 'UNMATCHED', targetId: null, via: 'NONE', raw };
 
-  // 2. PO number candidates.
+  // 2. PO number candidates. Try the verbatim number first: it is the only
+  //    form that distinguishes `CFL261135` from `CFL261135-`.
+  const verbatim = poMatcher.raw.get(cleanTextOrEmpty(raw).toUpperCase());
+  if (verbatim) return { kind: 'CUSTOMER_PAYMENT', targetId: verbatim, via: 'RAW', raw };
+
   const norm = normalizePoNumber(raw);
   const exact = poMatcher.exact.get(norm);
   if (exact) return { kind: 'CUSTOMER_PAYMENT', targetId: exact, via: 'EXACT', raw };
