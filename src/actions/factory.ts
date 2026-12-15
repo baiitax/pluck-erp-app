@@ -63,6 +63,37 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
     await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${before.productId}::uuid FOR UPDATE`;
     const output = [before.cleanOutputKg, before.redGumKg, before.dangerKg, before.stoneGumKg, before.tsakiKg, before.dustKg, before.grade3Kg, before.powderKg, before.grade2SpecialKg].reduce((sum, value) => sum.plus(value.toString()), toDecimal('0'));
     if (decision === 'APPROVED' && (output.gt(before.rawUsedKg.toString()) || !toDecimal(before.rawUsedKg.toString()).minus(output).eq(before.unseenLossKg.toString()))) throw new Error('MASS_BALANCE_EXCEEDED_OR_UNSEEN_LOSS_MISMATCH');
+
+    // RAW STOCK AVAILABILITY.
+    // Stock inventory is `bought − debited for cleaning`. A log that debits more
+    // RAW than the product actually holds would drive the balance negative, and
+    // a single bad row (the legacy dump contains one claiming 18,229,165 kg) is
+    // enough to wipe out the whole stock valuation. Refuse it at the door: the
+    // same invariant the inventory engine reports as NEGATIVE_STOCK, enforced
+    // before the row can ever move stock.
+    if (decision === 'APPROVED') {
+      const [raw] = await tx.$queryRawUnsafe<Array<{ available_kg: string }>>(
+        `SELECT (
+           COALESCE((SELECT SUM(sp.qty_kg) FROM public.stock_purchases sp
+                      WHERE sp.product_id = $1::uuid AND sp.status = 'APPROVED'
+                        AND sp.purchase_date <= $2::date), 0)
+         - COALESCE((SELECT SUM(l.raw_used_kg) FROM public.daily_cleaning_logs l
+                      WHERE l.product_id = $1::uuid AND l.status = 'APPROVED'
+                        AND l.is_reconciliation_adjustment = FALSE AND l.id <> $3::uuid), 0)
+         + COALESCE((SELECT SUM(r.adjustment_qty_kg) FROM public.stock_reconciliations r
+                      WHERE r.product_id = $1::uuid AND r.stage = 'RAW' AND r.status = 'POSTED'), 0)
+         )::text AS available_kg`,
+        before.productId,
+        before.productionDate,
+        id,
+      );
+      const available = toDecimal(raw?.available_kg ?? '0');
+      if (toDecimal(before.rawUsedKg.toString()).gt(available)) {
+        throw new Error(
+          `RAW_STOCK_INSUFFICIENT: this log debits ${before.rawUsedKg.toString()} kg of raw stock but only ${available.toFixed(3)} kg is available for this product. Post a stock reconciliation (or correct the log) first.`,
+        );
+      }
+    }
     await tx.dailyCleaningLog.update({
       where: { id },
       data: { status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED', ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}) },

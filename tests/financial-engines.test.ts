@@ -259,6 +259,41 @@ describe('Test 5 — Supplier Advance Asset', () => {
 });
 
 // ============================================================================
+//  Test 5b — REFUND sign convention
+// ============================================================================
+describe('Test 5b — a REFUND always reduces the advance', () => {
+  const deliveries = [
+    { id: 'd1', stockRef: 'STK-001', purchaseDate: DAY('2026-10-10'), totalNgn: '40000000.00', qtyKg: '2000', status: 'APPROVED' as const },
+  ];
+  const advance = (amountNgn: string) => ({ id: 'a1', transactionRef: 'ADV-001', entryType: 'DISBURSEMENT' as const, amountNgn, transactionDate: DAY('2026-10-01') });
+  const refund = (amountNgn: string) => ({ id: 'a2', transactionRef: 'ADV-RF1', entryType: 'REFUND' as const, amountNgn, transactionDate: DAY('2026-10-20') });
+
+  // The live ledger stores the clawback as a POSITIVE amount and marks direction
+  // with entry_type (the importer re-signs the legacy negative cell). Summing
+  // amount_ngn would have ADDED it, overstating advances by twice the refund.
+  it('positive-stored refund is subtracted, not added', () => {
+    const ledger = computeSupplierLedger([advance('50000000.00'), refund('20000000.00')], deliveries);
+    expect(ledger.totalAdvancesNetNgn.toFixed(2)).toBe('30000000.00');
+    expect(ledger.prepaidAdvanceNgn.toFixed(2)).toBe('0.00');
+    expect(ledger.tradeCreditorNgn.toFixed(2)).toBe('10000000.00');
+  });
+
+  it('negative-stored refund subtracts exactly once (no double negation)', () => {
+    const ledger = computeSupplierLedger([advance('50000000.00'), refund('-20000000.00')], deliveries);
+    expect(ledger.totalAdvancesNetNgn.toFixed(2)).toBe('30000000.00');
+  });
+
+  it('the running statement carries the same sign as the position', () => {
+    const ledger = computeSupplierLedger([advance('50000000.00'), refund('20000000.00')], deliveries);
+    const refundLine = ledger.statement.find((e) => e.ref === 'ADV-RF1')!;
+    expect(refundLine.advanceDeltaNgn.toFixed(2)).toBe('-20000000.00');
+    const last = ledger.statement[ledger.statement.length - 1]!;
+    expect(last.advanceBalanceNgn.toFixed(2)).toBe('0.00');
+    expect(last.creditorBalanceNgn.toFixed(2)).toBe('10000000.00');
+  });
+});
+
+// ============================================================================
 //  Test 6 — Direct Unfunded Supplier Purchase
 // ============================================================================
 describe('Test 6 — Direct Unfunded Supplier Purchase', () => {
