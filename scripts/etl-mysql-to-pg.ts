@@ -979,6 +979,9 @@ async function migrateStockSheet(conn: mysql.Connection | null): Promise<void> {
     const legacyId = cleanTextOrEmpty(firstCell(r, ['id', 'stock_id', 'stock_ref', 'code']));
     const ref = legacyId || `STK-LEG-${String(seq).padStart(5, '0')}`;
     const supplierCell = cleanText(firstCell(r, ['supplier_id', 'supplier', 'supplier_name']));
+    // `stock_sheet` also carries the human name next to the code; keep both so a
+    // new supplier is registered as "Lawan Babaldu" and not "Plck-Spl-8086-1296".
+    const supplierName = cleanText(firstCell(r, ['supplier_name', 'supplier', 'supplier_id']));
     const productCell = cleanText(firstCell(r, ['product_id', 'product', 'product_name', 'category']));
     const description = cleanText(firstCell(r, ['description', 'narration', 'details', 'remarks', 'note']));
     const rawQty = legacyDecimal(firstCell(r, ['qty', 'quantity', 'qty_kg', 'weight', 'tonnage', 'kg'], 0));
@@ -1055,7 +1058,7 @@ async function migrateStockSheet(conn: mysql.Connection | null): Promise<void> {
       tally('stock_purchases', 'skipped');
       continue;
     }
-    const supplierId = await ensureSupplier(supplierCell, null);
+    const supplierId = await ensureSupplier(supplierName, supplierCell);
     const createdBy = resolveActor(firstCell(r, ['created_by', 'recorded_by', 'staff_id'])) ?? (await firstUserId());
     await db.stockPurchase.create({
       data: {
@@ -1247,9 +1250,12 @@ async function migrateCreditSheet(conn: mysql.Connection | null): Promise<void> 
       continue;
     }
 
+    // `credit_sheet` carries BOTH the code (`supplier_id`) and the human name
+    // (`supplier_name`). Passing the code as the *name* registered suppliers
+    // called "Plck-Spl-9182-001" while the real name sat unread in the same row.
     const supplierId = await ensureSupplier(
-      cleanText(firstCell(r, ['supplier_id', 'supplier', 'supplier_name', 'name'])),
-      cleanText(firstCell(r, ['supplier_code'])),
+      cleanText(firstCell(r, ['supplier_name', 'supplier', 'name', 'supplier_id'])),
+      cleanText(firstCell(r, ['supplier_id', 'supplier_code'])),
     );
     if (!supplierId) {
       reject('credit_sheet', ref, 'No supplier on the row and none could be resolved.');
