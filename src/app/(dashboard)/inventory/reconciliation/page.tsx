@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BsArrowCounterclockwise, BsCheckLg, BsPencilSquare, BsPlusCircle, BsTrash, BsX } from 'react-icons/bs';
+import { BsArrowCounterclockwise, BsCheckLg, BsPencilSquare, BsPlusCircle, BsShieldLock, BsTrash, BsX } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
@@ -8,6 +8,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
 import Section from '@/components/ui/Section';
 import FormShell from '@/components/forms/FormShell';
+import SecureOverrideForm from '@/components/forms/SecureOverrideForm';
 import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
 import {
@@ -19,21 +20,16 @@ import {
 } from '@/actions/stock-reconciliation';
 import { db } from '@/lib/db';
 import { runQuery } from '@/lib/data-result';
-import { kgFormat, moneyNGN } from '@/lib/money';
+import { kgFormat } from '@/lib/money';
 import { requireFinanceOrRedirect, sessionCan } from '@/lib/session';
-import {
-  WASTE_GRADES,
-  getStockOnHand,
-  wasteGradeLabel,
-  type ReconStage,
-} from '@/services/stock-reconciliation-engine';
+import { WASTE_GRADES, getStockOnHand, wasteGradeLabel, type ReconStage } from '@/services/stock-reconciliation-engine';
 
 export const metadata: Metadata = { title: 'Stock Reconciliation' };
 
-const STAGES: Array<{ value: ReconStage; label: string; hint: string }> = [
-  { value: 'RAW', label: 'Raw material', hint: 'Unprocessed gum received from agents' },
-  { value: 'CLEAN', label: 'Clean material', hint: 'Finished clean gum grades' },
-  { value: 'WASTE', label: 'Waste / by-product', hint: 'One of the eight by-product grades' },
+const STAGES: Array<{ value: ReconStage; label: string }> = [
+  { value: 'RAW', label: 'Raw material' },
+  { value: 'CLEAN', label: 'Clean material' },
+  { value: 'WASTE', label: 'Waste / by-product' },
 ];
 
 function todayIso(): string {
@@ -64,15 +60,14 @@ export default async function ReconciliationPage({
           stage: true,
           wasteGrade: true,
           adjustmentQtyKg: true,
-          adjustmentValueNgn: true,
           systemQtyKg: true,
           countedQtyKg: true,
           countDate: true,
           reason: true,
           status: true,
-          isOpeningStock: true,
+          createdById: true,
           createdAt: true,
-          product: { select: { legacyCode: true, name: true } },
+          product: { select: { name: true } },
           createdBy: { select: { fullName: true } },
           approvedBy: { select: { fullName: true } },
         },
@@ -80,41 +75,54 @@ export default async function ReconciliationPage({
       db.product.findMany({
         where: { isActive: true },
         orderBy: { name: 'asc' },
-        select: { id: true, name: true, legacyCode: true },
+        select: { id: true, name: true },
       }),
     ]);
     return { onHand, recs, products };
   }, 'Reconciliation');
 
   const editing = res.ok && params.edit ? res.data.recs.find((r) => r.id === params.edit && r.status === 'PENDING') ?? null : null;
-
-  // Only cells that carry something, or that a checker would want to see (raw and clean always).
   const visibleCells = res.ok ? res.data.onHand.filter((c) => c.stage !== 'WASTE' || !c.onHandKg.isZero()) : [];
+  const pendingCount = res.ok ? res.data.recs.filter((r) => r.status === 'PENDING').length : 0;
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Milling & Warehouse"
         title="Stock Reconciliation"
-        description="What the store counts is the truth; the ERP follows it. Nothing is edited or deleted — the difference between the count and the books is posted as a signed adjustment, so purchases, cleaning logs and dispatches stay exactly as they were and every report picks the correction up."
+        description="The store counts, the ERP follows. Nothing is edited — the difference is posted as a signed adjustment, so the original records stay intact and every report picks the correction up."
       />
 
       {!res.ok ? (
         <DataUnavailable message="Reconciliation ledger could not be loaded." detail={res.error} />
       ) : (
         <>
+          {/* How it works, in three steps */}
+          <ol className="grid grid-cols-1 gap-2 rounded-2xl bg-white p-3 ring-1 ring-slate-900/[0.04] sm:grid-cols-3">
+            {[
+              ['1 · Count', 'Weigh the store. The ERP figure is shown on this page.'],
+              ['2 · Capture', 'Enter what was counted and why it differs. Nothing moves yet.'],
+              ['3 · Authorise', 'A second person re-enters their password to post it.'],
+            ].map(([step, note]) => (
+              <li key={step} className="rounded-xl bg-cfo-surface-2 px-3 py-2">
+                <span className="block text-[11px] font-bold uppercase tracking-wide text-cfo-ink">{step}</span>
+                <span className="mt-0.5 block text-[11px] leading-snug text-cfo-muted">{note}</span>
+              </li>
+            ))}
+          </ol>
+
           {canCapture && (
             <Section
               title={editing ? `Edit ${editing.reconciliationRef}` : 'Record a store check'}
               description={
                 editing
-                  ? 'Only a pending record can be edited. Change the count, the date or the reason — the system quantity and the adjustment are recomputed from the live position.'
-                  : 'Enter what the store actually counted. The system quantity is read from the live position as at the count date and snapshotted onto the record, so the variance stays provable later.'
+                  ? 'Only a pending check can be edited. The system quantity and the adjustment are recomputed from the live position.'
+                  : 'Enter what the store actually counted. The system quantity is read from live stock at the count date and snapshotted onto the record.'
               }
             >
               <FormShell
                 action={editing ? updateStoreCheckAction : createStoreCheckAction}
-                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {editing && <input type="hidden" name="id" value={editing.id} />}
                 <Field label="Product">
@@ -129,7 +137,7 @@ export default async function ReconciliationPage({
                     ))}
                   </Select>
                 </Field>
-                <Field label="Stage being checked">
+                <Field label="Stage">
                   <Select name="stage" defaultValue={editing?.stage ?? 'RAW'}>
                     {STAGES.map((s) => (
                       <option key={s.value} value={s.value}>
@@ -138,7 +146,7 @@ export default async function ReconciliationPage({
                     ))}
                   </Select>
                 </Field>
-                <Field label="By-product grade" hint="Waste stage only — leave blank for raw or clean">
+                <Field label="By-product grade" hint="Waste only — leave blank otherwise">
                   <Select name="wasteGrade" defaultValue={editing?.wasteGrade ?? ''}>
                     <option value="">— not applicable —</option>
                     {WASTE_GRADES.map((g) => (
@@ -148,27 +156,16 @@ export default async function ReconciliationPage({
                     ))}
                   </Select>
                 </Field>
-                <Field label="Counted quantity (kg)" hint="What the store actually has">
-                  <TextInput
-                    name="countedKg"
-                    type="number"
-                    step="0.001"
-                    min="0"
-                    required
-                    defaultValue={editing?.countedQtyKg?.toString() ?? ''}
-                    placeholder="0.000"
-                  />
+                <Field label="Counted quantity (kg)" hint="What the store actually holds">
+                  <TextInput name="countedKg" type="number" step="0.001" min="0" required defaultValue={editing?.countedQtyKg?.toString() ?? ''} placeholder="0.000" />
                 </Field>
                 <Field label="Count date">
                   <TextInput name="countDate" type="date" required defaultValue={editing?.countDate ? editing.countDate.toISOString().slice(0, 10) : todayIso()} />
                 </Field>
-                <Field label="Value of the adjustment (NGN)" hint="Optional — valuation is recomputed from the quantity">
-                  <TextInput name="adjustmentValueNgn" type="number" step="0.01" min="0" defaultValue={editing?.adjustmentValueNgn?.toString() ?? ''} />
-                </Field>
                 <Field label="Why does the store differ?">
-                  <TextArea name="reason" required defaultValue={editing?.reason ?? ''} placeholder="e.g. Re-weighed at the bin — 335 kg of dust recovered" />
+                  <TextArea name="reason" required defaultValue={editing?.reason ?? ''} placeholder="e.g. Re-weighed at bin 4 — 53 kg of dust recovered" />
                 </Field>
-                <div className="flex items-end gap-2">
+                <div className="flex items-end gap-3">
                   <SubmitButton>
                     {editing ? <BsArrowCounterclockwise size={13} aria-hidden /> : <BsPlusCircle size={13} aria-hidden />}
                     {editing ? 'Save changes' : 'Capture check'}
@@ -183,14 +180,10 @@ export default async function ReconciliationPage({
             </Section>
           )}
 
-          <Section
-            title="What the ERP holds today"
-            description="The balance each store check is measured against. Posting a reconciliation adds or removes the difference — the stock position, valuation, costing, dashboards and every report move with it."
-          >
+          <Section title="Warehouse balances" description="What the ERP holds today — the figure each check is measured against.">
             <DataTable
               columns={[
                 { key: 'product', header: 'Product', render: (c) => <span className="font-semibold text-cfo-ink">{c.productName}</span> },
-                { key: 'code', header: 'Legacy code', render: (c) => <span className="font-mono text-[10.5px] text-cfo-muted">{c.legacyCode}</span> },
                 { key: 'stage', header: 'Stage', render: (c) => <span className={`cfo-pill ${c.stage === 'RAW' ? 'cfo-pill-blue' : c.stage === 'CLEAN' ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{c.stage}</span> },
                 { key: 'grade', header: 'Grade', render: (c) => (c.wasteGrade ? wasteGradeLabel(c.wasteGrade) : '—') },
                 {
@@ -198,9 +191,7 @@ export default async function ReconciliationPage({
                   header: 'On hand (kg)',
                   num: true,
                   render: (c) => (
-                    <span className={`font-bold tabular-nums ${c.onHandKg.lt(0) ? 'text-cfo-red' : 'text-cfo-ink'}`}>
-                      {kgFormat(c.onHandKg.toFixed(3))}
-                    </span>
+                    <span className={`font-bold tabular-nums ${c.onHandKg.lt(0) ? 'text-cfo-red' : 'text-cfo-ink'}`}>{kgFormat(c.onHandKg.toFixed(3))}</span>
                   ),
                 },
               ]}
@@ -211,26 +202,20 @@ export default async function ReconciliationPage({
           </Section>
 
           <Section
-            title="Reconciliation register"
-            description="Every store check, what the books said, what the store counted and the adjustment between them. Posting applies it; voiding withdraws it and leaves the reason on the record. A posted record can be voided but never deleted."
+            title="Store checks"
+            description={
+              pendingCount > 0
+                ? `${pendingCount} check${pendingCount === 1 ? '' : 's'} awaiting authorisation. Posting needs the approver's password and a different pair of hands from the capture.`
+                : "Every check, what the books said, what the store counted and the adjustment between them. Posting needs the approver's password; a posted check can be voided but never deleted."
+            }
           >
             <DataTable
               columns={[
-                {
-                  key: 'ref',
-                  header: 'Ref',
-                  render: (r) => (
-                    <span className="block whitespace-nowrap font-mono text-[11px] font-semibold">{r.reconciliationRef}</span>
-                  ),
-                },
+                { key: 'ref', header: 'Ref', render: (r) => <span className="block whitespace-nowrap font-mono text-[11px] font-semibold">{r.reconciliationRef}</span> },
                 {
                   key: 'date',
                   header: 'Count date',
-                  render: (r) => (
-                    <span className="whitespace-nowrap text-[11px]">
-                      {(r.countDate ?? r.createdAt).toLocaleDateString('en-GB')}
-                    </span>
-                  ),
+                  render: (r) => <span className="whitespace-nowrap text-[11px]">{(r.countDate ?? r.createdAt).toLocaleDateString('en-GB')}</span>,
                 },
                 {
                   key: 'product',
@@ -262,14 +247,9 @@ export default async function ReconciliationPage({
                   header: 'Adjustment kg',
                   num: true,
                   render: (r) => (
-                    <span
-                      className={`whitespace-nowrap font-bold tabular-nums ${r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg' : r.adjustmentQtyKg.gt(0) ? 'cfo-variance-pos' : 'text-cfo-muted'}`}
-                    >
+                    <span className={`whitespace-nowrap font-bold tabular-nums ${r.adjustmentQtyKg.lt(0) ? 'cfo-variance-neg' : r.adjustmentQtyKg.gt(0) ? 'cfo-variance-pos' : 'text-cfo-muted'}`}>
                       {r.adjustmentQtyKg.gt(0) ? '+' : ''}
                       {kgFormat(r.adjustmentQtyKg.toFixed(3))}
-                      {r.adjustmentValueNgn && (
-                        <span className="mt-0.5 block text-[10px] font-normal text-cfo-muted">{moneyNGN(r.adjustmentValueNgn)}</span>
-                      )}
                     </span>
                   ),
                 },
@@ -278,7 +258,7 @@ export default async function ReconciliationPage({
                   header: 'Reason',
                   render: (r) => (
                     <span
-                      className="block max-w-[260px] truncate text-[11px] text-cfo-muted"
+                      className="block max-w-[240px] truncate text-[11px] text-cfo-muted"
                       title={`${r.reason}\n\nCaptured: ${r.createdBy.fullName}${r.approvedBy ? ` · Approved: ${r.approvedBy.fullName}` : ''}`}
                     >
                       {r.reason}
@@ -300,15 +280,17 @@ export default async function ReconciliationPage({
                   header: '',
                   render: (r) =>
                     !canApprove ? null : (
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-start gap-1.5">
                         {r.status === 'PENDING' && (
                           <>
-                            <form action={postStoreCheckAction}>
-                              <input type="hidden" name="id" value={r.id} />
-                              <button type="submit" className="inline-flex items-center gap-1 rounded-lg bg-cfo-green px-2.5 py-1.5 text-[11px] font-bold text-white">
-                                <BsCheckLg size={11} aria-hidden /> Post
-                              </button>
-                            </form>
+                            <SecureOverrideForm
+                              action={postStoreCheckAction}
+                              id={r.id}
+                              reference={r.reconciliationRef}
+                              adjustmentKg={`${r.adjustmentQtyKg.gt(0) ? '+' : ''}${r.adjustmentQtyKg.toFixed(3)}`}
+                              productLabel={`${r.product.name} · ${r.stage}${r.wasteGrade ? ` · ${wasteGradeLabel(r.wasteGrade)}` : ''}`}
+                              isSelfCapture={r.createdById === session.userId}
+                            />
                             {canCapture && (
                               <Link
                                 href={`/inventory/reconciliation?edit=${r.id}`}
@@ -345,6 +327,18 @@ export default async function ReconciliationPage({
               empty="No store checks recorded yet."
             />
           </Section>
+
+          <p className="flex items-start gap-1.5 rounded-xl bg-white px-4 py-3 text-[11px] leading-relaxed text-cfo-muted ring-1 ring-slate-900/[0.04]">
+            <BsShieldLock size={13} className="mt-0.5 shrink-0 text-cfo-green" aria-hidden />
+            <span>
+              <span className="font-semibold text-cfo-ink">Security protocol.</span> Posting an override requires the{' '}
+              <span className="font-semibold text-cfo-ink">reconciliation.approve</span> permission, the approver&apos;s{' '}
+              <span className="font-semibold text-cfo-ink">own password</span> re-entered at the moment of posting, and a person{' '}
+              <span className="font-semibold text-cfo-ink">other than the capturer</span> — one pair of hands cannot both state and
+              confirm a variance. A director may approve their own capture only by writing a reason, which is stored on the record.
+              Every attempt, refused or accepted, is written to the audit trail with the request IP.
+            </span>
+          </p>
         </>
       )}
     </div>

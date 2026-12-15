@@ -2,8 +2,10 @@ import Decimal from 'decimal.js';
 import { describe, expect, it } from 'vitest';
 
 import {
+  MIN_SELF_APPROVAL_REASON,
   WASTE_GRADES,
   computeReconciliationDelta,
+  decideOverride,
   findStockCell,
   validateCountedKg,
   validateGrade,
@@ -129,5 +131,49 @@ describe('findStockCell', () => {
 
   it('an unknown product resolves to nothing', () => {
     expect(findStockCell(cells, 'p9', 'RAW', null)).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+//  Security protocol — who may authorise an override
+// ---------------------------------------------------------------------------
+
+describe('decideOverride (separation of duties)', () => {
+  it('a second person may always approve', () => {
+    for (const role of ['DIRECTOR', 'CFO', 'HOD', 'OPERATIONS_STAFF']) {
+      const d = decideOverride({ role, isCapturer: false, justification: '' });
+      expect(d.allow).toBe(true);
+      expect(d.allow && d.selfApproval).toBe(false);
+    }
+  });
+
+  it('the capturer cannot approve their own check, whatever their password', () => {
+    for (const role of ['CFO', 'HOD', 'OPERATIONS_STAFF']) {
+      const d = decideOverride({ role, isCapturer: true, justification: 'a very long and sincere justification' });
+      expect(d.allow).toBe(false);
+      expect(!d.allow && d.code).toBe('SELF_APPROVAL_NOT_PERMITTED');
+    }
+  });
+
+  it('a director may self-approve only with a written reason', () => {
+    const silent = decideOverride({ role: 'DIRECTOR', isCapturer: true, justification: '   ' });
+    expect(silent.allow).toBe(false);
+    expect(!silent.allow && silent.code).toBe('JUSTIFICATION_REQUIRED');
+
+    const short = decideOverride({ role: 'DIRECTOR', isCapturer: true, justification: 'a'.repeat(MIN_SELF_APPROVAL_REASON - 1) });
+    expect(short.allow).toBe(false);
+
+    const written = decideOverride({
+      role: 'DIRECTOR',
+      isCapturer: true,
+      justification: 'Only director on site during harvest; no second approver available.',
+    });
+    expect(written.allow).toBe(true);
+    expect(written.allow && written.selfApproval).toBe(true);
+  });
+
+  it('the refusal message tells the user what to do next', () => {
+    const d = decideOverride({ role: 'CFO', isCapturer: true, justification: '' });
+    expect(!d.allow && d.message).toMatch(/second approver/i);
   });
 });

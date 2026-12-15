@@ -17,6 +17,8 @@ export interface AuditEntryInput {
   action: string;
   before?: unknown;
   after?: unknown;
+  /** Request origin, when the caller can supply it (stock overrides record it). */
+  ipAddress?: string | null;
 }
 
 export async function writeAudit(db: Db, entry: AuditEntryInput): Promise<void> {
@@ -29,6 +31,7 @@ export async function writeAudit(db: Db, entry: AuditEntryInput): Promise<void> 
       action: entry.action,
       beforeJson: (entry.before ?? undefined) as Prisma.InputJsonValue | undefined,
       afterJson: (entry.after ?? undefined) as Prisma.InputJsonValue | undefined,
+      ipAddress: entry.ipAddress ?? null,
     },
   });
 }

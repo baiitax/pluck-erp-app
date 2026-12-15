@@ -108,6 +108,49 @@ export function validateGrade(stage: ReconStage, wasteGrade: string | null): str
   return null;
 }
 
+/** Result of the separation-of-duties check that gates an override. */
+export type OverrideDecision =
+  | { allow: true; selfApproval: boolean }
+  | { allow: false; code: 'SELF_APPROVAL_NOT_PERMITTED' | 'JUSTIFICATION_REQUIRED'; message: string };
+
+/** Shortest written reason accepted when one person both captures and approves. */
+export const MIN_SELF_APPROVAL_REASON = 12;
+
+/**
+ * Separation of duties, as a rule rather than a comment.
+ *
+ * The person who captured a check states the variance; the person who approves
+ * confirms it. One pair of hands must not do both — otherwise the control is a
+ * single person telling themselves the stock is right.
+ *
+ * A DIRECTOR is allowed to do both, because a small company can have exactly one
+ * of them, but only by writing down why, which is stored on the record and in the
+ * audit trail. Nobody else may self-approve at any length.
+ */
+export function decideOverride(input: {
+  role: string;
+  isCapturer: boolean;
+  justification: string;
+}): OverrideDecision {
+  if (!input.isCapturer) return { allow: true, selfApproval: false };
+  if (input.role !== 'DIRECTOR') {
+    return {
+      allow: false,
+      code: 'SELF_APPROVAL_NOT_PERMITTED',
+      message:
+        'You captured this check, so you cannot approve it. A second approver must post it — that separation is the point of the control.',
+    };
+  }
+  if (input.justification.trim().length < MIN_SELF_APPROVAL_REASON) {
+    return {
+      allow: false,
+      code: 'JUSTIFICATION_REQUIRED',
+      message: `You captured this check as well as approving it. Write at least ${MIN_SELF_APPROVAL_REASON} characters explaining why no second approver was available — it is stored on the record.`,
+    };
+  }
+  return { allow: true, selfApproval: true };
+}
+
 /** Earliest date the movement stream needs to reach back to. */
 const EPOCH = new Date(Date.UTC(2000, 0, 1));
 

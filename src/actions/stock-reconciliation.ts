@@ -21,14 +21,17 @@
  */
 
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { z } from 'zod';
 
 import { db } from '@/lib/db';
 import { writeAudit } from '@/lib/audit';
+import { verifyPassword } from '@/lib/password';
 import { requireActionSession } from '@/lib/session';
 import { toDecimal, toKgString } from '@/lib/money';
 import {
   computeReconciliationDelta,
+  decideOverride,
   findStockCell,
   getStockOnHand,
   validateCountedKg,
@@ -306,37 +309,158 @@ export async function updateStoreCheckAction(
 //  POST / VOID
 // ---------------------------------------------------------------------------
 
-export async function postStoreCheckAction(formData: FormData): Promise<void> {
-  const session = await requireActionSession('reconciliation.approve');
+/**
+ * SECURITY PROTOCOL — what must be true before stock is overridden.
+ *
+ *   1. AUTHORITY   the actor holds `reconciliation.approve`
+ *   2. POSSESSION  they re-enter their own password. Holding an open session is
+ *                  not enough: an unattended screen must not be able to move
+ *                  stock. Checked against the stored hash, never a bypass path.
+ *   3. SEPARATION  the person who captured the check may not also approve it —
+ *                  one pair of hands cannot both state and confirm a variance.
+ *                  A DIRECTOR may break this, but only by writing down why, and
+ *                  that justification is stored on the record and in the audit.
+ *
+ * Every refusal is written to `audit_logs` as `OVERRIDE_REFUSED` with the IP, so
+ * failed attempts are evidence rather than silence.
+ */
+async function requestIp(): Promise<string | null> {
+  try {
+    const h = await headers();
+    const forwarded = h.get('x-forwarded-for');
+    return (forwarded ? forwarded.split(',')[0]?.trim() : h.get('x-real-ip')) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export interface OverrideActionState {
+  error?: string;
+  ok?: boolean;
+  message?: string;
+}
+
+export async function postStoreCheckAction(
+  _prev: OverrideActionState,
+  formData: FormData,
+): Promise<OverrideActionState> {
+  let session;
+  try {
+    session = await requireActionSession('reconciliation.approve');
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+
   const id = String(formData.get('id') ?? '');
-  if (!z.string().uuid().safeParse(id).success) throw new Error('Unknown reconciliation.');
+  if (!z.string().uuid().safeParse(id).success) return { error: 'Unknown reconciliation.' };
+  const password = String(formData.get('password') ?? '');
+  const justification = String(formData.get('justification') ?? '').trim();
+  const ip = await requestIp();
+
+  const record = await db.stockReconciliation.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      reconciliationRef: true,
+      status: true,
+      stage: true,
+      wasteGrade: true,
+      adjustmentQtyKg: true,
+      createdById: true,
+      product: { select: { name: true } },
+    },
+  });
+  if (!record) return { error: 'Reconciliation not found.' };
+  if (record.status !== 'PENDING') {
+    return { error: `${record.reconciliationRef} is ${record.status}. Only a pending check can be posted.` };
+  }
+
+  // 2 — POSSESSION
+  if (!password) return { error: 'Enter your password to confirm the override.' };
+  const actor = await db.user.findUnique({ where: { id: session.userId }, select: { passwordHash: true } });
+  const valid = actor ? await verifyPassword(password, actor.passwordHash) : false;
+  if (!valid) {
+    await db.$transaction(async (tx) => {
+      await writeAudit(tx, {
+        actorId: session.userId,
+        actorRole: session.role,
+        entityType: 'STOCK_RECONCILIATION',
+        entityId: id,
+        action: 'OVERRIDE_REFUSED',
+        ipAddress: ip,
+        after: { reason: 'PASSWORD_MISMATCH', reconciliationRef: record.reconciliationRef },
+      });
+    });
+    return { error: 'That password is not correct. The override was refused and logged.' };
+  }
+
+  // 3 — SEPARATION OF DUTIES
+  const decision = decideOverride({
+    role: session.role,
+    isCapturer: record.createdById === session.userId,
+    justification,
+  });
+  if (!decision.allow) {
+    await db.$transaction(async (tx) => {
+      await writeAudit(tx, {
+        actorId: session.userId,
+        actorRole: session.role,
+        entityType: 'STOCK_RECONCILIATION',
+        entityId: id,
+        action: 'OVERRIDE_REFUSED',
+        ipAddress: ip,
+        after: { reason: decision.code, reconciliationRef: record.reconciliationRef },
+      });
+    });
+    return { error: decision.message };
+  }
+  const selfApproval = decision.selfApproval;
 
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM public.stock_reconciliations WHERE id = ${id}::uuid FOR UPDATE`;
-    const r = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
-    if (r.status !== 'PENDING') return;
+    const fresh = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
+    if (fresh.status !== 'PENDING') return;
+
     await tx.stockReconciliation.update({
       where: { id },
-      data: { status: 'POSTED', approvedById: session.userId, approvedAt: new Date(), postedAt: new Date() },
+      data: {
+        status: 'POSTED',
+        approvedById: session.userId,
+        approvedAt: new Date(),
+        postedAt: new Date(),
+        ...(selfApproval ? { reason: `${fresh.reason} | SELF-APPROVED: ${justification}` } : {}),
+      },
     });
+
     await writeAudit(tx, {
       actorId: session.userId,
       actorRole: session.role,
       entityType: 'STOCK_RECONCILIATION',
       entityId: id,
       action: 'POST',
+      ipAddress: ip,
       before: { status: 'PENDING' },
       after: {
         status: 'POSTED',
-        reconciliationRef: r.reconciliationRef,
-        stage: r.stage,
-        wasteGrade: r.wasteGrade,
-        adjustmentKg: r.adjustmentQtyKg.toString(),
+        reconciliationRef: fresh.reconciliationRef,
+        product: record.product.name,
+        stage: fresh.stage,
+        wasteGrade: fresh.wasteGrade,
+        adjustmentKg: fresh.adjustmentQtyKg.toString(),
+        // The three facts a later reviewer needs to judge this override.
+        authority: 'reconciliation.approve',
+        reauthenticated: true,
+        selfApproved: selfApproval,
+        justification: selfApproval ? justification : null,
       },
     });
   });
 
   revalidateStockSurfaces();
+  return {
+    ok: true,
+    message: `${record.reconciliationRef} posted — ${record.adjustmentQtyKg.gt(0) ? '+' : ''}${record.adjustmentQtyKg.toFixed(3)} kg is now in the stock position.`,
+  };
 }
 
 export async function voidStoreCheckAction(formData: FormData): Promise<void> {
