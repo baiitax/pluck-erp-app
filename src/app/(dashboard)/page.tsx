@@ -460,8 +460,8 @@ function ControlCenterBody({
               Supplier Credit / Prepaid Advances
             </h3>
             <p className="mt-0.5 text-[11px] text-cfo-muted">
-              Cash funded to buying agents versus approved physical stock delivered. A positive net advance is
-              a current asset; deliveries in excess are trade creditors.
+              Cash advanced to buying agents on the legacy <span className="font-mono text-[10.5px]">credit_sheet</span>{' '}
+              against approved physical stock delivered. Only suppliers that were granted credit appear here.
             </p>
           </header>
           <div className="overflow-x-auto">
@@ -469,40 +469,74 @@ function ControlCenterBody({
               <thead>
                 <tr>
                   <th className="text-left">Supplier</th>
-                  <th className="text-right">Cash Funded</th>
+                  <th className="text-right">Credit Funded</th>
                   <th className="text-right">Stock Delivered</th>
                   <th className="text-right">Refunds</th>
+                  <th className="text-left">Credit Applied</th>
                   <th className="text-right">Net Advance Asset</th>
+                  <th className="text-left">Position</th>
                 </tr>
               </thead>
               <tbody>
                 {data.suppliers.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-[12px] text-cfo-muted">
-                      No supplier advances or approved deliveries recorded.
+                    <td colSpan={7} className="py-6 text-center text-[12px] text-cfo-muted">
+                      No supplier credit recorded on credit_sheet for this selection.
                     </td>
                   </tr>
                 )}
-                {data.suppliers.map((s) => (
-                  <tr key={s.legacyCode + s.name}>
-                    <td className="min-w-[160px]">
-                      <span className="block font-semibold text-cfo-ink">{s.name}</span>
-                      <span className="block font-mono text-[10px] text-cfo-muted">
-                        {s.legacyCode} · {kgFormat(s.deliveredKg, { decimals: 0 })} delivered
-                      </span>
-                    </td>
-                    <td className="cfo-num">{moneyNGN(s.cashFundedNgn)}</td>
-                    <td className="cfo-num">{moneyNGN(s.stockDeliveredNgn)}</td>
-                    <td className="cfo-num">{moneyNGN(s.refundsNgn)}</td>
-                    <td className={`cfo-num font-bold ${toDecimal(s.netAdvanceNgn).gt(0) ? 'text-cfo-green' : 'text-cfo-muted'}`}>
-                      {moneyNGN(s.netAdvanceNgn)}
-                    </td>
-                  </tr>
-                ))}
+                {data.suppliers.map((s) => {
+                  const funded = toDecimal(s.cashFundedNgn);
+                  const delivered = toDecimal(s.stockDeliveredNgn);
+                  const net = toDecimal(s.netAdvanceNgn);
+                  const rawPct = funded.gt(0) ? delivered.div(funded).times(100) : toDecimal(0);
+                  const appliedPct = Math.min(100, Math.max(0, rawPct.toDecimalPlaces(0).toNumber()));
+                  const overApplied = funded.gt(0) && delivered.gt(funded);
+                  const tone = net.gt(0) ? 'cfo-pill-green' : overApplied ? 'cfo-pill-orange' : 'cfo-pill-slate';
+                  const label = net.gt(0) ? 'Prepaid' : overApplied ? 'Over-delivered' : 'Fully applied';
+                  return (
+                    <tr key={s.legacyCode + s.name}>
+                      <td className="min-w-[170px]">
+                        <span className="block font-semibold text-cfo-ink">{s.name}</span>
+                        <span className="block font-mono text-[10px] text-cfo-muted">
+                          {s.legacyCode} · {kgFormat(s.deliveredKg, { decimals: 0 })} delivered
+                        </span>
+                      </td>
+                      <td className="cfo-num">{moneyNGN(s.cashFundedNgn)}</td>
+                      <td className="cfo-num">{moneyNGN(s.stockDeliveredNgn)}</td>
+                      <td className="cfo-num">{moneyNGN(s.refundsNgn)}</td>
+                      <td className="min-w-[130px]">
+                        <span className="block text-[11px] font-semibold tabular-nums text-cfo-ink">
+                          {funded.gt(0) ? `${appliedPct}%` : '—'}
+                        </span>
+                        <span
+                          className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-cfo-surface-2"
+                          role="img"
+                          aria-label={funded.gt(0) ? `${appliedPct}% of credit applied` : 'no credit funded'}
+                        >
+                          <span
+                            className={`block h-full rounded-full ${overApplied ? 'bg-cfo-orange' : 'bg-cfo-green'}`}
+                            style={{ width: `${appliedPct}%` }}
+                          />
+                        </span>
+                      </td>
+                      <td className={`cfo-num font-bold ${net.gt(0) ? 'text-cfo-green' : 'text-cfo-muted'}`}>
+                        {moneyNGN(s.netAdvanceNgn)}
+                      </td>
+                      <td>
+                        <span className={`cfo-pill ${tone}`}>{label}</span>
+                      </td>
+                    </tr>
+                  );
+                })}
                 {data.suppliers.length > 0 && (
                   <tr className="bg-cfo-surface-2 font-bold">
-                    <td colSpan={4}>Total prepaid advance asset</td>
+                    <td colSpan={5}>
+                      Total prepaid advance asset · {data.suppliers.length} credited supplier
+                      {data.suppliers.length === 1 ? '' : 's'}
+                    </td>
                     <td className="cfo-num">{moneyNGN(bs.supplierCreditNgn)}</td>
+                    <td />
                   </tr>
                 )}
               </tbody>
@@ -529,16 +563,16 @@ function ControlCenterBody({
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <div>
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
-              Corporate Payables &amp; Supplier Trade Creditors — Combined Liability Schedule
+              Payable Schedule — Outstanding Obligations
             </h3>
             <p className="mt-0.5 text-[11px] text-cfo-muted">
-              Investor / Sukuk debt (principal + markup) with due dates is segregated from unpaid direct
-              supplier stock deliveries.
+              Every corporate obligation still carrying a balance, with what is outstanding on it. Settled,
+              written-off and cancelled payables are excluded, as are suppliers — unfunded stock deliveries are
+              trade creditors, not dated payables, and are shown in the supplier-credit table above.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
             <span className="cfo-pill cfo-pill-orange">Corporate {moneyCompact(data.payableTotals.corporateNgn, 'NGN')}</span>
-            <span className="cfo-pill cfo-pill-slate">Trade {moneyCompact(data.payableTotals.tradeCreditorNgn, 'NGN')}</span>
             <span className="cfo-pill cfo-pill-red">Overdue {moneyCompact(data.payableTotals.overdueNgn, 'NGN')}</span>
           </div>
         </header>
@@ -547,7 +581,6 @@ function ControlCenterBody({
           <table className="cfo-table">
             <thead>
               <tr>
-                <th className="text-left">Kind</th>
                 <th className="text-left">Reference</th>
                 <th className="text-left">Creditor</th>
                 <th className="text-right">Obligation</th>
@@ -560,28 +593,26 @@ function ControlCenterBody({
             <tbody>
               {data.payables.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-6 text-center text-[12px] text-cfo-muted">
-                    No open corporate payables or trade creditors.
+                  <td colSpan={7} className="py-6 text-center text-[12px] text-cfo-muted">
+                    No outstanding payables for this selection.
                   </td>
                 </tr>
               )}
               {data.payables.map((p, i) => (
                 <tr key={`${p.kind}-${p.ref}-${i}`}>
-                  <td>
-                    <span className={`cfo-pill ${p.kind === 'CORPORATE' ? 'cfo-pill-blue' : 'cfo-pill-slate'}`}>
-                      {p.kind === 'CORPORATE' ? 'Corporate / Sukuk' : 'Trade Creditor'}
+                  <td className="font-mono text-[10.5px] font-semibold">{p.ref}</td>
+                  <td className="min-w-[160px] text-[12px]">
+                    {p.creditor}
+                    <span className="mt-0.5 block text-[10px] font-normal text-cfo-muted">
+                      {p.obligationNgn !== p.outstandingNgn ? `${moneyNGN(p.settledNgn)} settled` : 'nothing settled'}
                     </span>
                   </td>
-                  <td className="font-mono text-[10.5px] font-semibold">{p.ref}</td>
-                  <td className="min-w-[160px] text-[12px]">{p.creditor}</td>
                   <td className="cfo-num">{moneyNGN(p.obligationNgn)}</td>
                   <td className="cfo-num">{moneyNGN(p.settledNgn)}</td>
                   <td className="cfo-num font-bold">{moneyNGN(p.outstandingNgn)}</td>
                   <td className="text-[11px] tabular">{p.dueDate ?? '—'}</td>
                   <td>
-                    {p.kind === 'TRADE' ? (
-                      <span className="cfo-pill cfo-pill-orange">Unpaid Delivery</span>
-                    ) : p.overdue ? (
+                    {p.overdue ? (
                       <span
                         className="cfo-pill cfo-pill-red"
                         title={p.daysPastDue !== null ? `${p.daysPastDue} days past due` : undefined}
@@ -596,8 +627,11 @@ function ControlCenterBody({
               ))}
               {data.payables.length > 0 && (
                 <tr className="bg-cfo-surface-2 font-bold">
-                  <td colSpan={5}>Total payables</td>
-                  <td className="cfo-num">{moneyNGN(data.payableTotals.totalNgn)}</td>
+                  <td colSpan={4}>
+                    Total outstanding payables · {data.payables.length} obligor
+                    {data.payables.length === 1 ? '' : 's'}
+                  </td>
+                  <td className="cfo-num">{moneyNGN(data.payableTotals.corporateNgn)}</td>
                   <td colSpan={2} />
                 </tr>
               )}

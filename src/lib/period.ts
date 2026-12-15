@@ -5,9 +5,14 @@
  *  The reporting period is selected by YEAR + SEASON where `year` is the
  *  CALENDAR year in which the period CLOSES:
  *
- *    MAIN_SEASON : 1 November [Year-1] → 30 June [Year]   (8 months)
- *    OFF_SEASON  : 1 July     [Year]   → 31 October [Year] (4 months)
+ *    MAIN_SEASON : 1 November [Year-1] → 31 October [Year] (the whole season)
+ *    OFF_SEASON  : 1 July     [Year]   → 31 October [Year] (the off-crop tail)
  *    FULL_YEAR   : 1 January  [Year]   → 31 December [Year]
+ *
+ *  MAIN_SEASON is the trading season and the DEFAULT window: it runs 1 November
+ *  to 31 October, so `year` is the calendar year the season CLOSES in — season
+ *  2026 = Nov 2025 → Oct 2026. OFF_SEASON is a sub-window at the tail of that
+ *  same season, kept because the off-crop months are reported separately.
  *
  *  All bounds are UTC-midnight Dates so they bind cleanly to PostgreSQL DATE
  *  columns (`>= $1::date AND < $2::date`). `end` is EXCLUSIVE; `lastDay` is
@@ -35,14 +40,15 @@ export function resolvePeriod(season: Season, year: number, today = new Date()):
   const todayUtc = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
 
   if (season === 'MAIN_SEASON') {
+    // 1 November [year-1] → 31 October [year]: one full trading season.
     const start = utc(year - 1, 11, 1);
-    const end = utc(year, 7, 1);
+    const end = utc(year, 11, 1);
     return {
       season,
       year,
       start,
       end,
-      lastDay: utc(year, 6, 30),
+      lastDay: utc(year, 10, 31),
       reportingDate: clampToPeriod(todayUtc, start, end),
       label: `Main Season ${year - 1}/${String(year).slice(-2)}`,
     };
@@ -84,7 +90,8 @@ function clampToPeriod(today: Date, start: Date, endExclusive: Date): Date {
 
 export function parseSeason(raw: string | undefined): Season {
   if (raw === 'OFF_SEASON' || raw === 'FULL_YEAR' || raw === 'MAIN_SEASON') return raw;
-  return 'FULL_YEAR';
+  // The trading season is the default view everywhere.
+  return 'MAIN_SEASON';
 }
 
 export function parseYear(raw: string | undefined, fallback = new Date().getUTCFullYear()): number {
@@ -93,10 +100,15 @@ export function parseYear(raw: string | undefined, fallback = new Date().getUTCF
   return n;
 }
 
-/** Inclusive list of years offered by the period selector. */
+/**
+ * Inclusive list of season years (closing years) offered by the selector.
+ *
+ * The running season closes in `current + 1` — from 1 November the books are
+ * already inside the next season — so it is offered alongside the closed ones.
+ */
 export function yearOptions(current: number, from = 2023): number[] {
   const years: number[] = [];
-  for (let y = Math.max(from, current - 3); y <= current; y += 1) years.push(y);
+  for (let y = from; y <= current + 1; y += 1) years.push(y);
   return years;
 }
 

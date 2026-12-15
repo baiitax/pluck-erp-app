@@ -87,8 +87,9 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
           Physical Inventory Ledger — Product × Stage (IAS 2)
         </h3>
         <p className="mt-0.5 max-w-3xl text-[11.5px] leading-relaxed text-cfo-muted">
-          Opening + Inflow − Outflow = Closing for every product across RAW, CLEAN and WASTE. Click any product to
-          open its inline audit drawer of source transactions.
+          Opening + Inflow − Outflow = Closing for every product across RAW, CLEAN and WASTE. Every stage row names
+          its product, so a row is never ambiguous when the table is scanned or printed. Click any product to open
+          its inline audit drawer of source transactions.
         </p>
       </header>
 
@@ -96,7 +97,7 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
         <table className="cfo-table">
           <thead>
             <tr>
-              <th className="text-left">Product (Yield % · Waste %)</th>
+              <th className="text-left">Product (name · legacy code)</th>
               <th className="text-left">Stage</th>
               <th className="text-right">Opening Qty (KG)</th>
               <th className="text-right">Inflow</th>
@@ -128,10 +129,12 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
                   aria-expanded={isOpen}
                 >
                   <td className="font-semibold text-cfo-ink">
-                    <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex flex-wrap items-center gap-1.5">
                       {isOpen ? <BsChevronDown size={12} aria-hidden /> : <BsChevronRight size={12} aria-hidden />}
-                      <span>{product.legacyCode}</span>
-                      <span className="font-normal text-cfo-muted">· {product.productName}</span>
+                      <span className="text-[12.5px] font-bold">{product.productName}</span>
+                      <span className="rounded border border-cfo-line bg-white px-1 py-px font-mono text-[9.5px] font-medium text-cfo-muted">
+                        {product.legacyCode}
+                      </span>
                       {product.hasException && (
                         <BsExclamationTriangle size={12} className="text-cfo-red" aria-label="Control exception" />
                       )}
@@ -148,9 +151,19 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
 
               for (const stage of product.stages) {
                 rows.push(
-                  <tr key={stage.key} className={isOpen ? 'bg-white' : 'bg-white'}>
-                    <td className="pl-6 text-[11.5px] text-cfo-muted">
-                      {stage.stage === 'WASTE' ? 'By-products (8 grades)' : stage.stage === 'CLEAN' ? 'Finished grades' : 'Unprocessed raw'}
+                  <tr
+                    key={stage.key}
+                    className={`bg-white ${stage === product.stages[0] ? 'border-t border-cfo-line' : ''}`}
+                  >
+                    <td className="pl-6">
+                      <span className="block text-[11.5px] font-semibold text-cfo-ink">{product.productName}</span>
+                      <span className="block text-[10.5px] text-cfo-muted">
+                        {stage.stage === 'WASTE'
+                          ? 'By-products (8 grades)'
+                          : stage.stage === 'CLEAN'
+                            ? 'Finished clean grades'
+                            : 'Unprocessed raw gum'}
+                      </span>
                     </td>
                     <td>
                       <span className={`cfo-pill ${STAGE_STYLE[stage.stage]}`}>{stage.stage}</span>
