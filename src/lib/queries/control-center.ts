@@ -59,7 +59,7 @@ export interface ControlCenterException {
 }
 
 export interface ControlCenterData {
-  period: { season: Season; year: number; label: string; start: string; lastDay: string; reportingDate: string };
+  period: { season: Season; year: number; label: string; start: string; lastDay: string; reportingDate: string; /** Today's UTC day: the date the live settlement record is read at. */ today: string };
   fx: { closing: string; average: string; closingDate: string };
 
   ribbon: {
@@ -197,13 +197,31 @@ export interface ControlCenterData {
     ref: string;
     creditor: string;
     obligationNgn: string;
+    /** Settled up to the reporting date (period-end position). */
     settledNgn: string;
+    /** Still outstanding at the reporting date. */
     outstandingNgn: string;
+    /** Settled from the settlement record as it stands today. */
+    settledTodayNgn: string;
+    /** Still outstanding today — what is actually owed now. */
+    outstandingTodayNgn: string;
+    /** Paid after the reporting date, so the period-end figure no longer stands. */
+    settledAfterReportingNgn: string;
     dueDate: string | null;
     daysPastDue: number | null;
     overdue: boolean;
   }>;
-  payableTotals: { corporateNgn: string; tradeCreditorNgn: string; totalNgn: string; overdueNgn: string };
+  payableTotals: {
+    corporateNgn: string;
+    tradeCreditorNgn: string;
+    totalNgn: string;
+    overdueNgn: string;
+    /** Corporate payables still unpaid today. */
+    corporateTodayNgn: string;
+    overdueTodayNgn: string;
+    /** Paid since the reporting date. */
+    settledAfterReportingNgn: string;
+  };
 
   banks: Array<{
     bankName: string;
@@ -412,6 +430,7 @@ export async function getControlCenterData(
     costing,
     receivables,
     payablesPosition,
+    payablesNow,
     supplierOverview,
     bankRows,
     payableTxnRows,
@@ -421,6 +440,10 @@ export async function getControlCenterData(
     getPeriodCosting(start, end),
     getReceivables(reportingDate, closingFx, { onOrBefore: reportingDate }),
     getCorporatePayablesPosition(reportingDate),
+    // The same schedule struck at today's settlement record: a payable settled
+    // after the reporting date is still open on paper for the period end, but
+    // the owner needs to see that nothing is owed on it now.
+    getCorporatePayablesPosition(utcDay(now)),
     getSupplierPositions(reportingDate),
     // Latest weekly closing balance per active account, as of reporting date.
     db.$queryRawUnsafe<BankRow[]>(
@@ -588,17 +611,51 @@ export async function getControlCenterData(
     });
 
   // ---------------- Liability schedule ----------------
-  const payableRows: ControlCenterData['payables'] = payablesPosition.positions.map((p) => ({
-    kind: 'CORPORATE' as const,
-    ref: p.payableRef,
-    creditor: p.creditorName,
-    obligationNgn: s2(p.totalObligationNgn),
-    settledNgn: s2(p.settledNgn),
-    outstandingNgn: s2(p.outstandingNgn),
-    dueDate: p.dueDate ? p.dueDate.toISOString().slice(0, 10) : null,
-    daysPastDue: p.dueDate ? p.daysPastDue : null,
-    overdue: p.overdue,
-  }));
+  const todayByRef = new Map(payablesNow.positions.map((p) => [p.payableRef, p]));
+  const seenPayables = new Set<string>();
+  const payableRowFor = (p: (typeof payablesPosition.positions)[number]) => {
+    seenPayables.add(p.payableRef);
+    const now = todayByRef.get(p.payableRef);
+    const settledToday = now ? now.settledNgn : p.settledNgn;
+    const outstandingToday = now ? now.outstandingNgn : p.outstandingNgn;
+    return {
+      kind: 'CORPORATE' as const,
+      ref: p.payableRef,
+      creditor: p.creditorName,
+      obligationNgn: s2(p.totalObligationNgn),
+      settledNgn: s2(p.settledNgn),
+      outstandingNgn: s2(p.outstandingNgn),
+      settledTodayNgn: s2(settledToday),
+      outstandingTodayNgn: s2(outstandingToday),
+      // Floor at zero: an over-settlement is reported as its own exception and
+      // must never read as a negative "paid since".
+      settledAfterReportingNgn: s2(Decimal.max(new Decimal(0), settledToday.minus(p.settledNgn))),
+      dueDate: p.dueDate ? p.dueDate.toISOString().slice(0, 10) : null,
+      daysPastDue: p.dueDate ? p.daysPastDue : null,
+      overdue: p.overdue,
+    };
+  };
+
+  const payableRows: ControlCenterData['payables'] = payablesPosition.positions.map(payableRowFor);
+  // A payable that only became open after the reporting date still belongs on
+  // the schedule, with nothing in the period-end column.
+  for (const p of payablesNow.positions) {
+    if (seenPayables.has(p.payableRef)) continue;
+    payableRows.push({
+      kind: 'CORPORATE' as const,
+      ref: p.payableRef,
+      creditor: p.creditorName,
+      obligationNgn: s2(p.totalObligationNgn),
+      settledNgn: '0.00',
+      outstandingNgn: '0.00',
+      settledTodayNgn: s2(p.settledNgn),
+      outstandingTodayNgn: s2(p.outstandingNgn),
+      settledAfterReportingNgn: s2(p.settledNgn),
+      dueDate: p.dueDate ? p.dueDate.toISOString().slice(0, 10) : null,
+      daysPastDue: p.dueDate ? p.daysPastDue : null,
+      overdue: p.overdue,
+    });
+  }
 
   // Outstanding corporate payables only. Suppliers are deliberately NOT listed
   // here: a supplier's unfunded delivery is a trade creditor, it has no payable
@@ -607,9 +664,9 @@ export async function getControlCenterData(
   // in the supplier-credit table and in `balanceSheet.tradeCreditorsNgn`.
   // `computeCorporatePayables` already drops CANCELLED / WRITTEN_OFF rows and
   // anything with nothing outstanding.
-  const payables = payableRows.sort((a, b) =>
-    toDecimal(b.outstandingNgn).comparedTo(toDecimal(a.outstandingNgn)),
-  );
+  const largestOpen = (r: ControlCenterData['payables'][number]) =>
+    Decimal.max(toDecimal(r.outstandingNgn), toDecimal(r.outstandingTodayNgn));
+  const payables = payableRows.sort((a, b) => largestOpen(b).comparedTo(largestOpen(a)));
 
   // ---------------- Banks ----------------
   let ngnAccountNgn = new Decimal(0);
@@ -688,6 +745,7 @@ export async function getControlCenterData(
       start: start.toISOString().slice(0, 10),
       lastDay: lastDay.toISOString().slice(0, 10),
       reportingDate: reportingDate.toISOString().slice(0, 10),
+      today: utcDay(now).toISOString().slice(0, 10),
     },
     fx: {
       closing: closingFx.toFixed(4),
@@ -795,6 +853,11 @@ export async function getControlCenterData(
     payables,
     payableTotals: {
       corporateNgn: s2(payablesPosition.totalOutstandingNgn),
+      corporateTodayNgn: s2(payablesNow.totalOutstandingNgn),
+      overdueTodayNgn: s2(payablesNow.overduePayablesNgn),
+      settledAfterReportingNgn: s2(
+        payableRows.reduce((acc, r) => acc.plus(toDecimal(r.settledAfterReportingNgn)), new Decimal(0)),
+      ),
       tradeCreditorNgn: s2(supplierOverview.totals.tradeCreditorNgn),
       totalNgn: s2(payablesPosition.totalOutstandingNgn.plus(supplierOverview.totals.tradeCreditorNgn)),
       overdueNgn: s2(payablesPosition.overduePayablesNgn),
