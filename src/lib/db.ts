@@ -1,6 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 
 import { PrismaClient } from '@/generated/prisma/client';
+import { explicitPgTlsMode } from '@/lib/database-url';
 
 /**
  * Prisma client singleton for Next.js App Router.
@@ -33,7 +34,7 @@ function createPrismaClient(): PrismaClient {
   const poolMax = Number(process.env.DB_POOL_MAX ?? 10);
 
   const adapter = new PrismaPg({
-    connectionString,
+    connectionString: explicitPgTlsMode(connectionString),
     // Match Prisma ORM 6-era guardrails: never hang forever on a dead DB.
     connectionTimeoutMillis: 5_000,
     idleTimeoutMillis: poolMax === 1 ? 0 : 30_000,
