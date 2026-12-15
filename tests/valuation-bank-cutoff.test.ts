@@ -12,6 +12,7 @@ describe('valuation bank historical cutoff', () => {
     m.banks.mockResolvedValue([]); m.costing.mockRejectedValue(new Error('stop after queries'));
     m.suppliers.mockResolvedValue({}); m.receivables.mockResolvedValue({}); m.payables.mockResolvedValue({});
     await expect(getValuationPayload(new Date('2025-11-01T00:00:00Z'), new Date('2026-07-01T00:00:00Z'), new Date('2026-06-30T00:00:00Z'))).rejects.toThrow('stop after queries');
+    expect(m.suppliers).toHaveBeenCalledWith(new Date('2026-06-30T00:00:00Z'));
     expect(m.banks).toHaveBeenCalledWith(expect.objectContaining({ select: expect.objectContaining({ closingBalances: { where: { weekEnding: { lte: new Date('2026-06-30T00:00:00Z') } }, orderBy: { weekEnding: 'desc' }, take: 1, select: { closingBalance: true } } }) }));
   });
   it('fails rather than valuing an account without a historical closing at zero', async () => {

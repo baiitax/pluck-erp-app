@@ -140,6 +140,7 @@ export async function verifyStockCountAction(formData: FormData): Promise<void> 
   const id = String(formData.get('id') ?? '');
   if (!id) return;
   await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM stock_counts WHERE id = ${id}::uuid FOR UPDATE`;
     const c = await tx.stockCount.findUniqueOrThrow({ where: { id } });
     if (c.status === 'SUBMITTED' || c.status === 'COUNTED') {
       await tx.stockCount.update({ where: { id }, data: { status: 'VERIFIED', verifiedById: session.userId, verifiedAt: new Date() } });
@@ -181,8 +182,9 @@ export async function postReconciliationAction(formData: FormData): Promise<void
   const session = await requireActionSession('reconciliation.approve');
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'POSTED');
-  if (!id) return;
+  if (!id || !['POSTED', 'REJECTED'].includes(decision)) throw new Error('Invalid reconciliation decision.');
   await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM stock_reconciliations WHERE id = ${id}::uuid FOR UPDATE`;
     const r = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
     if (r.status !== 'PENDING') return;
     await tx.stockReconciliation.update({

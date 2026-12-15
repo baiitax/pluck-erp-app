@@ -247,7 +247,7 @@ export async function getValuationPayload(
   const [costing, supplierOverview, receivables, payablesPosition, bankAccounts, fixedAssetSum, investmentRows, exceptionRows] =
     await Promise.all([
       getPeriodCosting(start, end),
-      getSupplierPositions(end),
+      getSupplierPositions(reportDate),
       getReceivables(reportDate, closingFx, { onOrBefore: reportDate }),
       getCorporatePayablesPosition(reportDate),
       db.bankAccount.findMany({

@@ -120,3 +120,10 @@ Dated clean-price create/edit is available on the product registry for CFO/Direc
 ## Forensic audit in progress
 
 See `docs/SYSTEM_AUDIT_FINDINGS.md`. This audit is preliminary and incomplete; no repository-wide COMPLETE or production-readiness claim is supported. Bank-page decimal/fail-safe and sanitized query errors are fixed locally, while cross-screen parity and all affected call sites remain to be verified.
+
+### Isolated follow-up: valuation, reconciliation and verification
+
+- **Partial, not production sign-off:** supplier positions and Control Center bank and supplier transaction snapshots now use the requested reporting date rather than the period end. Historical fixed assets, investments, account lifecycle, mutable payable/PO statuses and chronological inventory costing remain unsupported by reliable historical records. Do not treat historical valuations as independently reconciled.
+- **Partial:** row locks serialize verification of the same stock count and competing decisions on the same reconciliation. These locks do not establish a shared locking protocol with all stock writers, derive an independently verified system snapshot or IAS 2 valuation, establish warehouse-level stock, or validate the complete count-to-post lifecycle. Reconciliation is not yet authoritative.
+- **Test evidence:** on disposable local PostgreSQL 17 with five migrations, the complete Vitest suite passed 176 tests, including six tests using real database connections; the two added races cover duplicate count verification and competing decisions only. TypeScript and production build passed. No remote migration or production database change was performed.
+- **Browser smoke only:** synthetic CFO and operations users on the isolated database, Chromium at 360px and 1440px: stock counts loaded for both; reconciliation loaded for CFO and redirected operations to stock dashboard; calculator loaded for CFO; no document-level horizontal overflow on these visits. This does not test keyboard access, screen readers, printing, all controls, or end-to-end accounting correctness.

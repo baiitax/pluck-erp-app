@@ -19,6 +19,8 @@ let createReceipt: typeof import('@/actions/sales').createCustomerPaymentAction;
 let settlePayable: typeof import('@/actions/treasury').settlePayableAction;
 let approvePurchase: typeof import('@/actions/procurement').approveStockPurchaseAction;
 let position: typeof import('@/services/inventory-engine').getInventoryPosition;
+let verifyCount: typeof import('@/actions/factory').verifyStockCountAction;
+let postReconciliation: typeof import('@/actions/factory').postReconciliationAction;
 let poId = ''; let payableId = ''; let stockId = ''; let productId = ''; let bankId = '';
 
 function form(values: Record<string, string>): FormData {
@@ -39,6 +41,7 @@ describe.skipIf(!enabled)('real PostgreSQL concurrency: transactional server act
     ({ settlePayableAction: settlePayable } = await import('@/actions/treasury'));
     ({ approveStockPurchaseAction: approvePurchase } = await import('@/actions/procurement'));
     ({ getInventoryPosition: position } = await import('@/services/inventory-engine'));
+    ({ verifyStockCountAction: verifyCount, postReconciliationAction: postReconciliation } = await import('@/actions/factory'));
     const tag = randomUUID().slice(0, 8);
     const actor = await database.user.create({ data: { staffCode: `TEST-${tag}`, fullName: 'Concurrency Test', email: `test-${tag}@example.invalid`, passwordHash: 'not-a-login-hash', role: 'CFO' } });
     state.actorId = actor.id;
@@ -102,4 +105,22 @@ describe.skipIf(!enabled)('real PostgreSQL concurrency: transactional server act
     const stock = await position(new Date('2026-01-01T00:00:00.000Z'), new Date('2027-01-01T00:00:00.000Z'));
     expect(stock.products.find(p => p.productId === productId)?.rawClosingKg.toFixed(3)).toBe('10.000');
   }, 15000);
+  it('serializes stock count verification and audits it once', async () => {
+    const tag = randomUUID().slice(0, 8);
+    const count = await database.stockCount.create({ data: { countRef: `TEST-COUNT-${tag}`, productId, stage: 'RAW', countDate: new Date('2026-12-14'), systemQtyKg: '10.000', countedQtyKg: '9.000', varianceKg: '-1.000', status: 'SUBMITTED', countedById: state.actorId } });
+    await Promise.all([verifyCount(form({ id: count.id })), verifyCount(form({ id: count.id }))]);
+    expect((await database.stockCount.findUniqueOrThrow({ where: { id: count.id } })).status).toBe('VERIFIED');
+    expect(await database.auditLog.count({ where: { entityType: 'STOCK_COUNT', entityId: count.id, action: 'VERIFY' } })).toBe(1);
+  }, 15000);
+
+  it('serializes competing reconciliation decisions and records one transition', async () => {
+    const tag = randomUUID().slice(0, 8);
+    const rec = await database.stockReconciliation.create({ data: { reconciliationRef: `TEST-REC-${tag}`, productId, stage: 'RAW', adjustmentQtyKg: '1.000', reason: 'Synthetic concurrent decision', status: 'PENDING', createdById: state.actorId } });
+    await Promise.all([postReconciliation(form({ id: rec.id, decision: 'POSTED' })), postReconciliation(form({ id: rec.id, decision: 'REJECTED' }))]);
+    const result = await database.stockReconciliation.findUniqueOrThrow({ where: { id: rec.id } });
+    expect(['POSTED', 'REJECTED']).toContain(result.status);
+    expect(await database.auditLog.count({ where: { entityType: 'STOCK_RECONCILIATION', entityId: rec.id, action: { in: ['POST', 'REJECT'] } } })).toBe(1);
+    expect(result.postedAt !== null).toBe(result.status === 'POSTED');
+  }, 15000);
+
 });
