@@ -1,0 +1,58 @@
+'use client';
+
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
+import Sidebar from '@/components/layout/Sidebar';
+import Topbar from '@/components/layout/Topbar';
+import MobileBottomNav from '@/components/layout/MobileBottomNav';
+import { isSidebarShortcut, sidebarCookie } from '@/lib/sidebar-preference';
+
+export default function DashboardShell({
+  userName, userRole, roleKey, allowedHrefs, initialRail, pendingCounts, children,
+}: {
+  userName: string; userRole: string; roleKey: string; allowedHrefs: string[]; initialRail: boolean; pendingCounts: Record<string, number | null>; children: ReactNode;
+}) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [rail, setRail] = useState(initialRail);
+  const pathname = usePathname();
+  const showDock = (roleKey === 'HOD' || roleKey === 'OPERATIONS_STAFF') && allowedHrefs.includes('/dashboard/stock');
+
+  const toggleRail = useCallback(() => {
+    const next = !rail;
+    setRail(next);
+    document.cookie = sidebarCookie(next, location.protocol === 'https:');
+  }, [rail]);
+
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
+  useEffect(() => {
+    const keydown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const editing = target?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '');
+      if (isSidebarShortcut(event, Boolean(editing))) {
+        event.preventDefault(); toggleRail();
+      }
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', keydown);
+    return () => window.removeEventListener('keydown', keydown);
+  }, [toggleRail]);
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Sidebar userName={userName} userRole={userRole} roleKey={roleKey} allowedHrefs={allowedHrefs} pendingCounts={pendingCounts} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} rail={rail} onToggleRail={toggleRail} />
+      <div className={`flex min-h-screen flex-col transition-[padding] duration-200 ease-out print:!pl-0 ${rail ? 'lg:pl-[72px]' : 'lg:pl-[264px]'}`}>
+        <Topbar onOpenMobile={() => setMobileOpen(true)} />
+        <main data-cfo-main="true" className={`min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-9 lg:py-8 ${showDock ? 'pb-24 lg:pb-10' : ''}`}>
+          <div className="mx-auto w-full max-w-[1440px]">{children}</div>
+        </main>
+        <footer data-cfo-chrome="true" className="border-t border-cfo-line px-4 py-3 text-[11px] text-cfo-muted sm:px-6 lg:px-8 print:hidden">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2">
+            <span>© {new Date().getFullYear()} Pluck Agro Allied Limited · Workspace</span>
+            <span>All amounts in NGN unless stated · Canonical weight unit: KG</span>
+          </div>
+        </footer>
+      </div>
+      {showDock && <MobileBottomNav role={roleKey as 'HOD' | 'OPERATIONS_STAFF'} allowedHrefs={allowedHrefs} counts={pendingCounts} />}
+    </div>
+  );
+}

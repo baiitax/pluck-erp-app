@@ -1,0 +1,779 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import {
+  BsBank,
+  BsBoxSeam,
+  BsCashStack,
+  BsExclamationTriangle,
+  BsGraphUpArrow,
+  BsShieldCheck,
+} from 'react-icons/bs';
+
+import AccountingExceptionsGrid from '@/components/cfo/AccountingExceptionsGrid';
+import ControlStatusRibbon from '@/components/cfo/ControlStatusRibbon';
+import ExpandableInventoryLedger from '@/components/cfo/ExpandableInventoryLedger';
+import FinancialCharts from '@/components/cfo/FinancialCharts';
+import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
+import PhysicalMovementChain from '@/components/cfo/PhysicalMovementChain';
+import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import ValuationBridgeCard from '@/components/cfo/ValuationBridgeCard';
+import { InventoryCompositionChart, ProfitTrendChart } from '@/components/cfo/FinancialCharts';
+import { requireFinanceOrRedirect } from '@/lib/session';
+import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { runQuery } from '@/lib/data-result';
+import { getControlCenterData, type ControlCenterData } from '@/lib/queries/control-center';
+import { kgFormat, moneyCompact, moneyNGN, toDecimal } from '@/lib/money';
+import { toDonutDto, toProfitTrendDto } from '@/lib/serializers';
+
+export const metadata: Metadata = { title: 'CFO Financial Control Center' };
+
+/**
+ * Flagship CFO Financial Control Center (DIRECTOR / CFO only).
+ *
+ * Every figure is read from the live ledger through the Phase 2 engines —
+ * zero hardcoded values, zero float arithmetic, zero EBITDA/multiple cards.
+ * A failed query renders `<FinancialFailSafe />`, never ₦0.00.
+ */
+export default async function ControlCenterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ season?: string; year?: string; denied?: string }>;
+}) {
+  await requireFinanceOrRedirect();
+  const sp = await searchParams;
+  const year = parseYear(sp.year);
+  const season = parseSeason(sp.season);
+  const period = resolvePeriod(season, year);
+  const years = yearOptions(new Date().getUTCFullYear(), 2023);
+
+  const result = await runQuery(() => getControlCenterData(season, year), 'ControlCenter');
+
+  return (
+    <div className="space-y-5">
+      {sp.denied && (
+        <div
+          role="alert"
+          className="cfo-card border-cfo-orange/40 bg-cfo-orange-soft px-4 py-2.5 text-[12px] font-semibold text-cfo-orange print:hidden"
+        >
+          Access denied — that page requires a Director or CFO role.
+        </div>
+      )}
+
+      {/* ---------------- Executive header ---------------- */}
+      <header className="cfo-print-only mb-4 border-b border-slate-300 pb-3">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Pluck Agro Allied Limited</p>
+        <h2 className="text-lg font-bold text-black">CFO Financial Control Center — {period.label}</h2>
+      </header>
+
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cfo-muted">Executive Analytics</p>
+          <h2 className="text-2xl font-bold tracking-tight text-cfo-ink">CFO Financial Control Center</h2>
+          <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-cfo-muted">
+            {period.label} · {period.start.toLocaleDateString('en-GB', { timeZone: 'UTC' })} —{' '}
+            {period.lastDay.toLocaleDateString('en-GB', { timeZone: 'UTC' })} · All amounts in NGN unless stated ·
+            Enterprise value is the asset-backed accounting identity.
+          </p>
+        </div>
+        <PeriodFilterBar year={year} season={season} years={years} />
+      </div>
+
+      {!result.ok ? (
+        <FinancialFailSafe
+          source="The CFO Financial Control Center"
+          detail={result.error}
+          onRetryHref={`/?season=${season}&year=${year}`}
+        />
+      ) : (
+        <ControlCenterBody data={result.data} season={season} year={year} />
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+//  Body
+// ---------------------------------------------------------------------------
+
+function ControlCenterBody({
+  data,
+  season,
+  year,
+}: {
+  data: ControlCenterData;
+  season: string;
+  year: number;
+}) {
+  const bs = data.balanceSheet;
+  const pnl = data.pnl;
+  const is = data.incomeStatement;
+
+  const trend = toProfitTrendDto(
+    data.monthly.map((m) => ({
+      month: m.month,
+      label: m.label,
+      revenueNgn: m.revenueNgn,
+      cogsNgn: m.cogsNgn,
+      grossProfitNgn: m.grossProfitNgn,
+    })),
+  );
+  const composition = toDonutDto(data.composition);
+  const compositionByProduct = toDonutDto(data.inventoryCompositionByProduct);
+
+  return (
+    <>
+      {/* 1 — Control status ribbon */}
+      <ControlStatusRibbon
+        periodLabel={data.ribbon.periodLabel}
+        windowLabel={data.ribbon.windowLabel}
+        closingFxLabel={data.ribbon.closingFxLabel}
+        closingFxDate={data.fx.closingDate}
+        bridgeNumber={moneyCompact(data.valuation.enterpriseValueNgn, 'NGN')}
+        bridgeTies={data.ribbon.bridgeTies}
+        bridgeResidual={data.ribbon.bridgeResidual}
+        openPoPipelineCount={data.ribbon.openPoPipelineCount}
+      />
+
+      {/* 2 — Physical movement chain */}
+      <PhysicalMovementChain
+        rawPurchasedKg={data.chain.rawPurchasedKg}
+        rawProcessedKg={data.chain.rawProcessedKg}
+        cleanGeneratedKg={data.chain.cleanGeneratedKg}
+        wasteGeneratedKg={data.chain.wasteGeneratedKg}
+        cleanDispatchedKg={data.chain.cleanDispatchedKg}
+        wasteSoldKg={data.chain.wasteSoldKg}
+        unaccountedKg={data.chain.unaccountedKg}
+        cleanPlusWasteExceedsRaw={data.chain.cleanPlusWasteExceedsRaw}
+        yieldPct={data.chain.yieldPct}
+        wastePct={data.chain.wastePct}
+        unaccountedPct={data.chain.unaccountedPct}
+      />
+
+      {/* 3 — Balance sheet snapshot */}
+      <section aria-label="Balance sheet snapshot">
+        <SectionHeading
+          title="Balance Sheet Snapshot"
+          description="Assets and obligations as of the reporting date. Each card cites the ledger it is computed from."
+        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6 print:grid-cols-6 print:gap-2">
+          <KpiCard
+            label="Cash & Equivalents"
+            value={moneyCompact(bs.cashNgn, 'NGN')}
+            sub={`NGN ${moneyCompact(data.bankTotals.ngnAccountNgn, 'NGN', { code: false })} · USD ${moneyCompact(data.bankTotals.usdAccountUsd, 'USD', { code: false })}`}
+            footnote="bank_closing_balances"
+            icon={<BsCashStack size={14} />}
+            tone="green"
+          />
+          <KpiCard
+            label="Trade Receivables"
+            value={moneyCompact(bs.tradeReceivablesNgn, 'NGN')}
+            sub={`${data.customers.length} open customer position${data.customers.length === 1 ? '' : 's'}`}
+            footnote="purchase_orders − customer_payments"
+            icon={<BsGraphUpArrow size={14} />}
+            tone="blue"
+          />
+          <KpiCard
+            label="Total Inventories"
+            value={moneyCompact(bs.totalInventoriesNgn, 'NGN')}
+            sub={`${kgFormat(bs.cleanKg, { decimals: 0 })} clean · ${kgFormat(bs.rawKg, { decimals: 0 })} raw`}
+            footnote="IAS 2: AVCO raw + clean cost + waste NRV"
+            icon={<BsBoxSeam size={14} />}
+            tone="blue"
+          />
+          <KpiCard
+            label="Total Payables"
+            value={moneyCompact(bs.totalPayablesNgn, 'NGN')}
+            sub={`Corp ${moneyCompact(bs.corporatePayablesNgn, 'NGN', { code: false })} · Trade ${moneyCompact(bs.tradeCreditorsNgn, 'NGN', { code: false })}`}
+            footnote="corporate_payables + trade creditors"
+            icon={<BsBank size={14} />}
+            tone="red"
+          />
+          <KpiCard
+            label="Fixed Assets"
+            value={moneyCompact(bs.fixedAssetsNgn, 'NGN')}
+            sub="Net book value (PPE)"
+            footnote="fixed_assets.net_book_value_ngn"
+            icon={<BsShieldCheck size={14} />}
+            tone="slate"
+          />
+          <KpiCard
+            label="Supplier Credit"
+            value={moneyCompact(bs.supplierCreditNgn, 'NGN')}
+            sub="Prepaid advances (asset)"
+            footnote="supplier_advances − approved deliveries"
+            icon={<BsGraphUpArrow size={14} />}
+            tone="green"
+          />
+        </div>
+      </section>
+
+      {/* 4 — Performance P&L strip */}
+      <section aria-label="Performance">
+        <SectionHeading
+          title="Performance — IAS 2 Income Statement"
+          description="Revenue at approved PO value (USD at period average FX); COGS at clean unit cost × dispatched KG."
+        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5 print:grid-cols-5 print:gap-2">
+          <KpiCard
+            label="Net Export Revenue"
+            value={moneyCompact(pnl.netExportRevenueNgn, 'NGN')}
+            sub={`Export ${moneyCompact(is.revenueNgn, 'NGN', { code: false })} + waste ${moneyCompact(is.wasteRevenueNgn, 'NGN', { code: false })}`}
+            footnote="purchase_orders (approved/completed) + waste_sales"
+            icon={<BsGraphUpArrow size={14} />}
+            tone="blue"
+          />
+          <KpiCard
+            label="Gross Profit"
+            value={moneyCompact(pnl.grossProfitNgn, 'NGN')}
+            sub={`Margin ${pnl.grossMarginPct}`}
+            footnote="Revenue − COGS (IAS 2)"
+            icon={<BsShieldCheck size={14} />}
+            tone={toDecimal(pnl.grossProfitNgn).gte(0) ? 'green' : 'red'}
+          />
+          <KpiCard
+            label="Operating Expenses"
+            value={moneyCompact(pnl.operatingExpensesNgn, 'NGN')}
+            sub={`Logistics ${moneyCompact(is.exportLogisticsNgn, 'NGN', { code: false })} · Admin ${moneyCompact(is.adminOverheadNgn, 'NGN', { code: false })}`}
+            footnote="expenses: EXPORT_LOGISTICS + ADMIN_OVERHEAD"
+            icon={<BsBank size={14} />}
+            tone="orange"
+          />
+          <KpiCard
+            label="Operating Profit"
+            value={moneyCompact(pnl.operatingProfitNgn, 'NGN')}
+            sub={`Margin ${pnl.operatingMarginPct}`}
+            footnote="Gross profit − operating expenses"
+            icon={<BsGraphUpArrow size={14} />}
+            tone={toDecimal(pnl.operatingProfitNgn).gte(0) ? 'green' : 'red'}
+          />
+          <KpiCard
+            label="Net Profit"
+            value={moneyCompact(pnl.netProfitNgn, 'NGN')}
+            sub={`Margin ${pnl.netMarginPct}`}
+            footnote="Operating profit − director draws"
+            icon={<BsCashStack size={14} />}
+            tone={toDecimal(pnl.netProfitNgn).gte(0) ? 'green' : 'red'}
+          />
+        </div>
+      </section>
+
+      {/* 5 — Asset-backed valuation bridge */}
+      <ValuationBridgeCard
+        enterpriseValueNgn={data.valuation.enterpriseValueNgn}
+        enterpriseValueDisplay={moneyCompact(data.valuation.enterpriseValueNgn, 'NGN')}
+        asOfLabel={new Date(`${data.period.lastDay}T00:00:00Z`).toLocaleDateString('en-GB', {
+          day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC',
+        })}
+        totalAssetsDisplay={moneyCompact(data.valuation.totalAssetsNgn, 'NGN')}
+        totalLiabilitiesDisplay={moneyCompact(data.valuation.totalLiabilitiesNgn, 'NGN')}
+        residualDisplay={data.valuation.residualNgn}
+        ties={data.valuation.ties}
+        steps={data.bridge}
+      />
+
+      {/* 6 — Charts */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3 print:hidden">
+        <section className="cfo-card cfo-card-pad xl:col-span-2">
+          <header className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
+                Monthly Net Export Revenue · COGS · Gross Profit
+              </h3>
+              <p className="mt-0.5 text-[11px] text-cfo-muted">
+                {data.period.label} · monthly buckets at period average FX ₦{data.fx.average}/USD
+              </p>
+            </div>
+          </header>
+          <ProfitTrendChart data={trend} height={280} />
+        </section>
+
+        <section className="cfo-card cfo-card-pad">
+          <header className="mb-2">
+            <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Inventory Composition (NGN)</h3>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">Carrying value by stage at reporting date</p>
+          </header>
+          <InventoryCompositionChart
+            data={composition}
+            height={230}
+            centerLabel="Total inventory"
+            centerValue={moneyCompact(bs.totalInventoriesNgn, 'NGN')}
+          />
+        </section>
+      </div>
+
+      {/* 7 — Detailed IAS 2 income statement */}
+      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
+          <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
+            IAS 2 Income Statement — {data.period.label}
+          </h3>
+          <p className="mt-0.5 text-[11px] text-cfo-muted">
+            Direct factory conversion is capitalised into clean cost; waste NRV credits offset COGS at the
+            dispatched share of clean production.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 gap-0 lg:grid-cols-2">
+          <div className="overflow-x-auto border-b border-cfo-line lg:border-b-0 lg:border-r">
+            <table className="cfo-table">
+              <tbody>
+                <StmtRow label="Export Sales (approved POs, USD @ period avg FX)" value={is.revenueNgn} />
+                <StmtRow label="Waste / By-Product Sales" value={is.wasteRevenueNgn} />
+                <StmtRow label="Net Export Revenue" value={is.netExportRevenueNgn} bold />
+                <StmtRow label="Raw Material Consumed (dispatched share × raw AVCO)" value={is.cogsRawNgn} negative />
+                <StmtRow label="Allocated Direct Factory Conversion" value={is.cogsConversionNgn} negative />
+                <StmtRow label="Less: Waste NRV Cost Offset" value={is.cogsWasteNrvCreditNgn} credit />
+                <StmtRow label="Total COGS" value={is.cogsNgn} negative bold />
+                <StmtRow label="Gross Profit" value={is.grossProfitNgn} bold highlight />
+              </tbody>
+            </table>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="cfo-table">
+              <tbody>
+                <StmtRow label="Gross Profit (brought forward)" value={is.grossProfitNgn} bold />
+                <StmtRow label="Export Logistics & Port Charges" value={is.exportLogisticsNgn} negative />
+                <StmtRow label="Admin & General Overhead" value={is.adminOverheadNgn} negative />
+                <StmtRow label="Operating Profit" value={is.operatingProfitNgn} bold highlight />
+                <StmtRow label="Director Draws (equity distribution)" value={is.directorDrawNgn} negative />
+                <StmtRow label="Net Profit" value={is.netProfitNgn} bold highlight />
+                <tr>
+                  <td className="text-[11px] text-cfo-muted" colSpan={2}>
+                    Director draws are tracked in the DIRECTOR_DRAW cost bucket and presented as an equity
+                    distribution, not an operating expense.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 8 — Expandable inventory ledger */}
+      <ExpandableInventoryLedger products={data.ledger} season={season} year={year} />
+
+      {/* 9 — Customer & supplier exposure */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        {/* Trade receivables */}
+        <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+          <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
+            <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
+              Trade Receivables — Approved / Completed Unpaid POs
+            </h3>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">
+              Outstanding per customer in the contract currency, translated at closing FX ₦{data.fx.closing}/USD.
+            </p>
+          </header>
+          <div className="overflow-x-auto">
+            <table className="cfo-table">
+              <thead>
+                <tr>
+                  <th className="text-left">Customer</th>
+                  <th className="text-left">Ccy</th>
+                  <th className="text-right">Invoiced</th>
+                  <th className="text-right">Paid</th>
+                  <th className="text-right">Net Owed</th>
+                  <th className="text-right">NGN @ Closing</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.customers.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-6 text-center text-[12px] text-cfo-muted">
+                      No open receivables — every approved PO is fully settled.
+                    </td>
+                  </tr>
+                )}
+                {data.customers.map((c) => (
+                  <tr key={`${c.legacyCode}-${c.currency}`}>
+                    <td className="min-w-[160px]">
+                      <span className="block font-semibold text-cfo-ink">{c.customerName}</span>
+                      <span className="block font-mono text-[10px] text-cfo-muted">
+                        {c.legacyCode} · {c.openPoCount} PO{c.openPoCount === 1 ? '' : 's'} · oldest {c.oldestPoDate}
+                      </span>
+                    </td>
+                    <td className="text-[11px] font-semibold">{c.currency}</td>
+                    <td className="cfo-num">{fmtCurrency(c.invoiced, c.currency)}</td>
+                    <td className="cfo-num">{fmtCurrency(c.paid, c.currency)}</td>
+                    <td className="cfo-num font-bold">{fmtCurrency(c.outstanding, c.currency)}</td>
+                    <td className="cfo-num font-semibold">{moneyNGN(c.outstandingNgn)}</td>
+                  </tr>
+                ))}
+                {data.customers.length > 0 && (
+                  <tr className="bg-cfo-surface-2 font-bold">
+                    <td colSpan={5}>Total trade receivables (NGN value)</td>
+                    <td className="cfo-num">{moneyNGN(bs.tradeReceivablesNgn)}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Pending PO commercial pipeline callout */}
+          <div className="m-4 rounded-xl border border-dashed border-cfo-orange/50 bg-cfo-orange-soft px-3.5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cfo-orange">
+                <BsExclamationTriangle size={12} aria-hidden />
+                Pending PO Commercial Pipeline — NOT AUTOMATIC A/R
+              </p>
+              <span className="text-[11px] font-bold tabular text-cfo-ink">
+                {moneyCompact(data.pipelineTotalNgn, 'NGN')}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-cfo-muted">
+              Purchase orders awaiting approval are commercial intent only. They are excluded from
+              receivables and from enterprise value until approved by the CFO/Director.
+            </p>
+            {data.pipeline.length > 0 && (
+              <table className="cfo-table mt-2">
+                <thead>
+                  <tr>
+                    <th className="text-left">PO</th>
+                    <th className="text-left">Date</th>
+                    <th className="text-left">Customer</th>
+                    <th className="text-right">Amount</th>
+                    <th className="text-right">NGN Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.pipeline.map((p) => (
+                    <tr key={p.poNumber}>
+                      <td className="font-mono text-[10.5px] font-semibold">{p.poNumber}</td>
+                      <td className="text-[11px]">{p.poDate}</td>
+                      <td className="text-[11px]">{p.customerName}</td>
+                      <td className="cfo-num">{fmtCurrency(p.totalAmount, p.currency)}</td>
+                      <td className="cfo-num">{moneyNGN(p.totalAmountNgn)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </section>
+
+        {/* Supplier credit / prepaid advances */}
+        <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+          <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
+            <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
+              Supplier Credit / Prepaid Advances
+            </h3>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">
+              Cash funded to buying agents versus approved physical stock delivered. A positive net advance is
+              a current asset; deliveries in excess are trade creditors.
+            </p>
+          </header>
+          <div className="overflow-x-auto">
+            <table className="cfo-table">
+              <thead>
+                <tr>
+                  <th className="text-left">Supplier</th>
+                  <th className="text-right">Cash Funded</th>
+                  <th className="text-right">Stock Delivered</th>
+                  <th className="text-right">Refunds</th>
+                  <th className="text-right">Net Advance Asset</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.suppliers.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="py-6 text-center text-[12px] text-cfo-muted">
+                      No supplier advances or approved deliveries recorded.
+                    </td>
+                  </tr>
+                )}
+                {data.suppliers.map((s) => (
+                  <tr key={s.legacyCode + s.name}>
+                    <td className="min-w-[160px]">
+                      <span className="block font-semibold text-cfo-ink">{s.name}</span>
+                      <span className="block font-mono text-[10px] text-cfo-muted">
+                        {s.legacyCode} · {kgFormat(s.deliveredKg, { decimals: 0 })} delivered
+                      </span>
+                    </td>
+                    <td className="cfo-num">{moneyNGN(s.cashFundedNgn)}</td>
+                    <td className="cfo-num">{moneyNGN(s.stockDeliveredNgn)}</td>
+                    <td className="cfo-num">{moneyNGN(s.refundsNgn)}</td>
+                    <td className={`cfo-num font-bold ${toDecimal(s.netAdvanceNgn).gt(0) ? 'text-cfo-green' : 'text-cfo-muted'}`}>
+                      {moneyNGN(s.netAdvanceNgn)}
+                    </td>
+                  </tr>
+                ))}
+                {data.suppliers.length > 0 && (
+                  <tr className="bg-cfo-surface-2 font-bold">
+                    <td colSpan={4}>Total prepaid advance asset</td>
+                    <td className="cfo-num">{moneyNGN(bs.supplierCreditNgn)}</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Inventory composition by product (value) */}
+          <div className="border-t border-cfo-line px-4 py-3 print:hidden">
+            <h4 className="mb-2 text-[12px] font-bold tracking-tight text-cfo-ink">
+              Inventory Carrying Value by Product
+            </h4>
+            <InventoryCompositionChart
+              data={compositionByProduct}
+              height={200}
+              centerLabel="Closing inventory"
+              centerValue={moneyCompact(bs.totalInventoriesNgn, 'NGN')}
+            />
+          </div>
+        </section>
+      </div>
+
+      {/* 10 — Combined liability schedule */}
+      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
+          <div>
+            <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
+              Corporate Payables &amp; Supplier Trade Creditors — Combined Liability Schedule
+            </h3>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">
+              Investor / Sukuk debt (principal + markup) with due dates is segregated from unpaid direct
+              supplier stock deliveries.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="cfo-pill cfo-pill-orange">Corporate {moneyCompact(data.payableTotals.corporateNgn, 'NGN')}</span>
+            <span className="cfo-pill cfo-pill-slate">Trade {moneyCompact(data.payableTotals.tradeCreditorNgn, 'NGN')}</span>
+            <span className="cfo-pill cfo-pill-red">Overdue {moneyCompact(data.payableTotals.overdueNgn, 'NGN')}</span>
+          </div>
+        </header>
+
+        <div className="overflow-x-auto">
+          <table className="cfo-table">
+            <thead>
+              <tr>
+                <th className="text-left">Kind</th>
+                <th className="text-left">Reference</th>
+                <th className="text-left">Creditor</th>
+                <th className="text-right">Obligation</th>
+                <th className="text-right">Settled</th>
+                <th className="text-right">Outstanding</th>
+                <th className="text-left">Due Date</th>
+                <th className="text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.payables.length === 0 && (
+                <tr>
+                  <td colSpan={8} className="py-6 text-center text-[12px] text-cfo-muted">
+                    No open corporate payables or trade creditors.
+                  </td>
+                </tr>
+              )}
+              {data.payables.map((p, i) => (
+                <tr key={`${p.kind}-${p.ref}-${i}`}>
+                  <td>
+                    <span className={`cfo-pill ${p.kind === 'CORPORATE' ? 'cfo-pill-blue' : 'cfo-pill-slate'}`}>
+                      {p.kind === 'CORPORATE' ? 'Corporate / Sukuk' : 'Trade Creditor'}
+                    </span>
+                  </td>
+                  <td className="font-mono text-[10.5px] font-semibold">{p.ref}</td>
+                  <td className="min-w-[160px] text-[12px]">{p.creditor}</td>
+                  <td className="cfo-num">{moneyNGN(p.obligationNgn)}</td>
+                  <td className="cfo-num">{moneyNGN(p.settledNgn)}</td>
+                  <td className="cfo-num font-bold">{moneyNGN(p.outstandingNgn)}</td>
+                  <td className="text-[11px] tabular">{p.dueDate ?? '—'}</td>
+                  <td>
+                    {p.kind === 'TRADE' ? (
+                      <span className="cfo-pill cfo-pill-orange">Unpaid Delivery</span>
+                    ) : p.overdue ? (
+                      <span
+                        className="cfo-pill cfo-pill-red"
+                        title={p.daysPastDue !== null ? `${p.daysPastDue} days past due` : undefined}
+                      >
+                        Overdue{p.daysPastDue !== null ? ` · ${p.daysPastDue}d` : ''}
+                      </span>
+                    ) : (
+                      <span className="cfo-pill cfo-pill-green">Current</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {data.payables.length > 0 && (
+                <tr className="bg-cfo-surface-2 font-bold">
+                  <td colSpan={5}>Total payables</td>
+                  <td className="cfo-num">{moneyNGN(data.payableTotals.totalNgn)}</td>
+                  <td colSpan={2} />
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 11 — Treasury bank liquidity */}
+      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
+          <div>
+            <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Treasury Bank Liquidity</h3>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">
+              Latest weekly statement closing per active account, translated at the closing FX rate.
+            </p>
+          </div>
+          <Link href="/treasury/banks" className="cfo-actions text-[11.5px] font-semibold text-cfo-blue hover:underline">
+            Bank ledger →
+          </Link>
+        </header>
+
+        <div className="overflow-x-auto">
+          <table className="cfo-table">
+            <thead>
+              <tr>
+                <th className="text-left">Bank Account</th>
+                <th className="text-left">Account No.</th>
+                <th className="text-left">Ccy</th>
+                <th className="text-left">Statement Closing</th>
+                <th className="text-right">Raw Balance</th>
+                <th className="text-right">Spot FX NGN Equivalent</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.banks.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-6 text-center text-[12px] text-cfo-muted">
+                    No active bank accounts on the treasury register.
+                  </td>
+                </tr>
+              )}
+              {data.banks.map((b) => (
+                <tr key={b.accountNumber + b.bankName}>
+                  <td className="font-semibold">{b.bankName}</td>
+                  <td className="font-mono text-[11px]">{b.accountNumber}</td>
+                  <td>
+                    <span className={`cfo-pill ${b.currency === 'USD' ? 'cfo-pill-green' : 'cfo-pill-blue'}`}>
+                      {b.currency}
+                    </span>
+                  </td>
+                  <td className="text-[11px] tabular">{b.weekEnding ?? '—'}</td>
+                  <td className="cfo-num font-semibold">{fmtCurrency(b.closingBalance, b.currency)}</td>
+                  <td className="cfo-num font-bold">{moneyNGN(b.closingNgn)}</td>
+                </tr>
+              ))}
+              {data.banks.length > 0 && (
+                <tr className="bg-cfo-surface-2 font-bold">
+                  <td colSpan={4}>
+                    Total liquidity — NGN {moneyCompact(data.bankTotals.ngnAccountNgn, 'NGN')} · USD{' '}
+                    {moneyCompact(data.bankTotals.usdAccountUsd, 'USD')}
+                  </td>
+                  <td className="cfo-num">—</td>
+                  <td className="cfo-num">{moneyNGN(data.bankTotals.totalNgn)}</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 12 — Accounting exceptions */}
+      <AccountingExceptionsGrid exceptions={data.exceptions} />
+
+      <p className="text-[11px] text-cfo-muted">
+        Generated from the live ledger for {data.period.label} · Reporting date {data.period.reportingDate} ·
+        Closing FX ₦{data.fx.closing}/USD · Mass in canonical KG · Valuation identity: EV = Assets − Payables.
+      </p>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+//  Small presentational helpers
+// ---------------------------------------------------------------------------
+
+function SectionHeading({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="mb-2.5">
+      <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">{title}</h3>
+      <p className="mt-0.5 text-[11.5px] text-cfo-muted">{description}</p>
+    </div>
+  );
+}
+
+const TONE_STYLES: Record<string, string> = {
+  green: 'bg-cfo-green-soft text-cfo-green',
+  blue: 'bg-cfo-blue-soft text-cfo-blue',
+  orange: 'bg-cfo-orange-soft text-cfo-orange',
+  red: 'bg-cfo-red-soft text-cfo-red',
+  slate: 'bg-cfo-surface-2 text-cfo-muted',
+};
+
+function KpiCard({
+  label,
+  value,
+  sub,
+  footnote,
+  icon,
+  tone = 'slate',
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  footnote?: string;
+  icon?: ReactNode;
+  tone?: 'green' | 'blue' | 'orange' | 'red' | 'slate';
+}) {
+  return (
+    <article className="cfo-card cfo-card-pad print:rounded-none print:border print:border-gray-900 print:p-2 print:shadow-none">
+      <div className="flex items-start justify-between gap-2">
+        <p className="cfo-kpi-label">{label}</p>
+        {icon && (
+          <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${TONE_STYLES[tone]}`}>
+            {icon}
+          </span>
+        )}
+      </div>
+      <p className="cfo-kpi-value mt-2">{value}</p>
+      {sub && <p className="mt-1 text-[11px] leading-snug text-cfo-muted">{sub}</p>}
+      {footnote && (
+        <p className="mt-1.5 border-t border-cfo-line pt-1 font-mono text-[9px] leading-tight text-cfo-muted/80">
+          {footnote}
+        </p>
+      )}
+    </article>
+  );
+}
+
+function StmtRow({
+  label,
+  value,
+  bold = false,
+  negative = false,
+  credit = false,
+  highlight = false,
+}: {
+  label: string;
+  value: string;
+  bold?: boolean;
+  negative?: boolean;
+  credit?: boolean;
+  highlight?: boolean;
+}) {
+  const shown = moneyNGN(value);
+  const isNegative = toDecimal(value).lt(0);
+  return (
+    <tr className={highlight ? 'bg-cfo-surface-2' : undefined}>
+      <td className={`${bold ? 'font-bold text-cfo-ink' : 'text-cfo-muted'}`}>
+        {label}
+        {credit && !isNegative ? <span className="ml-1 text-[10px] font-semibold text-cfo-green">(credit)</span> : null}
+        {negative && !isNegative ? <span className="ml-1 text-[10px] font-semibold text-cfo-muted">(deducted)</span> : null}
+      </td>
+      <td className={`cfo-num ${bold ? 'font-bold' : ''} ${isNegative ? 'text-cfo-red' : ''}`}>{shown}</td>
+    </tr>
+  );
+}
+
+/** Currency-aware display of an exact decimal string. */
+function fmtCurrency(value: string, currency: 'NGN' | 'USD' | string): string {
+  return currency === 'USD' ? `$${withThousands(value)}` : `₦${withThousands(value)}`;
+}
+
+function withThousands(value: string): string {
+  const negative = value.startsWith('-');
+  const unsigned = negative ? value.slice(1) : value;
+  const [intPart = '0', frac = '00'] = unsigned.split('.');
+  return `${negative ? '-' : ''}${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${frac.slice(0, 2).padEnd(2, '0')}`;
+}

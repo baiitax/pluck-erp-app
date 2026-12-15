@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PLUCK AGRO ALLIED LIMITED — EXECUTIVE CFO THEME (Tailwind CSS v4)
+   --------------------------------------------------------------------------
+   All design tokens live in @theme so they generate real utilities:
+     bg-cfo-navy, text-cfo-green, border-cfo-line, shadow-cfo-card, ...
+   ========================================================================== */
+
+@theme {
+  /* ---- Core executive palette ---- */
+  --color-cfo-navy: #1d3218;
+  --color-cfo-navy-2: #293d23;
+  --color-cfo-blue: #306646;
+  --color-cfo-green: #167437;
+  --color-cfo-red: #dc2626;
+  --color-cfo-orange: #d97706;
+  --color-cfo-bg: #f6f7f0;
+
+  /* ---- Supporting neutrals ---- */
+  --color-cfo-ink: #202f1b;
+  --color-cfo-muted: #697965;
+  --color-cfo-line: #e1e8dc;
+  --color-cfo-line-2: #c8d4c3;
+  --color-cfo-surface: #ffffff;
+  --color-cfo-surface-2: #f5f8f2;
+
+  /* ---- Semantic tints for pills, callouts & variance chips ---- */
+  --color-cfo-green-soft: #eaf6eb;
+  --color-cfo-red-soft: #fef2f2;
+  --color-cfo-orange-soft: #fffbeb;
+  --color-cfo-blue-soft: #edf5ed;
+
+  /* ---- Typography ---- */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Elevation: crisp, financial-report shadows (removed on print) ---- */
+  --shadow-cfo-card: 0 1px 2px 0 rgb(15 23 42 / 0.04),
+    0 8px 24px -12px rgb(15 23 42 / 0.14);
+  --shadow-cfo-pop: 0 12px 32px -8px rgb(15 23 42 / 0.22);
+  --shadow-cfo-inset: inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+
+  /* ---- Radii ---- */
+  --radius-cfo: 0.75rem;
+  --radius-cfo-sm: 0.5rem;
+
+  /* ---- Layout rhythm ---- */
+  --spacing-sidebar: 17rem;
+  --spacing-topbar: 4rem;
+
+  /* ---- Motion ---- */
+  --animate-cfo-fade: cfo-fade 180ms ease-out both;
+}
+
+@keyframes cfo-fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   BASE LAYER
+   ========================================================================== */
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-cfo-bg);
+    color: var(--color-cfo-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Financial figures are ALWAYS tabular so columns align to the kobo. */
+  .tabular,
+  table,
+  [data-financial] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-cfo-blue) 22%, white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cfo-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   COMPONENT LAYER — small set of executive primitives used across Phase 1
+   ========================================================================== */
+
+@layer components {
+  /* ---- Cards ---- */
+  .cfo-card {
+    background-color: var(--color-cfo-surface);
+    border: 1px solid var(--color-cfo-line);
+    border-radius: var(--radius-cfo);
+    box-shadow: var(--shadow-cfo-card);
+  }
+
+  .cfo-card-pad {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .cfo-kpi-label {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cfo-muted);
+  }
+
+  .cfo-kpi-value {
+    font-size: 1.625rem;
+    line-height: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-cfo-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Status pills (semantic, used on ledgers & queues) ---- */
+  .cfo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    line-height: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .cfo-pill-green {
+    background-color: var(--color-cfo-green-soft);
+    color: var(--color-cfo-green);
+  }
+  .cfo-pill-red {
+    background-color: var(--color-cfo-red-soft);
+    color: var(--color-cfo-red);
+  }
+  .cfo-pill-orange {
+    background-color: var(--color-cfo-orange-soft);
+    color: var(--color-cfo-orange);
+  }
+  .cfo-pill-blue {
+    background-color: var(--color-cfo-blue-soft);
+    color: var(--color-cfo-blue);
+  }
+  .cfo-pill-slate {
+    background-color: var(--color-cfo-surface-2);
+    color: var(--color-cfo-muted);
+    border: 1px solid var(--color-cfo-line);
+  }
+
+  /* ---- Variance helpers (signed weight / money deltas) ---- */
+  .cfo-variance-pos {
+    color: var(--color-cfo-green);
+  }
+  .cfo-variance-neg {
+    color: var(--color-cfo-red);
+  }
+
+  /* ---- Ledger tables ---- */
+  .cfo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cfo-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--color-cfo-surface-2);
+    border-bottom: 1px solid var(--color-cfo-line);
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-cfo-muted);
+    white-space: nowrap;
+  }
+
+  .cfo-table tbody td {
+    border-bottom: 1px solid var(--color-cfo-line);
+    padding: 0.5rem 0.75rem;
+    vertical-align: middle;
+  }
+
+  .cfo-table tbody tr:hover {
+    background-color: var(--color-cfo-surface-2);
+  }
+
+  .cfo-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---- Print-only header/footer hooks for A4 statements ---- */
+  .cfo-print-only {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   UTILITIES LAYER — print-safety helpers
+   ========================================================================== */
+
+@utility cfo-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cfo-line-2) transparent;
+}
+
+/* ==========================================================================
+   PRINT — A4 FINANCIAL STATEMENTS
+   --------------------------------------------------------------------------
+   Goals:
+     * A4 portrait, 12mm margins, real page numbers via @page margin boxes
+       fallback (browsers that support them) + printable header block.
+     * Chrome (sidebar, topbar, filters, actions, toasts) is REMOVED.
+     * Cards lose shadows and borders collapse to hairlines.
+     * Tables repeat headers across page breaks and never split a row.
+     * Numbers stay tabular; currency/weight columns keep their widths.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+
+  @page :first {
+    margin-top: 10mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  /* ---- 1. Strip application chrome ---- */
+  nav,
+  aside,
+  header.cfo-topbar,
+  [data-cfo-chrome="true"],
+  [data-cfo-print="hide"],
+  .cfo-sidebar,
+  .cfo-topbar,
+  .cfo-filters,
+  .cfo-actions,
+  .cfo-toast,
+  .no-print {
+    display: none !important;
+  }
+
+  /* ---- 2. Reveal print-only statement header/footer ---- */
+  .cfo-print-only {
+    display: block !important;
+  }
+
+  /* ---- 3. Flatten the shell: content fills the full page width ---- */
+  main,
+  [data-cfo-main="true"] {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* ---- 4. Remove shadows/animations; collapse card chrome ---- */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cfo-card {
+    border: 1px solid #c8d4c3 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ---- 5. Tables: repeat headers, keep rows intact, avoid overflow ---- */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.5pt !important;
+    overflow: visible !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  tr,
+  td,
+  th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cfo-table thead th {
+    position: static !important;
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #94a3b8 !important;
+    color: #000000 !important;
+  }
+
+  .cfo-table tbody td {
+    border-bottom: 1px solid #e1e8dc !important;
+  }
+
+  /* ---- 6. Links print as plain text with their URL ---- */
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 7.5pt;
+    color: #475569;
+  }
+
+  /* ---- 7. Page-break control utilities ---- */
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ---- 8. Statement signature block ---- */
+  .cfo-signature-row {
+    margin-top: 10mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+  }
+
+  .cfo-signature-row > * {
+    border-top: 1px solid #000000;
+    padding-top: 2mm;
+    font-size: 8pt;
+  }
+
+  /* ---- 9. Force page background printing off (ink economy) ---- */
+  .cfo-kpi-value,
+  .cfo-num {
+    color: #000000 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print formats (Phase 3)
+   -------------------------------------------------------------------------- */
+
+/* Reveal-on-print helpers used by the dashboard pages. */
+.cfo-print-only,
+.report-header {
+  display: none;
+}
+
+@media print {
+  .cfo-print-only,
+  .report-header {
+    display: block !important;
+  }
+
+  /* Landscape pack: A4 rotated for the multi-column management accounts. */
+  @page report-landscape {
+    size: A4 landscape;
+    margin: 10mm 10mm 12mm 10mm;
+  }
+
+  body[data-print-orientation="landscape"] {
+    page: report-landscape;
+  }
+
+  .report-header {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12mm;
+    border-bottom: 1.5pt solid #000000;
+    padding-bottom: 3mm;
+    margin-bottom: 4mm;
+  }
+}
+
+.report-company {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.report-logo-placeholder {
+  display: grid;
+  place-items: center;
+  width: 11mm;
+  height: 11mm;
+  border: 1.5pt solid #1d3218;
+  border-radius: 2mm;
+  font-size: 10pt;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1d3218;
+}
+
+.report-company-name {
+  font-size: 12pt;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #000000;
+}
+
+.report-doc-title {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #000000;
+}
+
+.report-doc-meta {
+  font-size: 7.5pt;
+  color: #475569;
+}
+
+.report-generated {
+  text-align: right;
+  font-size: 8pt;
+  color: #475569;
+}
+
+/* Pluck Agro branded page and initial-load indicator. */
+.brand-loader { display:flex; align-items:center; justify-content:center; background:#f7f9f3; color:#203719; text-align:center; }
+.brand-loader--overlay { position:fixed; inset:0; z-index:9999; animation:brand-loader-failsafe 6s step-end forwards; }
+.brand-loader--route { min-height: min(64vh, 620px); border-radius:1.25rem; }
+.brand-loader__content { display:flex; flex-direction:column; align-items:center; padding:2rem; }
+.brand-loader__logo-wrap { width:190px; height:190px; position:relative; display:grid; place-items:center; }
+.brand-loader__logo { width:156px; height:156px; object-fit:contain; border-radius:50%; box-shadow:0 12px 36px rgba(32,55,25,.08); animation:brand-logo-breathe 1.8s ease-in-out infinite; }
+.brand-loader__orbit { position:absolute; inset:0; border:1px solid #dce8d8; border-top:3px solid #169044; border-radius:50%; animation:brand-spin 1.5s linear infinite; }
+.brand-loader__title { margin:1.5rem 0 0; font-size:.76rem; font-weight:800; letter-spacing:.23em; }
+.brand-loader__label { margin:.45rem 0 1rem; color:#687c64; font-size:.8rem; }
+.brand-loader__track { display:block; width:116px; height:3px; overflow:hidden; border-radius:100px; background:#dbe9d9; }
+.brand-loader__track span { display:block; width:42%; height:100%; border-radius:inherit; background:#169044; animation:brand-progress 1.4s ease-in-out infinite; }
+@keyframes brand-spin { to { transform:rotate(360deg); } }
+@keyframes brand-logo-breathe { 50% { transform:scale(.96); } }
+@keyframes brand-progress { 0% { transform:translateX(-110%); } 100% { transform:translateX(280%); } }
+@keyframes brand-loader-failsafe { to { visibility:hidden; pointer-events:none; } }
+@media (prefers-reduced-motion:reduce) { .brand-loader__orbit,.brand-loader__logo,.brand-loader__track span { animation:none; } .brand-loader--overlay { animation-duration:1ms; } }
+@media print { .brand-loader { display:none!important; } }

@@ -1,0 +1,102 @@
+import type { Metadata } from 'next';
+import { BsPlusCircle } from 'react-icons/bs';
+
+import DataTable from '@/components/ui/DataTable';
+import DataUnavailable from '@/components/ui/DataUnavailable';
+import PageHeader from '@/components/ui/PageHeader';
+import Pill from '@/components/ui/Pill';
+import Section from '@/components/ui/Section';
+import FormShell from '@/components/forms/FormShell';
+import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
+import SubmitButton from '@/components/forms/SubmitButton';
+import { createStockCountAction, verifyStockCountAction } from '@/actions/factory';
+import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
+import { runQuery } from '@/lib/data-result';
+import { db } from '@/lib/db';
+import { kgFormat } from '@/lib/money';
+
+export const metadata: Metadata = { title: 'Stock Counts' };
+
+const SECTIONS = ['KANO_MAIN', 'KANO_MILLING', 'LAGOS_PORT', 'TRANSIT', 'OTHER'] as const;
+
+export default async function StockCountsPage() {
+  const session = await requirePermissionOrRedirect('reconciliation.read');
+  const canCapture = sessionCan(session, 'reconciliation.capture');
+  const canVerify = ['DIRECTOR', 'CFO', 'HOD'].includes(session.role);
+  const isBlind = session.role === 'OPERATIONS_STAFF';
+
+  const res = await runQuery(async () => {
+    const [counts, products] = await Promise.all([
+      db.stockCount.findMany({
+        orderBy: [{ countDate: 'desc' }, { createdAt: 'desc' }],
+        take: 150,
+        select: {
+          id: true, countRef: true, stage: true, countDate: true, warehouseSection: true, counterName: true,
+          systemQtyKg: true, countedQtyKg: true, varianceKg: true, status: true,
+          product: { select: { legacyCode: true, name: true } },
+          countedBy: { select: { fullName: true } },
+          reconciliation: { select: { id: true, status: true } },
+        },
+      }),
+      db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
+    ]);
+    return { counts, products };
+  }, 'StockCounts');
+  const today = new Date().toISOString().slice(0, 10);
+
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Milling & Warehouse"
+        title="Physical Stock Counts"
+        description="A count only feeds reconciliation once VERIFIED; variance is physical count minus system balance. The current capture workflow is not yet a blind count."
+      />
+      {!res.ok ? (
+        <DataUnavailable message="Stock counts could not be loaded." detail={res.error} />
+      ) : (
+        <>
+          <DataTable
+            columns={[
+              { key: 'ref', header: 'Ref', render: (c) => <span className="font-mono text-[11px] font-semibold">{c.countRef}</span> },
+              { key: 'date', header: 'Count date', render: (c) => c.countDate.toLocaleDateString('en-GB') },
+              { key: 'product', header: 'Product', render: (c) => `${c.product.legacyCode} · ${c.product.name}` },
+              { key: 'stage', header: 'Stage', render: (c) => <span className="cfo-pill cfo-pill-slate">{c.stage}</span> },
+              { key: 'section', header: 'Warehouse', render: (c) => c.warehouseSection.replaceAll('_', ' ') },
+              { key: 'system', header: 'System kg', num: true, render: (c) => isBlind || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : kgFormat(c.systemQtyKg) },
+              { key: 'counted', header: 'Counted kg', num: true, render: (c) => kgFormat(c.countedQtyKg) },
+              { key: 'var', header: 'Variance kg', num: true, render: (c) => isBlind || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : <span className={c.varianceKg.lt(0) ? 'cfo-variance-neg font-semibold' : c.varianceKg.gt(0) ? 'cfo-variance-pos font-semibold' : ''}>{kgFormat(c.varianceKg)}</span> },
+              { key: 'status', header: 'Status', render: (c) => <Pill status={c.status} /> },
+              { key: 'rec', header: 'Reconciliation', render: (c) => c.reconciliation ? <Pill status={c.reconciliation.status} /> : '—' },
+              { key: 'action', header: '', render: (c) => c.status === 'SUBMITTED' && canVerify ? <form action={verifyStockCountAction}><input type="hidden" name="id" value={c.id} /><button type="submit" className="cfo-pill cfo-pill-blue">Verify</button></form> : null },
+            ]}
+            rows={res.data.counts}
+            rowKey={(c) => c.id}
+            empty="No stock counts recorded."
+          />
+
+          {canCapture && (
+            <Section title="Record Physical Count" description="Enter the system quantity as shown on the bin card, the physically counted quantity and the counter.">
+              <FormShell action={createStockCountAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="Product">
+                  <Select name="productId" required defaultValue=""><option value="" disabled>Select…</option>{res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}</Select>
+                </Field>
+                <Field label="Stage">
+                  <Select name="stage" defaultValue="RAW"><option value="RAW">Raw</option><option value="CLEAN">Clean</option><option value="WASTE">Waste</option></Select>
+                </Field>
+                <Field label="Count date"><TextInput name="countDate" type="date" defaultValue={today} required /></Field>
+                <Field label="Warehouse section">
+                  <Select name="warehouseSection" defaultValue="KANO_MAIN">{SECTIONS.map((s) => <option key={s} value={s}>{s.replaceAll('_', ' ')}</option>)}</Select>
+                </Field>
+                <Field label="Counter name"><TextInput name="counterName" required placeholder="Staff who physically counted" /></Field>
+                <Field label="System qty (kg)"><TextInput name="systemQtyKg" type="number" step="0.001" min="0" required /></Field>
+                <Field label="Counted qty (kg)"><TextInput name="countedQtyKg" type="number" step="0.001" min="0" required /></Field>
+                <Field label="Notes"><TextArea name="notes" /></Field>
+                <div className="flex items-end"><SubmitButton><BsPlusCircle size={13} aria-hidden /> Record Count</SubmitButton></div>
+              </FormShell>
+            </Section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

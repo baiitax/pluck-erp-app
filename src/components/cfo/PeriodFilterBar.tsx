@@ -1,0 +1,107 @@
+'use client';
+
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useTransition } from 'react';
+import { BsArrowRepeat, BsPrinter } from 'react-icons/bs';
+
+/**
+ * Period selector for every executive screen.
+ *
+ *   Year     — 2023 … current year
+ *   Season   — Main Season  (01 Nov [Year-1] — 30 Jun [Year])
+ *              Off Season   (01 Jul [Year]     — 31 Oct [Year])
+ *              Full Year    (01 Jan [Year]     — 31 Dec [Year])
+ *
+ * Updates the URL search params with `router.push` inside `useTransition`
+ * so the server components re-render without a full page reload and the
+ * loading skeleton shows during the transition. The Print button triggers
+ * `window.print()` — the `@media print` stylesheet strips all chrome.
+ */
+export interface PeriodFilterBarProps {
+  year: number;
+  season: 'MAIN_SEASON' | 'OFF_SEASON' | 'FULL_YEAR';
+  years: number[];
+  /** Extra query params to preserve across period changes. */
+  preserve?: Record<string, string | undefined>;
+}
+
+const SEASONS: Array<{ value: PeriodFilterBarProps['season']; label: string; hint: string }> = [
+  { value: 'MAIN_SEASON', label: 'Main Season', hint: '01 Nov (prev. year) — 30 Jun' },
+  { value: 'OFF_SEASON', label: 'Off Season', hint: '01 Jul — 31 Oct' },
+  { value: 'FULL_YEAR', label: 'Full Year', hint: '01 Jan — 31 Dec' },
+];
+
+export default function PeriodFilterBar({ year, season, years, preserve }: PeriodFilterBarProps) {
+  const router = useRouter();
+  const pathname = usePathname() ?? '/';
+  const searchParams = useSearchParams();
+  const [pending, startTransition] = useTransition();
+
+  const update = (key: 'year' | 'season', value: string) => {
+    const next = new URLSearchParams(searchParams?.toString() ?? '');
+    next.set(key, value);
+    for (const [k, v] of Object.entries(preserve ?? {})) {
+      if (v === undefined) next.delete(k);
+      else next.set(k, v);
+    }
+    startTransition(() => {
+      router.push(`${pathname}?${next.toString()}`, { scroll: false });
+    });
+  };
+
+  const activeSeason = SEASONS.find((s) => s.value === season) ?? SEASONS[2]!;
+
+  return (
+    <div className="cfo-filters flex flex-wrap items-center gap-2" data-cfo-print="hide">
+      <label className="sr-only" htmlFor="cfo-period-season">Reporting period</label>
+      <select
+        id="cfo-period-season"
+        value={season}
+        onChange={(e) => update('season', e.target.value)}
+        className="h-9 rounded-lg border border-cfo-line bg-white px-2.5 text-[12px] font-semibold text-cfo-ink"
+        title={activeSeason.hint}
+      >
+        {SEASONS.map((s) => (
+          <option key={s.value} value={s.value}>
+            {s.label} — {s.hint}
+          </option>
+        ))}
+      </select>
+
+      <label className="sr-only" htmlFor="cfo-period-year">Reporting year</label>
+      <select
+        id="cfo-period-year"
+        value={String(year)}
+        onChange={(e) => update('year', e.target.value)}
+        className="h-9 rounded-lg border border-cfo-line bg-white px-2.5 text-[12px] font-semibold text-cfo-ink tabular"
+      >
+        {years.map((y) => (
+          <option key={y} value={String(y)}>
+            {y}
+          </option>
+        ))}
+      </select>
+
+      {pending && (
+        <span
+          role="status"
+          aria-live="polite"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-cfo-blue-soft px-2.5 py-1.5 text-[11px] font-semibold text-cfo-blue"
+        >
+          <BsArrowRepeat size={11} className="animate-spin" aria-hidden />
+          Updating period…
+        </span>
+      )}
+
+      <button
+        type="button"
+        onClick={() => window.print()}
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-cfo-navy px-3 text-[12px] font-semibold text-white hover:bg-cfo-navy-2"
+        title="Print or save this report as A4 PDF"
+      >
+        <BsPrinter size={13} aria-hidden />
+        Print Report
+      </button>
+    </div>
+  );
+}

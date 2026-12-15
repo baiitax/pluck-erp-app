@@ -1,0 +1,113 @@
+import type { Metadata } from 'next';
+import { BsPlusCircle } from 'react-icons/bs';
+
+import DataTable from '@/components/ui/DataTable';
+import DataUnavailable from '@/components/ui/DataUnavailable';
+import PageHeader from '@/components/ui/PageHeader';
+import Kpi from '@/components/ui/Kpi';
+import Section from '@/components/ui/Section';
+import Money from '@/components/ui/Money';
+import FormShell from '@/components/forms/FormShell';
+import { Field, Select, TextInput } from '@/components/forms/FormField';
+import SubmitButton from '@/components/forms/SubmitButton';
+import { createBankClosingAction } from '@/actions/treasury';
+import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
+import { runQuery } from '@/lib/data-result';
+import { db } from '@/lib/db';
+import { moneyCompact, moneyNGN, moneyUSD, usdToNgn } from '@/lib/money';
+
+export const metadata: Metadata = { title: 'Bank Accounts' };
+
+export default async function BanksPage() {
+  const session = await requirePermissionOrRedirect('banks.read');
+  const canWrite = sessionCan(session, 'banks.write');
+
+  const res = await runQuery(async () => {
+    const [accounts, fx] = await Promise.all([
+      db.bankAccount.findMany({
+        orderBy: [{ currency: 'asc' }, { bankName: 'asc' }],
+        select: {
+          id: true, bankName: true, accountName: true, accountNumber: true, currency: true, swiftCode: true, intermediaryBank: true, isActive: true,
+          closingBalances: { orderBy: { weekEnding: 'desc' }, take: 8, select: { id: true, weekEnding: true, closingBalance: true } },
+        },
+      }),
+      db.fxRate.findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } }),
+    ]);
+    return { accounts, fx };
+  }, 'Banks');
+
+  const fxRate = res.ok ? Number(res.data.fx?.rateNgnPerUsd.toString() ?? '0') : 0;
+  const latest = (b: { closingBalances: Array<{ closingBalance: { toString(): string } }> }) => Number(b.closingBalances[0]?.closingBalance?.toString() ?? '0');
+  const ngnTotal = res.ok ? res.data.accounts.filter((b) => b.currency === 'NGN').reduce((a, b) => a + latest(b), 0) : 0;
+  const usdTotal = res.ok ? res.data.accounts.filter((b) => b.currency === 'USD').reduce((a, b) => a + latest(b), 0) : 0;
+  const today = new Date().toISOString().slice(0, 10);
+  const weekEnd = today;
+
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Treasury & Capital"
+        title="Bank Accounts & Weekly Closings"
+        description="NGN and USD accounts. Each week the accountant records the closing balance per account; the latest closing is the cash position used in EV and liquidity."
+      />
+      {!res.ok ? (
+        <DataUnavailable message="Bank accounts could not be loaded." detail={res.error} />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Kpi label="NGN Cash" value={moneyCompact(ngnTotal, 'NGN')} sub={`${res.data.accounts.filter((b) => b.currency === 'NGN' && b.isActive).length} active NGN accounts`} />
+            <Kpi label="USD Cash" value={moneyCompact(usdTotal, 'USD')} sub={fxRate > 0 ? `≈ ${moneyCompact(usdToNgn(usdTotal, fxRate), 'NGN')} at ₦${fxRate.toLocaleString()}` : 'No FX rate on file'} />
+            <Kpi label="Total Cash (NGN equiv.)" value={moneyCompact(ngnTotal + usdToNgn(usdTotal, fxRate > 0 ? fxRate : 1).toNumber(), 'NGN')} />
+          </div>
+
+          <DataTable
+            columns={[
+              { key: 'bank', header: 'Bank', render: (b) => <span className="font-semibold">{b.bankName}</span> },
+              { key: 'name', header: 'Account name', render: (b) => b.accountName },
+              { key: 'no', header: 'Account no.', render: (b) => <span className="font-mono text-[11px]">{b.accountNumber}</span> },
+              { key: 'ccy', header: 'Ccy', render: (b) => <span className={`cfo-pill ${b.currency === 'USD' ? 'cfo-pill-blue' : 'cfo-pill-slate'}`}>{b.currency}</span> },
+              { key: 'swift', header: 'SWIFT', render: (b) => b.swiftCode ?? '—' },
+              { key: 'bal', header: 'Latest closing', num: true, render: (b) => <Money value={b.closingBalances[0]?.closingBalance ?? 0} currency={b.currency as 'NGN' | 'USD'} className="font-bold" /> },
+              { key: 'asof', header: 'As of', render: (b) => b.closingBalances[0] ? b.closingBalances[0].weekEnding.toLocaleDateString('en-GB') : '—' },
+              { key: 'status', header: 'Status', render: (b) => <span className={`cfo-pill ${b.isActive ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{b.isActive ? 'Active' : 'Inactive'}</span> },
+            ]}
+            rows={res.data.accounts}
+            rowKey={(b) => b.id}
+          />
+
+          {/* Recent weekly history */}
+          <Section title="Recent Weekly Closing Balances">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {res.data.accounts.filter((b) => b.closingBalances.length > 0).map((b) => (
+                <div key={b.id} className="rounded-lg border border-cfo-line bg-cfo-surface-2 p-3">
+                  <p className="text-[12px] font-bold text-cfo-ink">{b.bankName} <span className="font-normal text-cfo-muted">· {b.currency}</span></p>
+                  <ul className="mt-2 space-y-1 text-[11.5px]">
+                    {b.closingBalances.slice(0, 5).map((c) => (
+                      <li key={c.id} className="flex justify-between gap-2">
+                        <span className="text-cfo-muted">{c.weekEnding.toLocaleDateString('en-GB')}</span>
+                        <span className="tabular font-semibold">{b.currency === 'USD' ? moneyUSD(c.closingBalance, { code: false }) : moneyNGN(c.closingBalance, { code: false })}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {canWrite && (
+            <Section title="Record Weekly Closing Balance" description="Upserts by bank account + week ending date — re-entering the same week overwrites it.">
+              <FormShell action={createBankClosingAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="Bank account">
+                  <Select name="bankAccountId" required defaultValue=""><option value="" disabled>Select account…</option>{res.data.accounts.map((b) => <option key={b.id} value={b.id}>{b.bankName} ({b.currency}) · {b.accountNumber}</option>)}</Select>
+                </Field>
+                <Field label="Closing balance"><TextInput name="closingBalance" type="number" step="0.01" min="0" required /></Field>
+                <Field label="Week ending"><TextInput name="weekEnding" type="date" defaultValue={weekEnd} required /></Field>
+                <div className="flex items-end"><SubmitButton><BsPlusCircle size={13} aria-hidden /> Save Closing</SubmitButton></div>
+              </FormShell>
+            </Section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

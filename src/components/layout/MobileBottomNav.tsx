@@ -1,0 +1,63 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { LuClipboardCheck, LuFactory, LuLayoutDashboard, LuMenu, LuPackagePlus, LuPlus, LuReceipt } from 'react-icons/lu';
+import { NAV_SECTIONS } from '@/lib/nav';
+import MobileQuickActionSheet, { type MobileSheetLink } from './MobileQuickActionSheet';
+
+type Sheet = 'quick' | 'approvals' | 'menu' | null;
+const opsQuick: MobileSheetLink[] = [
+  { label: 'Log daily cleaning run', href: '/inventory/daily-cleaning' },
+  { label: 'Receive raw stock delivery', href: '/procurement/stock-purchases' },
+  { label: 'Create gate dispatch / waybill', href: '/logistics/dispatches' },
+  { label: 'Record blind stock count', href: '/inventory/stock-counts' },
+  { label: 'Record local waste sale', href: '/sales/waste-sales' },
+  { label: 'Submit internal ticket', href: '/governance/tickets' },
+];
+const hodQuick: MobileSheetLink[] = [
+  { label: 'Factory expenses', href: '/finance/expenses' },
+  { label: 'Log daily cleaning run', href: '/inventory/daily-cleaning' },
+  { label: 'Inter-grade clean transfer', href: '/inventory/transfers' },
+  { label: 'Record supplier advance', href: '/procurement/supplier-advances' },
+  { label: 'Container cost calculator', href: '/tools/cost-calculator' },
+  { label: 'Create gate dispatch / waybill', href: '/logistics/dispatches' },
+];
+const triage: MobileSheetLink[] = [
+  { label: 'Raw stock purchases', href: '/procurement/stock-purchases/approve' },
+  { label: 'Cleaning logs', href: '/inventory/daily-cleaning/approve' },
+  { label: 'Submitted warehouse counts', href: '/inventory/stock-counts' },
+  { label: 'Factory expenses', href: '/finance/expenses' },
+  { label: 'Internal tickets', href: '/governance/tickets' },
+];
+export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 'HOD' | 'OPERATIONS_STAFF'; allowedHrefs: string[]; counts: Record<string, number | null> }) {
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [editing, setEditing] = useState(false);
+  const pathname = usePathname();
+  useEffect(() => { setSheet(null); }, [pathname]);
+  useEffect(() => {
+    const update = () => { const el = document.activeElement; setEditing(el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))); };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const afterBlur = () => { timer = setTimeout(update, 0); };
+    document.addEventListener('focusin', update); document.addEventListener('focusout', afterBlur);
+    return () => { clearTimeout(timer); document.removeEventListener('focusin', update); document.removeEventListener('focusout', afterBlur); };
+  }, []);
+  const permitted = (items: MobileSheetLink[]) => items.filter(item => allowedHrefs.includes(item.href));
+  const approvalLinks = permitted(triage).map(item => ({ ...item, count: counts[item.href] ?? null }));
+  const knownCounts = approvalLinks.map(item => item.count);
+  const aggregate = knownCounts.some(value => value === null) ? null : knownCounts.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+  const menu = permitted(NAV_SECTIONS.flatMap(section => section.items.map(item => ({ label: `${section.title} · ${item.label}`, href: item.href }))));
+  const links = sheet === 'quick' ? permitted(role === 'HOD' ? hodQuick : opsQuick) : sheet === 'approvals' ? approvalLinks : menu;
+  const itemClass = 'flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-bold text-slate-700 active:scale-95';
+  return <>
+    <nav aria-label="Mobile navigation" className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end border-t border-slate-200 bg-white px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(15,23,42,0.08)] lg:hidden print:hidden ${editing || sheet ? 'hidden' : ''}`}>
+      <Link href="/dashboard/stock" className={itemClass} aria-current={pathname === '/dashboard/stock' ? 'page' : undefined}><LuLayoutDashboard size={20} />{role === 'HOD' ? 'Ops Hub' : 'Floor Hub'}</Link>
+      {role === 'HOD' ? <button type="button" className={itemClass} onClick={() => setSheet('approvals')}><span className="relative"><LuClipboardCheck size={20} /><span className="absolute -right-5 -top-2 rounded-full bg-amber-100 px-1 text-[10px] tabular-nums text-amber-900">{aggregate === null ? '!' : aggregate}</span></span>Approvals</button> : allowedHrefs.includes('/procurement/stock-purchases') ? <Link href="/procurement/stock-purchases" className={itemClass}><LuPackagePlus size={20} />Receive</Link> : <span />}
+      <button type="button" onClick={() => setSheet('quick')} className="mx-auto -mt-5 flex min-h-14 min-w-14 flex-col items-center justify-center rounded-2xl bg-blue-700 p-2 text-[9px] font-bold text-white shadow-lg active:scale-95" aria-label={role === 'HOD' ? 'Supervise' : 'Quick log'}><LuPlus size={23} />{role === 'HOD' ? 'Supervise' : 'Quick Log'}</button>
+      {role === 'HOD' && allowedHrefs.includes('/finance/expenses') ? <Link href="/finance/expenses" className={itemClass}><LuReceipt size={20} />Factory Cash</Link> : role !== 'HOD' && allowedHrefs.includes('/inventory/daily-cleaning') ? <Link href="/inventory/daily-cleaning" className={itemClass}><LuFactory size={20} />Milling</Link> : <span />}
+      <button type="button" className={itemClass} onClick={() => setSheet('menu')}><LuMenu size={20} />{role === 'HOD' ? 'Menu' : 'More'}</button>
+    </nav>
+    <MobileQuickActionSheet title={sheet === 'quick' ? (role === 'HOD' ? 'Supervise' : 'Quick log') : sheet === 'approvals' ? 'Approvals triage' : 'Workspace menu'} links={links} open={sheet !== null} onClose={() => setSheet(null)} showAccount={sheet === 'menu'} />
+  </>;
+}

@@ -1,0 +1,24 @@
+import { Decimal, toDecimal } from '@/lib/money';
+
+export type CommercialCurrency = 'NGN' | 'USD';
+export type Receipt = { amount: string; currency: CommercialCurrency; fxRateAtReceipt: string };
+
+/** Translate historical receipts to the contract currency at each receipt's recorded rate. */
+export function receiptsInPoCurrency(receipts: readonly Receipt[], poCurrency: CommercialCurrency): Decimal {
+  return receipts.reduce((total, receipt) => {
+    const amount = toDecimal(receipt.amount);
+    if (receipt.currency === poCurrency) return total.plus(amount);
+    const fx = toDecimal(receipt.fxRateAtReceipt);
+    if (fx.lte(0)) throw new Error('INVALID_HISTORICAL_FX_RATE');
+    return total.plus(poCurrency === 'USD' ? amount.div(fx) : amount.times(fx));
+  }, new Decimal(0));
+}
+
+export function paymentState(paid: Decimal, total: Decimal): 'UNPAID' | 'PARTIALLY_PAID' | 'PAID' {
+  if (paid.lte(0)) return 'UNPAID';
+  return paid.gte(total) ? 'PAID' : 'PARTIALLY_PAID';
+}
+
+export function contractTotal(qtyKg: string, unitPrice: string, freight: string): Decimal {
+  return toDecimal(qtyKg).times(unitPrice).plus(freight).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+}
