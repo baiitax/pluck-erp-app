@@ -250,12 +250,6 @@ export default async function OpeningStockPage({
                 ),
               },
               {
-                key: 'system',
-                header: 'Books before kg',
-                num: true,
-                render: (r) => (r.systemQtyKg === null ? <span className="text-cfo-muted">—</span> : kgFormat(r.systemQtyKg)),
-              },
-              {
                 key: 'opening',
                 header: 'Opening kg',
                 num: true,
@@ -290,7 +284,7 @@ export default async function OpeningStockPage({
               {
                 key: 'reason',
                 header: 'Reason',
-                className: 'max-w-[240px]',
+                className: 'max-w-[150px]',
                 render: (r) => (
                   <span className="block truncate text-[11px] text-cfo-muted" title={r.reason}>
                     {r.reason}
@@ -315,8 +309,8 @@ export default async function OpeningStockPage({
                           name="note"
                           required
                           minLength={MIN_OPENING_REASON}
-                          placeholder="Why void? (12+)"
-                          className="w-[110px] rounded-md border border-slate-200 px-1.5 py-1 text-[11px]"
+                          placeholder="Why? (12+)"
+                          className="w-[86px] rounded-md border border-slate-200 px-1.5 py-1 text-[11px]"
                         />
                         <button type="submit" className="inline-flex items-center gap-1 rounded-md bg-cfo-red-soft px-2 py-1 text-[11px] font-semibold text-cfo-red">
                           Void
