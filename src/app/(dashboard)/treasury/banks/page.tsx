@@ -14,7 +14,8 @@ import { createBankClosingAction } from '@/actions/treasury';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { moneyCompact, moneyNGN, moneyUSD, usdToNgn } from '@/lib/money';
+import { moneyCompact, moneyNGN, moneyUSD } from '@/lib/money';
+import { bankLiquiditySnapshot } from '@/lib/bank-liquidity-snapshot';
 
 export const metadata: Metadata = { title: 'Bank Accounts' };
 
@@ -22,24 +23,26 @@ export default async function BanksPage() {
   const session = await requirePermissionOrRedirect('banks.read');
   const canWrite = sessionCan(session, 'banks.write');
 
+  const asOf = new Date();
+  asOf.setUTCHours(0, 0, 0, 0);
   const res = await runQuery(async () => {
     const [accounts, fx] = await Promise.all([
       db.bankAccount.findMany({
         orderBy: [{ currency: 'asc' }, { bankName: 'asc' }],
         select: {
           id: true, bankName: true, accountName: true, accountNumber: true, currency: true, swiftCode: true, intermediaryBank: true, isActive: true,
-          closingBalances: { orderBy: { weekEnding: 'desc' }, take: 8, select: { id: true, weekEnding: true, closingBalance: true } },
+          closingBalances: { where: { weekEnding: { lte: asOf } }, orderBy: { weekEnding: 'desc' }, take: 8, select: { id: true, weekEnding: true, closingBalance: true } },
         },
       }),
-      db.fxRate.findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } }),
+      db.fxRate.findFirst({ where: { effectiveDate: { lte: asOf } }, orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } }),
     ]);
     return { accounts, fx };
   }, 'Banks');
 
-  const fxRate = res.ok ? Number(res.data.fx?.rateNgnPerUsd.toString() ?? '0') : 0;
-  const latest = (b: { closingBalances: Array<{ closingBalance: { toString(): string } }> }) => Number(b.closingBalances[0]?.closingBalance?.toString() ?? '0');
-  const ngnTotal = res.ok ? res.data.accounts.filter((b) => b.currency === 'NGN').reduce((a, b) => a + latest(b), 0) : 0;
-  const usdTotal = res.ok ? res.data.accounts.filter((b) => b.currency === 'USD').reduce((a, b) => a + latest(b), 0) : 0;
+  const snapshot = res.ok ? bankLiquiditySnapshot(
+    res.data.accounts.map((b) => ({ currency: b.currency, closingBalance: b.closingBalances[0]?.closingBalance.toString() ?? null })),
+    res.data.fx?.rateNgnPerUsd.toString() ?? null,
+  ) : null;
   const today = new Date().toISOString().slice(0, 10);
   const weekEnd = today;
 
@@ -48,16 +51,16 @@ export default async function BanksPage() {
       <PageHeader
         eyebrow="Treasury & Capital"
         title="Bank Accounts & Weekly Closings"
-        description="NGN and USD accounts. Each week the accountant records the closing balance per account; the latest closing is the cash position used in EV and liquidity."
+        description="NGN and USD accounts. Recorded closing checkpoints are displayed through today. They are not a bank reconciliation and may differ from other reporting cutoffs."
       />
       {!res.ok ? (
         <DataUnavailable message="Bank accounts could not be loaded." detail={res.error} />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Kpi label="NGN Cash" value={moneyCompact(ngnTotal, 'NGN')} sub={`${res.data.accounts.filter((b) => b.currency === 'NGN' && b.isActive).length} active NGN accounts`} />
-            <Kpi label="USD Cash" value={moneyCompact(usdTotal, 'USD')} sub={fxRate > 0 ? `≈ ${moneyCompact(usdToNgn(usdTotal, fxRate), 'NGN')} at ₦${fxRate.toLocaleString()}` : 'No FX rate on file'} />
-            <Kpi label="Total Cash (NGN equiv.)" value={moneyCompact(ngnTotal + usdToNgn(usdTotal, fxRate > 0 ? fxRate : 1).toNumber(), 'NGN')} />
+            <Kpi label="NGN Cash" value={snapshot?.ngn != null ? moneyCompact(snapshot.ngn, 'NGN') : 'Unavailable'} sub="Latest recorded account checkpoints; not a reconciled bank balance" />
+            <Kpi label="USD Cash" value={snapshot?.usd != null ? moneyCompact(snapshot.usd, 'USD') : 'Unavailable'} sub={snapshot?.convertedUsd != null ? `NGN equivalent: ${moneyCompact(snapshot.convertedUsd, 'NGN')}` : 'Missing account checkpoint or valid FX rate'} />
+            <Kpi label="Total Cash (NGN equiv.)" value={snapshot?.totalNgn != null ? moneyCompact(snapshot.totalNgn, 'NGN') : 'Unavailable'} sub="Unavailable if a closing balance or required FX rate is missing" />
           </div>
 
           <DataTable
@@ -67,7 +70,7 @@ export default async function BanksPage() {
               { key: 'no', header: 'Account no.', render: (b) => <span className="font-mono text-[11px]">{b.accountNumber}</span> },
               { key: 'ccy', header: 'Ccy', render: (b) => <span className={`cfo-pill ${b.currency === 'USD' ? 'cfo-pill-blue' : 'cfo-pill-slate'}`}>{b.currency}</span> },
               { key: 'swift', header: 'SWIFT', render: (b) => b.swiftCode ?? '—' },
-              { key: 'bal', header: 'Latest closing', num: true, render: (b) => <Money value={b.closingBalances[0]?.closingBalance ?? 0} currency={b.currency as 'NGN' | 'USD'} className="font-bold" /> },
+              { key: 'bal', header: 'Latest closing', num: true, render: (b) => b.closingBalances[0] ? <Money value={b.closingBalances[0].closingBalance.toString()} currency={b.currency} className="font-bold" /> : 'Not recorded' },
               { key: 'asof', header: 'As of', render: (b) => b.closingBalances[0] ? b.closingBalances[0].weekEnding.toLocaleDateString('en-GB') : '—' },
               { key: 'status', header: 'Status', render: (b) => <span className={`cfo-pill ${b.isActive ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{b.isActive ? 'Active' : 'Inactive'}</span> },
             ]}
@@ -98,7 +101,7 @@ export default async function BanksPage() {
             <Section title="Record Weekly Closing Balance" description="Upserts by bank account + week ending date — re-entering the same week overwrites it.">
               <FormShell action={createBankClosingAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <Field label="Bank account">
-                  <Select name="bankAccountId" required defaultValue=""><option value="" disabled>Select account…</option>{res.data.accounts.map((b) => <option key={b.id} value={b.id}>{b.bankName} ({b.currency}) · {b.accountNumber}</option>)}</Select>
+                  <Select name="bankAccountId" required defaultValue=""><option value="" disabled>Select account…</option>{res.data.accounts.filter((b) => b.isActive).map((b) => <option key={b.id} value={b.id}>{b.bankName} ({b.currency}) · {b.accountNumber}</option>)}</Select>
                 </Field>
                 <Field label="Closing balance"><TextInput name="closingBalance" type="number" step="0.01" min="0" required /></Field>
                 <Field label="Week ending"><TextInput name="weekEnding" type="date" defaultValue={weekEnd} required /></Field>

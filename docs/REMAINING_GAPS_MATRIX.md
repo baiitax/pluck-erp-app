@@ -79,7 +79,7 @@
 | `factory.createTransferAction`, `createPowderMillingAction` | PARTIAL | T+A; no product stock locks/availability; OPS can capture via current RBAC. |
 | `factory.createStockCountAction`, `verifyStockCountAction` | PARTIAL | T+A; manually supplied system quantity, no authoritative ledger snapshot/lock; entry not blind and OPS cannot capture. |
 | `factory.createReconciliationAction`, `postReconciliationAction` | PARTIAL | T+A; finance permission, no count/product lock, computed valuation or one-step posting. |
-| `factory.createExpenseCategoryAction` | PARTIAL | Write + audit occur on root client outside one transaction. |
+| `factory.createExpenseCategoryAction` | PARTIAL | Local worktree change moves create and audit into one transaction with duplicate handling; mocked unit tests pass, but real-PostgreSQL rollback test and complete category lifecycle remain outstanding. |
 | `sales.createPurchaseOrderAction`, `decidePurchaseOrderAction` | PARTIAL | T+A; decision locks PO, validates stored arithmetic; requested UI and concurrency tests incomplete. |
 | `sales.createCustomerPaymentAction` | PARTIAL | T+A; PO `FOR UPDATE`, exact status update/overpayment rejection; contract mismatch fails closed; real PostgreSQL receipt race passes, while void/FX/credits and broader tests remain missing. |
 | `sales.createDispatchAction`, `updateDispatchStatusAction` | PARTIAL | T+A; PO/product locks on create, PO lock on status. Other stock writers do not share product lock protocol; concurrent tests absent. |
@@ -116,3 +116,7 @@ No Phase 4 vertical slice has been promoted to COMPLETE in this iteration. In pa
 ## Product benchmark increment
 
 Dated clean-price create/edit is available on the product registry for CFO/Director, with input precision checks, audit snapshots and a product lock. It is a limited increment: no product master CRUD, NRV editor, cost template editor, real-database race/rollback test or browser accessibility verification was completed. `/inventory/products` remains PARTIAL.
+
+## Forensic audit in progress
+
+See `docs/SYSTEM_AUDIT_FINDINGS.md`. This audit is preliminary and incomplete; no repository-wide COMPLETE or production-readiness claim is supported. Bank-page decimal/fail-safe and sanitized query errors are fixed locally, while cross-screen parity and all affected call sites remain to be verified.

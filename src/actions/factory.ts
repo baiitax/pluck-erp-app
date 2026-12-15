@@ -199,10 +199,17 @@ export async function createExpenseCategoryAction(_prev: ActionState, formData: 
   try { session = await requireActionSession('master.write'); } catch (e) { return { error: (e as Error).message }; }
   const parsed = expenseCategorySchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
-  const exists = await db.expenseCategory.findUnique({ where: { name: parsed.data.name } });
-  if (exists) return { error: 'A category with that name already exists.' };
-  const c = await db.expenseCategory.create({ data: { name: parsed.data.name, costBucket: parsed.data.costBucket, description: parsed.data.description || null } });
-  await writeAudit(db, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE_CATEGORY', entityId: c.id, action: 'CREATE', after: { name: c.name, costBucket: c.costBucket } });
+  let category: { name: string; costBucket: string };
+  try {
+    category = await db.$transaction(async (tx) => {
+      const created = await tx.expenseCategory.create({ data: { name: parsed.data.name, costBucket: parsed.data.costBucket, description: parsed.data.description || null } });
+      await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE_CATEGORY', entityId: created.id, action: 'CREATE', after: { name: created.name, costBucket: created.costBucket, description: created.description } });
+      return created;
+    });
+  } catch (error) {
+    if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002') return { error: 'A category with that name already exists.' };
+    return { error: 'Category could not be created. No changes were committed.' };
+  }
   revalidatePath('/finance/expenses');
-  return { ok: true, message: `Category "${c.name}" mapped to ${c.costBucket}.` };
+  return { ok: true, message: `Category "${category.name}" mapped to ${category.costBucket}.` };
 }

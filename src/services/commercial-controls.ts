@@ -20,5 +20,8 @@ export function paymentState(paid: Decimal, total: Decimal): 'UNPAID' | 'PARTIAL
 }
 
 export function contractTotal(qtyKg: string, unitPrice: string, freight: string): Decimal {
-  return toDecimal(qtyKg).times(unitPrice).plus(freight).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  const unit = toDecimal(unitPrice).toDecimalPlaces(4, Decimal.ROUND_HALF_UP);
+  const subtotal = toDecimal(qtyKg).times(unit).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  const freightAmount = toDecimal(freight).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  return subtotal.plus(freightAmount).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
 }
