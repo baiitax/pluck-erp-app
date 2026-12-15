@@ -8,7 +8,7 @@
  *  how ledgers drift by kobo and warehouses drift by grams.
  *
  *  Rules enforced here:
- *    - decimal.js configured globally: ROUND_HALF_UP, 30 significant digits.
+ *    - decimal.js configured globally: ROUND_HALF_UP, 34 significant digits.
  *    - Money:   NGN / USD -> 2 decimal places, formatted `NGN 1,234,567.89`.
  *    - Mass:    canonical KG -> 3 decimal places, formatted `12,500.000 kg`.
  *    - Ratios:  percentages -> 1-2 dp, never used as money.
@@ -28,7 +28,7 @@ import Decimal from 'decimal.js';
 // ---------------------------------------------------------------------------
 
 Decimal.set({
-  precision: 30, // far beyond NUMERIC(20,2) so intermediate maths never truncates
+  precision: 34, // retain at least 34 significant digits in intermediate arithmetic
   rounding: Decimal.ROUND_HALF_UP, // commercial rounding: 0.005 -> 0.01
   toExpNeg: -9, // never render monetary values in scientific notation
   toExpPos: 30,

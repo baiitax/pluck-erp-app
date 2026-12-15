@@ -21,6 +21,7 @@
 
 import { Decimal, money, toDecimal, usdToNgn } from '@/lib/money';
 import { monthsBetween, type Season } from '@/lib/period';
+import { DataUnavailableException } from './errors';
 
 export interface ValuationComponents {
   fixedAssetsNgn: Decimal;
@@ -255,7 +256,7 @@ export async function getValuationPayload(
           id: true,
           bankName: true,
           currency: true,
-          closingBalances: { orderBy: { weekEnding: 'desc' }, take: 1, select: { closingBalance: true } },
+          closingBalances: { where: { weekEnding: { lte: reportDate } }, orderBy: { weekEnding: 'desc' }, take: 1, select: { closingBalance: true } },
         },
       }),
       db.fixedAsset.aggregate({
@@ -268,7 +269,9 @@ export async function getValuationPayload(
 
   // ---- Bank balances (latest closing per active account) ----
   const bankBalances: ValuationBankBalance[] = bankAccounts.map((b) => {
-    const bal = toDecimal(b.closingBalances[0]?.closingBalance?.toString() ?? '0');
+    const closing = b.closingBalances[0]?.closingBalance;
+    if (closing == null) throw new DataUnavailableException('A bank account has no closing balance on or before the reporting date.', 'BANK');
+    const bal = toDecimal(closing.toString());
     const ngn = b.currency === 'USD' ? usdToNgn(bal, closingFx) : bal;
     return {
       bankAccountId: b.id,

@@ -21,6 +21,7 @@
  */
 
 import { Decimal, money, toDecimal, usdToNgn } from '@/lib/money';
+import { receiptsInPoCurrency } from './commercial-controls';
 
 export type AgingBucket = 'CURRENT' | 'DAYS_1_30' | 'DAYS_31_60' | 'DAYS_61_90' | 'DAYS_90_PLUS';
 
@@ -127,20 +128,9 @@ export function computeReceivables(
     }
 
     // APPROVED / COMPLETED — receipts are normalised into the PO currency.
-    let received = new Decimal(0);
-    for (const p of po.payments) {
-      const amt = toDecimal(p.amount);
-      if (p.currency === po.currency) {
-        received = received.plus(amt);
-      } else {
-        // Cross-currency receipt: translate at the rate locked at receipt.
-        const rate = toDecimal(p.fxRateAtReceipt);
-        received =
-          po.currency === 'USD'
-            ? received.plus(amt.div(rate.gt(0) ? rate : new Decimal(1)))
-            : received.plus(amt.times(rate.gt(0) ? rate : new Decimal(1)));
-      }
-    }
+    // Use the same conversion and invalid-rate guard as payment posting and
+    // the reconciliation diagnostic. Never invent an FX rate of one.
+    const received = receiptsInPoCurrency(po.payments, po.currency);
 
     const outstanding = total.minus(received);
     if (outstanding.lte(0)) {
