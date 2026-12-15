@@ -285,12 +285,12 @@ WITH mv AS (
 
   UNION ALL
   SELECT 'RECONCILIATION', r.id, r.reconciliation_ref,
-         COALESCE(r.posted_at::date, r.created_at::date), r.product_id, r.adjustment_qty_kg
+         COALESCE(r.count_date, r.posted_at::date, r.created_at::date), r.product_id, r.adjustment_qty_kg
   FROM public.stock_reconciliations r
   WHERE r.status = 'POSTED'
     AND r.stage = 'CLEAN'
-    AND COALESCE(r.posted_at::date, r.created_at::date) >= $1::date
-    AND COALESCE(r.posted_at::date, r.created_at::date) <  $2::date
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) >= $1::date
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) <  $2::date
 )
 SELECT
   mv.movement_type, mv.source_id, mv.source_ref, mv.movement_date,
@@ -384,7 +384,7 @@ WITH mv AS (
   SELECT 'CLEAN', r.product_id, '', r.adjustment_qty_kg
   FROM public.stock_reconciliations r
   WHERE r.status = 'POSTED' AND r.stage = 'CLEAN'
-    AND COALESCE(r.posted_at::date, r.created_at::date) < $1::date
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) < $1::date
   UNION ALL
   -- WASTE
   SELECT 'WASTE', l.product_id, g.waste_grade, g.qty_kg
@@ -407,7 +407,7 @@ WITH mv AS (
   FROM public.stock_reconciliations r
   WHERE r.status = 'POSTED'
     AND r.stage IN ('RAW', 'WASTE')
-    AND COALESCE(r.posted_at::date, r.created_at::date) < $1::date
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) < $1::date
 )
 SELECT stage, product_id, waste_grade, SUM(qty) AS opening_qty_kg
 FROM mv
@@ -978,7 +978,7 @@ WITH mv AS (
   UNION ALL
   -- Reconciliations: POSTED move stock; PENDING/REJECTED are flagged only.
   SELECT 'RECONCILIATION', r.stage::text, r.product_id, r.waste_grade::text,
-         COALESCE(r.posted_at::date, r.created_at::date), r.id, r.reconciliation_ref,
+         COALESCE(r.count_date, r.posted_at::date, r.created_at::date), r.id, r.reconciliation_ref,
          r.adjustment_qty_kg, TRUE, r.status::text, r.is_opening_stock, r.reason
   FROM public.stock_reconciliations r
   WHERE r.status IN ('POSTED', 'PENDING', 'REJECTED')
