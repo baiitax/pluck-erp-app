@@ -421,8 +421,8 @@ export async function getControlCenterData(
     getPeriodCosting(start, end),
     getReceivables(reportingDate, closingFx, { onOrBefore: reportingDate }),
     getCorporatePayablesPosition(reportingDate),
-    getSupplierPositions(lastDay),
-    // Latest weekly closing balance per active account, as of period end.
+    getSupplierPositions(reportingDate),
+    // Latest weekly closing balance per active account, as of reporting date.
     db.$queryRawUnsafe<BankRow[]>(
       `SELECT b.bank_name, b.account_number, b.currency::text AS currency,
               cb.closing_balance::text AS closing_balance, cb.week_ending
@@ -436,7 +436,7 @@ export async function getControlCenterData(
        ) cb ON TRUE
        WHERE b.is_active = TRUE
        ORDER BY b.currency, b.bank_name`,
-      lastDay,
+      reportingDate,
     ),
     // Cash funded vs refunded per supplier — one grouped query.
     db.$queryRawUnsafe<Array<{ supplier_id: string; disbursed: string; refunded: string }>>(
@@ -446,7 +446,7 @@ export async function getControlCenterData(
        FROM supplier_advances
        WHERE transaction_date <= $1::date
        GROUP BY supplier_id`,
-      lastDay,
+      reportingDate,
     ),
   ]);
 
