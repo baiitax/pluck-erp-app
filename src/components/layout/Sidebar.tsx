@@ -3,17 +3,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BsArrowLeftRight, BsBank, BsBoxSeam, BsBriefcase, BsCalculator, BsCashCoin,
   BsClipboardCheck, BsClipboardData, BsCurrencyDollar, BsDroplet, BsFileEarmarkText,
   BsFileSpreadsheet, BsGraphUpArrow, BsGrid1X2, BsPersonBadge, BsPiggyBank, BsReceipt,
   BsShop, BsSpeedometer2, BsTruck, BsWallet2, BsX, BsListCheck, BsWater, BsClipboard2Check,
   BsBoxes, BsJournalText, BsFileEarmarkRichtext, BsPeople, BsCheck2Circle, BsTicketPerforated,
-  BsCashStack, BsBuilding,
+  BsCashStack, BsBuilding, BsChevronLeft, BsChevronRight, BsBoxArrowLeft,
 } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
-
+import { logoutAction } from '@/actions/auth-actions';
 import { NAV_SECTIONS, type NavIconName } from '@/lib/nav';
 import { ROLE_LANDING } from '@/lib/route-access';
 import type { Role } from '@/lib/rbac';
@@ -30,111 +31,124 @@ const ICONS: Record<NavIconName, IconType> = {
   ticket: BsTicketPerforated, users: BsPersonBadge, profile: BsPersonBadge,
 };
 
-function isActive(pathname: string, href: string): boolean {
-  if (href === '/') return pathname === '/';
-  // `/procurement/stock-purchases` must not match `/approve` child
-  return pathname === href;
+interface SidebarProps {
+  userName: string; userRole: string; roleKey: string; allowedHrefs: string[];
+  pendingCounts: Record<string, number | null>;
+  mobileOpen: boolean; onCloseMobile: () => void; rail: boolean; onToggleRail: () => void;
+}
+interface Flyout { id: string; top: number; left: number }
+
+function PendingBadge({ href, counts }: { href: string; counts: Record<string, number | null> }) {
+  if (!Object.prototype.hasOwnProperty.call(counts, href)) return null;
+  const value = counts[href];
+  if (value === 0) return null;
+  if (value === null || value === undefined) return <span aria-label="Pending count unavailable" title="Pending count unavailable" className="ml-auto rounded-full bg-amber-100 px-1.5 text-[10px] font-bold text-amber-800">!</span>;
+  return <span aria-label={`${value} pending`} className="ml-auto rounded-full bg-amber-100 px-1.5 text-[10px] font-bold tabular-nums text-amber-800">{value}</span>;
 }
 
-export interface SidebarProps {
-  userName: string;
-  userRole: string;
-  roleKey: string;
-  allowedHrefs: string[];
-  mobileOpen?: boolean;
-  onCloseMobile?: () => void;
-}
-
-export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, mobileOpen = false, onCloseMobile }: SidebarProps) {
+export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pendingCounts, mobileOpen, onCloseMobile, rail, onToggleRail }: SidebarProps) {
   const pathname = usePathname() ?? '/';
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [flyout, setFlyout] = useState<Flyout | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const aside = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const suppressFocusOpen = useRef(false);
   const allowed = new Set(allowedHrefs);
+  const sections = NAV_SECTIONS.map(section => ({ ...section, items: section.items.filter(item => allowed.has(item.href)) })).filter(section => section.items.length > 0);
+  const activeHref = sections.flatMap(section => section.items).filter(item => item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const initials = userName.split(' ').filter(Boolean).map(part => part[0]).slice(0, 2).join('').toUpperCase() || 'PA';
+  const isRail = rail && !mobileOpen;
+  const activeSection = flyout && flyout.id !== 'account' ? sections.find(section => section.id === flyout.id) : undefined;
 
-  const sections = NAV_SECTIONS.map((s) => ({ ...s, items: s.items.filter((i) => allowed.has(i.href)) })).filter((s) => s.items.length > 0);
+  const cancelClose = useCallback(() => { if (timer.current) clearTimeout(timer.current); timer.current = null; }, []);
+  const scheduleClose = useCallback(() => { cancelClose(); timer.current = setTimeout(() => setFlyout(null), 180); }, [cancelClose]);
+  const openFlyout = useCallback((id: string, element: HTMLElement) => {
+    if (!rail || mobileOpen) return;
+    if (suppressFocusOpen.current) { suppressFocusOpen.current = false; return; }
+    cancelClose(); trigger.current = element;
+    const box = element.getBoundingClientRect();
+    setFlyout({ id, left: Math.max(80, box.right + 10), top: Math.max(12, Math.min(box.top, window.innerHeight - 220)) });
+  }, [rail, mobileOpen, cancelClose]);
+  useEffect(() => () => cancelClose(), [cancelClose]);
+  useEffect(() => { setFlyout(null); }, [pathname, rail, mobileOpen]);
+  useEffect(() => {
+    if (!flyout) return;
+    const close = () => setFlyout(null);
+    window.addEventListener('resize', close);
+    return () => window.removeEventListener('resize', close);
+  }, [flyout]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    aside.current?.focus();
+    return () => { before?.focus(); };
+  }, [mobileOpen]);
 
-  const activeHref = sections.flatMap((s) => s.items).filter((i) => isActive(pathname, i.href) || (i.href !== '/' && pathname.startsWith(`${i.href}/`))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
-  const initials = userName.split(' ').map((p) => p[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || 'PA';
+  function trapMobileFocus(event: ReactKeyboardEvent<HTMLElement>) {
+    if (!mobileOpen || event.key !== 'Tab' || !window.matchMedia('(max-width: 1023px)').matches) return;
+    const targets = Array.from(aside.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled])') ?? []).filter(element => element.getClientRects().length > 0);
+    if (!targets.length) { event.preventDefault(); return; }
+    const first = targets[0]!; const last = targets[targets.length - 1]!;
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === aside.current)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+  function enterFlyout(id: string, element: HTMLElement) {
+    openFlyout(id, element);
+    requestAnimationFrame(() => document.getElementById(`rail-flyout-${id}`)?.querySelector<HTMLElement>('a,button')?.focus());
+  }
 
   return (
     <>
-      {mobileOpen && (
-        <button type="button" aria-label="Close navigation" onClick={onCloseMobile} className="fixed inset-0 z-40 bg-cfo-navy/50 backdrop-blur-[2px] lg:hidden" />
-      )}
-      <aside
-        data-cfo-chrome="true"
-        className={[
-          'cfo-sidebar fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col border-r border-white/5 bg-cfo-navy text-slate-300 transition-transform duration-200 lg:translate-x-0',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full',
-        ].join(' ')}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-4">
-          <Link href={ROLE_LANDING[roleKey as Role] ?? '/'} className="flex items-center gap-3" onClick={onCloseMobile}>
-            <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white"><Image src="/brand/pluck-agro-symbol.jpg" width={44} height={44} alt="" className="h-full w-full object-contain" /></span>
-            <span className="leading-tight">
-              <span className="block text-[13px] font-bold tracking-wide text-white">PLUCK AGRO</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Allied Limited</span>
-            </span>
+      {mobileOpen && <button type="button" aria-label="Close navigation" onClick={onCloseMobile} className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden print:hidden" />}
+      <aside ref={aside} tabIndex={-1} role={mobileOpen ? 'dialog' : undefined} aria-modal={mobileOpen ? true : undefined} aria-label={mobileOpen ? 'Navigation menu' : undefined} onKeyDown={trapMobileFocus} data-cfo-chrome="true" className={[
+        'cfo-sidebar fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-white/10 bg-[#0b1220] text-slate-300 transition-[width,transform] duration-200 ease-out lg:translate-x-0 print:hidden',
+        isRail ? 'lg:w-[72px]' : 'lg:w-[264px]', mobileOpen ? 'translate-x-0' : '-translate-x-full',
+      ].join(' ')}>
+        <button type="button" onClick={onToggleRail} title={`${rail ? 'Expand' : 'Collapse'} sidebar (Ctrl/⌘ + B)`} aria-label={`${rail ? 'Expand' : 'Collapse'} sidebar`} aria-expanded={!rail} className="absolute -right-3 top-7 z-10 hidden h-6 w-6 place-items-center rounded-full border border-slate-600 bg-slate-800 text-white shadow-sm hover:bg-slate-700 lg:grid">
+          {rail ? <BsChevronRight size={12} aria-hidden /> : <BsChevronLeft size={12} aria-hidden />}
+        </button>
+        <div className={`flex h-20 items-center border-b border-white/10 ${isRail ? 'justify-center px-2' : 'justify-between gap-2 px-4'}`}>
+          <Link href={ROLE_LANDING[roleKey as Role] ?? '/'} onClick={onCloseMobile} className="flex min-w-0 items-center gap-3" aria-label="Pluck Agro workspace home">
+            <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white"><Image src="/brand/pluck-agro-symbol.jpg" width={40} height={40} alt="" className="h-full w-full object-contain" /></span>
+            {!isRail && <span className="min-w-0 leading-tight"><span className="block truncate text-[13px] font-bold tracking-wide text-white">PLUCK AGRO</span><span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Allied Limited</span></span>}
           </Link>
-          <button type="button" onClick={onCloseMobile} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white lg:hidden" aria-label="Close navigation">
-            <BsX size={18} />
-          </button>
+          {!isRail && <button type="button" onClick={onCloseMobile} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/5 lg:hidden" aria-label="Close navigation"><BsX size={20} /></button>}
         </div>
-
-        <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300/80">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>
-        <nav aria-label="Primary" className="cfo-scrollbar flex-1 overflow-y-auto px-3 py-4">
-          {sections.map((section) => {
+        {!isRail && <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300/80">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>}
+        <nav aria-label="Primary" onScroll={() => setFlyout(null)} className={`cfo-scrollbar flex-1 overflow-y-auto py-4 ${isRail ? 'px-2' : 'px-3'}`}>
+          {sections.map(section => {
             const SectionIcon = ICONS[section.icon];
+            const sectionHasActive = section.items.some(item => activeHref === item.href);
+            const hasPending = section.items.some(item => (pendingCounts[item.href] ?? 0) > 0);
+            const pendingUnavailable = section.items.some(item => Object.prototype.hasOwnProperty.call(pendingCounts, item.href) && pendingCounts[item.href] === null);
             const isCollapsed = collapsed[section.id] ?? false;
-            const sectionHasActive = section.items.some((item) => activeHref === item.href);
-
-            return (
-              <div key={section.id} className="mb-4">
-                <button type="button" onClick={() => setCollapsed((p) => ({ ...p, [section.id]: !isCollapsed }))} aria-expanded={!isCollapsed} className="group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left">
-                  <SectionIcon size={12} className={sectionHasActive ? 'text-emerald-300' : 'text-slate-500 group-hover:text-slate-300'} />
-                  <span className={['flex-1 text-[10px] font-bold uppercase tracking-[0.16em]', sectionHasActive ? 'text-slate-200' : 'text-slate-500 group-hover:text-slate-300'].join(' ')}>{section.title}</span>
-                  <span className={['text-[10px] text-slate-600 transition-transform', isCollapsed ? '' : 'rotate-90'].join(' ')} aria-hidden>▸</span>
-                </button>
-
-                {!isCollapsed && (
-                  <ul className="mt-1 space-y-0.5">
-                    {section.items.map((item) => {
-                      const Icon = ICONS[item.icon];
-                      const active = activeHref === item.href;
-                      return (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={onCloseMobile}
-                            aria-current={active ? 'page' : undefined}
-                            className={[
-                              'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[12.5px] font-medium transition-colors',
-                              active ? 'bg-emerald-400/15 text-white ring-1 ring-inset ring-emerald-300/20' : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
-                            ].join(' ')}
-                          >
-                            <span aria-hidden className={['absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-300 transition-opacity', active ? 'opacity-100' : 'opacity-0'].join(' ')} />
-                            <Icon size={14} className={active ? 'text-emerald-300' : 'text-slate-500 group-hover:text-slate-300'} aria-hidden />
-                            <span className="truncate">{item.label}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            );
+            if (isRail) return <div key={section.id} className="mb-2 flex justify-center" onMouseLeave={scheduleClose}>
+              <button type="button" title={section.title} aria-label={section.title} aria-expanded={flyout?.id === section.id} aria-controls={`rail-flyout-${section.id}`} onMouseEnter={event => openFlyout(section.id, event.currentTarget)} onFocus={event => openFlyout(section.id, event.currentTarget)} onBlur={scheduleClose} onClick={event => enterFlyout(section.id, event.currentTarget)} onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); enterFlyout(section.id, event.currentTarget); } }} className={`relative grid h-11 w-11 place-items-center rounded-xl transition-colors ${sectionHasActive ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                {sectionHasActive && <span className="absolute -left-1 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-blue-500" aria-hidden />}<SectionIcon size={20} aria-hidden />{(hasPending || pendingUnavailable) && <span className={`absolute right-1 top-1 h-2 w-2 rounded-full ${pendingUnavailable ? 'bg-amber-300' : 'bg-amber-500'}`} aria-label={pendingUnavailable ? 'Some pending counts unavailable' : 'Pending approvals'} />}
+              </button>
+            </div>;
+            return <div key={section.id} className="mb-4">
+              <button type="button" onClick={() => setCollapsed(previous => ({ ...previous, [section.id]: !isCollapsed }))} aria-expanded={!isCollapsed} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
+                <SectionIcon size={12} className={sectionHasActive ? 'text-emerald-300' : 'text-slate-500'} />
+                <span className={`flex-1 text-[10px] font-bold uppercase tracking-[0.15em] ${sectionHasActive ? 'text-slate-200' : 'text-slate-500'}`}>{section.title}</span><BsChevronRight size={10} className={isCollapsed ? '' : 'rotate-90'} aria-hidden />
+              </button>
+              {!isCollapsed && <ul className="mt-1 space-y-0.5">{section.items.map(item => {
+                const Icon = ICONS[item.icon]; const active = activeHref === item.href;
+                return <li key={item.href}><Link href={item.href} onClick={onCloseMobile} aria-current={active ? 'page' : undefined} className={`relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[12.5px] font-medium transition-colors ${active ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                  {active && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-blue-500" aria-hidden />}<Icon size={15} aria-hidden /><span className="truncate">{item.label}</span><PendingBadge href={item.href} counts={pendingCounts} />
+                </Link></li>;
+              })}</ul>}
+            </div>;
           })}
         </nav>
-
-        <div className="border-t border-white/5 px-3 py-3">
-          <Link href="/profile" onClick={onCloseMobile} className="flex items-center gap-3 rounded-lg px-1 py-1 hover:bg-white/[0.04]">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/[0.07] text-xs font-bold text-white">{initials}</span>
-            <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-[12.5px] font-semibold text-white">{userName}</p>
-              <p className="truncate text-[10.5px] text-slate-400">{userRole}</p>
-            </div>
-          </Link>
+        <div className={`border-t border-white/10 py-3 ${isRail ? 'px-2' : 'px-3'}`} onMouseLeave={scheduleClose}>
+          {isRail ? <button type="button" title={`${userName} · ${userRole}`} aria-label={`Account menu for ${userName}`} aria-expanded={flyout?.id === 'account'} aria-controls="rail-flyout-account" onMouseEnter={event => openFlyout('account', event.currentTarget)} onFocus={event => openFlyout('account', event.currentTarget)} onBlur={scheduleClose} onClick={event => enterFlyout('account', event.currentTarget)} onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); enterFlyout('account', event.currentTarget); } }} className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{initials}</button> : <div className="flex items-center gap-2"><Link href="/profile" onClick={onCloseMobile} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-1 hover:bg-white/5"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{initials}</span><span className="min-w-0 leading-tight"><span className="block truncate text-[12px] font-semibold text-white">{userName}</span><span className="block truncate text-[10px] text-slate-400">{userRole}</span></span></Link><form action={logoutAction}><button type="submit" aria-label="Sign out" title="Sign out" className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white"><BsBoxArrowLeft size={16} /></button></form></div>}
         </div>
       </aside>
+      {flyout && isRail && typeof document !== 'undefined' && createPortal(<div id={`rail-flyout-${flyout.id}`} role="group" aria-label={flyout.id === 'account' ? 'Account' : activeSection?.title} onMouseEnter={cancelClose} onMouseLeave={scheduleClose} onFocus={cancelClose} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) scheduleClose(); }} onKeyDown={event => { if (event.key === 'Escape') { cancelClose(); setFlyout(null); suppressFocusOpen.current = true; trigger.current?.focus(); } }} style={{ position: 'fixed', top: flyout.top, left: flyout.left, maxHeight: `calc(100vh - ${flyout.top + 12}px)` }} className="z-[100] w-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xl print:hidden">
+        {activeSection ? <><p className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{activeSection.title}</p>{activeSection.items.map(item => { const Icon = ICONS[item.icon]; return <Link key={item.href} href={item.href} aria-current={activeHref === item.href ? 'page' : undefined} onClick={() => setFlyout(null)} className={`flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-semibold ${activeHref === item.href ? 'bg-blue-50 text-blue-700' : 'hover:bg-slate-50'}`}><Icon size={15} aria-hidden /><span className="min-w-0 flex-1">{item.label}</span><PendingBadge href={item.href} counts={pendingCounts} /></Link>; })}</> : <><p className="truncate px-3 pt-2 text-sm font-bold text-slate-900">{userName}</p><p className="px-3 pb-2 text-xs text-slate-500">{userRole}</p><Link href="/profile" onClick={() => setFlyout(null)} className="block rounded-lg px-3 py-2 text-xs font-semibold hover:bg-slate-50">My profile</Link><form action={logoutAction}><button type="submit" className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold hover:bg-slate-50">Sign out</button></form></>}
+      </div>, document.body)}
     </>
   );
 }

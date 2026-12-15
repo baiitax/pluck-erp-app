@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
 
 import DashboardShell from '@/components/layout/DashboardShell';
 import { requireProfileSessionOrRedirect } from '@/lib/session';
 import { visibleNavigation } from '@/lib/nav';
 import { ROLE_LABEL } from '@/lib/rbac';
+import { readSidebarRail } from '@/lib/sidebar-preference';
+import { getSidebarPendingCounts } from '@/lib/sidebar-pending';
 
 export const metadata: Metadata = {
   title: { default: 'Pluck Agro Allied Limited — Executive ERP', template: '%s · Pluck Agro ERP' },
@@ -23,8 +26,10 @@ export const metadata: Metadata = {
  */
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const user = await requireProfileSessionOrRedirect();
+  const rail = readSidebarRail((await cookies()).get('pluck_sidebar_rail')?.value);
   // Each protected page enforces the rotation flag using its own server guard.
   const allowedHrefs = user.mustChangePassword ? [] : visibleNavigation(user.role).flatMap((s) => s.items.map((i) => i.href));
+  const pendingCounts = await getSidebarPendingCounts(allowedHrefs);
 
   return (
     <DashboardShell
@@ -32,6 +37,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       userRole={ROLE_LABEL[user.role]}
       roleKey={user.role}
       allowedHrefs={allowedHrefs}
+      initialRail={rail}
+      pendingCounts={pendingCounts}
     >
       {children}
     </DashboardShell>

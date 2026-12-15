@@ -11,6 +11,7 @@ import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period
 import { runQuery } from '@/lib/data-result';
 import { getStockDashboardData, type StockDashboardData } from '@/lib/queries/stock-dashboard';
 import { Decimal, kgFormat, toDecimal } from '@/lib/money';
+import { operationsBalanceVisibility } from '@/services/operations-blind-count';
 
 export const metadata: Metadata = { title: 'Stock & Milling Operations' };
 
@@ -37,7 +38,18 @@ export default async function StockPage({
 }: {
   searchParams: Promise<{ season?: string; year?: string }>;
 }) {
-  await requireUserOrRedirect();
+  const user = await requireUserOrRedirect();
+  const visibility = await operationsBalanceVisibility(user.role);
+  if (visibility !== 'visible') {
+    return (
+      <section className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-slate-900" role="status">
+        <h2 className="text-xl font-bold">{visibility === 'blind' ? 'Blind Count Active' : 'Stock visibility unavailable'}</h2>
+        <p className="mt-2">{visibility === 'blind'
+          ? 'Warehouse balances are hidden while a physical count is open. Contact your supervisor when the count is complete.'
+          : 'The count status could not be checked. Warehouse balances are withheld until it can be verified.'}</p>
+      </section>
+    );
+  }
   const sp = await searchParams;
   const year = parseYear(sp.year);
   const season = parseSeason(sp.season);
