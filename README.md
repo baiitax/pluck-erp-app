@@ -1,19 +1,37 @@
-# Pluck Agro Allied Limited — Executive ERP
+<div align="center">
+  <img src="public/brand/pluck-agro-logo.jpg" alt="Pluck Agro Allied Limited" width="190" />
+  <h1>Pluck Agro Allied Limited<br />Executive ERP</h1>
+  <p><strong>A connected operating platform for procurement, processing, finance, and export.</strong></p>
+  <p>
+    <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?logo=nextdotjs&logoColor=white" />
+    <img alt="React 19" src="https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white" />
+    <img alt="PostgreSQL 18" src="https://img.shields.io/badge/PostgreSQL-18-4169e1?logo=postgresql&logoColor=white" />
+    <img alt="Prisma 7" src="https://img.shields.io/badge/Prisma-7-2d3748?logo=prisma&logoColor=white" />
+    <img alt="Vitest" src="https://img.shields.io/badge/Tests-Vitest-6e9f18?logo=vitest&logoColor=white" />
+  </p>
+  <p>
+    <a href="#what-the-system-does">Explore features</a> ·
+    <a href="#getting-started">Get started</a> ·
+    <a href="#architecture">Architecture</a>
+  </p>
+</div>
 
-> An audit-grade ERP for agro-processing, Gum Arabic procurement, milling,
-> treasury, finance, and export operations.
+---
 
 This application replaces the legacy PHP/MySQL system used by Pluck Agro Allied
-Limited. It is built with the Next.js App Router, React Server Components,
-typed Server Actions, PostgreSQL, Prisma, and a pure TypeScript domain layer.
-The system is designed around traceable ledgers, explicit approvals, role-based
-access control, immutable audit records, and financial calculations that do not
-silently hide data problems.
+Limited. Built with the Next.js App Router, React Server Components, typed
+Server Actions, PostgreSQL, Prisma, and a pure TypeScript domain layer, it brings
+daily operations and executive reporting into one reliable workspace.
+
+The system emphasizes traceable ledgers, explicit approvals, role-based access,
+immutable audit records, and precise financial calculations. When required data
+is missing or inconsistent, it surfaces the issue rather than silently
+presenting a misleading zero.
 
 ## Contents
 
 - [What the system does](#what-the-system-does)
-- [Technology](#technology)
+- [Technology stack](#technology-stack)
 - [Getting started](#getting-started)
 - [Configuration](#configuration)
 - [Common workflows](#common-workflows)
@@ -28,39 +46,32 @@ silently hide data problems.
 
 ## What the system does
 
-The ERP brings the following operational and executive workflows into one
-system:
+Manage the business from procurement through shipment, with executive-level
+visibility into operational and financial performance.
 
-- executive dashboards, management reporting, closing-year reporting, and
-  liquidity analysis;
-- supplier masters, stock purchases, supplier advances, and approval queues;
-- raw-material receiving, daily cleaning, grade transfers, powder milling,
-  stock counts, and reconciliation;
-- customers, purchase orders, customer receipts, dispatches, export documents,
-  and waste sales;
-- bank accounts, FX rates, bank instructions, imprest, investments, and fixed
-  assets;
-- expenses, corporate payables, approval tickets, users, and audit-log review;
-- A4-ready waybills, purchase orders, supplier statements, bank instructions,
-  and reporting packs.
+| Business area | Capabilities |
+| --- | --- |
+| **Executive insight** | Control center, management and closing-year reports, stock analytics, liquidity, valuation, and accounting exceptions |
+| **Procurement & processing** | Supplier accounts, stock purchases, advances, cleaning, grade transfers, milling, stock counts, and reconciliation |
+| **Sales & export** | Customers, purchase orders, receipts, dispatch, export documents, receivable aging, and waste sales |
+| **Finance & treasury** | Expenses, payables, bank accounts, FX, bank instructions, imprest, investments, and fixed assets |
+| **Governance & controls** | Role-based approvals, approval tickets, audit history, user administration, and database exports |
+| **Business documents** | Print-ready waybills, purchase orders, supplier statements, bank instructions, and reporting packs |
 
 The application supports Gum Arabic grades **GR-I, GR-II, GR-II Special, and
 PP**, with NGN and USD monetary documents and canonical physical quantities in
 kilograms.
 
-## Technology
+## Technology stack
 
-| Layer | Choice |
+| Layer | Technology |
 | --- | --- |
-| Framework | Next.js 16.5 (App Router, React 19.3, TypeScript strict, Turbopack) |
-| Database | PostgreSQL 18 + Prisma ORM 7.10 (driver adapter, rust-free client) |
-| Financial math | `decimal.js` (ROUND_HALF_UP, 30-digit precision) + PostgreSQL `NUMERIC` — **zero float/number math on money or weight** |
-| Validation | `zod` 4 |
-| Server Actions | `'use server'` + `prisma.$transaction` + immutability-triggered `audit_logs` written in the same transaction |
-| Styling | Tailwind CSS v4 `--cfo-*` tokens + `@media print` A4 statement rules |
-| Icons / Charts | `react-icons` (`bs` / `lu`) · `recharts` (client-only, hydration-safe) |
-| Tests | `vitest` 4 (**82 unit tests** — money, 9 domain engines, 8 mandatory accounting parity scenarios, ETL cleansing rules) |
-| ETL | `scripts/etl-mysql-to-pg.ts` — idempotent forensic MySQL → PostgreSQL migration (`mysql2` + `bcryptjs`) |
+| Web application | Next.js 16.5 App Router · React 19.3 · strict TypeScript |
+| Data | PostgreSQL 18 · Prisma ORM 7.10 · PostgreSQL driver adapter |
+| Financial precision | `decimal.js` with `ROUND_HALF_UP` · PostgreSQL `NUMERIC` (no floating-point money or weight calculations) |
+| Validation & actions | Zod 4 · transactional Next.js Server Actions |
+| UI & reporting | Tailwind CSS v4 · Recharts · React Icons · A4 print styles |
+| Quality & migration | Vitest 4 · idempotent MySQL-to-PostgreSQL ETL |
 
 ---
 
@@ -79,13 +90,13 @@ offline JSON dump.
 
 ### Install and run locally
 
-1. Install dependencies:
+**1. Install dependencies**
 
 ```bash
 npm install
 ```
 
-2. Create the local environment file:
+**2. Create the local environment file**
 
 ```bash
 cp .env.example .env
@@ -95,7 +106,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead. Set at least
 `DATABASE_URL`, `DIRECT_DATABASE_URL`, and a strong `AUTH_SECRET` before
 starting the application.
 
-3. Prepare the database and seed reference/demo data:
+**3. Prepare the database and seed reference/demo data**
 
 ```bash
 npm run db:setup
@@ -104,7 +115,7 @@ npm run db:setup
 This generates the Prisma client, deploys migrations, applies the financial
 constraints, and runs the idempotent seed script.
 
-4. Start the development server:
+**4. Start the development server**
 
 ```bash
 npm run dev
@@ -265,15 +276,20 @@ command reference is in [Common workflows](#common-workflows).
 
 ## Application route map
 
-### (auth) — public
-| Route | Page |
+Routes are grouped by business workflow. Parameterized paths use `[id]` for a
+record identifier; print views are designed for A4 output.
+
+### Authentication
+
+| Route | Purpose |
 | --- | --- |
 | `/login` | Split-screen sign-in (email **or** staff code) |
 | `/forgot-password` | Request reset token |
 | `/reset-password` | Consume token, set new password |
 
-### Executive Analytics — 6 sections in the sidebar
-| Route | Page |
+### Executive analytics
+
+| Route | Highlights |
 | --- | --- |
 | `/` | **CFO Control Center** — period filter (Main Season Nov–Jun / Off Season Jul–Oct / Full Year), closing-FX header, EV hero + valuation bridge, 6-KPI balance-sheet grid (Cash/Receivables/Inventories/Payables/Fixed Assets/Supplier Credit), IAS 2 P&L, Recharts revenue/COGS/GP trend, inventory doughnut, exceptions grid |
 | `/dashboard/stock` | Warehouse tonnage (KG+MT per product & stage), 8 waste classes, yield/waste/unseen-loss gauges, daily throughput chart |
@@ -281,26 +297,63 @@ command reference is in [Common workflows](#common-workflows).
 | `/reports/management` (+ `/print`) | Management report pack — P&L, balance sheet, stock, exceptions |
 | `/reports/closing-year` (+ `/print`) | Closing year pack — financial position, P&L, inventory, fixed-asset roll-forward, stock counts, FX trail |
 
-### Procurement & Suppliers
-`/suppliers` · `/suppliers/[id]` (360° interleaved advance+delivery statement) · `/suppliers/[id]/statement` (print) · `/procurement/stock-purchases` · `/procurement/stock-purchases/approve` · `/procurement/stock-purchases/[id]/po` (print) · `/procurement/supplier-advances`
+### Procurement & suppliers
 
-### Milling & Warehouse
-`/inventory/products` · `/inventory/daily-cleaning` (live client-side mass-balance validator, blocks clean+waste > raw) · `/inventory/daily-cleaning/approve` · `/inventory/transfers` (grade transfers + powder milling) · `/inventory/stock-counts` (DRAFT→SUBMITTED→VERIFIED) · `/inventory/reconciliation` · `/tools/cost-calculator` (container & unit-cost simulator → breakeven FOB USD/MT)
+| Route | Purpose |
+| --- | --- |
+| `/suppliers` · `/suppliers/[id]` | Supplier directory and 360° statement combining advances and deliveries |
+| `/suppliers/[id]/statement` | Print-ready supplier statement |
+| `/procurement/stock-purchases` · `/procurement/stock-purchases/approve` | Purchase entry and approval |
+| `/procurement/stock-purchases/[id]/po` | Print-ready purchase order |
+| `/procurement/supplier-advances` | Supplier advance ledger |
 
-### Sales & Export
-`/customers` · `/customers/[id]` (receivable aging Current / 1–30 / 31–60 / 61–90 / 90+) · `/sales/purchase-orders` · `/sales/approve-po` · `/sales/customer-payments` (recomputes UNPAID→PARTIALLY_PAID→PAID, stores FX at receipt) · `/logistics/dispatches` · `/logistics/dispatches/[id]/waybill` (A4 print) · `/logistics/export-ledger` (container registry + doc vault) · `/sales/waste-sales`
+### Milling & warehouse
 
-### Treasury & Capital
-`/treasury/banks` · `/treasury/fx-rates` · `/treasury/bank-instructions` · `/treasury/bank-instructions/[id]/print` (formal A4 letterhead, dual-director signature blocks) · `/treasury/imprest` · `/treasury/investments` (share repricing) · `/treasury/fixed-assets`
+| Route | Purpose |
+| --- | --- |
+| `/inventory/products` | Product and pricing setup |
+| `/inventory/daily-cleaning` · `/inventory/daily-cleaning/approve` | Cleaning capture with mass-balance validation and approval |
+| `/inventory/transfers` | Grade transfers and powder milling |
+| `/inventory/stock-counts` | Stock count workflow (DRAFT → SUBMITTED → VERIFIED) |
+| `/inventory/reconciliation` | Review and post stock variances |
+| `/tools/cost-calculator` | Container and unit-cost simulator with breakeven FOB USD/MT |
 
-### Finance & Governance
-`/finance/expenses` (tabbed: single+logistics entry, batch daily factory sheet, director approval queue, category cost-bucket mapper) · `/finance/payables` (settlements, over-settlement blocked) · `/governance/tickets` · `/settings/users` (user admin + paginated audit-log viewer) · `/profile`
+### Sales & export
+
+| Route | Purpose |
+| --- | --- |
+| `/customers` · `/customers/[id]` | Customer records and receivable aging (Current / 1–30 / 31–60 / 61–90 / 90+) |
+| `/sales/purchase-orders` · `/sales/approve-po` | Purchase-order entry and approval |
+| `/sales/customer-payments` | Receipts, payment-status recalculation, and FX-at-receipt capture |
+| `/logistics/dispatches` · `/logistics/dispatches/[id]/waybill` | Dispatch management and A4 waybill |
+| `/logistics/export-ledger` | Container registry and document vault |
+| `/sales/waste-sales` | Waste/by-product sales |
+
+### Treasury & capital
+
+| Route | Purpose |
+| --- | --- |
+| `/treasury/banks` · `/treasury/fx-rates` | Bank accounts and exchange rates |
+| `/treasury/bank-instructions` · `/treasury/bank-instructions/[id]/print` | Payment instructions and formal A4 letter |
+| `/treasury/imprest` | Petty-cash and imprest ledger |
+| `/treasury/investments` | Investment register and share repricing |
+| `/treasury/fixed-assets` | Fixed-asset register |
+
+### Finance & governance
+
+| Route | Purpose |
+| --- | --- |
+| `/finance/expenses` | Expense entry, batch factory expenses, approvals, and cost-bucket mapping |
+| `/finance/payables` | Corporate payable settlements with over-settlement controls |
+| `/governance/tickets` | Internal approval tickets |
+| `/settings/users` | User administration and paginated audit-log viewer |
+| `/profile` | Personal profile and account settings |
 
 ---
 
 ## Architecture
 
-### 3.1 Layers
+### Application layers
 
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -321,12 +374,12 @@ command reference is in [Common workflows](#common-workflows).
 │ 4. QUERIES  src/lib/queries/  (Prisma + raw SQL CTEs → typed shapes)  │
 │    db.ts (PrismaPg adapter) · money.ts (Decimal) · period.ts          │
 ├───────────────────────────────────────────────────────────────────────┤
-│ 5. DATA  PostgreSQL 18 ← prisma/migrations/0000–0003                  │
+│ 5. DATA  PostgreSQL 18 ← prisma/migrations/0000–0004                  │
 │    CHECK constraints · composite indexes · audit immutability triggers │
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
-### 3.2 Data flow (one write)
+### Transaction and audit flow
 
 ```
 User form (client component, useActionState)
@@ -340,7 +393,7 @@ User form (client component, useActionState)
                     └─▶ Server Component re-renders through runQuery()
 ```
 
-### 3.3 Domain engines (pure TS)
+### Domain engines
 
 | Engine | Responsibility | Key rule |
 | --- | --- | --- |
@@ -356,7 +409,7 @@ User form (client component, useActionState)
 | `valuation-engine.ts` (extended) | `getValuationPayload` — `Promise.all` orchestration of all engines → Balance Sheet snapshot, EV, **dynamic bridge check** (`totalAssets − totalPayables − EV === 0`), IAS 2 income statement + monthly trend | Bridge ties to the kobo (verified live: residual 0.00) |
 | `audit-service.ts` | `recordAuditLog(tx, …)` / `recordAuditLogMany` — transaction-scoped immutable audit rows | Called inside `$transaction`; ROUND_HALF_UP money; append-only table |
 
-### 3.4 Database invariants (SQL, not app code)
+### Database invariants
 
 - `0000_init_schema` — 41 models / 31 enums, all `NUMERIC(20,2)` money, `NUMERIC(18,4)` prices/FX, `NUMERIC(15,3)` kg; `customer_payments` + `payable_settlements` split out of the legacy `payment_records`.
 - `0001_financial_constraints.sql` — CHECK constraints (positive qty/amount, export NGN identity `ngn_value = usd_value * fx_rate`, stock-count variance identity `variance_kg = system_qty_kg − counted_qty_kg`, non-negative NBV), composite indexes, views (`v_corporate_payable_position`, `v_clean_inventory_movements`, `v_waste_inventory_movements`).
@@ -364,7 +417,7 @@ User form (client component, useActionState)
 - `0003_phase2_constraints.sql` — audit immutability (`trg_audit_logs_immutable` blocks UPDATE/DELETE; `trg_audit_logs_no_truncate` blocks TRUNCATE), additional CHECKs.
 - `0004_legacy_etl_support/migration.sql` — `users.must_change_password`; `stock_reconciliations.stock_count_id` nullable + `is_opening_stock` + `waste_grade` (WASTE-stage postings must name their grade); refreshed `v_waste_inventory_movements` including signed WASTE reconciliations.
 
-### 3.5 RBAC
+### Role-based access
 
 `src/lib/rbac.ts` — 4 roles × 54 permissions. Enforcement is triple-layered:
 
@@ -383,7 +436,7 @@ User form (client component, useActionState)
 | Tickets: create / approve | ✓ / ✓ | ✓ / ✓ | ✓ / ✓ | ✓ / — |
 | Users & audit log | ✓ | audit only | — | — |
 
-### 3.6 Financial fail-safe
+### Financial fail-safe
 
 - Every page loader returns `runQuery(fn, context)` → `{ ok:true, data } | { ok:false, error }`.
 - On failure the page renders `<DataUnavailable message="…" detail={error} />` — an explicit red **DATA UNAVAILABLE** banner. No `₦0`, no `0 kg`.
