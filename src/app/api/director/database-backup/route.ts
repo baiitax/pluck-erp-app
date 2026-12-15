@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { verifyPassword } from '@/lib/password';
 import { writeAudit } from '@/lib/audit';
 import { backupConfigured, createDatabaseBackup } from '@/lib/database-backup';
+import { explicitPgTlsMode } from '@/lib/database-url';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,9 @@ function sameOrigin(request: Request): boolean {
  * deployment owner must separately configure the verified direct endpoint. */
 async function directMatchesRuntime(userId: string, hash: string): Promise<boolean> {
   const runtime = await db.$queryRaw<Array<{ name: string }>>`SELECT current_database() AS name`;
-  const direct = new Client({ connectionString: process.env.DIRECT_DATABASE_URL, connectionTimeoutMillis: 8_000 });
+  const directUrl = process.env.DIRECT_DATABASE_URL;
+  if (!directUrl) return false;
+  const direct = new Client({ connectionString: explicitPgTlsMode(directUrl), connectionTimeoutMillis: 8_000 });
   try {
     await direct.connect();
     const result = await direct.query<{ name: string; password_hash: string }>(

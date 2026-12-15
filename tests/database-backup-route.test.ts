@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(), findUnique: vi.fn(), verifyPassword: vi.fn(), backupConfigured: vi.fn(), createDatabaseBackup: vi.fn(),
-  writeAudit: vi.fn(), transaction: vi.fn(), queryRaw: vi.fn(), executeRaw: vi.fn(), failureCount: vi.fn(), directConnect: vi.fn(), directQuery: vi.fn(), directEnd: vi.fn(),
+  writeAudit: vi.fn(), transaction: vi.fn(), queryRaw: vi.fn(), executeRaw: vi.fn(), failureCount: vi.fn(), directConnect: vi.fn(), directQuery: vi.fn(), directEnd: vi.fn(), directConfig: vi.fn(),
 }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/auth', () => ({ getCurrentUser: mocks.getCurrentUser }));
@@ -10,7 +10,7 @@ vi.mock('@/lib/password', () => ({ verifyPassword: mocks.verifyPassword }));
 vi.mock('@/lib/audit', () => ({ writeAudit: mocks.writeAudit }));
 vi.mock('@/lib/database-backup', () => ({ backupConfigured: mocks.backupConfigured, createDatabaseBackup: mocks.createDatabaseBackup }));
 vi.mock('@/lib/db', () => ({ db: { user: { findUnique: mocks.findUnique }, $transaction: mocks.transaction, $queryRaw: mocks.queryRaw } }));
-vi.mock('pg', () => ({ Client: class { connect = mocks.directConnect; query = mocks.directQuery; end = mocks.directEnd; } }));
+vi.mock('pg', () => ({ Client: class { constructor(config: unknown) { mocks.directConfig(config); } connect = mocks.directConnect; query = mocks.directQuery; end = mocks.directEnd; } }));
 import { POST } from '@/app/api/director/database-backup/route';
 
 function request(origin = 'https://erp.example') {
@@ -20,6 +20,7 @@ function request(origin = 'https://erp.example') {
 describe('director database backup endpoint', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv('DIRECT_DATABASE_URL', 'postgresql://example.test/postgres?sslmode=require');
     mocks.getCurrentUser.mockResolvedValue({ userId: 'u1', role: 'DIRECTOR', mustChangePassword: false });
     mocks.findUnique.mockResolvedValue({ passwordHash: 'stored-hash' });
     mocks.verifyPassword.mockResolvedValue(true);
@@ -63,6 +64,7 @@ describe('director database backup endpoint', () => {
   it('returns a private archive only after logging its checksum', async () => {
     const response = await POST(request());
     expect(response.status).toBe(200);
+    expect(mocks.directConfig).toHaveBeenCalledWith(expect.objectContaining({ connectionString: 'postgresql://example.test/postgres?sslmode=verify-full' }));
     expect(response.headers.get('cache-control')).toContain('no-store');
     expect(response.headers.get('x-backup-sha256')).toMatch(/^[a-f0-9]{64}$/);
     expect(await response.text()).toBe('test dump');
