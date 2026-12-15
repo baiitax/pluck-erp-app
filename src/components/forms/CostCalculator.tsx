@@ -1,173 +1,46 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BsCalculator } from 'react-icons/bs';
+import { calculateContainerCost, type CostInputs, type ExpenseBasis, type ExpenseLine } from '@/lib/container-cost-calculator';
+import { moneyNGN, moneyUSD } from '@/lib/money';
 
-import { Field, Select, TextInput } from '@/components/forms/FormField';
+type Template = { id: string; label: string; date: string; currency: 'NGN' | 'USD'; containers: string; mt: string; costs: string[][] };
+type Reference = { start: string; end: string; factoryPool: string; outputKg: string; rate: string | null; categories: Array<{ category: string; bucket: string; amount: string }> };
+const baseLines = ['Cleaning', 'Grading', 'Sacks', 'Inner bags', 'Loading', 'Carriage inward', 'Container transport', 'Supervisor', 'Export charges', 'Escort', 'Ocean freight', 'Miscellaneous'];
+const inputStyle = 'min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950';
+const labelStyle = 'block text-sm font-semibold text-slate-700';
+const basisLabels: Record<ExpenseBasis, string> = { PER_SHIPMENT: 'Per shipment', PER_CONTAINER: 'Per container', PER_MT: 'Per clean MT', PER_BAG: 'Per bag' };
 
-interface Template {
-  id: string; label: string; productId: string;
-  containerCount: number; tonnagePerContainer: number;
-  cleaningCost: number; gradingCost: number; sackCost: number; innerBagCost: number;
-  transportCost: number; supervisorCost: number; loadingCost: number; exportCharges: number;
-  carriageInward: number; escortCost: number; miscellaneousCost: number;
-}
-
-interface SimInputs {
-  rawAvcoPerKg: number; conversionPerKg: number; yieldPct: number; wasteCreditPerKgRaw: number;
-  templateCosts: number; freightPerContainerUsd: number; financePct: number; targetFobUsdPerMt: number; fx: number;
-  containers: number; tonnagePerContainer: number;
-}
-
-function computeSim(i: SimInputs) {
-  const totalKg = i.containers * i.tonnagePerContainer * 1000;
-  const cleanKg = totalKg; // tonnage is clean product tonnage
-  const rawNeededKg = i.yieldPct > 0 ? cleanKg / (i.yieldPct / 100) : 0;
-  const rawCost = rawNeededKg * i.rawAvcoPerKg;
-  const conversionCost = cleanKg * i.conversionPerKg;
-  const wasteCredit = (rawNeededKg - cleanKg) * i.wasteCreditPerKgRaw;
-  const logisticsCost = i.templateCosts * i.containers;
-  const freightNgn = i.freightPerContainerUsd * i.containers * i.fx;
-  const subtotal = rawCost + conversionCost - wasteCredit + logisticsCost + freightNgn;
-  const financeCost = subtotal * (i.financePct / 100);
-  const totalCostNgn = subtotal + financeCost;
-  const costPerKgNgn = cleanKg > 0 ? totalCostNgn / cleanKg : 0;
-  const costPerMtNgn = costPerKgNgn * 1000;
-  const breakevenFobUsdPerMt = i.fx > 0 ? costPerMtNgn / i.fx : 0;
-
-  const revenueNgn = i.targetFobUsdPerMt * i.fx * (cleanKg / 1000);
-  const grossProfit = revenueNgn - totalCostNgn;
-  const marginPct = revenueNgn > 0 ? (grossProfit / revenueNgn) * 100 : 0;
-
-  return { totalKg, rawNeededKg, rawCost, conversionCost, wasteCredit, logisticsCost, freightNgn, financeCost, totalCostNgn, costPerKgNgn, breakevenFobUsdPerMt, revenueNgn, grossProfit, marginPct };
-}
-
-const ngn = (v: number) => `₦${v.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-
-export default function CostCalculator({
-  templates, products, closingFx, conversionCostPerKg,
-}: {
-  templates: Template[];
-  products: Array<{ id: string; legacyCode: string; name: string }>;
-  closingFx: number;
-  conversionCostPerKg: number;
-}) {
-  const [templateId, setTemplateId] = useState(templates[0]?.id ?? '');
-  const [fx, setFx] = useState(String(closingFx || 1600));
-  const [rawAvcoPerKg, setRawAvcoPerKg] = useState('4200');
-  const [conversionPerKg, setConversionPerKg] = useState(String(conversionCostPerKg ? Math.round(conversionCostPerKg) : 1800));
-  const [yieldPct, setYieldPct] = useState('78');
-  const [wasteCreditPerKgRaw, setWasteCreditPerKgRaw] = useState('420');
-  const [freightPerContainerUsd, setFreightPerContainerUsd] = useState('4500');
-  const [financePct, setFinancePct] = useState('2');
-  const [targetFobUsdPerMt, setTargetFobUsdPerMt] = useState('1950');
-
-  const tpl = templates.find((t) => t.id === templateId) ?? templates[0];
-
-  const sim = useMemo(() => {
-    if (!tpl) return null;
-    const templateCosts = tpl.cleaningCost + tpl.gradingCost + tpl.sackCost + tpl.innerBagCost + tpl.transportCost + tpl.supervisorCost + tpl.loadingCost + tpl.exportCharges + tpl.carriageInward + tpl.escortCost + tpl.miscellaneousCost;
-    return computeSim({
-      rawAvcoPerKg: Number(rawAvcoPerKg) || 0,
-      conversionPerKg: Number(conversionPerKg) || 0,
-      yieldPct: Number(yieldPct) || 0,
-      wasteCreditPerKgRaw: Number(wasteCreditPerKgRaw) || 0,
-      templateCosts,
-      freightPerContainerUsd: Number(freightPerContainerUsd) || 0,
-      financePct: Number(financePct) || 0,
-      targetFobUsdPerMt: Number(targetFobUsdPerMt) || 0,
-      fx: Number(fx) || 1,
-      containers: tpl.containerCount,
-      tonnagePerContainer: tpl.tonnagePerContainer,
-    });
-  }, [tpl, rawAvcoPerKg, conversionPerKg, yieldPct, wasteCreditPerKgRaw, freightPerContainerUsd, financePct, targetFobUsdPerMt, fx]);
-
-  return (
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
-      {/* Inputs */}
-      <section className="cfo-card cfo-card-pad xl:col-span-2">
-        <h3 className="mb-3 flex items-center gap-1.5 text-[13px] font-bold text-cfo-ink"><BsCalculator size={14} aria-hidden /> Simulation Inputs</h3>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <Field label="Cost template">
-              <Select value={templateId} onChange={(e) => setTemplateId(e.target.value)}>
-                {templates.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
-              </Select>
-            </Field>
-          </div>
-          <Field label="Raw AVCO (₦/kg)"><TextInput type="number" step="1" min="0" value={rawAvcoPerKg} onChange={(e) => setRawAvcoPerKg(e.target.value)} /></Field>
-          <Field label="Conversion cost (₦/kg clean)" hint="From live DIRECT_FACTORY pool"><TextInput type="number" step="1" min="0" value={conversionPerKg} onChange={(e) => setConversionPerKg(e.target.value)} /></Field>
-          <Field label="Cleaning yield (%)"><TextInput type="number" step="0.1" min="1" max="100" value={yieldPct} onChange={(e) => setYieldPct(e.target.value)} /></Field>
-          <Field label="Waste NRV credit (₦/kg raw)"><TextInput type="number" step="1" min="0" value={wasteCreditPerKgRaw} onChange={(e) => setWasteCreditPerKgRaw(e.target.value)} /></Field>
-          <Field label="Ocean freight (USD / container)"><TextInput type="number" step="100" min="0" value={freightPerContainerUsd} onChange={(e) => setFreightPerContainerUsd(e.target.value)} /></Field>
-          <Field label="Finance cost (% of subtotal)"><TextInput type="number" step="0.1" min="0" value={financePct} onChange={(e) => setFinancePct(e.target.value)} /></Field>
-          <Field label="FX rate (₦/USD)"><TextInput type="number" step="1" min="1" value={fx} onChange={(e) => setFx(e.target.value)} /></Field>
-          <Field label="Target FOB price (USD/MT)"><TextInput type="number" step="10" min="0" value={targetFobUsdPerMt} onChange={(e) => setTargetFobUsdPerMt(e.target.value)} /></Field>
-        </div>
-        {tpl && (
-          <p className="mt-3 rounded-lg bg-cfo-surface-2 px-3 py-2 text-[11px] text-cfo-muted">
-            Template: {tpl.containerCount} container(s) × {tpl.tonnagePerContainer.toFixed(1)} MT = {(tpl.containerCount * tpl.tonnagePerContainer).toFixed(1)} MT clean product.
-            Landed template charges {(tpl.cleaningCost + tpl.gradingCost + tpl.sackCost + tpl.innerBagCost + tpl.transportCost + tpl.supervisorCost + tpl.loadingCost + tpl.exportCharges + tpl.carriageInward + tpl.escortCost + tpl.miscellaneousCost).toLocaleString()} NGN per container.
-          </p>
-        )}
+export default function CostCalculator({ templates, fx, reference }: { templates: Template[]; fx: { rate: string; date: string } | null; reference: Reference }) {
+  const [selected, setSelected] = useState('');
+  const [nextId, setNextId] = useState(baseLines.length);
+  const [inputs, setInputs] = useState<CostInputs>({ containers: '', mtPerContainer: '', bagKg: '', yieldPct: '', wastePct: '', rawPrice: '', wasteNrv: '', fx: fx?.rate ?? '', targetUsdMt: '', financePct: '', expenses: baseLines.map((name, i) => ({ id: String(i), name, amount: '', basis: 'PER_SHIPMENT', currency: 'NGN' })) });
+  const set = (field: keyof Omit<CostInputs, 'expenses'>, value: string) => setInputs(s => ({ ...s, [field]: value }));
+  const updateLine = (id: string, patch: Partial<ExpenseLine>) => setInputs(s => ({ ...s, expenses: s.expenses.map(line => line.id === id ? { ...line, ...patch } : line) }));
+  const result = useMemo(() => {
+    try { return { value: calculateContainerCost(inputs), error: null }; }
+    catch (e) { return { value: null, error: e instanceof Error ? e.message : 'Check the scenario inputs.' }; }
+  }, [inputs]);
+  const template = templates.find(t => t.id === selected);
+  const field = (label: string, name: keyof Omit<CostInputs, 'expenses'>, hint?: string) => <label className={labelStyle}>{label}<input className={`${inputStyle} mt-1`} inputMode="decimal" type="text" autoComplete="off" value={inputs[name]} onChange={e => set(name, e.target.value)} />{hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}</label>;
+  return <div className="space-y-5">
+    <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Scenario, not a ledger posting.</strong> Enter all relevant expenses and their basis. Blank expense amounts are excluded. Approved expense history and templates below are references only; no historical total is automatically allocated to this shipment. Avoid entering the same cost twice.</div>
+    <div className="grid gap-5 xl:grid-cols-2">
+      <section className="cfo-card cfo-card-pad space-y-4"><div><h2 className="text-lg font-bold">Shipment assumptions</h2><p className="mt-1 text-sm text-slate-600">Required fields must be entered before a result is shown.</p></div>
+        <label className={labelStyle}>Reference template (optional)<select className={`${inputStyle} mt-1`} value={selected} onChange={e => { const id = e.target.value; setSelected(id); const t = templates.find(x => x.id === id); if (t) setInputs(s => ({ ...s, containers: t.containers, mtPerContainer: t.mt })); }}><option value="">Manual scenario</option>{templates.map(t => <option key={t.id} value={t.id}>{t.label} · {t.date}</option>)}</select><span className="mt-1 block text-xs font-normal text-slate-500">Selecting a template copies its quantity only. Its cost units are not recorded in the database and are not applied automatically.</span></label>
+        <div className="grid gap-3 sm:grid-cols-2">{field('Number of containers', 'containers')}{field('Clean MT per container', 'mtPerContainer')}{field('Bag size (kg)', 'bagKg')}{field('Clean yield (% of raw)', 'yieldPct')}{field('Recovered waste (% of raw)', 'wastePct', 'Blank means no recovery credit.')}{field('Raw purchase cost (₦ / kg)', 'rawPrice')}{field('Waste NRV (₦ / kg recovered)', 'wasteNrv', 'Blank means no recovery credit.')}{field('FX (₦ / USD)', 'fx', fx ? `Latest recorded: ${fx.rate}, ${fx.date}. Editable assumption.` : 'No recorded rate; enter an assumption.')}{field('Target selling price (USD / MT)', 'targetUsdMt', 'Optional; blank hides margin.')}{field('Finance cost (% of subtotal)', 'financePct', 'Optional scenario cost; blank means excluded.')}</div>
       </section>
-
-      {/* Results */}
-      <section className="space-y-4 xl:col-span-3">
-        {!sim ? (
-          <div className="cfo-card cfo-card-pad text-[12px] text-cfo-muted">No active cost template found. Create one in the product master to simulate.</div>
-        ) : (
-          <>
-            {/* Breakeven hero */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="cfo-card cfo-card-pad bg-cfo-navy text-white sm:col-span-1">
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Breakeven FOB</p>
-                <p className="mt-1.5 text-[26px] font-bold tabular">${sim.breakevenFobUsdPerMt.toFixed(0)}<span className="text-[13px] font-normal text-slate-300">/MT</span></p>
-                <p className="mt-0.5 text-[11px] text-slate-300">= {ngn(sim.costPerKgNgn)}/kg landed cost</p>
-              </div>
-              <div className="cfo-card cfo-card-pad">
-                <p className="cfo-kpi-label">Target price margin</p>
-                <p className={`mt-1 text-[22px] font-bold tabular ${sim.marginPct >= 0 ? 'text-cfo-green' : 'text-cfo-red'}`}>{sim.marginPct.toFixed(1)}%</p>
-                <p className="text-[11px] text-cfo-muted">{sim.marginPct >= 0 ? `+${ngn(sim.grossProfit)} gross profit` : `−${ngn(Math.abs(sim.grossProfit))} loss`}</p>
-              </div>
-              <div className="cfo-card cfo-card-pad">
-                <p className="cfo-kpi-label">Total Shipment Cost</p>
-                <p className="mt-1 text-[22px] font-bold tabular text-cfo-ink">{ngn(sim.totalCostNgn)}</p>
-                <p className="text-[11px] text-cfo-muted">{(sim.totalKg / 1000).toFixed(1)} MT · {ngn(sim.costPerKgNgn)}/kg</p>
-              </div>
-            </div>
-
-            {/* Cost build-up */}
-            <div className="cfo-card overflow-hidden">
-              <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Landed Cost Build-Up</h3></header>
-              <table className="cfo-table">
-                <tbody>
-                  <Row label={`Raw material (${(sim.rawNeededKg / 1000).toFixed(1)} MT at AVCO)`} value={sim.rawCost} />
-                  <Row label="Conversion cost (cleaning/grading pool)" value={sim.conversionCost} />
-                  <Row label="Less: by-product NRV credit" value={-sim.wasteCredit} />
-                  <Row label="Export logistics & handling (template)" value={sim.logisticsCost} />
-                  <Row label="Ocean freight (USD → NGN)" value={sim.freightNgn} />
-                  <Row label="Finance cost" value={sim.financeCost} />
-                  <tr className="bg-cfo-surface-2 font-bold"><td className="px-4 py-2">Total landed cost</td><td className="cfo-num px-4 py-2">{ngn(sim.totalCostNgn)}</td></tr>
-                  <tr><td className="px-4 py-2 text-cfo-muted">Unit cost</td><td className="cfo-num px-4 py-2">{ngn(sim.costPerKgNgn)} / kg</td></tr>
-                  <tr className="bg-cfo-navy/5"><td className="px-4 py-2 font-semibold">Breakeven FOB USD/MT</td><td className="cfo-num px-4 py-2 font-bold">${sim.breakevenFobUsdPerMt.toFixed(2)}</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p className="text-[11px] text-cfo-muted">Model assumes tonnage is clean finished product at the stated yield; freight is quoted per container; finance cost is a percentage of landed subtotal. Use this to price a contract before committing to an PO.</p>
-          </>
-        )}
-      </section>
+      <section aria-live="polite" className="cfo-card cfo-card-pad"><h2 className="text-lg font-bold">Scenario results</h2>{!result.value ? <p className="mt-4 rounded-lg bg-slate-100 p-4 text-sm text-slate-700">{result.error}</p> : <><div className="mt-4 grid gap-3 sm:grid-cols-2"><Metric label="Total shipment cost" value={moneyNGN(result.value.totalNgn)} /><Metric label="Break-even price" value={`${moneyUSD(result.value.breakevenUsdMt)} / MT`} /><Metric label="Clean quantity" value={`${result.value.cleanKg} kg · ${result.value.bags} bags`} /><Metric label="Target margin" value={result.value.marginPct === null ? 'Not available' : `${result.value.marginPct}%`} /></div>
+        <dl className="mt-5 space-y-2 text-sm">{[['Raw required', `${result.value.rawKg} kg`], ['Waste recovered', `${result.value.wasteKg} kg`], ['Raw material', moneyNGN(result.value.rawCost)], ['Less waste credit', `− ${moneyNGN(result.value.wasteCredit)}`], ['Net material', moneyNGN(result.value.netMaterial)], ['All entered expenses', moneyNGN(result.value.expenseTotal)], ['Finance cost', moneyNGN(result.value.financeCost)], ['Unit cost', `${moneyNGN(result.value.costNgnKg)} / kg`], ['Estimated revenue', result.value.revenueNgn === null ? 'Not entered' : moneyNGN(result.value.revenueNgn)], ['Estimated profit / loss', result.value.profitNgn === null ? 'Not entered' : moneyNGN(result.value.profitNgn)]].map(([name, value]) => <div key={name} className="flex justify-between gap-3 border-b border-slate-100 pb-2"><dt>{name}</dt><dd className="text-right font-semibold tabular-nums">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-5 text-slate-500">Break-even includes all entered costs, including any ocean freight. Match the quoted selling-price terms to those costs; this is not automatically an FOB quote or an IFRS inventory valuation.</p></>}</section>
     </div>
-  );
+    <section className="cfo-card cfo-card-pad"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-bold">Shipment expenses</h2><p className="text-sm text-slate-600">Enter each cost once. USD amounts are converted using the scenario FX rate.</p></div><button type="button" className="min-h-12 rounded-lg bg-slate-900 px-4 text-sm font-semibold text-white" onClick={() => { const id = String(nextId); setNextId(n => n + 1); setInputs(s => ({ ...s, expenses: [...s.expenses, { id, name: '', amount: '', basis: 'PER_SHIPMENT', currency: 'NGN' }] })); }}>Add expense</button></div>
+      <div className="mt-4 space-y-3">{inputs.expenses.map((line, index) => <div key={line.id} className="grid gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.3fr_1fr_auto] lg:items-end"><label className={labelStyle}>Expense name<input className={`${inputStyle} mt-1`} value={line.name} onChange={e => updateLine(line.id, { name: e.target.value })} /></label><label className={labelStyle}>Amount<input className={`${inputStyle} mt-1`} inputMode="decimal" value={line.amount} onChange={e => updateLine(line.id, { amount: e.target.value })} /></label><label className={labelStyle}>Basis<select className={`${inputStyle} mt-1`} value={line.basis} onChange={e => updateLine(line.id, { basis: e.target.value as ExpenseBasis })}>{Object.entries(basisLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><label className={labelStyle}>Currency<select className={`${inputStyle} mt-1`} value={line.currency} onChange={e => updateLine(line.id, { currency: e.target.value as 'NGN' | 'USD' })}><option>NGN</option><option>USD</option></select></label><button type="button" aria-label={`Remove ${line.name || `expense ${index + 1}`}`} className="min-h-12 rounded-lg border border-slate-300 px-3 text-sm font-semibold" onClick={() => setInputs(s => ({ ...s, expenses: s.expenses.filter(l => l.id !== line.id) }))}>Remove</button></div>)}</div>
+      {result.value && <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">View calculated expense totals</summary><ul className="mt-2 space-y-1 text-sm">{result.value.expenseLines.map(line => <li key={line.id} className="flex justify-between gap-3"><span>{line.name}</span><span className="tabular-nums">{moneyNGN(line.amountNgn)}</span></li>)}</ul></details>}
+    </section>
+    <section className="cfo-card cfo-card-pad"><h2 className="text-lg font-bold">Expense and template reference</h2><p className="mt-1 text-sm text-slate-600">Approved and paid expenses, {reference.start} to {reference.end}. These are company-wide, not shipment-specific; director draws and offsets are displayed as recorded, not added to this scenario.</p><p className="mt-3 text-sm">Direct factory pool: <strong>{moneyNGN(reference.factoryPool)}</strong> · Clean output: <strong>{reference.outputKg} kg</strong> · Indicative pool / kg: <strong>{reference.rate === null ? 'Unavailable: no clean output' : `${moneyNGN(reference.rate)} / kg`}</strong></p>
+      <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold">View expense categories ({reference.categories.length})</summary>{reference.categories.length ? <ul className="mt-2 space-y-2 text-sm">{reference.categories.map((row, i) => <li className="flex flex-wrap justify-between gap-2" key={`${row.bucket}-${row.category}-${i}`}><span>{row.category} <span className="text-xs text-slate-500">· {row.bucket.replaceAll('_', ' ')}</span></span><span className="tabular-nums">{moneyNGN(row.amount)}</span></li>)}</ul> : <p className="mt-2 text-sm">No approved or paid expenses in this period.</p>}</details>
+      {template && <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">View selected template values · {template.currency}</summary><p className="mt-2 text-xs text-slate-500">Stored template values have no documented per-unit basis. Check the source before entering them above.</p><ul className="mt-2 space-y-1 text-sm">{template.costs.map(([name, amount]) => <li key={name} className="flex justify-between gap-3"><span>{name}</span><span className="tabular-nums">{template.currency === 'USD' ? moneyUSD(amount ?? '0') : moneyNGN(amount ?? '0')}</span></li>)}</ul></details>}
+    </section>
+  </div>;
 }
-
-function Row({ label, value }: { label: string; value: number }) {
-  return (
-    <tr>
-      <td className="px-4 py-2 text-[12px]">{label}</td>
-      <td className="cfo-num px-4 py-2 font-semibold">{value < 0 ? `(${ngn(Math.abs(value))})` : ngn(value)}</td>
-    </tr>
-  );
-}
+function Metric({ label, value }: { label: string; value: string }) { return <div className="rounded-lg bg-slate-100 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</p><p className="mt-1 break-words text-xl font-bold tabular-nums text-slate-950">{value}</p></div>; }
