@@ -264,6 +264,7 @@ export type ProductWhereInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogListRelationFilter
   powderLogsAsTarget?: Prisma.PowderMillingLogListRelationFilter
   exportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
+  wasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -291,6 +292,7 @@ export type ProductOrderByWithRelationInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogOrderByRelationAggregateInput
   powderLogsAsTarget?: Prisma.PowderMillingLogOrderByRelationAggregateInput
   exportLedgerEntries?: Prisma.ExportLedgerOrderByRelationAggregateInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -321,6 +323,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   powderLogsAsSource?: Prisma.PowderMillingLogListRelationFilter
   powderLogsAsTarget?: Prisma.PowderMillingLogListRelationFilter
   exportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
+  wasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
 }, "id" | "legacyCode">
 
 export type ProductOrderByWithAggregationInput = {
@@ -380,6 +383,7 @@ export type ProductCreateInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -407,6 +411,7 @@ export type ProductUncheckedCreateInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -434,6 +439,7 @@ export type ProductUpdateInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -461,6 +467,7 @@ export type ProductUncheckedUpdateInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -735,6 +742,20 @@ export type ProductUpdateOneRequiredWithoutWasteSalesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutWasteSalesInput, Prisma.ProductUpdateWithoutWasteSalesInput>, Prisma.ProductUncheckedUpdateWithoutWasteSalesInput>
 }
 
+export type ProductCreateNestedOneWithoutWasteNrvRatesInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedCreateWithoutWasteNrvRatesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWasteNrvRatesInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutWasteNrvRatesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedCreateWithoutWasteNrvRatesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutWasteNrvRatesInput
+  upsert?: Prisma.ProductUpsertWithoutWasteNrvRatesInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutWasteNrvRatesInput, Prisma.ProductUpdateWithoutWasteNrvRatesInput>, Prisma.ProductUncheckedUpdateWithoutWasteNrvRatesInput>
+}
+
 export type ProductCreateNestedOneWithoutPowderLogsAsSourceInput = {
   create?: Prisma.XOR<Prisma.ProductCreateWithoutPowderLogsAsSourceInput, Prisma.ProductUncheckedCreateWithoutPowderLogsAsSourceInput>
   connectOrCreate?: Prisma.ProductCreateOrConnectWithoutPowderLogsAsSourceInput
@@ -801,6 +822,7 @@ export type ProductCreateWithoutCleanPricesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCleanPricesInput = {
@@ -827,6 +849,7 @@ export type ProductUncheckedCreateWithoutCleanPricesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCleanPricesInput = {
@@ -869,6 +892,7 @@ export type ProductUpdateWithoutCleanPricesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCleanPricesInput = {
@@ -895,6 +919,7 @@ export type ProductUncheckedUpdateWithoutCleanPricesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutCostTemplatesInput = {
@@ -921,6 +946,7 @@ export type ProductCreateWithoutCostTemplatesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCostTemplatesInput = {
@@ -947,6 +973,7 @@ export type ProductUncheckedCreateWithoutCostTemplatesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCostTemplatesInput = {
@@ -989,6 +1016,7 @@ export type ProductUpdateWithoutCostTemplatesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCostTemplatesInput = {
@@ -1015,6 +1043,7 @@ export type ProductUncheckedUpdateWithoutCostTemplatesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutStockPurchasesInput = {
@@ -1041,6 +1070,7 @@ export type ProductCreateWithoutStockPurchasesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutStockPurchasesInput = {
@@ -1067,6 +1097,7 @@ export type ProductUncheckedCreateWithoutStockPurchasesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutStockPurchasesInput = {
@@ -1109,6 +1140,7 @@ export type ProductUpdateWithoutStockPurchasesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutStockPurchasesInput = {
@@ -1135,6 +1167,7 @@ export type ProductUncheckedUpdateWithoutStockPurchasesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutSupplierAdvancesInput = {
@@ -1161,6 +1194,7 @@ export type ProductCreateWithoutSupplierAdvancesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutSupplierAdvancesInput = {
@@ -1187,6 +1221,7 @@ export type ProductUncheckedCreateWithoutSupplierAdvancesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutSupplierAdvancesInput = {
@@ -1229,6 +1264,7 @@ export type ProductUpdateWithoutSupplierAdvancesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutSupplierAdvancesInput = {
@@ -1255,6 +1291,7 @@ export type ProductUncheckedUpdateWithoutSupplierAdvancesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutCleaningLogsInput = {
@@ -1281,6 +1318,7 @@ export type ProductCreateWithoutCleaningLogsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCleaningLogsInput = {
@@ -1307,6 +1345,7 @@ export type ProductUncheckedCreateWithoutCleaningLogsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCleaningLogsInput = {
@@ -1349,6 +1388,7 @@ export type ProductUpdateWithoutCleaningLogsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCleaningLogsInput = {
@@ -1375,6 +1415,7 @@ export type ProductUncheckedUpdateWithoutCleaningLogsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutTransfersOutInput = {
@@ -1401,6 +1442,7 @@ export type ProductCreateWithoutTransfersOutInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutTransfersOutInput = {
@@ -1427,6 +1469,7 @@ export type ProductUncheckedCreateWithoutTransfersOutInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutTransfersOutInput = {
@@ -1458,6 +1501,7 @@ export type ProductCreateWithoutTransfersInInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutTransfersInInput = {
@@ -1484,6 +1528,7 @@ export type ProductUncheckedCreateWithoutTransfersInInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutTransfersInInput = {
@@ -1526,6 +1571,7 @@ export type ProductUpdateWithoutTransfersOutInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutTransfersOutInput = {
@@ -1552,6 +1598,7 @@ export type ProductUncheckedUpdateWithoutTransfersOutInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUpsertWithoutTransfersInInput = {
@@ -1589,6 +1636,7 @@ export type ProductUpdateWithoutTransfersInInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutTransfersInInput = {
@@ -1615,6 +1663,7 @@ export type ProductUncheckedUpdateWithoutTransfersInInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutStockCountsInput = {
@@ -1641,6 +1690,7 @@ export type ProductCreateWithoutStockCountsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutStockCountsInput = {
@@ -1667,6 +1717,7 @@ export type ProductUncheckedCreateWithoutStockCountsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutStockCountsInput = {
@@ -1709,6 +1760,7 @@ export type ProductUpdateWithoutStockCountsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutStockCountsInput = {
@@ -1735,6 +1787,7 @@ export type ProductUncheckedUpdateWithoutStockCountsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutReconciliationsInput = {
@@ -1761,6 +1814,7 @@ export type ProductCreateWithoutReconciliationsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutReconciliationsInput = {
@@ -1787,6 +1841,7 @@ export type ProductUncheckedCreateWithoutReconciliationsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutReconciliationsInput = {
@@ -1829,6 +1884,7 @@ export type ProductUpdateWithoutReconciliationsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutReconciliationsInput = {
@@ -1855,6 +1911,7 @@ export type ProductUncheckedUpdateWithoutReconciliationsInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutPurchaseOrdersInput = {
@@ -1881,6 +1938,7 @@ export type ProductCreateWithoutPurchaseOrdersInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -1907,6 +1965,7 @@ export type ProductUncheckedCreateWithoutPurchaseOrdersInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -1949,6 +2008,7 @@ export type ProductUpdateWithoutPurchaseOrdersInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -1975,6 +2035,7 @@ export type ProductUncheckedUpdateWithoutPurchaseOrdersInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutDispatchesInput = {
@@ -2001,6 +2062,7 @@ export type ProductCreateWithoutDispatchesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutDispatchesInput = {
@@ -2027,6 +2089,7 @@ export type ProductUncheckedCreateWithoutDispatchesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutDispatchesInput = {
@@ -2069,6 +2132,7 @@ export type ProductUpdateWithoutDispatchesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutDispatchesInput = {
@@ -2095,6 +2159,7 @@ export type ProductUncheckedUpdateWithoutDispatchesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutWasteSalesInput = {
@@ -2121,6 +2186,7 @@ export type ProductCreateWithoutWasteSalesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutWasteSalesInput = {
@@ -2147,6 +2213,7 @@ export type ProductUncheckedCreateWithoutWasteSalesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutWasteSalesInput = {
@@ -2189,6 +2256,7 @@ export type ProductUpdateWithoutWasteSalesInput = {
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutWasteSalesInput = {
@@ -2212,6 +2280,131 @@ export type ProductUncheckedUpdateWithoutWasteSalesInput = {
   reconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutProductNestedInput
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutProductNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutProductNestedInput
+  powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
+  powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutWasteNrvRatesInput = {
+  id?: string
+  legacyCode: string
+  grade: $Enums.ProductGrade
+  name: string
+  description?: string | null
+  defaultWasteNrvPerKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cleanPrices?: Prisma.ProductCleanPriceCreateNestedManyWithoutProductInput
+  costTemplates?: Prisma.ProductCostTemplateCreateNestedManyWithoutProductInput
+  stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutProductInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutProductInput
+  cleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutProductInput
+  transfersOut?: Prisma.CleanProductTransferCreateNestedManyWithoutFromProductInput
+  transfersIn?: Prisma.CleanProductTransferCreateNestedManyWithoutToProductInput
+  stockCounts?: Prisma.StockCountCreateNestedManyWithoutProductInput
+  reconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutProductInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutProductInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutProductInput
+  wasteSales?: Prisma.WasteSaleCreateNestedManyWithoutProductInput
+  powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
+  powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
+  exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutWasteNrvRatesInput = {
+  id?: string
+  legacyCode: string
+  grade: $Enums.ProductGrade
+  name: string
+  description?: string | null
+  defaultWasteNrvPerKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cleanPrices?: Prisma.ProductCleanPriceUncheckedCreateNestedManyWithoutProductInput
+  costTemplates?: Prisma.ProductCostTemplateUncheckedCreateNestedManyWithoutProductInput
+  stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutProductInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutProductInput
+  cleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutProductInput
+  transfersOut?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutFromProductInput
+  transfersIn?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutToProductInput
+  stockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutProductInput
+  reconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutProductInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutProductInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutProductInput
+  wasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutProductInput
+  powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
+  powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutWasteNrvRatesInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedCreateWithoutWasteNrvRatesInput>
+}
+
+export type ProductUpsertWithoutWasteNrvRatesInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedUpdateWithoutWasteNrvRatesInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedCreateWithoutWasteNrvRatesInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutWasteNrvRatesInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutWasteNrvRatesInput, Prisma.ProductUncheckedUpdateWithoutWasteNrvRatesInput>
+}
+
+export type ProductUpdateWithoutWasteNrvRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  grade?: Prisma.EnumProductGradeFieldUpdateOperationsInput | $Enums.ProductGrade
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultWasteNrvPerKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cleanPrices?: Prisma.ProductCleanPriceUpdateManyWithoutProductNestedInput
+  costTemplates?: Prisma.ProductCostTemplateUpdateManyWithoutProductNestedInput
+  stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutProductNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutProductNestedInput
+  cleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutProductNestedInput
+  transfersOut?: Prisma.CleanProductTransferUpdateManyWithoutFromProductNestedInput
+  transfersIn?: Prisma.CleanProductTransferUpdateManyWithoutToProductNestedInput
+  stockCounts?: Prisma.StockCountUpdateManyWithoutProductNestedInput
+  reconciliations?: Prisma.StockReconciliationUpdateManyWithoutProductNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutProductNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutProductNestedInput
+  wasteSales?: Prisma.WasteSaleUpdateManyWithoutProductNestedInput
+  powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
+  powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutWasteNrvRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  grade?: Prisma.EnumProductGradeFieldUpdateOperationsInput | $Enums.ProductGrade
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultWasteNrvPerKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cleanPrices?: Prisma.ProductCleanPriceUncheckedUpdateManyWithoutProductNestedInput
+  costTemplates?: Prisma.ProductCostTemplateUncheckedUpdateManyWithoutProductNestedInput
+  stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutProductNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutProductNestedInput
+  cleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutProductNestedInput
+  transfersOut?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutFromProductNestedInput
+  transfersIn?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutToProductNestedInput
+  stockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutProductNestedInput
+  reconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutProductNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutProductNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutProductNestedInput
+  wasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutProductNestedInput
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
@@ -2241,6 +2434,7 @@ export type ProductCreateWithoutPowderLogsAsSourceInput = {
   wasteSales?: Prisma.WasteSaleCreateNestedManyWithoutProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutPowderLogsAsSourceInput = {
@@ -2267,6 +2461,7 @@ export type ProductUncheckedCreateWithoutPowderLogsAsSourceInput = {
   wasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutPowderLogsAsSourceInput = {
@@ -2298,6 +2493,7 @@ export type ProductCreateWithoutPowderLogsAsTargetInput = {
   wasteSales?: Prisma.WasteSaleCreateNestedManyWithoutProductInput
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutPowderLogsAsTargetInput = {
@@ -2324,6 +2520,7 @@ export type ProductUncheckedCreateWithoutPowderLogsAsTargetInput = {
   wasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutProductInput
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutPowderLogsAsTargetInput = {
@@ -2366,6 +2563,7 @@ export type ProductUpdateWithoutPowderLogsAsSourceInput = {
   wasteSales?: Prisma.WasteSaleUpdateManyWithoutProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutPowderLogsAsSourceInput = {
@@ -2392,6 +2590,7 @@ export type ProductUncheckedUpdateWithoutPowderLogsAsSourceInput = {
   wasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUpsertWithoutPowderLogsAsTargetInput = {
@@ -2429,6 +2628,7 @@ export type ProductUpdateWithoutPowderLogsAsTargetInput = {
   wasteSales?: Prisma.WasteSaleUpdateManyWithoutProductNestedInput
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutPowderLogsAsTargetInput = {
@@ -2455,6 +2655,7 @@ export type ProductUncheckedUpdateWithoutPowderLogsAsTargetInput = {
   wasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutProductNestedInput
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutExportLedgerEntriesInput = {
@@ -2481,6 +2682,7 @@ export type ProductCreateWithoutExportLedgerEntriesInput = {
   wasteSales?: Prisma.WasteSaleCreateNestedManyWithoutProductInput
   powderLogsAsSource?: Prisma.PowderMillingLogCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogCreateNestedManyWithoutToProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutExportLedgerEntriesInput = {
@@ -2507,6 +2709,7 @@ export type ProductUncheckedCreateWithoutExportLedgerEntriesInput = {
   wasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutProductInput
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutFromProductInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutToProductInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutExportLedgerEntriesInput = {
@@ -2549,6 +2752,7 @@ export type ProductUpdateWithoutExportLedgerEntriesInput = {
   wasteSales?: Prisma.WasteSaleUpdateManyWithoutProductNestedInput
   powderLogsAsSource?: Prisma.PowderMillingLogUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUpdateManyWithoutToProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutExportLedgerEntriesInput = {
@@ -2575,6 +2779,7 @@ export type ProductUncheckedUpdateWithoutExportLedgerEntriesInput = {
   wasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutProductNestedInput
   powderLogsAsSource?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutFromProductNestedInput
   powderLogsAsTarget?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutToProductNestedInput
+  wasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutProductNestedInput
 }
 
 
@@ -2598,6 +2803,7 @@ export type ProductCountOutputType = {
   powderLogsAsSource: number
   powderLogsAsTarget: number
   exportLedgerEntries: number
+  wasteNrvRates: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2616,6 +2822,7 @@ export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   powderLogsAsSource?: boolean | ProductCountOutputTypeCountPowderLogsAsSourceArgs
   powderLogsAsTarget?: boolean | ProductCountOutputTypeCountPowderLogsAsTargetArgs
   exportLedgerEntries?: boolean | ProductCountOutputTypeCountExportLedgerEntriesArgs
+  wasteNrvRates?: boolean | ProductCountOutputTypeCountWasteNrvRatesArgs
 }
 
 /**
@@ -2733,6 +2940,13 @@ export type ProductCountOutputTypeCountExportLedgerEntriesArgs<ExtArgs extends r
   where?: Prisma.ExportLedgerWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountWasteNrvRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWasteNrvRateWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2759,6 +2973,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   powderLogsAsSource?: boolean | Prisma.Product$powderLogsAsSourceArgs<ExtArgs>
   powderLogsAsTarget?: boolean | Prisma.Product$powderLogsAsTargetArgs<ExtArgs>
   exportLedgerEntries?: boolean | Prisma.Product$exportLedgerEntriesArgs<ExtArgs>
+  wasteNrvRates?: boolean | Prisma.Product$wasteNrvRatesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -2815,6 +3030,7 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   powderLogsAsSource?: boolean | Prisma.Product$powderLogsAsSourceArgs<ExtArgs>
   powderLogsAsTarget?: boolean | Prisma.Product$powderLogsAsTargetArgs<ExtArgs>
   exportLedgerEntries?: boolean | Prisma.Product$exportLedgerEntriesArgs<ExtArgs>
+  wasteNrvRates?: boolean | Prisma.Product$wasteNrvRatesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2838,6 +3054,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     powderLogsAsSource: Prisma.$PowderMillingLogPayload<ExtArgs>[]
     powderLogsAsTarget: Prisma.$PowderMillingLogPayload<ExtArgs>[]
     exportLedgerEntries: Prisma.$ExportLedgerPayload<ExtArgs>[]
+    wasteNrvRates: Prisma.$ProductWasteNrvRatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3262,6 +3479,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   powderLogsAsSource<T extends Prisma.Product$powderLogsAsSourceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$powderLogsAsSourceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PowderMillingLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   powderLogsAsTarget<T extends Prisma.Product$powderLogsAsTargetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$powderLogsAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PowderMillingLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exportLedgerEntries<T extends Prisma.Product$exportLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$exportLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  wasteNrvRates<T extends Prisma.Product$wasteNrvRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$wasteNrvRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductWasteNrvRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4050,6 +4268,30 @@ export type Product$exportLedgerEntriesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ExportLedgerScalarFieldEnum | Prisma.ExportLedgerScalarFieldEnum[]
+}
+
+/**
+ * Product.wasteNrvRates
+ */
+export type Product$wasteNrvRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductWasteNrvRate
+   */
+  select?: Prisma.ProductWasteNrvRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductWasteNrvRate
+   */
+  omit?: Prisma.ProductWasteNrvRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductWasteNrvRateInclude<ExtArgs> | null
+  where?: Prisma.ProductWasteNrvRateWhereInput
+  orderBy?: Prisma.ProductWasteNrvRateOrderByWithRelationInput | Prisma.ProductWasteNrvRateOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWasteNrvRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductWasteNrvRateScalarFieldEnum | Prisma.ProductWasteNrvRateScalarFieldEnum[]
 }
 
 /**

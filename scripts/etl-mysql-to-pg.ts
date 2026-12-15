@@ -212,6 +212,120 @@ function reject(table: string, ref: string, reason: string): void {
 const BCRYPT_COST = 12;
 
 // ---------------------------------------------------------------------------
+//  Step 0 — FX rates (dollar_rate → fx_rates)
+// ---------------------------------------------------------------------------
+
+/**
+ * The legacy `dollar_rate` table is the ONLY historical source of the NGN/USD
+ * rate. It was never migrated, which left `fx_rates` empty — and because
+ * `getClosingFxRate()` (src/services/fx-engine.ts) is deliberately fail-closed,
+ * an empty registry makes every USD-aware engine throw
+ * `DataUnavailableException` ("DATA UNAVAILABLE — SOURCE QUERY FAILED") across
+ * the Executive Dashboard, Liquidity, CFO Control Center and Management Report.
+ *
+ * This step must run FIRST: later steps read the closest rate on or before a
+ * payment/shipment date (`fxRateAtReceipt`) and will book the wrong value (or
+ * fail) if the registry is still empty.
+ *
+ * Duplicate `effective_date` values exist in the legacy data (e.g. 2025-12-17
+ * carries both 1452.00 and 1250.00). One rate per day is kept — the row with
+ * the latest `created_date`, i.e. the most recently recorded correction.
+ */
+async function migrateFxRates(conn: mysql.Connection | null): Promise<void> {
+  const rows = await fetchTable(conn, 'dollar_rate');
+  console.log(`▸ fx_rates ← dollar_rate (${rows.length} rows)`);
+
+  // Collapse to one rate per calendar day, preferring the latest recording.
+  const byDate = new Map<string, { rate: string; createdAt: Date; legacyId: string }>();
+  let seq = 0;
+  for (const r of rows) {
+    seq += 1;
+    const legacyId = cleanTextOrEmpty(firstCell(r, ['id', 'dollar_id', 'rate_id'])) || `FX-LEG-${seq}`;
+    const rawDate = firstCell(r, ['effective_date', 'date', 'rate_date', 'created_date']);
+    const rawRate = firstCell(r, ['rate', 'ngn_per_usd', 'dollar_rate', 'exchange_rate']);
+
+    // `parseLegacyDate` throws `LegacyZeroDateError` on '0000-00-00' / 'NILL'.
+    let effectiveDate: Date;
+    try {
+      effectiveDate = parseLegacyDate(rawDate);
+    } catch {
+      reject('dollar_rate', legacyId, `Unparseable effective_date (${String(rawDate)}).`);
+      continue;
+    }
+    const rate = legacyDecimal(rawRate);
+    if (!rate.isFinite() || rate.lte(0)) {
+      reject('dollar_rate', legacyId, `Non-positive or unparseable rate (${String(rawRate)}).`);
+      continue;
+    }
+
+    const day = effectiveDate.toISOString().slice(0, 10);
+    let recordedAt = effectiveDate;
+    try {
+      recordedAt = parseLegacyDate(firstCell(r, ['created_date', 'created_at'])) ?? effectiveDate;
+    } catch {
+      recordedAt = effectiveDate;
+    }
+    const candidate = { rate: rate.toFixed(4), createdAt: recordedAt, legacyId };
+
+    const seen = byDate.get(day);
+    if (seen) {
+      notes.push(
+        `dollar_rate: duplicate effective_date ${day} — kept ${(seen.createdAt >= recordedAt ? seen : candidate).rate} ` +
+          `(latest recorded), dropped ${(seen.createdAt >= recordedAt ? candidate : seen).rate}.`,
+      );
+      tally('fx_rates', 'transformed');
+      if (seen.createdAt >= recordedAt) continue;
+    }
+    byDate.set(day, candidate);
+  }
+
+  for (const [day, { rate, createdAt, legacyId }] of [...byDate].sort(([a], [b]) => a.localeCompare(b))) {
+    if (DRY_RUN) {
+      tally('fx_rates', 'skipped');
+      continue;
+    }
+
+    const effectiveDate = new Date(`${day}T00:00:00.000Z`);
+    const existing = await db.fxRate.findFirst({ where: { effectiveDate } });
+
+    if (existing) {
+      // Idempotent: converge on the legacy rate without duplicating the day.
+      if (existing.rateNgnPerUsd.toFixed(4) === rate) {
+        tally('fx_rates', 'skipped');
+        continue;
+      }
+      await db.fxRate.update({
+        where: { id: existing.id },
+        data: { rateNgnPerUsd: rate, source: `legacy dollar_rate #${legacyId}`, createdAt },
+      });
+      tally('fx_rates', 'updated');
+      continue;
+    }
+
+    await db.fxRate.create({
+      data: {
+        rateNgnPerUsd: rate,
+        effectiveDate,
+        source: `legacy dollar_rate #${legacyId}`,
+        createdAt,
+      },
+    });
+    tally('fx_rates', 'inserted');
+  }
+
+  if (!DRY_RUN) {
+    const latest = await db.fxRate.findFirst({ orderBy: { effectiveDate: 'desc' } });
+    if (latest) {
+      notes.push(
+        `fx_rates: latest rate is ${latest.rateNgnPerUsd.toFixed(4)} effective ${latest.effectiveDate
+          .toISOString()
+          .slice(0, 10)} — record a current rate in Treasury → FX Rates so USD valuations are not stale.`,
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 //  Step 1 — users (employee_table)
 // ---------------------------------------------------------------------------
 
@@ -578,8 +692,14 @@ async function migrateBankAccounts(conn: mysql.Connection | null): Promise<void>
       reject('bank_accounts', `row#${seq}`, 'Missing bank name or account number.');
       continue;
     }
-    const legacyCode = cleanText(firstCell(r, ['id', 'legacy_bank_code', 'bank_code', 'code']));
-    const ccyRaw = cleanTextOrEmpty(firstCell(r, ['currency', 'ccy', 'curr'])).toUpperCase();
+    // Every other legacy table references a bank by `bank_id` (e.g.
+    // `Pluck-Acc-1329198270`), NOT by the numeric surrogate `id`. Keying on
+    // `id` breaks every cross-reference (closing balances, payment records),
+    // so `bank_id` is resolved first and `id` is only a last resort.
+    const legacyCode = cleanText(firstCell(r, ['legacy_bank_code', 'bank_code', 'bank_id', 'code', 'id']));
+    // `bank_info.bank_type` carries the currency ('USD' / 'NGN'); without it
+    // every account, including the domiciliary USD account, lands as NGN.
+    const ccyRaw = cleanTextOrEmpty(firstCell(r, ['currency', 'ccy', 'curr', 'bank_type'])).toUpperCase();
     const currency = ccyRaw === 'USD' || ccyRaw === '$' || ccyRaw === 'DOLLAR' ? 'USD' : 'NGN';
     const key = entityKey(`${bankName}-${accountNumber.slice(-4)}`);
     const data = {
@@ -601,8 +721,10 @@ async function migrateBankAccounts(conn: mysql.Connection | null): Promise<void>
     }
 
     const existing = await db.bankAccount.findUnique({ where: { accountNumber_bankName: { accountNumber, bankName } } });
+    // The legacy code is authoritative: an earlier run may have stored the
+    // wrong key (numeric `id`) and must be corrected, not preserved.
     const rec = existing
-      ? await db.bankAccount.update({ where: { id: existing.id }, data: { ...data, legacyBankCode: existing.legacyBankCode ?? legacyCode } })
+      ? await db.bankAccount.update({ where: { id: existing.id }, data: { ...data, legacyBankCode: legacyCode ?? existing.legacyBankCode } })
       : await db.bankAccount.create({ data: { ...data, legacyBankCode: legacyCode ?? mintLegacyCode('Pluck-Acc', seq) } });
     tally('bank_accounts', existing ? 'updated' : 'inserted');
     if (legacyCode) bankByLegacy.set(legacyCode, rec.id);
@@ -637,6 +759,84 @@ async function ensureBank(rawId: string | null, currency: 'NGN' | 'USD'): Promis
   const pick = fallback ?? (await db.bankAccount.findFirst({ where: { isActive: true }, orderBy: { createdAt: 'asc' } }));
   void currency;
   return pick?.id ?? null;
+}
+
+/**
+ * Weekly bank closing balances (`bank_closing_balance` → `bank_closing_balances`).
+ *
+ * The valuation engine refuses to value the treasury without a closing balance
+ * per active account (`src/services/valuation-engine.ts:273`), so an empty
+ * table makes the Executive Dashboard and CFO Control Center render
+ * "DATA UNAVAILABLE". The archive holds 100+ weekly snapshots that were never
+ * migrated.
+ *
+ * Unlike `ensureBank`, this step NEVER falls back to an arbitrary account: a
+ * balance attributed to the wrong bank would corrupt the cash position, so
+ * unmatched rows are rejected and reported instead.
+ */
+async function migrateBankClosingBalances(conn: mysql.Connection | null): Promise<void> {
+  const rows = await fetchTable(conn, 'bank_closing_balance');
+  console.log(`▸ bank_closing_balances ← bank_closing_balance (${rows.length} rows)`);
+
+  let seq = 0;
+  for (const r of rows) {
+    seq += 1;
+    const legacyId = cleanTextOrEmpty(firstCell(r, ['id', 'closing_id'])) || `CLB-LEG-${seq}`;
+    const rawBankId = firstCell(r, ['bank_id', 'bank_account_id', 'bank']);
+    const bankCode = cleanText(rawBankId);
+    const bankAccountId = bankCode ? bankByLegacy.get(bankCode) : undefined;
+
+    if (!bankAccountId) {
+      reject('bank_closing_balance', legacyId, `Unknown bank "${String(rawBankId)}" — no matching bank account.`);
+      continue;
+    }
+
+    let weekEnding: Date;
+    try {
+      weekEnding = parseLegacyDate(firstCell(r, ['week_ending', 'week_end', 'closing_date', 'date']));
+    } catch {
+      reject('bank_closing_balance', legacyId, 'Unparseable week_ending.');
+      continue;
+    }
+
+    const closingBalance = legacyDecimal(firstCell(r, ['closing_balance', 'balance', 'amount']));
+    if (!closingBalance.isFinite()) {
+      reject('bank_closing_balance', legacyId, 'Non-numeric closing_balance.');
+      continue;
+    }
+
+    if (DRY_RUN) {
+      tally('bank_closing_balances', 'skipped');
+      continue;
+    }
+
+    const existing = await db.bankClosingBalance.findUnique({
+      where: { bankAccountId_weekEnding: { bankAccountId, weekEnding } },
+    });
+
+    if (existing) {
+      if (existing.closingBalance.toFixed(2) === closingBalance.toFixed(2)) {
+        tally('bank_closing_balances', 'skipped');
+        continue;
+      }
+      await db.bankClosingBalance.update({
+        where: { id: existing.id },
+        data: { closingBalance: closingBalance.toFixed(2), notes: `legacy bank_closing_balance #${legacyId}` },
+      });
+      tally('bank_closing_balances', 'updated');
+      continue;
+    }
+
+    await db.bankClosingBalance.create({
+      data: {
+        bankAccountId,
+        weekEnding,
+        closingBalance: closingBalance.toFixed(2),
+        notes: `legacy bank_closing_balance #${legacyId}`,
+      },
+    });
+    tally('bank_closing_balances', 'inserted');
+  }
 }
 
 /** Product resolver from a legacy product id or product label. */
@@ -1577,11 +1777,14 @@ async function main(): Promise<void> {
   try {
     await primeCaches();
 
+    // FX first: later steps read the closest rate on or before a posting date.
+    if (wants('fx_rates')) await migrateFxRates(conn);
     if (wants('users')) await migrateUsers(conn);
     if (wants('products')) await migrateProducts(conn);
     if (wants('suppliers')) await migrateSuppliers(conn);
     if (wants('customers')) await migrateCustomers(conn);
     if (wants('banks')) await migrateBankAccounts(conn);
+    if (wants('bank_closing')) await migrateBankClosingBalances(conn);
     if (wants('stock_sheet')) await migrateStockSheet(conn);
     if (wants('daily_log_sheet')) await migrateDailyLog(conn);
     if (wants('credit_sheet')) await migrateCreditSheet(conn);

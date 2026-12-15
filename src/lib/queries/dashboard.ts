@@ -95,7 +95,7 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
   }
 
   // ---- Corporate payables outstanding ----
-  const payablePositions = await db.$queryRawUnsafe<Array<{ outstanding_ngn: string }>>(`SELECT outstanding_ngn::text FROM v_corporate_payable_position WHERE status IN ('OUTSTANDING','PARTIALLY_SETTLED')`);
+  const payablePositions = await db.$queryRawUnsafe<Array<{ outstanding_ngn: string }>>(`SELECT outstanding_ngn::text FROM public.v_corporate_payable_position WHERE status IN ('OUTSTANDING','PARTIALLY_SETTLED')`);
   const corporateNgn = payablePositions.reduce((acc, r) => acc.plus(toDecimal(r.outstanding_ngn)), new Decimal(0));
 
   // ---- Supplier position: advances vs approved deliveries ----
@@ -166,15 +166,15 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
 
   // ---- P&L (period) ----
   const revenueRows = await db.$queryRawUnsafe<Array<{ revenue: string }>>(
-    `SELECT COALESCE(SUM(total_amount),0)::text AS revenue FROM purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date AND currency='NGN'`,
+    `SELECT COALESCE(SUM(total_amount),0)::text AS revenue FROM public.purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date AND currency='NGN'`,
     periodStart, periodEnd,
   );
   const revenueUsdRows = await db.$queryRawUnsafe<Array<{ revenue: string }>>(
-    `SELECT COALESCE(SUM(total_amount),0)::text AS revenue FROM purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date AND currency='USD'`,
+    `SELECT COALESCE(SUM(total_amount),0)::text AS revenue FROM public.purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date AND currency='USD'`,
     periodStart, periodEnd,
   );
   const wasteRows = await db.$queryRawUnsafe<Array<{ revenue: string }>>(
-    `SELECT COALESCE(SUM(total_amount_ngn),0)::text AS revenue FROM waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date`,
+    `SELECT COALESCE(SUM(total_amount_ngn),0)::text AS revenue FROM public.waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date`,
     periodStart, periodEnd,
   );
   const revenueNgn = money(toDecimal(revenueRows[0]?.revenue ?? '0').plus(usdToNgn(revenueUsdRows[0]?.revenue ?? '0', avgFx.gt(0) ? avgFx : toDecimal(1))));
@@ -182,14 +182,14 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
 
   // COGS = qty dispatched in period × clean inventory unit cost (AVCO)
   const dispatchRows = await db.$queryRawUnsafe<Array<{ kg: string }>>(
-    `SELECT COALESCE(SUM(qty_kg),0)::text AS kg FROM dispatches WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date`,
+    `SELECT COALESCE(SUM(qty_kg),0)::text AS kg FROM public.dispatches WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date`,
     periodStart, periodEnd,
   );
   const dispatchedKg = toDecimal(dispatchRows[0]?.kg ?? '0');
   const cogs = money(dispatchedKg.times(cleanUnitValue));
 
   const buckets = await db.$queryRawUnsafe<Array<{ cost_bucket: string; total: string }>>(
-    `SELECT cost_bucket, COALESCE(SUM(amount_ngn),0)::text AS total FROM expenses WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date GROUP BY cost_bucket`,
+    `SELECT cost_bucket, COALESCE(SUM(amount_ngn),0)::text AS total FROM public.expenses WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date GROUP BY cost_bucket`,
     periodStart, periodEnd,
   );
   const bucketOf = (b: string) => toDecimal(buckets.find((x) => x.cost_bucket === b)?.total ?? '0');
@@ -207,16 +207,16 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
   for (const mb of monthBuckets) {
     const mRevRows = await db.$queryRawUnsafe<Array<{ ngn: string; usd: string; waste: string }>>(
       `SELECT
-        COALESCE((SELECT SUM(total_amount) FROM purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND currency='NGN' AND po_date >= $1::date AND po_date < $2::date),0)::text AS ngn,
-        COALESCE((SELECT SUM(total_amount) FROM purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND currency='USD' AND po_date >= $1::date AND po_date < $2::date),0)::text AS usd,
-        COALESCE((SELECT SUM(total_amount_ngn) FROM waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date),0)::text AS waste`,
+        COALESCE((SELECT SUM(total_amount) FROM public.purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND currency='NGN' AND po_date >= $1::date AND po_date < $2::date),0)::text AS ngn,
+        COALESCE((SELECT SUM(total_amount) FROM public.purchase_orders WHERE status IN ('APPROVED','COMPLETED') AND currency='USD' AND po_date >= $1::date AND po_date < $2::date),0)::text AS usd,
+        COALESCE((SELECT SUM(total_amount_ngn) FROM public.waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date),0)::text AS waste`,
       mb.start, mb.end,
     );
     const mFxRows = await db.fxRate.findMany({ where: { effectiveDate: { gte: mb.start, lt: mb.end } }, select: { rateNgnPerUsd: true } });
     const mFx = mFxRows.length > 0 ? mFxRows.reduce((a, x) => a.plus(toDecimal(x.rateNgnPerUsd.toString())), new Decimal(0)).div(mFxRows.length) : avgFx.gt(0) ? avgFx : toDecimal(1);
     const mRev = money(toDecimal(mRevRows[0]?.ngn ?? '0').plus(usdToNgn(mRevRows[0]?.usd ?? '0', mFx)).plus(toDecimal(mRevRows[0]?.waste ?? '0')));
     const mDisp = await db.$queryRawUnsafe<Array<{ kg: string }>>(
-      `SELECT COALESCE(SUM(qty_kg),0)::text AS kg FROM dispatches WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date`,
+      `SELECT COALESCE(SUM(qty_kg),0)::text AS kg FROM public.dispatches WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date`,
       mb.start, mb.end,
     );
     const mCogs = money(toDecimal(mDisp[0]?.kg ?? '0').times(cleanUnitValue));

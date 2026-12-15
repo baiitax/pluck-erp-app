@@ -47,7 +47,7 @@ export async function createBankClosingAction(_prev: ActionState, formData: Form
   const weekEnding = new Date(d.weekEnding);
   try {
     const updated = await db.$transaction(async tx => {
-      await tx.$queryRaw`SELECT id FROM bank_accounts WHERE id = ${d.bankAccountId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.bank_accounts WHERE id = ${d.bankAccountId}::uuid FOR UPDATE`;
       const bank = await tx.bankAccount.findUnique({ where: { id: d.bankAccountId } });
       if (!bank || !bank.isActive) throw new Error('An active bank account is required.');
       const existing = await tx.bankClosingBalance.findUnique({ where: { bankAccountId_weekEnding: { bankAccountId: d.bankAccountId, weekEnding } } });
@@ -169,7 +169,7 @@ export async function updateInvestmentPriceAction(_prev: ActionState, formData: 
   if (!id || !/^\d{1,14}(?:\.\d{1,4})?$/.test(value)) return { error: 'Enter a valid non-negative price/value with at most four decimals.' };
   try {
     await db.$transaction(async tx => {
-      await tx.$queryRaw`SELECT id FROM investments WHERE id = ${id}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.investments WHERE id = ${id}::uuid FOR UPDATE`;
       const inv = await tx.investment.findUniqueOrThrow({ where: { id } });
       if (inv.status !== 'ACTIVE') throw new Error('Only active investments may be repriced.');
       const isShares = inv.assetType === 'SHARES';
@@ -189,7 +189,7 @@ export async function liquidateInvestmentAction(formData: FormData): Promise<voi
   const id = String(formData.get('id') ?? '');
   if (!id) throw new Error('Investment id required.');
   await db.$transaction(async tx => {
-    await tx.$queryRaw`SELECT id FROM investments WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.investments WHERE id = ${id}::uuid FOR UPDATE`;
     const inv = await tx.investment.findUniqueOrThrow({ where: { id } });
     if (inv.status !== 'ACTIVE') throw new Error('Investment is not active.');
     const updated = await tx.investment.update({ where: { id }, data: { status: 'LIQUIDATED', disposedAt: new Date() } });
@@ -243,7 +243,7 @@ export async function settlePayableAction(_prev: ActionState, formData: FormData
   const settlementRef = `SET-${randomUUID()}`;
   try {
     await db.$transaction(async tx => {
-      await tx.$queryRaw`SELECT id FROM corporate_payables WHERE id = ${d.corporatePayableId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.corporate_payables WHERE id = ${d.corporatePayableId}::uuid FOR UPDATE`;
       const payable = await tx.corporatePayable.findUnique({ where: { id: d.corporatePayableId }, include: { settlements: true } });
       if (!payable) throw new Error('Payable not found.');
       if (['SETTLED', 'WRITTEN_OFF', 'CANCELLED'].includes(payable.status)) throw new Error('This payable is closed.');

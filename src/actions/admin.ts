@@ -40,8 +40,8 @@ export async function toggleUserActiveAction(formData: FormData): Promise<void> 
   if (id === session.userId) throw new Error('Cannot change your own activation status.');
   await db.$transaction(async tx => {
     // Lock the full director set in a consistent order to avoid concurrent lockout.
-    await tx.$queryRaw`SELECT id FROM users WHERE role = 'DIRECTOR' ORDER BY id FOR UPDATE`;
-    await tx.$queryRaw`SELECT id FROM users WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.users WHERE role = 'DIRECTOR' ORDER BY id FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.users WHERE id = ${id}::uuid FOR UPDATE`;
     const u = await tx.user.findUniqueOrThrow({ where: { id } });
     if (u.role === 'DIRECTOR' && u.isActive) {
       const remaining = await tx.user.count({ where: { role: 'DIRECTOR', isActive: true, id: { not: id } } });

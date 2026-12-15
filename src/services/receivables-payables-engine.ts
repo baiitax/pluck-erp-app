@@ -377,14 +377,14 @@ export async function getReceivables(
   const [poRows, paymentRows] = await Promise.all([
     db.$queryRawUnsafe<PoLoaderRow[]>(
       `SELECT id, po_number, po_date, currency::text AS currency, total_amount::text AS total_amount, status::text AS status
-       FROM purchase_orders
+       FROM public.purchase_orders
        WHERE status IN ('PENDING','APPROVED','COMPLETED') AND po_date < $1::date`,
       cutoffEnd,
     ),
     db.$queryRawUnsafe<PaymentLoaderRow[]>(
       `SELECT purchase_order_id, amount::text AS amount, currency::text AS currency,
               fx_rate_at_receipt::text AS fx_rate_at_receipt
-       FROM customer_payments
+       FROM public.customer_payments
        WHERE receipt_date < $1::date`,
       cutoffEnd,
     ),
@@ -423,12 +423,12 @@ export async function getCorporatePayablesPosition(asOf: Date): Promise<Corporat
     db.$queryRawUnsafe<PayableLoaderRow[]>(
       `SELECT id, payable_ref, creditor_name, principal_ngn::text AS principal_ngn,
               markup_ngn::text AS markup_ngn, due_date, status::text AS status
-       FROM corporate_payables
+       FROM public.corporate_payables
        WHERE status NOT IN ('CANCELLED','WRITTEN_OFF')`,
     ),
     db.$queryRawUnsafe<SettlementLoaderRow[]>(
       `SELECT corporate_payable_id, amount_ngn::text AS amount_ngn, settlement_date
-       FROM payable_settlements
+       FROM public.payable_settlements
        WHERE settlement_date < $1::date`,
       end,
     ),

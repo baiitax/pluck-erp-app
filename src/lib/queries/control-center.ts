@@ -426,10 +426,10 @@ export async function getControlCenterData(
     db.$queryRawUnsafe<BankRow[]>(
       `SELECT b.bank_name, b.account_number, b.currency::text AS currency,
               cb.closing_balance::text AS closing_balance, cb.week_ending
-       FROM bank_accounts b
+       FROM public.bank_accounts b
        LEFT JOIN LATERAL (
          SELECT x.closing_balance, x.week_ending
-         FROM bank_closing_balances x
+         FROM public.bank_closing_balances x
          WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
          ORDER BY x.week_ending DESC
          LIMIT 1
@@ -443,7 +443,7 @@ export async function getControlCenterData(
       `SELECT supplier_id,
               COALESCE(SUM(CASE WHEN entry_type = 'DISBURSEMENT' THEN amount_ngn ELSE 0 END), 0)::text AS disbursed,
               COALESCE(SUM(CASE WHEN entry_type = 'REFUND' THEN ABS(amount_ngn) ELSE 0 END), 0)::text AS refunded
-       FROM supplier_advances
+       FROM public.supplier_advances
        WHERE transaction_date <= $1::date
        GROUP BY supplier_id`,
       reportingDate,
@@ -815,8 +815,8 @@ async function loadCustomerLookup(
 
   const rows = await db.$queryRawUnsafe<Array<CustomerLookupRow & { po_id: string }>>(
     `SELECT po.id AS po_id, c.id, c.company_name, c.buyer_name, c.legacy_customer_code
-     FROM purchase_orders po
-     JOIN customers c ON c.id = po.customer_id
+     FROM public.purchase_orders po
+     JOIN public.customers c ON c.id = po.customer_id
      WHERE po.id = ANY($1::uuid[])`,
     ids,
   );

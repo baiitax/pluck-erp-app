@@ -156,7 +156,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
               COALESCE(SUM(po.total_amount) FILTER (WHERE po.currency = 'NGN'), 0)::text AS ngn,
               COALESCE(SUM(po.total_amount) FILTER (WHERE po.currency = 'USD'), 0)::text AS usd,
               '0'::text AS waste
-       FROM purchase_orders po
+       FROM public.purchase_orders po
        WHERE po.status IN ('APPROVED','COMPLETED') AND po.po_date >= $1::date AND po.po_date < $2::date
        GROUP BY 1 ORDER BY 1`,
       start, end,
@@ -165,7 +165,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
       `SELECT to_char(date_trunc('month', expense_date), 'YYYY-MM') AS month,
               cost_bucket::text AS bucket,
               COALESCE(SUM(amount_ngn), 0)::text AS total
-       FROM expenses
+       FROM public.expenses
        WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date
        GROUP BY 1, 2 ORDER BY 1, 2`,
       start, end,
@@ -173,7 +173,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     db.$queryRawUnsafe<MonthDispatchRow[]>(
       `SELECT to_char(date_trunc('month', dispatch_date), 'YYYY-MM') AS month,
               COALESCE(SUM(qty_kg), 0)::text AS kg
-       FROM dispatches
+       FROM public.dispatches
        WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date
        GROUP BY 1 ORDER BY 1`,
       start, end,
@@ -181,8 +181,8 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     db.$queryRawUnsafe<BucketCategoryRow[]>(
       `SELECT e.category_id, c.name, e.cost_bucket::text AS bucket,
               COALESCE(SUM(e.amount_ngn), 0)::text AS total
-       FROM expenses e
-       JOIN expense_categories c ON c.id = e.category_id
+       FROM public.expenses e
+       JOIN public.expense_categories c ON c.id = e.category_id
        WHERE e.status IN ('APPROVED','PAID') AND e.expense_date >= $1::date AND e.expense_date < $2::date
        GROUP BY e.category_id, c.name, e.cost_bucket
        ORDER BY total DESC`,
@@ -193,7 +193,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const wasteRows = await db.$queryRawUnsafe<Array<{ month: string; total: string }>>(
     `SELECT to_char(date_trunc('month', sale_date), 'YYYY-MM') AS month,
             COALESCE(SUM(total_amount_ngn), 0)::text AS total
-     FROM waste_sales
+     FROM public.waste_sales
      WHERE sale_date >= $1::date AND sale_date < $2::date
      GROUP BY 1 ORDER BY 1`,
     start, end,

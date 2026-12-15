@@ -262,13 +262,13 @@ export async function getSupplierPositions(endDate?: Date): Promise<SupplierLedg
 
   const [supplierRows, advanceRows, deliveryRows] = await Promise.all([
     db.$queryRawUnsafe<Array<{ id: string; legacy_supplier_code: string | null; name: string }>>(
-      `SELECT id, legacy_supplier_code, name FROM suppliers ORDER BY name`,
+      `SELECT id, legacy_supplier_code, name FROM public.suppliers ORDER BY name`,
     ),
     cutoff
       ? db.$queryRawUnsafe<SupplierAdvanceJoinRow[]>(
           `SELECT supplier_id, id, transaction_ref, entry_type::text AS entry_type,
                   amount_ngn::text AS amount_ngn, transaction_date, description
-           FROM supplier_advances
+           FROM public.supplier_advances
            WHERE transaction_date < $1::date
            ORDER BY transaction_date, transaction_ref`,
           cutoffExclusive,
@@ -276,14 +276,14 @@ export async function getSupplierPositions(endDate?: Date): Promise<SupplierLedg
       : db.$queryRawUnsafe<SupplierAdvanceJoinRow[]>(
           `SELECT supplier_id, id, transaction_ref, entry_type::text AS entry_type,
                   amount_ngn::text AS amount_ngn, transaction_date, description
-           FROM supplier_advances
+           FROM public.supplier_advances
            ORDER BY transaction_date, transaction_ref`,
         ),
     cutoff
       ? db.$queryRawUnsafe<SupplierDeliveryJoinRow[]>(
           `SELECT supplier_id, id, stock_ref, purchase_date, total_ngn::text AS total_ngn,
                   qty_kg::text AS qty_kg, status::text AS status
-           FROM stock_purchases
+           FROM public.stock_purchases
            WHERE supplier_id IS NOT NULL AND status = 'APPROVED' AND purchase_date < $1::date
            ORDER BY purchase_date, stock_ref`,
           cutoffExclusive,
@@ -291,7 +291,7 @@ export async function getSupplierPositions(endDate?: Date): Promise<SupplierLedg
       : db.$queryRawUnsafe<SupplierDeliveryJoinRow[]>(
           `SELECT supplier_id, id, stock_ref, purchase_date, total_ngn::text AS total_ngn,
                   qty_kg::text AS qty_kg, status::text AS status
-           FROM stock_purchases
+           FROM public.stock_purchases
            WHERE supplier_id IS NOT NULL AND status = 'APPROVED'
            ORDER BY purchase_date, stock_ref`,
         ),
@@ -388,13 +388,13 @@ export async function getSupplierStatement(
 
   const [supplier, advanceRows, deliveryRows] = await Promise.all([
     db.$queryRawUnsafe<Array<{ id: string; legacy_supplier_code: string | null; name: string }>>(
-      `SELECT id, legacy_supplier_code, name FROM suppliers WHERE id = $1::uuid`,
+      `SELECT id, legacy_supplier_code, name FROM public.suppliers WHERE id = $1::uuid`,
       supplierId,
     ),
     db.$queryRawUnsafe<SupplierAdvanceJoinRow[]>(
       `SELECT supplier_id, id, transaction_ref, entry_type::text AS entry_type,
               amount_ngn::text AS amount_ngn, transaction_date, description
-       FROM supplier_advances
+       FROM public.supplier_advances
        WHERE supplier_id = $1::uuid AND transaction_date < $2::date
        ORDER BY transaction_date, transaction_ref`,
       supplierId,
@@ -403,7 +403,7 @@ export async function getSupplierStatement(
     db.$queryRawUnsafe<SupplierDeliveryJoinRow[]>(
       `SELECT supplier_id, id, stock_ref, purchase_date, total_ngn::text AS total_ngn,
               qty_kg::text AS qty_kg, status::text AS status
-       FROM stock_purchases
+       FROM public.stock_purchases
        WHERE supplier_id = $1::uuid AND status = 'APPROVED' AND purchase_date < $2::date
        ORDER BY purchase_date, stock_ref`,
       supplierId,

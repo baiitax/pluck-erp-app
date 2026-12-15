@@ -239,8 +239,8 @@ SELECT
   p.grade::text          AS product_grade,
   NULL::text             AS waste_grade,
   sp.qty_kg
-FROM stock_purchases sp
-JOIN products p ON p.id = sp.product_id
+FROM public.stock_purchases sp
+JOIN public.products p ON p.id = sp.product_id
 WHERE sp.status = 'APPROVED'
   AND sp.purchase_date >= $1::date
   AND sp.purchase_date <  $2::date
@@ -252,41 +252,41 @@ export const CLEAN_MOVEMENTS_SQL = /* sql */ `
 WITH mv AS (
   SELECT 'CLEANING_OUTPUT'::text AS movement_type, l.id AS source_id, l.log_ref AS source_ref,
          l.production_date AS movement_date, l.product_id, l.clean_output_kg AS qty_kg
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED'
     AND l.is_reconciliation_adjustment = FALSE
     AND l.production_date >= $1::date AND l.production_date < $2::date
 
   UNION ALL
   SELECT 'TRANSFER_OUT', t.id, t.transfer_ref, t.transfer_date, t.from_product_id, -t.qty_kg
-  FROM clean_product_transfers t
+  FROM public.clean_product_transfers t
   WHERE t.transfer_date >= $1::date AND t.transfer_date < $2::date
 
   UNION ALL
   SELECT 'TRANSFER_IN', t.id, t.transfer_ref, t.transfer_date, t.to_product_id, t.qty_kg
-  FROM clean_product_transfers t
+  FROM public.clean_product_transfers t
   WHERE t.transfer_date >= $1::date AND t.transfer_date < $2::date
 
   UNION ALL
   SELECT 'POWDER_MILL_OUT', m.id, m.milling_ref, m.milling_date, m.from_product_id, -m.input_kg
-  FROM powder_milling_logs m
+  FROM public.powder_milling_logs m
   WHERE m.milling_date >= $1::date AND m.milling_date < $2::date
 
   UNION ALL
   SELECT 'POWDER_MILL_IN', m.id, m.milling_ref, m.milling_date, m.to_product_id, m.output_kg
-  FROM powder_milling_logs m
+  FROM public.powder_milling_logs m
   WHERE m.milling_date >= $1::date AND m.milling_date < $2::date
 
   UNION ALL
   SELECT 'DISPATCH', d.id, d.tracking_ref, d.dispatch_date, d.product_id, -d.qty_kg
-  FROM dispatches d
+  FROM public.dispatches d
   WHERE d.status <> 'CANCELLED'
     AND d.dispatch_date >= $1::date AND d.dispatch_date < $2::date
 
   UNION ALL
   SELECT 'RECONCILIATION', r.id, r.reconciliation_ref,
          COALESCE(r.posted_at::date, r.created_at::date), r.product_id, r.adjustment_qty_kg
-  FROM stock_reconciliations r
+  FROM public.stock_reconciliations r
   WHERE r.status = 'POSTED'
     AND r.stage = 'CLEAN'
     AND COALESCE(r.posted_at::date, r.created_at::date) >= $1::date
@@ -297,7 +297,7 @@ SELECT
   mv.product_id, p.legacy_code AS product_legacy_code, p.name AS product_name,
   p.grade::text AS product_grade, NULL::text AS waste_grade, mv.qty_kg
 FROM mv
-JOIN products p ON p.id = mv.product_id
+JOIN public.products p ON p.id = mv.product_id
 ORDER BY mv.movement_date, mv.source_ref
 `;
 
@@ -310,7 +310,7 @@ WITH gen AS (
   SELECT l.id AS source_id, l.log_ref AS source_ref, l.production_date AS movement_date,
          l.product_id,
          g.waste_grade, g.qty_kg
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   CROSS JOIN LATERAL (
     VALUES
       ('RED_GUM',        l.red_gum_kg),
@@ -330,7 +330,7 @@ WITH gen AS (
 sold AS (
   SELECT w.id AS source_id, w.sales_ref AS source_ref, w.sale_date AS movement_date,
          w.product_id, w.waste_grade::text AS waste_grade, -w.qty_kg AS qty_kg
-  FROM waste_sales w
+  FROM public.waste_sales w
   WHERE w.sale_date >= $1::date AND w.sale_date < $2::date
 ),
 unioned AS (
@@ -345,7 +345,7 @@ SELECT
   u.product_id, p.legacy_code AS product_legacy_code, p.name AS product_name,
   p.grade::text AS product_grade, u.waste_grade, u.qty_kg
 FROM unioned u
-JOIN products p ON p.id = u.product_id
+JOIN public.products p ON p.id = u.product_id
 ORDER BY u.movement_date, u.source_ref
 `;
 
@@ -357,38 +357,38 @@ export const OPENING_BALANCE_SQL = /* sql */ `
 WITH mv AS (
   -- RAW
   SELECT 'RAW'::text AS stage, sp.product_id, ''::text AS waste_grade, sp.qty_kg AS qty
-  FROM stock_purchases sp
+  FROM public.stock_purchases sp
   WHERE sp.status = 'APPROVED' AND sp.purchase_date < $1::date
   UNION ALL
   -- CLEAN
   SELECT 'CLEAN', l.product_id, '', l.clean_output_kg
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
     AND l.production_date < $1::date
   UNION ALL
   SELECT 'CLEAN', t.from_product_id, '', -t.qty_kg
-  FROM clean_product_transfers t WHERE t.transfer_date < $1::date
+  FROM public.clean_product_transfers t WHERE t.transfer_date < $1::date
   UNION ALL
   SELECT 'CLEAN', t.to_product_id, '', t.qty_kg
-  FROM clean_product_transfers t WHERE t.transfer_date < $1::date
+  FROM public.clean_product_transfers t WHERE t.transfer_date < $1::date
   UNION ALL
   SELECT 'CLEAN', m.from_product_id, '', -m.input_kg
-  FROM powder_milling_logs m WHERE m.milling_date < $1::date
+  FROM public.powder_milling_logs m WHERE m.milling_date < $1::date
   UNION ALL
   SELECT 'CLEAN', m.to_product_id, '', m.output_kg
-  FROM powder_milling_logs m WHERE m.milling_date < $1::date
+  FROM public.powder_milling_logs m WHERE m.milling_date < $1::date
   UNION ALL
   SELECT 'CLEAN', d.product_id, '', -d.qty_kg
-  FROM dispatches d WHERE d.status <> 'CANCELLED' AND d.dispatch_date < $1::date
+  FROM public.dispatches d WHERE d.status <> 'CANCELLED' AND d.dispatch_date < $1::date
   UNION ALL
   SELECT 'CLEAN', r.product_id, '', r.adjustment_qty_kg
-  FROM stock_reconciliations r
+  FROM public.stock_reconciliations r
   WHERE r.status = 'POSTED' AND r.stage = 'CLEAN'
     AND COALESCE(r.posted_at::date, r.created_at::date) < $1::date
   UNION ALL
   -- WASTE
   SELECT 'WASTE', l.product_id, g.waste_grade, g.qty_kg
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   CROSS JOIN LATERAL (VALUES
     ('RED_GUM', l.red_gum_kg), ('DANGER', l.danger_kg), ('STONE_GUM', l.stone_gum_kg),
     ('TSAKI', l.tsaki_kg), ('DUST', l.dust_kg), ('GRADE_3', l.grade_3_kg),
@@ -398,7 +398,7 @@ WITH mv AS (
     AND l.production_date < $1::date
   UNION ALL
   SELECT 'WASTE', w.product_id, w.waste_grade::text, -w.qty_kg
-  FROM waste_sales w WHERE w.sale_date < $1::date
+  FROM public.waste_sales w WHERE w.sale_date < $1::date
 )
 SELECT stage, product_id, waste_grade, SUM(qty) AS opening_qty_kg
 FROM mv
@@ -904,28 +904,28 @@ WITH mv AS (
          sp.id AS source_id, sp.stock_ref AS source_ref, sp.qty_kg,
          FALSE AS is_reconciliation, NULL::text AS reconciliation_status,
          sp.is_opening_stock, NULL::text AS notes
-  FROM stock_purchases sp
+  FROM public.stock_purchases sp
   WHERE sp.status = 'APPROVED'
 
   UNION ALL
   -- RAW consumed by approved production rows (negative = stock out of RAW)
   SELECT 'RAW_USED', 'RAW', l.product_id, NULL, l.production_date,
          l.id, l.log_ref, -l.raw_used_kg, FALSE, NULL, FALSE, l.notes
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
 
   UNION ALL
   -- CLEAN output (approved production rows only)
   SELECT 'CLEAN_OUTPUT', 'CLEAN', l.product_id, NULL, l.production_date,
          l.id, l.log_ref, l.clean_output_kg, FALSE, NULL, FALSE, l.notes
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
 
   UNION ALL
   -- WASTE generated: one row per non-zero by-product column
   SELECT 'WASTE_GENERATED', 'WASTE', l.product_id, g.waste_grade, l.production_date,
          l.id, l.log_ref, g.qty_kg, FALSE, NULL, FALSE, NULL
-  FROM daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l
   CROSS JOIN LATERAL (VALUES
     ('RED_GUM', l.red_gum_kg), ('DANGER', l.danger_kg), ('STONE_GUM', l.stone_gum_kg),
     ('TSAKI', l.tsaki_kg), ('DUST', l.dust_kg), ('GRADE_3', l.grade_3_kg),
@@ -937,41 +937,41 @@ WITH mv AS (
   -- CLEAN transfers
   SELECT 'TRANSFER_OUT', 'CLEAN', t.from_product_id, NULL, t.transfer_date,
          t.id, t.transfer_ref, -t.qty_kg, FALSE, NULL, FALSE, t.reason
-  FROM clean_product_transfers t
+  FROM public.clean_product_transfers t
   UNION ALL
   SELECT 'TRANSFER_IN', 'CLEAN', t.to_product_id, NULL, t.transfer_date,
          t.id, t.transfer_ref, t.qty_kg, FALSE, NULL, FALSE, t.reason
-  FROM clean_product_transfers t
+  FROM public.clean_product_transfers t
 
   UNION ALL
   -- Powder milling
   SELECT 'POWDER_OUT', 'CLEAN', m.from_product_id, NULL, m.milling_date,
          m.id, m.milling_ref, -m.input_kg, FALSE, NULL, FALSE, m.notes
-  FROM powder_milling_logs m
+  FROM public.powder_milling_logs m
   UNION ALL
   SELECT 'POWDER_IN', 'CLEAN', m.to_product_id, NULL, m.milling_date,
          m.id, m.milling_ref, m.output_kg, FALSE, NULL, FALSE, m.notes
-  FROM powder_milling_logs m
+  FROM public.powder_milling_logs m
 
   UNION ALL
   -- Dispatches (non-cancelled)
   SELECT 'DISPATCH', 'CLEAN', d.product_id, NULL, d.dispatch_date,
          d.id, d.tracking_ref, -d.qty_kg, FALSE, NULL, FALSE, d.notes
-  FROM dispatches d
+  FROM public.dispatches d
   WHERE d.status <> 'CANCELLED'
 
   UNION ALL
   -- Waste sales
   SELECT 'WASTE_SOLD', 'WASTE', w.product_id, w.waste_grade::text, w.sale_date,
          w.id, w.sales_ref, -w.qty_kg, FALSE, NULL, FALSE, w.notes
-  FROM waste_sales w
+  FROM public.waste_sales w
 
   UNION ALL
   -- Reconciliations: POSTED move stock; PENDING/REJECTED are flagged only.
   SELECT 'RECONCILIATION', r.stage::text, r.product_id, r.waste_grade::text,
          COALESCE(r.posted_at::date, r.created_at::date), r.id, r.reconciliation_ref,
          r.adjustment_qty_kg, TRUE, r.status::text, r.is_opening_stock, r.reason
-  FROM stock_reconciliations r
+  FROM public.stock_reconciliations r
   WHERE r.status IN ('POSTED', 'PENDING', 'REJECTED')
 )
 SELECT kind, stage, product_id, waste_grade, movement_date, source_id, source_ref,

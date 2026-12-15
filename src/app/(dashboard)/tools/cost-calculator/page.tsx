@@ -26,7 +26,7 @@ export default async function CostCalculatorPage() {
       getCostPool(start, end),
       db.$queryRaw<Array<{ category: string; bucket: string; amount: string }>>`
         SELECT c.name AS category, e.cost_bucket::text AS bucket, SUM(e.amount_ngn)::text AS amount
-        FROM expenses e JOIN expense_categories c ON c.id = e.category_id
+        FROM public.expenses e JOIN public.expense_categories c ON c.id = e.category_id
         WHERE e.status IN ('APPROVED','PAID') AND e.expense_date >= ${start}::date AND e.expense_date < ${end}::date
         GROUP BY c.name, e.cost_bucket ORDER BY e.cost_bucket, c.name`,
     ]);

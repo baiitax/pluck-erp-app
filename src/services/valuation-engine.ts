@@ -347,18 +347,18 @@ export async function getValuationPayload(
     db.$queryRawUnsafe<Array<{ ngn: string; usd: string }>>(
       `SELECT COALESCE(SUM(total_amount) FILTER (WHERE currency = 'NGN'), 0)::text AS ngn,
               COALESCE(SUM(total_amount) FILTER (WHERE currency = 'USD'), 0)::text AS usd
-       FROM purchase_orders
+       FROM public.purchase_orders
        WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date`,
       start, end,
     ),
     db.$queryRawUnsafe<Array<{ total: string }>>(
       `SELECT COALESCE(SUM(total_amount_ngn), 0)::text AS total
-       FROM waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date`,
+       FROM public.waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date`,
       start, end,
     ),
     db.$queryRawUnsafe<Array<{ cost_bucket: string; total: string }>>(
       `SELECT cost_bucket::text AS cost_bucket, COALESCE(SUM(amount_ngn), 0)::text AS total
-       FROM expenses
+       FROM public.expenses
        WHERE status IN ('APPROVED','PAID') AND expense_date >= $1::date AND expense_date < $2::date
        GROUP BY cost_bucket`,
       start, end,
@@ -368,7 +368,7 @@ export async function getValuationPayload(
               COALESCE(SUM(total_amount) FILTER (WHERE currency = 'NGN'), 0)::text AS ngn,
               COALESCE(SUM(total_amount) FILTER (WHERE currency = 'USD'), 0)::text AS usd,
               '0'::text AS waste
-       FROM purchase_orders
+       FROM public.purchase_orders
        WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date
        GROUP BY 1 ORDER BY 1`,
       start, end,
@@ -376,7 +376,7 @@ export async function getValuationPayload(
     db.$queryRawUnsafe<Array<{ month: string; kg: string }>>(
       `SELECT to_char(date_trunc('month', dispatch_date), 'YYYY-MM') AS month,
               COALESCE(SUM(qty_kg), 0)::text AS kg
-       FROM dispatches
+       FROM public.dispatches
        WHERE status <> 'CANCELLED' AND dispatch_date >= $1::date AND dispatch_date < $2::date
        GROUP BY 1 ORDER BY 1`,
       start, end,

@@ -73,7 +73,7 @@ export async function decidePurchaseOrderAction(formData: FormData): Promise<voi
   if (!id || !['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid approval decision.');
 
   await db.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM purchase_orders WHERE id = ${id}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${id}::uuid FOR UPDATE`;
     const po = await tx.purchaseOrder.findUniqueOrThrow({ where: { id } });
     if (po.status !== 'PENDING') return;
     if (decision === 'APPROVED' && !contractTotal(po.qtyKg.toString(), po.unitPrice.toString(), po.freightAmount.toString()).eq(po.totalAmount.toString())) throw new Error('CONTRACT_ARITHMETIC_MISMATCH');
@@ -103,7 +103,7 @@ export async function createCustomerPaymentAction(_prev: ActionState, formData: 
   try {
     await db.$transaction(async tx => {
       // The parent row serializes concurrent receipts and status changes for this PO.
-      await tx.$queryRaw`SELECT id FROM purchase_orders WHERE id = ${d.purchaseOrderId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${d.purchaseOrderId}::uuid FOR UPDATE`;
       const po = await tx.purchaseOrder.findUnique({ where: { id: d.purchaseOrderId }, include: { customerPayments: true } });
       if (!po || (po.status !== 'APPROVED' && po.status !== 'COMPLETED')) throw new Error('An approved or completed PO is required.');
       if (!contractTotal(po.qtyKg.toString(), po.unitPrice.toString(), po.freightAmount.toString()).eq(po.totalAmount.toString())) throw new Error('CONTRACT_ARITHMETIC_MISMATCH: contract requires review before accepting receipts.');
@@ -148,11 +148,11 @@ export async function createDispatchAction(_prev: ActionState, formData: FormDat
   try {
     await db.$transaction(async tx => {
       // Each Phase 5 dispatch locks the PO, then product, before checking stock.
-      await tx.$queryRaw`SELECT id FROM purchase_orders WHERE id = ${d.purchaseOrderId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${d.purchaseOrderId}::uuid FOR UPDATE`;
       const po = await tx.purchaseOrder.findUnique({ where: { id: d.purchaseOrderId } });
       if (!po || po.status !== 'APPROVED') throw new Error('An APPROVED purchase order is required.');
       if (po.productId !== d.productId || po.customerId !== d.customerId) throw new Error('Customer and product must match the purchase order.');
-      await tx.$queryRaw`SELECT id FROM products WHERE id = ${d.productId}::uuid FOR UPDATE`;
+      await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${d.productId}::uuid FOR UPDATE`;
       const dispatched = await tx.dispatch.aggregate({ where: { purchaseOrderId: po.id, status: { not: 'CANCELLED' } }, _sum: { qtyKg: true } });
       const totalDispatched = toDecimal(dispatched._sum.qtyKg?.toString() ?? '0').plus(d.qtyKg);
       if (totalDispatched.gt(toDecimal(po.qtyKg.toString()).times('1.02'))) throw new Error('PO_OVER_SHIPMENT: dispatch exceeds contracted quantity plus 2% tolerance.');
@@ -189,7 +189,7 @@ export async function updateDispatchStatusAction(formData: FormData): Promise<vo
   await db.$transaction(async tx => {
     const original = await tx.dispatch.findUniqueOrThrow({ where: { id } });
     if (!original.purchaseOrderId) throw new Error('Legacy dispatch requires PO reconciliation before status changes.');
-    await tx.$queryRaw`SELECT id FROM purchase_orders WHERE id = ${original.purchaseOrderId}::uuid FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${original.purchaseOrderId}::uuid FOR UPDATE`;
     const before = await tx.dispatch.findUniqueOrThrow({ where: { id } });
     const allowed = before.status === 'IN_TRANSIT' ? ['OFFLOADED', 'CANCELLED'] : before.status === 'OFFLOADED' ? ['DELIVERED', 'CANCELLED'] : [];
     if (!allowed.includes(status)) throw new Error('Invalid dispatch status transition.');

@@ -141,8 +141,16 @@ export type Dispatch = Prisma.DispatchModel
  */
 export type WasteSale = Prisma.WasteSaleModel
 /**
- * Model FxRate
+ * Model ProductWasteNrvRate
  * Maps legacy `dollar_rate`.
+ * Audited by-product (waste) net-realisable-value registry. One rate per
+ * product per effective date; supersedes `products.default_waste_nrv_per_kg`
+ * for IAS 2 by-product credits from the effective date onward.
+ */
+export type ProductWasteNrvRate = Prisma.ProductWasteNrvRateModel
+/**
+ * Model FxRate
+ * 
  */
 export type FxRate = Prisma.FxRateModel
 /**
