@@ -1,62 +1,89 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import AccountingExceptionsGrid from '@/components/cfo/AccountingExceptionsGrid';
+import { LuArrowRight, LuArrowUpRight, LuChartNoAxesCombined, LuCircleAlert, LuLandmark, LuLayers3, LuScale, LuWallet } from 'react-icons/lu';
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import { runQuery } from '@/lib/data-result';
-import { moneyNGN } from '@/lib/money';
+import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
 import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
-import { getControlCenterData } from '@/lib/queries/control-center';
+import { getControlCenterData, type ControlCenterData } from '@/lib/queries/control-center';
 import { requireFinanceOrRedirect } from '@/lib/session';
+import { getExecutiveActions, type ExecutiveAction } from '@/services/executive-actions';
 
 export const metadata: Metadata = { title: 'Executive Dashboard' };
 
-/** Uses the same accounting data and fail-safe boundary as the control center. */
-export default async function ExecutiveDashboard({ searchParams }: {
-  searchParams: Promise<{ season?: string; year?: string }>;
-}) {
+const card = 'min-w-0 rounded-2xl border border-slate-200 bg-white shadow-[0_2px_14px_rgba(15,23,42,0.04)] print:break-inside-avoid print:rounded-none print:border-slate-400 print:shadow-none';
+const money = (value: string) => moneyNGN(value, { code: false });
+
+export default async function ExecutiveDashboard({ searchParams }: { searchParams: Promise<{ season?: string; year?: string }> }) {
   await requireFinanceOrRedirect();
   const params = await searchParams;
   const season = parseSeason(params.season);
   const year = parseYear(params.year);
   const period = resolvePeriod(season, year);
-  const result = await runQuery(() => getControlCenterData(season, year), 'ExecutiveDashboard');
-
-  return <div className="space-y-5">
-    <header className="rounded-2xl bg-[#0b1220] p-5 text-white sm:p-7 print:rounded-none print:border print:border-slate-900 print:bg-white print:text-black">
-      <p className="text-xs font-bold uppercase tracking-widest text-emerald-300 print:text-black">Pluck Agro Allied Limited</p>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <div><h1 className="text-2xl font-bold">Executive Dashboard</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-200 print:text-black">{period.label} · Asset-backed valuation and financial controls · NGN reporting</p></div>
-        <PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} />
+  const [result, actions] = await Promise.all([
+    runQuery(() => getControlCenterData(season, year), 'ExecutiveDashboard'),
+    getExecutiveActions(),
+  ]);
+  return <div className="space-y-5 text-slate-900">
+    <header className="overflow-hidden rounded-2xl bg-[#101d19] text-white print:rounded-none print:border print:border-slate-700 print:bg-white print:text-black">
+      <div className="grid gap-5 p-5 sm:p-7 xl:grid-cols-[1fr_auto] xl:items-end">
+        <div><div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300 print:text-black"><span className="h-2 w-2 rounded-full bg-emerald-400 print:hidden" />Pluck Agro Allied Limited <span className="text-white/40 print:text-black">/</span> Executive intelligence</div>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Decision overview</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 print:text-black">Financial position, operating performance and the decisions requiring attention — in one place.</p>
+          <p className="mt-4 text-xs font-semibold text-emerald-200 print:text-black">{period.label} <span className="mx-2 text-white/40">·</span> NGN reporting <span className="mx-2 text-white/40">·</span> Director / CFO</p>
+        </div>
+        <div className="rounded-xl bg-white p-2 print:hidden"><PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} /></div>
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 bg-white/[0.04] px-5 py-3 text-xs text-slate-300 sm:px-7 print:border-slate-300 print:text-black">
+        <span>Period: {period.start.toISOString().slice(0, 10)} to {period.lastDay.toISOString().slice(0, 10)}</span>
+        <span>Reporting date: {period.reportingDate.toISOString().slice(0, 10)}</span>
+        <span>Source: ERP financial engines</span>
       </div>
     </header>
-    {!result.ok ? <FinancialFailSafe source="The Executive Dashboard" detail={result.error} onRetryHref={`/dashboard/executive?season=${season}&year=${year}`} /> : <>
-      <section aria-label="Executive indicators" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5 print:grid-cols-2">
-        {[
-          { label: 'Asset-backed enterprise value', value: result.data.valuation.enterpriseValueNgn, description: 'Total assets less total liabilities' },
-          { label: 'Cash and equivalents', value: result.data.balanceSheet.cashNgn, description: 'Bank balances at reporting date' },
-          { label: 'Trade receivables', value: result.data.balanceSheet.tradeReceivablesNgn, description: 'Outstanding customer positions' },
-          { label: 'Total inventories', value: result.data.balanceSheet.totalInventoriesNgn, description: 'Inventory valuation at reporting date' },
-          { label: 'Total payables', value: result.data.balanceSheet.totalPayablesNgn, description: 'Corporate and trade obligations' },
-        ].map(card => <article key={card.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm print:break-inside-avoid print:shadow-none">
-          <h2 className="text-xs font-semibold text-slate-600">{card.label}</h2>
-          <p className="mt-3 break-words text-xl font-bold tabular-nums text-slate-950">{moneyNGN(card.value)}</p>
-          <p className="mt-2 text-xs text-slate-600">{card.description}</p>
-        </article>)}
-      </section>
-      <section className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 print:break-inside-avoid">
-        <h2 className="font-bold text-slate-950">Valuation bridge</h2>
-        <p className="mt-2 tabular-nums">Assets {moneyNGN(result.data.valuation.totalAssetsNgn)} − liabilities {moneyNGN(result.data.valuation.totalLiabilitiesNgn)} = {moneyNGN(result.data.valuation.enterpriseValueNgn)}</p>
-        <p className="mt-1">Bridge check: {result.data.valuation.ties ? 'ties' : 'variance detected'} · residual {moneyNGN(result.data.valuation.residualNgn)}</p>
-        <p className="mt-2 text-xs">Closing FX rate: {result.data.fx.closing} NGN per USD · {result.data.fx.closingDate}. Figures are subject to independent reconciliation.</p>
-      </section>
-      <AccountingExceptionsGrid exceptions={result.data.exceptions} />
-      <nav aria-label="Executive drill-down" className="flex flex-wrap gap-2 print:hidden">
-        <Link href={`/?season=${season}&year=${year}`} className="rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white">Open CFO control center</Link>
-        <Link href="/dashboard/liquidity" className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900">Liquidity</Link>
-        <Link href="/reports/management" className="rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900">Management report</Link>
-      </nav>
-    </>}
+    <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950"><strong>Decision-use caution:</strong> Independent reconciliation is outstanding. Existing source engines use different date cutoffs for some balances and period movements; figures are not a certified statement. Confirm cash snapshots, FX dates and ledger completeness before acting.</div>
+    {!result.ok ? <FinancialFailSafe source="The Executive Dashboard" onRetryHref={`/dashboard/executive?season=${season}&year=${year}`} /> : <ExecutiveContent data={result.data} actions={actions} season={season} year={year} />}
   </div>;
+}
+
+function ExecutiveContent({ data, actions, season, year }: { data: ControlCenterData; actions: ExecutiveAction[]; season: string; year: number }) {
+  const cashIncomplete = data.banks.length === 0 || data.banks.some(b => !b.weekEnding || b.weekEnding > data.period.reportingDate);
+  const danger = data.exceptions.filter(e => e.severity === 'DANGER').length;
+  const pendingUnavailable = actions.some(a => a.count === null);
+  const pending = actions.reduce((sum, a) => sum + (a.count ?? 0), 0);
+  const indicators = [
+    { label: 'Asset-backed value', value: cashIncomplete ? 'Unavailable' : money(data.valuation.enterpriseValueNgn), detail: 'Assets less liabilities', icon: LuScale, href: '/' },
+    { label: 'Cash & equivalents', value: cashIncomplete ? 'Unavailable' : money(data.balanceSheet.cashNgn), detail: 'Bank closing balances', icon: LuWallet, href: '/treasury/banks' },
+    { label: 'Trade receivables', value: money(data.balanceSheet.tradeReceivablesNgn), detail: 'Outstanding customer positions', icon: LuArrowUpRight, href: '/sales/customer-payments' },
+    { label: 'Inventory valuation', value: money(data.balanceSheet.totalInventoriesNgn), detail: 'Raw, clean and by-product', icon: LuLayers3, href: '/dashboard/stock' },
+    { label: 'Payables', value: money(data.balanceSheet.totalPayablesNgn), detail: 'Corporate and trade obligations', icon: LuLandmark, href: '/finance/payables' },
+  ];
+  const maxRevenue = data.monthly.reduce((max, row) => Decimal.max(max, toDecimal(row.revenueNgn).abs()), new Decimal(0));
+  const hasRawInput = toDecimal(data.chain.rawProcessedKg).gt(0);
+  return <>
+    {cashIncomplete && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"><strong>Bank evidence incomplete or outside the reporting date.</strong> One or more active accounts has no eligible closing snapshot, or there are no active accounts. Cash-dependent indicators are withheld; verify bank records before relying on valuation.</div>}
+    <section aria-label="Executive indicators" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      {indicators.map(item => <article key={item.label} className={`${card} p-4`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold text-slate-600">{item.label}</p><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-800"><item.icon size={17} aria-hidden /></span></div><p className="mt-4 break-words text-xl font-bold tracking-tight tabular-nums text-slate-950">{item.value}</p><p className="mt-1 text-xs text-slate-500">{item.detail}</p><Link href={item.href} className="mt-4 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Review details <LuArrowRight aria-hidden /></Link></article>)}
+    </section>
+    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]">
+      <section className={`${card} p-5`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Performance</p><h2 className="mt-1 text-lg font-bold tracking-tight">Revenue &amp; gross profit</h2><p className="mt-1 text-xs leading-5 text-slate-500">Selected-period activity · NGN · monthly totals from the valuation engine</p></div><LuChartNoAxesCombined className="text-emerald-700" size={20} aria-hidden /></div>
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">{[{ label: 'Net export revenue', value: data.pnl.netExportRevenueNgn }, { label: 'Cost of goods sold', value: data.pnl.cogsNgn }, { label: 'Gross profit', value: data.pnl.grossProfitNgn }].map(v => <div key={v.label} className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-600">{v.label}</p><p className="mt-1 break-words text-base font-bold tabular-nums">{money(v.value)}</p></div>)}</div>
+        <div className="mt-5 space-y-2" aria-label="Monthly net export revenue"><p className="text-xs font-semibold text-slate-600">Monthly net export revenue</p>{data.monthly.length === 0 ? <p className="text-sm text-slate-500">No monthly records for this period.</p> : data.monthly.map(row => {
+          const val = toDecimal(row.revenueNgn); const width = maxRevenue.isZero() ? '0' : val.abs().div(maxRevenue).times(100).toDecimalPlaces(2).toFixed(2);
+          return <div key={row.month} className="grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-2 text-xs"><span className="text-slate-600">{row.label}</span><span className="h-2 overflow-hidden rounded-full bg-slate-100"><span className={`block h-full rounded-full ${val.isNegative() ? 'bg-rose-500' : 'bg-emerald-600'}`} style={{ width: `${width}%` }} /></span><span className="text-right font-semibold tabular-nums">{money(row.revenueNgn)}</span></div>;
+        })}</div><p className="mt-3 text-[11px] leading-5 text-slate-500">Bar lengths use absolute amounts; negative values are shown in red. No trend forecast is implied.</p>
+      </section>
+      <section className={`${card} p-5`}><div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Attention required</p><h2 className="mt-1 text-lg font-bold tracking-tight">Decision queue</h2><p className="mt-1 text-xs leading-5 text-slate-500">Current open items, independent of selected period</p></div><span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold tabular-nums text-amber-900">{pendingUnavailable ? 'Partial' : `${pending} open`}</span></div>
+        <ul className="mt-4 divide-y divide-slate-100">{actions.map(a => <li key={a.href}><Link href={a.href} className="flex min-h-14 items-center justify-between gap-3 py-3 print:text-black"><span className="min-w-0"><span className="block text-sm font-semibold text-slate-800">{a.label}</span><span className="mt-1 block text-xs text-slate-500">{a.count === null ? 'Source unavailable' : [a.exposureNgn !== null ? money(a.exposureNgn) : null, a.exposureKg !== null ? kgFormat(a.exposureKg) : null].filter(Boolean).join(' · ') || 'Review records'}</span></span><span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-sm font-bold tabular-nums">{a.count === null ? '—' : a.count}</span></Link></li>)}</ul>
+        <p className="mt-3 text-[11px] leading-5 text-slate-500">Ticket count covers all pending tickets, not assignments. Values are queue exposures, not approved liabilities.</p>
+      </section>
+    </div>
+    <div className="grid min-w-0 gap-5 lg:grid-cols-3">
+      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Capital &amp; exposure</p><h2 className="mt-1 text-lg font-bold">Balance sheet lens</h2><div className="mt-4 space-y-3">{[{ label: 'Total assets', value: cashIncomplete ? 'Unavailable' : money(data.valuation.totalAssetsNgn) }, { label: 'Total liabilities', value: money(data.valuation.totalLiabilitiesNgn) }, { label: 'Corporate payables', value: money(data.payableTotals.corporateNgn) }, { label: 'Overdue corporate payables', value: money(data.payableTotals.overdueNgn) }, { label: 'Open PO pipeline', value: money(data.pipelineTotalNgn) }].map(v => <div key={v.label} className="flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-slate-100 pb-2 text-sm"><span className="text-slate-600">{v.label}</span><span className="font-semibold tabular-nums">{v.value}</span></div>)}</div><p className="mt-3 text-[11px] leading-5 text-slate-500">Overdue covers corporate payables only. Pipeline is not recognised revenue.</p></section>
+      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Factory to market</p><h2 className="mt-1 text-lg font-bold">Physical movement</h2><div className="mt-4 space-y-3">{[{ label: 'Raw purchased', value: kgFormat(data.chain.rawPurchasedKg) }, { label: 'Raw processed', value: kgFormat(data.chain.rawProcessedKg) }, { label: 'Clean generated', value: kgFormat(data.chain.cleanGeneratedKg) }, { label: 'Clean dispatched', value: kgFormat(data.chain.cleanDispatchedKg) }, { label: 'Clean yield', value: hasRawInput ? data.chain.yieldPct : 'Not available — no raw input' }].map(v => <div key={v.label} className="flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-slate-100 pb-2 text-sm"><span className="text-slate-600">{v.label}</span><span className="font-semibold tabular-nums">{v.value}</span></div>)}</div><Link href="/dashboard/stock" className="mt-4 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Open operations <LuArrowRight aria-hidden /></Link></section>
+      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Control &amp; provenance</p><h2 className="mt-1 text-lg font-bold">Reporting context</h2><div className="mt-4 space-y-3 text-sm"><p className="flex justify-between gap-3"><span className="text-slate-600">Control exceptions</span><strong className="tabular-nums">{data.exceptions.length} <span className="text-rose-700">({danger} high)</span></strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">Valuation bridge</span><strong>{cashIncomplete ? 'Unavailable' : data.valuation.ties ? 'Ties' : 'Variance'}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">Closing FX / USD</span><strong className="tabular-nums">₦{data.fx.closing}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">FX effective date</span><strong>{data.fx.closingDate}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">Reporting date</span><strong>{data.period.reportingDate}</strong></p></div><Link href={`/?season=${season}&year=${year}`} className="mt-5 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Open CFO control center <LuArrowRight aria-hidden /></Link></section>
+    </div>
+    <section className={`${card} p-5`}><div className="flex items-center gap-2"><LuCircleAlert className="text-amber-700" aria-hidden /><div><h2 className="text-lg font-bold">Control exceptions</h2><p className="text-xs text-slate-500">Review engine-reported exceptions; absence of an exception is not assurance.</p></div></div>{data.exceptions.length === 0 ? <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">No exceptions returned by the configured engines for this selection.</p> : <ul className="mt-4 grid gap-3 lg:grid-cols-2">{data.exceptions.map((e, i) => <li key={`${e.code}-${i}`} className="rounded-xl border border-slate-200 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><strong className="break-all text-xs">{e.code}</strong><span className={`rounded-full px-2 py-1 text-[10px] font-bold ${e.severity === 'DANGER' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}`}>{e.severity}</span></div><p className="mt-2 text-sm leading-5 text-slate-600">{e.message}</p><Link href={e.href} className="mt-3 inline-flex min-h-10 items-center text-xs font-bold text-emerald-800 print:hidden">Review issue <LuArrowRight className="ml-1" aria-hidden /></Link></li>)}</ul>}</section>
+    <p className="text-xs leading-5 text-slate-500">Internal management view · Amounts are NGN unless otherwise stated · Asset-backed value is an accounting identity, not a market valuation. Figures remain subject to reconciliation.</p>
+  </>;
 }
