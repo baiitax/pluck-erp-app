@@ -4,9 +4,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
 
 const SEASONS = [
-  { v: 'MAIN_SEASON', l: 'Main Season (Nov–Jun)' },
+  { v: 'MAIN_SEASON', l: 'Main Season (Nov–Oct)' },
   { v: 'OFF_SEASON', l: 'Off Season (Jul–Oct)' },
-  { v: 'FULL_YEAR', l: 'Full Year' },
+  { v: 'FULL_YEAR', l: 'Full Year (Jan–Dec)' },
 ];
 
 /** URL-driven period filter (?season=...&year=...) — server components read it. */

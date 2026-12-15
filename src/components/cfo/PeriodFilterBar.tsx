@@ -7,10 +7,13 @@ import { BsArrowRepeat, BsPrinter } from 'react-icons/bs';
 /**
  * Period selector for every executive screen.
  *
- *   Year     — 2023 … current year
- *   Season   — Main Season  (01 Nov [Year-1] — 30 Jun [Year])
+ *   Year     — the season's CLOSING year (2023 … this year + 1)
+ *   Season   — Main Season  (01 Nov [Year-1] — 31 Oct [Year])   ← default
  *              Off Season   (01 Jul [Year]     — 31 Oct [Year])
  *              Full Year    (01 Jan [Year]     — 31 Dec [Year])
+ *
+ *  The trading season runs November to October, so a "year" is the calendar
+ *  year the season closes in: season 2026 = 01 Nov 2025 → 31 Oct 2026.
  *
  * Updates the URL search params with `router.push` inside `useTransition`
  * so the server components re-render without a full page reload and the
@@ -26,7 +29,7 @@ export interface PeriodFilterBarProps {
 }
 
 const SEASONS: Array<{ value: PeriodFilterBarProps['season']; label: string; hint: string }> = [
-  { value: 'MAIN_SEASON', label: 'Main Season', hint: '01 Nov (prev. year) — 30 Jun' },
+  { value: 'MAIN_SEASON', label: 'Main Season', hint: '01 Nov (prev. year) — 31 Oct' },
   { value: 'OFF_SEASON', label: 'Off Season', hint: '01 Jul — 31 Oct' },
   { value: 'FULL_YEAR', label: 'Full Year', hint: '01 Jan — 31 Dec' },
 ];
@@ -49,7 +52,7 @@ export default function PeriodFilterBar({ year, season, years, preserve }: Perio
     });
   };
 
-  const activeSeason = SEASONS.find((s) => s.value === season) ?? SEASONS[2]!;
+  const activeSeason = SEASONS.find((s) => s.value === season) ?? SEASONS[0]!;
 
   return (
     <div className="cfo-filters flex flex-wrap items-center gap-2" data-cfo-print="hide">

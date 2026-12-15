@@ -474,9 +474,11 @@ export async function getControlCenterData(
   const ledger = buildInventoryLedger(position, costing);
 
   // ---------------- Inventory composition by product (value) ----------------
+  // Label by product NAME, not the legacy code — "Plck-Prd-0001" means nothing
+  // to a reader, and every consumer of this series is a human-facing chart.
   const inventoryCompositionByProduct = costing.products
     .map((p) => ({
-      name: `${p.legacyCode} · ${p.name}`,
+      name: p.name,
       amountNgn: s2(
         p.closingRawValueNgn.plus(p.closingCleanValueNgn).plus(p.closingWasteValueNgn),
       ),
@@ -560,7 +562,13 @@ export async function getControlCenterData(
   for (const r of payableTxnRows as unknown as Array<{ supplier_id: string; disbursed: string; refunded: string }>) {
     txnBy.set(r.supplier_id, { disbursed: toDecimal(r.disbursed), refunded: toDecimal(r.refunded) });
   }
+  // Only suppliers that were actually given credit. `credit_sheet` is the legacy
+  // book of cash advanced to buying agents, and it is the sole source of
+  // `supplier_advances` — so a supplier with no advance row never received
+  // credit. Those are unfunded one-off deliveries, not credit lines, and they
+  // were padding this table with rows whose Funded / Refunds columns were zero.
   const suppliers = supplierOverview.suppliers
+    .filter((s) => txnBy.has(s.supplierId))
     .filter((s) => !s.totalAdvancesNetNgn.isZero() || !s.totalDeliveredNgn.isZero())
     .sort((a, b) =>
       b.prepaidAdvanceNgn.plus(b.totalDeliveredNgn).comparedTo(a.prepaidAdvanceNgn.plus(a.totalDeliveredNgn)),
@@ -592,22 +600,16 @@ export async function getControlCenterData(
     overdue: p.overdue,
   }));
 
-  const tradeRows: ControlCenterData['payables'] = supplierOverview.suppliers
-    .filter((s) => s.tradeCreditorNgn.gt(0))
-    .sort((a, b) => b.tradeCreditorNgn.comparedTo(a.tradeCreditorNgn))
-    .map((s) => ({
-      kind: 'TRADE' as const,
-      ref: s.legacyCode ?? s.supplierId.slice(0, 8),
-      creditor: s.name,
-      obligationNgn: s2(s.totalDeliveredNgn),
-      settledNgn: s2(s.totalAdvancesNetNgn),
-      outstandingNgn: s2(s.tradeCreditorNgn),
-      dueDate: null,
-      daysPastDue: null,
-      overdue: false,
-    }));
-
-  const payables = [...payableRows.sort((a, b) => toDecimal(b.outstandingNgn).comparedTo(toDecimal(a.outstandingNgn))), ...tradeRows];
+  // Outstanding corporate payables only. Suppliers are deliberately NOT listed
+  // here: a supplier's unfunded delivery is a trade creditor, it has no payable
+  // date and no settled/outstanding split, so mixing it into a payables schedule
+  // made the "due date" column meaningless. Trade creditors keep their own home
+  // in the supplier-credit table and in `balanceSheet.tradeCreditorsNgn`.
+  // `computeCorporatePayables` already drops CANCELLED / WRITTEN_OFF rows and
+  // anything with nothing outstanding.
+  const payables = payableRows.sort((a, b) =>
+    toDecimal(b.outstandingNgn).comparedTo(toDecimal(a.outstandingNgn)),
+  );
 
   // ---------------- Banks ----------------
   let ngnAccountNgn = new Decimal(0);
