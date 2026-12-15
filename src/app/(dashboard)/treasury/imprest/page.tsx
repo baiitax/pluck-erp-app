@@ -95,7 +95,9 @@ export default async function ImprestPage() {
           <p className="text-[11px] leading-relaxed text-cfo-muted">
             <strong className="text-cfo-ink">Balance available</strong> = {moneyNGN(b.disbursedNgn, { code: false })} disbursed
             − {moneyNGN(b.repaidNgn, { code: false })} repaid − {moneyNGN(b.expensesNgn, { code: false })} general expenses =
-            <strong className={b.overspent ? ' cfo-variance-neg' : ''}> {moneyNGN(b.availableNgn, { code: false })}</strong>{' '}
+            <strong className={b.overspent ? ' cfo-variance-neg' : ''}>
+              {' '}{b.overspent ? '−' : ''}{moneyNGN(b.availableNgn.abs(), { code: false })}
+            </strong>{' '}
             as at {b.asOf}. Every approved expense is charged to the float, director drawings included: the legacy
             ledger never recorded which purse paid a given expense, so nothing is attributed by guess. A negative figure
             is a real answer, not an error — it means the float paid out more than it received and the shortfall was
