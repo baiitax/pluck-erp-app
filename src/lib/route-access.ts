@@ -36,7 +36,7 @@ const PUBLIC_PREFIXES: readonly string[] = ['/login', '/forgot-password', '/rese
 const ALWAYS_ALLOWED_PREFIXES: readonly string[] = ['/profile'];
 
 /** Financial control routes restricted to FINANCE_ROLES. */
-const FINANCE_ONLY_PREFIXES: readonly string[] = ['/', '/dashboard/liquidity', '/reports'];
+const FINANCE_ONLY_PREFIXES: readonly string[] = ['/', '/dashboard/executive', '/dashboard/liquidity', '/reports'];
 
 /** Fetch/Action/asset paths the proxy must never intercept. */
 const BYPASS_PREFIXES: readonly string[] = ['/_next', '/api', '/favicon', '/robots.txt', '/sitemap.xml'];

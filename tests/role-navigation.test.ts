@@ -14,6 +14,17 @@ describe('role-based navigation', () => {
   it.each(['HOD', 'OPERATIONS_STAFF'] as const)('%s does not see finance-only pages', role => {
     for (const href of ['/', '/dashboard/liquidity', '/reports/management', '/reports/closing-year', '/inventory/reconciliation', '/sales/customer-payments', '/treasury/investments', '/settings/users']) expect(hrefs(role)).not.toContain(href);
   });
+  it('restricts the executive dashboard to finance roles in navigation and routing', () => {
+    for (const role of ['DIRECTOR', 'CFO'] as const) {
+      expect(hrefs(role)).toContain('/dashboard/executive');
+      expect(canRoleAccessPath(role, '/dashboard/executive')).toBe(true);
+    }
+    for (const role of ['HOD', 'OPERATIONS_STAFF'] as const) {
+      expect(hrefs(role)).not.toContain('/dashboard/executive');
+      expect(canRoleAccessPath(role, '/dashboard/executive')).toBe(false);
+      expect(decideAuthenticatedRoute({ role }, '/dashboard/executive').action).toBe('REDIRECT');
+    }
+  });
   it('exposes action pages only to appropriate roles', () => {
     expect(hrefs('HOD')).toContain('/procurement/stock-purchases/approve');
     expect(hrefs('OPERATIONS_STAFF')).not.toContain('/procurement/stock-purchases/approve');
