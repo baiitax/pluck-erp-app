@@ -24,6 +24,9 @@ export default async function ImprestPage() {
   const session = await requirePermissionOrRedirect('imprest.read');
   const canCapture = sessionCan(session, 'imprest.capture');
 
+  // Declared before the query closure: the bridge needs the same UTC day.
+  const today = new Date().toISOString().slice(0, 10);
+
   const res = await runQuery(async () => {
     const [accounts, txns, banks, wasteSales, bridge] = await Promise.all([
       db.imprestAccount.findMany({
@@ -43,7 +46,6 @@ export default async function ImprestPage() {
     ]);
     return { accounts, txns, banks, wasteSales, bridge };
   }, 'Imprest');
-  const today = new Date().toISOString().slice(0, 10);
   const b = res.ok ? res.data.bridge : null;
 
   return (
