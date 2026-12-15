@@ -18,6 +18,7 @@
 import { db } from '@/lib/db';
 import { Decimal, money, toDecimal, usdToNgn } from '@/lib/money';
 import { getClosingFxRate } from '@/services/fx-engine';
+import { getImprestBridge } from '@/services/imprest-engine';
 import { getReceivables, getCorporatePayablesPosition } from '@/services/receivables-payables-engine';
 import { getSupplierPositions } from '@/services/supplier-ledger-engine';
 import { getPeriodCosting } from '@/services/costing-engine';
@@ -93,10 +94,21 @@ export interface LiquidityData {
   }>;
 
   imprest: {
-    accounts: Array<{ code: string; custodian: string; floatCeilingNgn: string; fundedNgn: string; repaidNgn: string; balanceNgn: string }>;
+    accounts: Array<{
+      code: string;
+      custodian: string;
+      floatCeilingNgn: string;
+      fundedNgn: string;
+      repaidNgn: string;
+      /** funded − repaid: cash drawn, before the expenses the float paid for. */
+      balanceNgn: string;
+    }>;
     fundingNgn: string;
     repaymentsNgn: string;
-    netFloatNgn: string;
+    expensesNgn: string;
+    /** disbursed − repaid − general expenses: what is actually left. */
+    availableNgn: string;
+    overspent: boolean;
   };
 
   exceptions: Array<{ code: string; severity: 'DANGER' | 'WARNING' | 'INFO'; message: string; href: string }>;
@@ -106,14 +118,6 @@ interface BankRow {
   bank_name: string;
   currency: 'NGN' | 'USD';
   closing_balance: string | null;
-}
-
-interface ImprestRow {
-  account_code: string;
-  custodian_name: string;
-  float_ceiling_ngn: string;
-  funding_ngn: string;
-  repaid_ngn: string;
 }
 
 type LadderWindow = LiquidityData['ladder'][number]['window'];
@@ -143,7 +147,7 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
 
   const trailingStart = new Date(Date.UTC(asOf.getUTCFullYear(), asOf.getUTCMonth() - 5, 1));
 
-  const [bankRows, receivables, payablePos, supplierOverview, costing, burnRows, imprestRows] = await Promise.all([
+  const [bankRows, receivables, payablePos, supplierOverview, costing, burnRows, imprestBridge] = await Promise.all([
     db.$queryRawUnsafe<BankRow[]>(
       `SELECT b.bank_name, b.currency::text AS currency,
               cb.closing_balance::text AS closing_balance
@@ -172,16 +176,8 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
        GROUP BY 1 ORDER BY 1`,
       trailingStart, asOf,
     ),
-    db.$queryRawUnsafe<ImprestRow[]>(
-      `SELECT ia.account_code, ia.custodian_name, ia.float_ceiling_ngn::text AS float_ceiling_ngn,
-              COALESCE(SUM(CASE WHEN t.entry_type::text = 'FUNDING' THEN t.amount_ngn ELSE 0 END), 0)::text AS funding_ngn,
-              COALESCE(SUM(CASE WHEN t.entry_type::text IN ('WASTE_SALE_REPAYMENT','REPAYMENT_TO_OFFICE') THEN t.amount_ngn ELSE 0 END), 0)::text AS repaid_ngn
-       FROM public.imprest_accounts ia
-       LEFT JOIN public.imprest_transactions t ON t.imprest_account_id = ia.id AND t.transaction_date <= $1::date
-       GROUP BY ia.account_code, ia.custodian_name, ia.float_ceiling_ngn
-       ORDER BY ia.account_code`,
-      asOf,
-    ),
+    // One definition of the float across the app: disbursed − repaid − expenses.
+    getImprestBridge(asOf),
   ]);
 
   // ---------------- Cash ----------------
@@ -293,22 +289,14 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
     .sort((a, b) => b.ageDays - a.ageDays);
 
   // ---------------- Imprest / petty cash ----------------
-  let funding = new Decimal(0);
-  let repaid = new Decimal(0);
-  const imprestAccounts = imprestRows.map((r) => {
-    const f = toDecimal(r.funding_ngn);
-    const rp = toDecimal(r.repaid_ngn);
-    funding = funding.plus(f);
-    repaid = repaid.plus(rp);
-    return {
-      code: r.account_code,
-      custodian: r.custodian_name,
-      floatCeilingNgn: s2(toDecimal(r.float_ceiling_ngn)),
-      fundedNgn: s2(f),
-      repaidNgn: s2(rp),
-      balanceNgn: s2(f.minus(rp)),
-    };
-  });
+  const imprestAccounts = imprestBridge.accounts.map((a) => ({
+    code: a.code,
+    custodian: a.custodian,
+    floatCeilingNgn: s2(toDecimal(a.floatCeilingNgn)),
+    fundedNgn: s2(toDecimal(a.disbursedNgn)),
+    repaidNgn: s2(toDecimal(a.repaidNgn)),
+    balanceNgn: s2(toDecimal(a.cashWithCustodianNgn)),
+  }));
 
   // ---------------- Exceptions ----------------
   const exceptions: LiquidityData['exceptions'] = [];
@@ -378,9 +366,11 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
     receivables: receivablesRows,
     imprest: {
       accounts: imprestAccounts,
-      fundingNgn: s2(funding),
-      repaymentsNgn: s2(repaid),
-      netFloatNgn: s2(funding.minus(repaid)),
+      fundingNgn: s2(imprestBridge.disbursedNgn),
+      repaymentsNgn: s2(imprestBridge.repaidNgn),
+      expensesNgn: s2(imprestBridge.expensesNgn),
+      availableNgn: s2(imprestBridge.availableNgn),
+      overspent: imprestBridge.overspent,
     },
     exceptions,
   };

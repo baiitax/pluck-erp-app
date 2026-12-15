@@ -364,14 +364,18 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
             <div>
               <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Imprest / Petty-Cash Float</h3>
               <p className="mt-0.5 text-[11px] text-cfo-muted">
-                Cash funded to custodians net of waste-sale repayments and returns to the office.
+                Balance available = funded to the custodians − repaid to the office − the general expenses the float
+                paid. Expenses are charged at the float level because the ledger never recorded which purse paid them.
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
             <span className="cfo-pill cfo-pill-blue">Funded {moneyCompact(data.imprest.fundingNgn, 'NGN')}</span>
             <span className="cfo-pill cfo-pill-green">Repaid {moneyCompact(data.imprest.repaymentsNgn, 'NGN')}</span>
-            <span className="cfo-pill cfo-pill-slate">Float {moneyCompact(data.imprest.netFloatNgn, 'NGN')}</span>
+            <span className="cfo-pill cfo-pill-slate">Expenses {moneyCompact(data.imprest.expensesNgn, 'NGN')}</span>
+            <span className={`cfo-pill ${data.imprest.overspent ? 'cfo-pill-red' : 'cfo-pill-slate'}`}>
+              Available {moneyCompact(data.imprest.availableNgn, 'NGN')}
+            </span>
           </div>
         </header>
         <div className="overflow-x-auto">
