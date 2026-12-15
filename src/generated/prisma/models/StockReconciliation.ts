@@ -28,11 +28,15 @@ export type AggregateStockReconciliation = {
 }
 
 export type StockReconciliationAvgAggregateOutputType = {
+  systemQtyKg: runtime.Decimal | null
+  countedQtyKg: runtime.Decimal | null
   adjustmentQtyKg: runtime.Decimal | null
   adjustmentValueNgn: runtime.Decimal | null
 }
 
 export type StockReconciliationSumAggregateOutputType = {
+  systemQtyKg: runtime.Decimal | null
+  countedQtyKg: runtime.Decimal | null
   adjustmentQtyKg: runtime.Decimal | null
   adjustmentValueNgn: runtime.Decimal | null
 }
@@ -45,6 +49,9 @@ export type StockReconciliationMinAggregateOutputType = {
   stage: $Enums.StockStage | null
   wasteGrade: $Enums.WasteGrade | null
   isOpeningStock: boolean | null
+  countDate: Date | null
+  systemQtyKg: runtime.Decimal | null
+  countedQtyKg: runtime.Decimal | null
   adjustmentQtyKg: runtime.Decimal | null
   adjustmentValueNgn: runtime.Decimal | null
   reason: string | null
@@ -65,6 +72,9 @@ export type StockReconciliationMaxAggregateOutputType = {
   stage: $Enums.StockStage | null
   wasteGrade: $Enums.WasteGrade | null
   isOpeningStock: boolean | null
+  countDate: Date | null
+  systemQtyKg: runtime.Decimal | null
+  countedQtyKg: runtime.Decimal | null
   adjustmentQtyKg: runtime.Decimal | null
   adjustmentValueNgn: runtime.Decimal | null
   reason: string | null
@@ -85,6 +95,9 @@ export type StockReconciliationCountAggregateOutputType = {
   stage: number
   wasteGrade: number
   isOpeningStock: number
+  countDate: number
+  systemQtyKg: number
+  countedQtyKg: number
   adjustmentQtyKg: number
   adjustmentValueNgn: number
   reason: number
@@ -100,11 +113,15 @@ export type StockReconciliationCountAggregateOutputType = {
 
 
 export type StockReconciliationAvgAggregateInputType = {
+  systemQtyKg?: true
+  countedQtyKg?: true
   adjustmentQtyKg?: true
   adjustmentValueNgn?: true
 }
 
 export type StockReconciliationSumAggregateInputType = {
+  systemQtyKg?: true
+  countedQtyKg?: true
   adjustmentQtyKg?: true
   adjustmentValueNgn?: true
 }
@@ -117,6 +134,9 @@ export type StockReconciliationMinAggregateInputType = {
   stage?: true
   wasteGrade?: true
   isOpeningStock?: true
+  countDate?: true
+  systemQtyKg?: true
+  countedQtyKg?: true
   adjustmentQtyKg?: true
   adjustmentValueNgn?: true
   reason?: true
@@ -137,6 +157,9 @@ export type StockReconciliationMaxAggregateInputType = {
   stage?: true
   wasteGrade?: true
   isOpeningStock?: true
+  countDate?: true
+  systemQtyKg?: true
+  countedQtyKg?: true
   adjustmentQtyKg?: true
   adjustmentValueNgn?: true
   reason?: true
@@ -157,6 +180,9 @@ export type StockReconciliationCountAggregateInputType = {
   stage?: true
   wasteGrade?: true
   isOpeningStock?: true
+  countDate?: true
+  systemQtyKg?: true
+  countedQtyKg?: true
   adjustmentQtyKg?: true
   adjustmentValueNgn?: true
   reason?: true
@@ -264,6 +290,9 @@ export type StockReconciliationGroupByOutputType = {
   stage: $Enums.StockStage
   wasteGrade: $Enums.WasteGrade | null
   isOpeningStock: boolean
+  countDate: Date | null
+  systemQtyKg: runtime.Decimal | null
+  countedQtyKg: runtime.Decimal | null
   adjustmentQtyKg: runtime.Decimal
   adjustmentValueNgn: runtime.Decimal | null
   reason: string
@@ -307,6 +336,9 @@ export type StockReconciliationWhereInput = {
   stage?: Prisma.EnumStockStageFilter<"StockReconciliation"> | $Enums.StockStage
   wasteGrade?: Prisma.EnumWasteGradeNullableFilter<"StockReconciliation"> | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFilter<"StockReconciliation"> | boolean
+  countDate?: Prisma.DateTimeNullableFilter<"StockReconciliation"> | Date | string | null
+  systemQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFilter<"StockReconciliation"> | string
@@ -331,6 +363,9 @@ export type StockReconciliationOrderByWithRelationInput = {
   stage?: Prisma.SortOrder
   wasteGrade?: Prisma.SortOrderInput | Prisma.SortOrder
   isOpeningStock?: Prisma.SortOrder
+  countDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  systemQtyKg?: Prisma.SortOrderInput | Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrderInput | Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
@@ -358,6 +393,9 @@ export type StockReconciliationWhereUniqueInput = Prisma.AtLeast<{
   stage?: Prisma.EnumStockStageFilter<"StockReconciliation"> | $Enums.StockStage
   wasteGrade?: Prisma.EnumWasteGradeNullableFilter<"StockReconciliation"> | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFilter<"StockReconciliation"> | boolean
+  countDate?: Prisma.DateTimeNullableFilter<"StockReconciliation"> | Date | string | null
+  systemQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFilter<"StockReconciliation"> | string
@@ -382,6 +420,9 @@ export type StockReconciliationOrderByWithAggregationInput = {
   stage?: Prisma.SortOrder
   wasteGrade?: Prisma.SortOrderInput | Prisma.SortOrder
   isOpeningStock?: Prisma.SortOrder
+  countDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  systemQtyKg?: Prisma.SortOrderInput | Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrderInput | Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrderInput | Prisma.SortOrder
   reason?: Prisma.SortOrder
@@ -410,6 +451,9 @@ export type StockReconciliationScalarWhereWithAggregatesInput = {
   stage?: Prisma.EnumStockStageWithAggregatesFilter<"StockReconciliation"> | $Enums.StockStage
   wasteGrade?: Prisma.EnumWasteGradeNullableWithAggregatesFilter<"StockReconciliation"> | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolWithAggregatesFilter<"StockReconciliation"> | boolean
+  countDate?: Prisma.DateTimeNullableWithAggregatesFilter<"StockReconciliation"> | Date | string | null
+  systemQtyKg?: Prisma.DecimalNullableWithAggregatesFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.DecimalNullableWithAggregatesFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalWithAggregatesFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.DecimalNullableWithAggregatesFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringWithAggregatesFilter<"StockReconciliation"> | string
@@ -428,6 +472,9 @@ export type StockReconciliationCreateInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -450,6 +497,9 @@ export type StockReconciliationUncheckedCreateInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -468,6 +518,9 @@ export type StockReconciliationUpdateInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -490,6 +543,9 @@ export type StockReconciliationUncheckedUpdateInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -510,6 +566,9 @@ export type StockReconciliationCreateManyInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -528,6 +587,9 @@ export type StockReconciliationUpdateManyMutationInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -546,6 +608,9 @@ export type StockReconciliationUncheckedUpdateManyInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -581,6 +646,9 @@ export type StockReconciliationCountOrderByAggregateInput = {
   stage?: Prisma.SortOrder
   wasteGrade?: Prisma.SortOrder
   isOpeningStock?: Prisma.SortOrder
+  countDate?: Prisma.SortOrder
+  systemQtyKg?: Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrder
   reason?: Prisma.SortOrder
@@ -594,6 +662,8 @@ export type StockReconciliationCountOrderByAggregateInput = {
 }
 
 export type StockReconciliationAvgOrderByAggregateInput = {
+  systemQtyKg?: Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrder
 }
@@ -606,6 +676,9 @@ export type StockReconciliationMaxOrderByAggregateInput = {
   stage?: Prisma.SortOrder
   wasteGrade?: Prisma.SortOrder
   isOpeningStock?: Prisma.SortOrder
+  countDate?: Prisma.SortOrder
+  systemQtyKg?: Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrder
   reason?: Prisma.SortOrder
@@ -626,6 +699,9 @@ export type StockReconciliationMinOrderByAggregateInput = {
   stage?: Prisma.SortOrder
   wasteGrade?: Prisma.SortOrder
   isOpeningStock?: Prisma.SortOrder
+  countDate?: Prisma.SortOrder
+  systemQtyKg?: Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrder
   reason?: Prisma.SortOrder
@@ -639,6 +715,8 @@ export type StockReconciliationMinOrderByAggregateInput = {
 }
 
 export type StockReconciliationSumOrderByAggregateInput = {
+  systemQtyKg?: Prisma.SortOrder
+  countedQtyKg?: Prisma.SortOrder
   adjustmentQtyKg?: Prisma.SortOrder
   adjustmentValueNgn?: Prisma.SortOrder
 }
@@ -815,6 +893,9 @@ export type StockReconciliationCreateWithoutCreatedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -836,6 +917,9 @@ export type StockReconciliationUncheckedCreateWithoutCreatedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -863,6 +947,9 @@ export type StockReconciliationCreateWithoutApprovedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -884,6 +971,9 @@ export type StockReconciliationUncheckedCreateWithoutApprovedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -932,6 +1022,9 @@ export type StockReconciliationScalarWhereInput = {
   stage?: Prisma.EnumStockStageFilter<"StockReconciliation"> | $Enums.StockStage
   wasteGrade?: Prisma.EnumWasteGradeNullableFilter<"StockReconciliation"> | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFilter<"StockReconciliation"> | boolean
+  countDate?: Prisma.DateTimeNullableFilter<"StockReconciliation"> | Date | string | null
+  systemQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.DecimalNullableFilter<"StockReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFilter<"StockReconciliation"> | string
@@ -966,6 +1059,9 @@ export type StockReconciliationCreateWithoutProductInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -986,6 +1082,9 @@ export type StockReconciliationUncheckedCreateWithoutProductInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1030,6 +1129,9 @@ export type StockReconciliationCreateWithoutStockCountInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1050,6 +1152,9 @@ export type StockReconciliationUncheckedCreateWithoutStockCountInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1084,6 +1189,9 @@ export type StockReconciliationUpdateWithoutStockCountInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1104,6 +1212,9 @@ export type StockReconciliationUncheckedUpdateWithoutStockCountInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1124,6 +1235,9 @@ export type StockReconciliationCreateManyCreatedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1143,6 +1257,9 @@ export type StockReconciliationCreateManyApprovedByInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1160,6 +1277,9 @@ export type StockReconciliationUpdateWithoutCreatedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1181,6 +1301,9 @@ export type StockReconciliationUncheckedUpdateWithoutCreatedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1200,6 +1323,9 @@ export type StockReconciliationUncheckedUpdateManyWithoutCreatedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1217,6 +1343,9 @@ export type StockReconciliationUpdateWithoutApprovedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1238,6 +1367,9 @@ export type StockReconciliationUncheckedUpdateWithoutApprovedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1257,6 +1389,9 @@ export type StockReconciliationUncheckedUpdateManyWithoutApprovedByInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1275,6 +1410,9 @@ export type StockReconciliationCreateManyProductInput = {
   stage: $Enums.StockStage
   wasteGrade?: $Enums.WasteGrade | null
   isOpeningStock?: boolean
+  countDate?: Date | string | null
+  systemQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason: string
@@ -1293,6 +1431,9 @@ export type StockReconciliationUpdateWithoutProductInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1313,6 +1454,9 @@ export type StockReconciliationUncheckedUpdateWithoutProductInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1332,6 +1476,9 @@ export type StockReconciliationUncheckedUpdateManyWithoutProductInput = {
   stage?: Prisma.EnumStockStageFieldUpdateOperationsInput | $Enums.StockStage
   wasteGrade?: Prisma.NullableEnumWasteGradeFieldUpdateOperationsInput | $Enums.WasteGrade | null
   isOpeningStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  countDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  systemQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  countedQtyKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   adjustmentQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   adjustmentValueNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   reason?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1354,6 +1501,9 @@ export type StockReconciliationSelect<ExtArgs extends runtime.Types.Extensions.I
   stage?: boolean
   wasteGrade?: boolean
   isOpeningStock?: boolean
+  countDate?: boolean
+  systemQtyKg?: boolean
+  countedQtyKg?: boolean
   adjustmentQtyKg?: boolean
   adjustmentValueNgn?: boolean
   reason?: boolean
@@ -1378,6 +1528,9 @@ export type StockReconciliationSelectCreateManyAndReturn<ExtArgs extends runtime
   stage?: boolean
   wasteGrade?: boolean
   isOpeningStock?: boolean
+  countDate?: boolean
+  systemQtyKg?: boolean
+  countedQtyKg?: boolean
   adjustmentQtyKg?: boolean
   adjustmentValueNgn?: boolean
   reason?: boolean
@@ -1402,6 +1555,9 @@ export type StockReconciliationSelectUpdateManyAndReturn<ExtArgs extends runtime
   stage?: boolean
   wasteGrade?: boolean
   isOpeningStock?: boolean
+  countDate?: boolean
+  systemQtyKg?: boolean
+  countedQtyKg?: boolean
   adjustmentQtyKg?: boolean
   adjustmentValueNgn?: boolean
   reason?: boolean
@@ -1426,6 +1582,9 @@ export type StockReconciliationSelectScalar = {
   stage?: boolean
   wasteGrade?: boolean
   isOpeningStock?: boolean
+  countDate?: boolean
+  systemQtyKg?: boolean
+  countedQtyKg?: boolean
   adjustmentQtyKg?: boolean
   adjustmentValueNgn?: boolean
   reason?: boolean
@@ -1438,7 +1597,7 @@ export type StockReconciliationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type StockReconciliationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reconciliationRef" | "stockCountId" | "productId" | "stage" | "wasteGrade" | "isOpeningStock" | "adjustmentQtyKg" | "adjustmentValueNgn" | "reason" | "status" | "createdById" | "approvedById" | "approvedAt" | "postedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockReconciliation"]>
+export type StockReconciliationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reconciliationRef" | "stockCountId" | "productId" | "stage" | "wasteGrade" | "isOpeningStock" | "countDate" | "systemQtyKg" | "countedQtyKg" | "adjustmentQtyKg" | "adjustmentValueNgn" | "reason" | "status" | "createdById" | "approvedById" | "approvedAt" | "postedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockReconciliation"]>
 export type StockReconciliationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockCount?: boolean | Prisma.StockReconciliation$stockCountArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
@@ -1485,6 +1644,23 @@ export type $StockReconciliationPayload<ExtArgs extends runtime.Types.Extensions
      * correcting a physical count variance.
      */
     isOpeningStock: boolean
+    /**
+     * The date the store was physically checked.
+     */
+    countDate: Date | null
+    /**
+     * What the ERP believed was on hand when the check was captured. Snapshotted
+     * so the variance stays provable after later movements change the balance.
+     */
+    systemQtyKg: runtime.Decimal | null
+    /**
+     * What the store actually counted.
+     */
+    countedQtyKg: runtime.Decimal | null
+    /**
+     * counted_qty_kg − system_qty_kg, signed. Equal to adjustment_qty_kg for a
+     * store check; NULL for legacy postings that never had a count.
+     */
     adjustmentQtyKg: runtime.Decimal
     adjustmentValueNgn: runtime.Decimal | null
     reason: string
@@ -1929,6 +2105,9 @@ export interface StockReconciliationFieldRefs {
   readonly stage: Prisma.FieldRef<"StockReconciliation", 'StockStage'>
   readonly wasteGrade: Prisma.FieldRef<"StockReconciliation", 'WasteGrade'>
   readonly isOpeningStock: Prisma.FieldRef<"StockReconciliation", 'Boolean'>
+  readonly countDate: Prisma.FieldRef<"StockReconciliation", 'DateTime'>
+  readonly systemQtyKg: Prisma.FieldRef<"StockReconciliation", 'Decimal'>
+  readonly countedQtyKg: Prisma.FieldRef<"StockReconciliation", 'Decimal'>
   readonly adjustmentQtyKg: Prisma.FieldRef<"StockReconciliation", 'Decimal'>
   readonly adjustmentValueNgn: Prisma.FieldRef<"StockReconciliation", 'Decimal'>
   readonly reason: Prisma.FieldRef<"StockReconciliation", 'String'>
