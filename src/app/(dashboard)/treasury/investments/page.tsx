@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { BsPlusCircle } from 'react-icons/bs';
+import Link from 'next/link';
+import { BsPlusCircle, BsFileEarmarkPdf } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
@@ -53,7 +54,15 @@ export default async function InvestmentsPage() {
         eyebrow="Treasury & Capital"
         title="Investments Portfolio"
         description="Shares, bonds, real estate and other holdings. Investments are an EV component; USD holdings revalue at closing FX, and share prices are re-based qty × unit price on each reprice."
-      />
+              actions={
+          <Link
+            href="/documents/investment-report/all"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50"
+          >
+            <BsFileEarmarkPdf size={13} aria-hidden /> Investment report PDF
+          </Link>
+        }
+/>
       {!res.ok ? (
         <DataUnavailable message="Investments could not be loaded." detail={res.error} />
       ) : (

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import KpiStatCard from '@/components/ui/KpiStatCard';
 import PageHeader from '@/components/ui/PageHeader';
@@ -103,6 +105,15 @@ export default async function SupplierAdvancesPage() {
               { key: 'bank', header: 'Bank', render: (a) => a.bankAccount ? `${a.bankAccount.bankName}` : '—' },
               { key: 'desc', header: 'Description', render: (a) => <span className="block max-w-[240px] truncate text-[11px] text-cfo-muted">{a.description ?? '—'}</span> },
               { key: 'by', header: 'Recorded by', render: (a) => a.recordedBy.fullName },
+              { key: 'actions', header: '', className: 'w-10', render: (a) => (
+                <RecordActions
+                  entity="supplierAdvance"
+                  id={a.id}
+                  reference={a.transactionRef}
+                  status="POSTED"
+                  values={toFormValues('supplierAdvance', a)}
+                />
+              ) },
             ]}
             rows={res.data.advances}
             rowKey={(a) => a.id}

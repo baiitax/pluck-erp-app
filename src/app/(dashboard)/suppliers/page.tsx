@@ -9,6 +9,9 @@ import Section from '@/components/ui/Section';
 import FormShell from '@/components/forms/FormShell';
 import { Field, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
+import RecordActions from '@/components/ui/RecordActions';
+import DocLink from '@/components/ui/DocLink';
+import { toFormValues } from '@/lib/crud/spec';
 import { createSupplierAction } from '@/actions/procurement';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -23,6 +26,8 @@ async function getSuppliers() {
     orderBy: { name: 'asc' },
     select: {
       id: true, name: true, city: true, state: true, phone: true, isActive: true,
+      contactName: true, email: true, country: true, addressLine1: true, addressLine2: true,
+      bankName: true, bankAccountName: true, bankAccountNumber: true, bankSortCode: true, notes: true,
       supplierAdvances: { select: { transactionRef: true, entryType: true, amountNgn: true, transactionDate: true, description: true } },
       stockPurchases: { select: { stockRef: true, purchaseDate: true, totalNgn: true, qtyKg: true, status: true } },
     },
@@ -80,6 +85,22 @@ export default async function SuppliersPage() {
               { key: 'deliv', header: 'Delivered (kg)', num: true, render: (s) => s.ledger.totalDeliveredKg.toFixed(0) },
               { key: 'util', header: 'Advance Utilised', num: true, render: (s) => s.ledger.totalAdvancesNetNgn.gt(0) ? pct(s.ledger.totalDeliveredNgn, s.ledger.totalAdvancesNetNgn, 0) : '—' },
               { key: 'status', header: 'Status', render: (s) => <span className={`cfo-pill ${s.isActive ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{s.isActive ? 'Active' : 'Inactive'}</span> },
+              {
+                key: 'actions', header: '', className: 'w-10',
+                render: (s) => (
+                  <div className="flex items-center justify-end gap-0.5">
+                  <DocLink href={`/documents/supplier-ledger/${s.id}`} label="Open supplier ledger" />
+                  <RecordActions
+                    entity="supplier"
+                    id={s.id}
+                    reference={s.name}
+                    status={s.isActive ? 'ACTIVE' : 'INACTIVE'}
+                    active={s.isActive}
+                    values={toFormValues('supplier', s)}
+                  />
+                  </div>
+                ),
+              },
             ]}
             rows={res.data}
             rowKey={(s) => s.id}

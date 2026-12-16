@@ -10,6 +10,9 @@ import Money from '@/components/ui/Money';
 import KpiStatCard from '@/components/ui/KpiStatCard';
 import PoProgressBars from '@/components/sales/PoProgressBars';
 import CreatePoDrawer from '@/components/sales/CreatePoDrawer';
+import RecordActions from '@/components/ui/RecordActions';
+import DocLink from '@/components/ui/DocLink';
+import { toFormValues } from '@/lib/crud/spec';
 import { createPurchaseOrderAction } from '@/actions/sales';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -26,7 +29,7 @@ async function getPageData() {
       take: 150,
       select: {
         id: true, poNumber: true, poDate: true, currency: true, unitPrice: true, totalAmount: true, freightAmount: true, incoterms: true, qtyKg: true,
-        bagsCount: true, bagSizeKg: true, paymentStatus: true, fulfillmentStatus: true, status: true,
+        bagsCount: true, bagSizeKg: true, paymentStatus: true, fulfillmentStatus: true, status: true, notes: true,
         customer: { select: { buyerName: true, companyName: true } },
         product: { select: { legacyCode: true, name: true } },
         createdBy: { select: { fullName: true } },
@@ -164,6 +167,21 @@ export default async function PurchaseOrdersPage() {
               { key: 'pay', header: 'Payment', render: (p) => <Pill status={p.paymentStatus} /> },
               { key: 'fulfil', header: 'Fulfilment', render: (p) => <Pill status={p.fulfillmentStatus} /> },
               { key: 'status', header: 'Status', render: (p) => <Pill status={p.status} /> },
+              {
+                key: 'actions', header: '', className: 'w-10',
+                render: (p) => (
+                  <div className="flex items-center justify-end gap-0.5">
+                  <DocLink href={`/documents/po-invoice/${p.id}`} label="Open commercial invoice" />
+                  <RecordActions
+                    entity="purchaseOrder"
+                    id={p.id}
+                    reference={p.poNumber}
+                    status={p.status}
+                    values={toFormValues('purchaseOrder', p)}
+                  />
+                  </div>
+                ),
+              },
             ]}
             rows={rows}
             rowKey={(p) => p.id}

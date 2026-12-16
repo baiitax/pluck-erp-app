@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
@@ -25,7 +27,7 @@ export default async function FixedAssetsPage() {
   const res = await runQuery(
     () => db.fixedAsset.findMany({
       orderBy: [{ status: 'asc' }, { purchaseDate: 'desc' }],
-      select: { id: true, assetCode: true, assetName: true, category: true, purchaseDate: true, acquisitionCostNgn: true, accumulatedDepreciationNgn: true, impairmentNgn: true, netBookValueNgn: true, status: true, usefulLifeMonths: true },
+      select: { id: true, assetCode: true, assetName: true, category: true, purchaseDate: true, acquisitionCostNgn: true, accumulatedDepreciationNgn: true, impairmentNgn: true, netBookValueNgn: true, status: true, usefulLifeMonths: true, disposalDate: true, disposalProceedsNgn: true, notes: true },
     }),
     'FixedAssets',
   );
@@ -60,6 +62,15 @@ export default async function FixedAssetsPage() {
               { key: 'nbv', header: 'NBV', num: true, render: (a) => <Money value={a.netBookValueNgn} currency="NGN" className="font-bold" /> },
               { key: 'life', header: 'Life (mo)', num: true, render: (a) => a.usefulLifeMonths ?? '—' },
               { key: 'status', header: 'Status', render: (a) => <Pill status={a.status} /> },
+              { key: 'actions', header: '', className: 'w-10', render: (a) => (
+                <RecordActions
+                  entity="fixedAsset"
+                  id={a.id}
+                  reference={a.assetCode}
+                  status={a.status}
+                  values={toFormValues('fixedAsset', a)}
+                />
+              ) },
             ]}
             rows={res.data}
             rowKey={(a) => a.id}

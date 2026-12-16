@@ -1,0 +1,40 @@
+# Keeps the Neon compute warm by pinging the cheapest endpoint every 5 minutes.
+#
+# Vercel crons on the Hobby plan can only run once per day, which is far longer
+# than Neon's ~5 minute autosuspend window — so the warm-up has to live outside
+# Vercel. GitHub Actions scheduled workflows are free and allow a 5 minute
+# cadence (MINIMUM granularity is 5 minutes; runs can drift a minute or two
+# under load, which is why `/api/cron/warm` retries once internally).
+#
+# Optional repo configuration:
+#   vars.DB_BASE_URL      — defaults to https://pluck-erp.vercel.app
+#   secrets.TARGET_TOKEN  — if set, sent as ?token= (only needed when CRON_SECRET
+#                           is configured and /api/cron/warm is secret-gated)
+name: db-keepalive
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: db-keepalive
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping the database warm endpoint
+        env:
+          BASE: ${{ vars.DB_BASE_URL || 'https://pluck-erp.vercel.app' }}
+          TOKEN: ${{ secrets.TARGET_TOKEN }}
+        run: |
+          url="$BASE/api/cron/warm"
+          if [ -n "$TOKEN" ]; then url="$url?token=$TOKEN"; fi
+          code=$(curl -s -o /tmp/warm.json -w '%{http_code}' --max-time 25 "$url")
+          echo "HTTP $code"
+          cat /tmp/warm.json || true
+          echo
+          test "$code" = "200"

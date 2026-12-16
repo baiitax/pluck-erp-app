@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
@@ -69,6 +71,15 @@ export default async function CustomerPaymentsPage() {
               { key: 'bank', header: 'Bank', render: (p) => p.bankAccount.bankName },
               { key: 'ref2', header: 'Bank ref', render: (p) => <span className="text-[11px] text-cfo-muted">{p.bankReference ?? '—'}</span> },
               { key: 'by', header: 'Recorded by', render: (p) => p.recordedBy.fullName },
+              { key: 'actions', header: '', className: 'w-10', render: (p) => (
+                <RecordActions
+                  entity="customerPayment"
+                  id={p.id}
+                  reference={p.paymentRef}
+                  status="POSTED"
+                  values={toFormValues('customerPayment', p)}
+                />
+              ) },
             ]}
             rows={res.data.payments}
             rowKey={(p) => p.id}

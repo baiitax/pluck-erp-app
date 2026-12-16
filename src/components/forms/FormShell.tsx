@@ -1,13 +1,13 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 import { BsCheckCircle, BsExclamationCircle } from 'react-icons/bs';
 
 type ActionState = { error?: string; ok?: boolean; message?: string };
 
 /** Client wrapper: shows validation error or success banner for any action. */
 export default function FormShell({
-  action, children, className = '', id, onSuccess,
+  action, children, className = '', id, onSuccess, onResult,
 }: {
   action: (prev: ActionState, fd: FormData) => Promise<ActionState>;
   children: React.ReactNode;
@@ -16,8 +16,18 @@ export default function FormShell({
   id?: string;
   /** Fired once when the action reports success — used to close a drawer. */
   onSuccess?: () => void;
+  /** Every settled action state, for callers that render their own confirmation. */
+  onResult?: (state: ActionState) => void;
 }) {
   const [state, formAction] = useActionState(action, {});
+  // Keep the callback out of the dependency array so an inline arrow does not
+  // re-fire the effect on every render.
+  const resultRef = useRef(onResult);
+  resultRef.current = onResult;
+
+  useEffect(() => {
+    if (state.ok || state.error) resultRef.current?.(state);
+  }, [state]);
 
   useEffect(() => {
     if (state.ok) onSuccess?.();

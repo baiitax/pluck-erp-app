@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { BsPlusCircle } from 'react-icons/bs';
+import Link from 'next/link';
+import { BsPlusCircle, BsFileEarmarkPdf } from 'react-icons/bs';
 
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
@@ -49,7 +50,15 @@ export default async function PayablesPage() {
         eyebrow="Finance & Governance"
         title="Corporate Payables & Sukuk-like Facilities"
         description="Structured creditor obligations with principal plus contractual markup. Settlement tracks OUTSTANDING → PARTIALLY_SETTLED → SETTLED; over-settlement is blocked server-side. Total payables are an EV deduction."
-      />
+              actions={
+          <Link
+            href="/documents/payable-ledger/all"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50"
+          >
+            <BsFileEarmarkPdf size={13} aria-hidden /> Payable ledger PDF
+          </Link>
+        }
+/>
       {!res.ok ? (
         <DataUnavailable message="Corporate payables could not be loaded." detail={res.error} />
       ) : (

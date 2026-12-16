@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Section from '@/components/ui/Section';
@@ -71,6 +73,15 @@ export default async function WasteSalesPage() {
               { key: 'total', header: 'Total', num: true, render: (s) => <Money value={s.totalAmountNgn} currency="NGN" className="font-bold" /> },
               { key: 'customer', header: 'Buyer', render: (s) => s.customerName },
               { key: 'by', header: 'By', render: (s) => s.recordedBy.fullName },
+              { key: 'actions', header: '', className: 'w-10', render: (s) => (
+                <RecordActions
+                  entity="wasteSale"
+                  id={s.id}
+                  reference={s.salesRef}
+                  status="POSTED"
+                  values={toFormValues('wasteSale', s)}
+                />
+              ) },
             ]}
             rows={res.data.sales}
             rowKey={(s) => s.id}

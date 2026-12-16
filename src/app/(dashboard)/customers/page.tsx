@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BsPersonPlus } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Section from '@/components/ui/Section';
@@ -23,7 +25,8 @@ async function getPageData() {
     db.customer.findMany({
       orderBy: { buyerName: 'asc' },
       select: {
-        id: true, buyerName: true, companyName: true, country: true, city: true, phone: true, email: true, isActive: true,
+        id: true, buyerName: true, companyName: true, country: true, city: true, state: true, phone: true, email: true, isActive: true,
+        addressLine1: true, addressLine2: true, notes: true,
         _count: { select: { purchaseOrders: true, dispatches: true } },
       },
     }),
@@ -64,6 +67,16 @@ export default async function CustomersPage() {
               { key: 'email', header: 'Email', render: (c) => c.email ?? '—' },
               { key: 'pos', header: 'POs', num: true, render: (c) => c._count.purchaseOrders },
               { key: 'disp', header: 'Dispatches', num: true, render: (c) => c._count.dispatches },
+              { key: 'actions', header: '', className: 'w-10', render: (c) => (
+                <RecordActions
+                  entity="customer"
+                  id={c.id}
+                  reference={c.buyerName}
+                  status={c.isActive ? 'ACTIVE' : 'INACTIVE'}
+                  active={c.isActive}
+                  values={toFormValues('customer', c)}
+                />
+              ) },
               { key: 'outstanding', header: 'Open receivable', num: true, render: (c) => {
                 const list = receivablesByCustomer.get(c.id);
                 if (!list || list.length === 0) return <span className="text-cfo-muted">—</span>;
