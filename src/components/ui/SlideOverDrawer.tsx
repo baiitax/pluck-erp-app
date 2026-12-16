@@ -144,9 +144,11 @@ export function DrawerSection({
 
 /** Sticky footer pair: Cancel + loading-aware Submit. */
 export function DrawerFooter({
-  onCancel, submitLabel = 'Save', pending = false, disabled = false, hint,
+  onCancel, submitLabel = 'Save', pending = false, disabled = false, hint, form,
 }: {
   onCancel: () => void; submitLabel?: string; pending?: boolean; disabled?: boolean; hint?: string;
+  /** id of the <form> in the drawer body that this sticky footer submits. */
+  form?: string;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -161,6 +163,7 @@ export function DrawerFooter({
         </button>
         <button
           type="submit"
+          form={form}
           disabled={pending || disabled}
           className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B] disabled:cursor-not-allowed disabled:opacity-60"
         >

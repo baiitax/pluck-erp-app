@@ -1,26 +1,29 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
+import EmptyState from '@/components/ui/EmptyState';
+import KpiStatCard from '@/components/ui/KpiStatCard';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
-import Section from '@/components/ui/Section';
 import Money from '@/components/ui/Money';
-import FormShell from '@/components/forms/FormShell';
-import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
-import SubmitButton from '@/components/forms/SubmitButton';
+import StockPurchaseDrawer from '@/components/procurement/StockPurchaseDrawer';
 import { createStockPurchaseAction } from '@/actions/procurement';
-import { requirePermissionOrRedirect } from '@/lib/session';
+import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { kgFormat } from '@/lib/money';
+import { getRawAvcoByProduct } from '@/lib/queries/inventory';
+import { kgFormat, moneyCompact, toDecimal } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Stock Purchases' };
 
 async function getPageData() {
-  const [purchases, suppliers, products] = await Promise.all([
+  // AVCO basis covers every approved purchase and the opening layer to date, so
+  // the drawer's variance badge and the approval cards agree to the kobo.
+  const avcoTo = new Date();
+  avcoTo.setUTCDate(avcoTo.getUTCDate() + 1);
+  const [purchases, suppliers, products, avco] = await Promise.all([
     db.stockPurchase.findMany({
       orderBy: [{ purchaseDate: 'desc' }, { createdAt: 'desc' }],
       take: 200,
@@ -31,28 +34,51 @@ async function getPageData() {
     }),
     db.supplier.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, select: { id: true, name: true } }),
     db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true, grade: true } }),
+    getRawAvcoByProduct(new Date('2020-01-01T00:00:00Z'), avcoTo),
   ]);
-  return { purchases, suppliers, products };
+  return { purchases, suppliers, products, avco };
 }
 
 export default async function StockPurchasesPage() {
-  await requirePermissionOrRedirect('stock.read');
+  const session = await requirePermissionOrRedirect('stock.read');
   const res = await runQuery(getPageData, 'StockPurchases');
   const today = new Date().toISOString().slice(0, 10);
+  const canCapture = sessionCan(session, 'stock.capture');
+
+  const avcoByProduct = new Map((res.ok ? res.data.avco : []).map((row) => [row.productId, row.avcoPerKg.toString()]));
+  const pending = res.ok ? res.data.purchases.filter((p) => p.status === 'PENDING') : [];
+  const approvedValue = res.ok
+    ? res.data.purchases.filter((p) => p.status === 'APPROVED').reduce((sum, p) => sum + Number(p.totalNgn), 0)
+    : 0;
 
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Procurement & Suppliers"
+        breadcrumb={['Procurement & suppliers', 'Stock purchases']}
         title="Stock Purchases (Raw Gum Intake)"
         description="Every raw delivery is recorded PENDING and only enters RAW inventory once approved. Approval is the only event that moves stock and creates the supplier trade-creditor position."
-        actions={<Link href="/procurement/stock-purchases/approve" className="inline-flex h-9 items-center rounded-lg border border-cfo-line bg-white px-3 text-[12px] font-semibold text-cfo-ink">Approval Queue →</Link>}
+        secondaryAction={<Link href="/procurement/stock-purchases/approve" className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50">Approval queue →</Link>}
+        primaryAction={res.ok && canCapture ? (
+          <StockPurchaseDrawer
+            action={createStockPurchaseAction}
+            today={today}
+            suppliers={res.data.suppliers}
+            products={res.data.products.map((p) => ({ id: p.id, legacyCode: p.legacyCode, name: p.name, avcoPerKg: avcoByProduct.get(p.id) ?? '0' }))}
+          />
+        ) : undefined}
       />
 
       {!res.ok ? (
         <DataUnavailable message="Stock purchases could not be loaded." detail={res.error} />
       ) : (
         <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiStatCard label="Deliveries on file" value={String(res.data.purchases.length)} sub="Most recent 200 records" tone="info" source="stock_purchases" />
+            <KpiStatCard label="Awaiting approval" value={String(pending.length)} sub="Nothing enters RAW until signed" tone={pending.length > 0 ? 'warning' : 'positive'} source="status = PENDING" />
+            <KpiStatCard label="Approved intake value" value={moneyCompact(approvedValue, 'NGN')} sub="Sum of approved deliveries on file" tone="positive" source="stock_purchases.total_ngn" />
+            <KpiStatCard label="Approved raw tonnage" value={kgFormat(res.data.purchases.filter((p) => p.status === 'APPROVED').reduce((sum, p) => sum + toDecimal(p.qtyKg.toString()).toNumber(), 0))} sub="Canonical KG" tone="neutral" source="stock_purchases.qty_kg" />
+          </div>
+
           <DataTable
             columns={[
               { key: 'ref', header: 'Ref', render: (p) => <span className="font-mono text-[11px] font-semibold">{p.stockRef}</span> },
@@ -70,32 +96,14 @@ export default async function StockPurchasesPage() {
             empty="No stock purchases recorded yet."
           />
 
-          <Section title="Record Raw Delivery" description="Enters as PENDING. The approver queue is a separate control point.">
-            <FormShell action={createStockPurchaseAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Field label="Supplier">
-                <Select name="supplierId" required defaultValue="">
-                  <option value="" disabled>Select supplier…</option>
-                  {res.data.suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </Select>
-              </Field>
-              <Field label="Product">
-                <Select name="productId" required defaultValue="">
-                  <option value="" disabled>Select product…</option>
-                  {res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}
-                </Select>
-              </Field>
-              <Field label="Quantity (kg)"><TextInput name="qtyKg" type="number" step="0.001" min="0.001" required /></Field>
-              <Field label="Bags (optional)"><TextInput name="bagsCount" type="number" min="1" step="1" /></Field>
-              <Field label="Unit cost (NGN/kg)"><TextInput name="unitCostNgn" type="number" step="0.0001" min="0" required /></Field>
-              <Field label="Purchase date"><TextInput name="purchaseDate" type="date" defaultValue={today} required /></Field>
-              <Field label="Notes" hint="Bag count, grading remarks">
-                <TextArea name="notes" />
-              </Field>
-              <div className="flex items-end">
-                <SubmitButton><BsPlusCircle size={13} aria-hidden /> Record Delivery</SubmitButton>
-              </div>
-            </FormShell>
-          </Section>
+          {res.data.purchases.length === 0 && canCapture && (
+            <EmptyState
+              title="No raw deliveries on file"
+              description="A delivery is recorded here first and only enters RAW inventory when an approver signs it off."
+              actionLabel="Record the first delivery"
+              actionHref="/procurement/stock-purchases"
+            />
+          )}
         </>
       )}
     </div>
