@@ -31,7 +31,11 @@ function authorize(request: Request): Auth {
   const token = new URL(request.url).searchParams.get('token');
 
   if (secret && (header === `Bearer ${secret}` || token === secret)) return 'secret';
-  if (request.headers.get('x-vercel-cron') !== null) return 'scheduler';
+  // Vercel's scheduler identifies itself with the `vercel-cron/1.0` user agent
+  // and, on newer runtimes, an `x-vercel-cron` header. Accept either so the job
+  // still fires before CRON_SECRET is configured.
+  const userAgent = request.headers.get('user-agent') ?? '';
+  if (request.headers.get('x-vercel-cron') !== null || /vercel-cron/i.test(userAgent)) return 'scheduler';
   return 'none';
 }
 
