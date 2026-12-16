@@ -845,6 +845,37 @@ export function computeInventoryPosition(
       });
     }
 
+    // ---- Negative opening balances ----
+    // A closing negative is caught above, but an opening negative is just as
+    // impossible physically and used to pass in silence: season 2026 opened
+    // with −21,325 kg of by-product stock (GR-II GRADE_2_SPECIAL −6,287,
+    // POWDER −6,238, STONE_GUM −1,280, UNSEEN_LOSS −14,015) because the 31 Oct
+    // reset zeroed the year without fixing what preceded it. Without this
+    // exception the season's mass balance closes on paper and nobody sees why.
+    const negativeOpenings: Array<{ stage: string; grade?: string; kg: Decimal }> = [];
+    if (pos.rawOpeningKg.lt(0)) negativeOpenings.push({ stage: 'RAW', kg: pos.rawOpeningKg });
+    if (pos.cleanOpeningKg.lt(0)) negativeOpenings.push({ stage: 'CLEAN', kg: pos.cleanOpeningKg });
+    for (const g of gradeRows) {
+      if (g.openingKg.lt(0)) negativeOpenings.push({ stage: 'WASTE', grade: String(g.wasteGrade), kg: g.openingKg });
+    }
+    if (negativeOpenings.length > 0) {
+      const totalKg = negativeOpenings.reduce((a, n) => a.plus(n.kg), new Decimal(0));
+      const detail = negativeOpenings
+        .map((n) => `${n.stage}${n.grade ? ` ${n.grade}` : ''} ${n.kg.toFixed(3)}`)
+        .join(', ');
+      pos.exceptions.push({
+        code: 'OPENING_NEGATIVE',
+        severity: 'HIGH',
+        message:
+          `${label} opens the period with negative stock (${totalKg.toFixed(3)} kg): ${detail}. ` +
+          'A negative opening cannot be counted at a store check — it means prior movements were ' +
+          'posted against the wrong cell or a reconciliation was dated after the goods moved.',
+        entity: 'PRODUCT',
+        entityId: pos.productId,
+        qtyKg: totalKg.toFixed(3),
+      });
+    }
+
     result.push(pos);
   }
 

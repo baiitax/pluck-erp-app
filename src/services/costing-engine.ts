@@ -381,6 +381,19 @@ export interface PeriodCostingProductRow {
   closingWasteValueNgn: Decimal;
 }
 
+export interface WriteOffLine {
+  productId: string;
+  legacyCode: string;
+  stage: string;
+  wasteGrade: string | null;
+  qtyKg: Decimal;
+  valueNgn: Decimal;
+  countDate: string | null;
+  postedAt: string | null;
+  /** How many reconciliation rows this line aggregates. */
+  rows: number;
+}
+
 export interface PeriodCosting {
   periodStart: Date;
   periodEnd: Date;
@@ -389,6 +402,17 @@ export interface PeriodCosting {
   totalCleanGeneratedKg: Decimal;
   totalDispatchedKg: Decimal;
   totalCogsNgn: Decimal;
+  /** Carrying value removed by stock-count resets that were posted WITHOUT a
+   *  value (adjustment_value_ngn null or 0). Zero when every count is valued. */
+  inventoryWriteOffNgn: Decimal;
+  writeOffLines: WriteOffLine[];
+  /** PO tonnage that shipped but whose dispatch lost its purchase_order_id. */
+  unlinkedDispatchKg: Decimal;
+  /** PO value (contract currency) with no shipment behind it at all. */
+  unsupportedRevenueAmount: Decimal;
+  /** Months ('YYYY-MM') in which unlinked shipments / unsupported revenue sit. */
+  unlinkedPoMonths: string[];
+  unsupportedPoMonths: string[];
   products: PeriodCostingProductRow[];
   exceptions: ExceptionDetail[];
 }
@@ -421,7 +445,7 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   const { db } = await import('@/lib/db');
   const { getInventoryPosition } = await import('./inventory-engine');
 
-  const [position, purchaseRows, poolRows, dispatchRows, poRows] = await Promise.all([
+  const [position, purchaseRows, poolRows, dispatchRows, poRows, resetRows] = await Promise.all([
     getInventoryPosition(periodStart, periodEnd),
     db.$queryRawUnsafe<CostingPurchaseRow[]>(
       `SELECT sp.product_id, SUM(sp.qty_kg)::text AS qty_kg, SUM(sp.total_ngn)::text AS total_ngn
@@ -446,11 +470,79 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
       periodStart,
       periodEnd,
     ),
-    db.$queryRawUnsafe<Array<{ id: string; po_number: string; product_id: string; qty_kg: string; status: string }>>(
-      `SELECT po.id, po.po_number, po.product_id, po.qty_kg::text AS qty_kg, po.fulfillment_status::text AS status
+    db.$queryRawUnsafe<Array<{
+      id: string; po_number: string; product_id: string; qty_kg: string; status: string;
+      customer_id: string;
+      po_month: string; currency: string; total_amount: string;
+      linked_month: string | null;
+      cand_month: string | null; cand_kg: string | null; cand_dispatch_count: string | null;
+      cand_product_mismatch: boolean | null;
+    }>>(
+      // Every approved PO in the period, with the two facts that decide how
+      // its revenue is supported:
+      //   linked_month  — the month of a dispatch that carries purchase_order_id
+      //                   (the link exists; the shipment proves the sale).
+      //   cand_*        — dispatches for the SAME CUSTOMER captured without a
+      //                   purchase_order_id in a window around the PO date.
+      //                   Season 2026 shipped 44,000 kg for a 44,000 kg PO as
+      //                   two 22,000 kg dispatches, so the test is the
+      //                   CUSTOMER-WIDE tonnage, not a single row.
+      //                   cand_product_mismatch records that the shipment was
+      //                   booked against a different product — evidence that
+      //                   the dispatch itself needs correcting, not only a link.
+      `SELECT po.id, po.po_number, po.product_id, po.qty_kg::text AS qty_kg,
+              po.fulfillment_status::text AS status, po.customer_id,
+              to_char(date_trunc('month', po.po_date), 'YYYY-MM') AS po_month,
+              po.currency::text AS currency, po.total_amount::text AS total_amount,
+              (SELECT to_char(date_trunc('month', MIN(d.dispatch_date)), 'YYYY-MM')
+                 FROM public.dispatches d
+                WHERE d.purchase_order_id = po.id AND d.status <> 'CANCELLED') AS linked_month,
+              cand.month AS cand_month,
+              cand.kg::text AS cand_kg,
+              cand.n::text AS cand_dispatch_count,
+              cand.product_mismatch AS cand_product_mismatch
        FROM public.purchase_orders po
-       WHERE po.status IN ('APPROVED','COMPLETED') AND po.po_date >= $1::date AND po.po_date < $2::date
-         AND NOT EXISTS (SELECT 1 FROM public.dispatches d WHERE d.purchase_order_id = po.id AND d.status <> 'CANCELLED')`,
+       LEFT JOIN LATERAL (
+         SELECT to_char(date_trunc('month', MIN(d.dispatch_date)), 'YYYY-MM') AS month,
+                SUM(d.qty_kg) AS kg,
+                COUNT(*) AS n,
+                BOOL_OR(d.product_id <> po.product_id) AS product_mismatch
+         FROM public.dispatches d
+         WHERE d.status <> 'CANCELLED'
+           AND d.purchase_order_id IS NULL
+           AND d.customer_id = po.customer_id
+           AND d.dispatch_date >= po.po_date - INTERVAL '7 days'
+           AND d.dispatch_date <= po.po_date + INTERVAL '210 days'
+       ) cand ON TRUE
+       WHERE po.status IN ('APPROVED','COMPLETED')
+         AND po.po_date >= $1::date AND po.po_date < $2::date
+       ORDER BY po.po_date`,
+      periodStart,
+      periodEnd,
+    ),
+    db.$queryRawUnsafe<Array<{
+      product_id: string; stage: string; waste_grade: string | null;
+      qty: string; count_date: string | null; posted_at: string | null; rows: string;
+    }>>(
+      // Stock-count adjustments dated in the period that were posted with NO
+      // value. A count that removes 53,000 kg of clean stock must remove the
+      // carrying value with it; posting qty only leaves the balance sheet
+      // short and the P&L silent — the ₦189.8 M gap found in season 2026.
+      // Rows posted more than a week after the count date are the books-reset
+      // case: the count was back-dated to close the season.
+      `SELECT r.product_id, r.stage::text AS stage, r.waste_grade::text AS waste_grade,
+              SUM(r.adjustment_qty_kg)::text AS qty,
+              MIN(r.count_date)::text AS count_date,
+              MIN(r.posted_at)::text AS posted_at,
+              COUNT(*)::text AS rows
+       FROM public.stock_reconciliations r
+       WHERE r.status = 'POSTED'
+         AND r.is_opening_stock = FALSE
+         AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) >= $1::date
+         AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) <  $2::date
+         AND r.adjustment_qty_kg <> 0
+         AND (r.adjustment_value_ngn IS NULL OR r.adjustment_value_ngn = 0)
+       GROUP BY r.product_id, r.stage::text, r.waste_grade::text`,
       periodStart,
       periodEnd,
     ),
@@ -557,18 +649,151 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     };
   });
 
-  // Dispatch / revenue mismatch: approved POs in period with zero dispatches.
-  // We DO NOT substitute PO tonnage for COGS — we surface the control break.
+  // ---- Books-reset write-off: value the counts that were posted with none ----
+  // A posted count that moves kg but carries no value leaves the balance sheet
+  // and the P&L disagreeing. Value it here at the same unit cost the ledger
+  // uses (raw AVCO / clean IAS 2 unit cost / waste NRV), so the dashboard can
+  // state the number that left the books instead of a silent zero.
+  const costByProduct = new Map(rows.map((r) => [r.productId, r]));
+  const writeOffLines: WriteOffLine[] = resetRows.map((r) => {
+    const row = costByProduct.get(r.product_id);
+    const qtyKg = toDecimal(r.qty);
+    const unit = !row
+      ? new Decimal(0)
+      : r.stage === 'RAW'
+        ? row.rawAvcoPerKg
+        : r.stage === 'CLEAN'
+          ? row.cleanUnitCostPerKg
+          : row.wasteNrvPerKg;
+    return {
+      productId: r.product_id,
+      legacyCode: row?.legacyCode ?? r.product_id,
+      stage: r.stage,
+      wasteGrade: r.waste_grade,
+      qtyKg,
+      valueNgn: money(qtyKg.times(unit)),
+      countDate: r.count_date ? r.count_date.slice(0, 10) : null,
+      postedAt: r.posted_at ? r.posted_at.slice(0, 19) : null,
+      rows: Number(r.rows),
+    };
+  });
+  // The carrying value that left the books is the SIGNED sum: a count that
+  // adds 4,000 kg back reduces the loss, and a count that removes 22,000 kg
+  // increases it. `inventoryWriteOffNgn` is reported as a positive loss
+  // magnitude, with the sign carried separately in `writeOffNetKg`.
+  const writeOffSignedNgn = money(writeOffLines.reduce((a, w) => a.plus(w.valueNgn), new Decimal(0)));
+  const writeOffNetKg = writeOffLines.reduce((a, w) => a.plus(w.qtyKg), new Decimal(0));
+  const inventoryWriteOffNgn = writeOffSignedNgn.lt(0) ? money(writeOffSignedNgn.negated()) : money(0);
+  if (writeOffLines.length > 0) {
+    const netKg = writeOffNetKg;
+    // A count posted well after the day it claims to count is the back-dated
+    // books reset, not a store check.
+    const latePosting = writeOffLines.filter((w) => {
+      if (!w.countDate || !w.postedAt) return false;
+      const counted = Date.parse(`${w.countDate}T00:00:00Z`);
+      const posted = Date.parse(`${w.postedAt.replace(' ', 'T')}Z`);
+      return Number.isFinite(counted) && Number.isFinite(posted) && posted - counted > 7 * 86400_000;
+    });
+    const totalRows = writeOffLines.reduce((a, w) => a + w.rows, 0);
+    const lateRows = latePosting.reduce((a, w) => a + w.rows, 0);
+    exceptions.push({
+      code: 'BOOKS_RESET',
+      severity: 'CRITICAL',
+      message:
+        `${totalRows} stock-count posting(s) moved ${netKg.abs().toFixed(3)} kg ` +
+        `(net ${netKg.gte(0) ? '+' : '−'}${netKg.abs().toFixed(3)} kg) with NO carrying value posted. ` +
+        `At the ledger's own unit cost that is ₦${inventoryWriteOffNgn.abs().toFixed(2)} of inventory that left ` +
+        'the balance sheet without an expense. ' +
+        (lateRows > 0
+          ? `${lateRows} of them were posted more than 7 days after the count date — a back-dated reset ` +
+            'rather than a store check. '
+          : '') +
+        'Post the write-off to the income statement, or reverse the count.',
+      entity: 'STOCK_RECONCILIATION',
+      amountNgn: inventoryWriteOffNgn.toFixed(2),
+      qtyKg: netKg.toFixed(3),
+    });
+  }
+
+  // Dispatch / revenue control: every approved PO in the period, classified by
+  // whether a shipment actually supports it. Three cases, and the old code
+  // collapsed them all into "revenue cannot be matched to COGS":
+  //
+  //   a) a dispatch carries purchase_order_id          -> linked, fine.
+  //   b) no linked dispatch, but the customer has the same tonnage sitting in
+  //      unlinked dispatches                           -> the goods shipped.
+  //      The dispatch lost its purchase_order_id. That is a linkage defect,
+  //      not missing revenue; COGS is already matched to the shipment.
+  //      DISPATCH_PO_UNLINKED (MEDIUM).
+  //   c) nothing at all shipped                        -> the revenue has no
+  //      shipment behind it. DISPATCH_REVENUE_MISMATCH (HIGH) — the DANGER.
+  //
+  // We still never substitute PO tonnage for COGS.
+  let unlinkedDispatchKg = new Decimal(0);
+  let unsupportedRevenueAmount = new Decimal(0);
+  const unlinkedMonths = new Set<string>();
+  const unsupportedMonths = new Set<string>();
+
+  // A customer can hold several POs that TOGETHER match the tonnage they
+  // shipped without links (NEXIRA: 22,000 + 23,000 kg against 45,000 kg of
+  // unlinked dispatches), so the tonnage test is per customer, not per PO.
+  const openByCustomer = new Map<string, { poKg: Decimal; candKg: Decimal; candMonth: string | null; productMismatch: boolean }>();
   for (const po of poRows) {
+    if (po.linked_month) continue;
+    const key = String(po.customer_id);
+    const entry = openByCustomer.get(key) ?? {
+      poKg: new Decimal(0),
+      candKg: toDecimal(po.cand_kg ?? '0'),
+      candMonth: po.cand_month,
+      productMismatch: false,
+    };
+    entry.poKg = entry.poKg.plus(toDecimal(po.qty_kg));
+    if (po.cand_kg !== null) entry.candKg = toDecimal(po.cand_kg);
+    if (po.cand_month) entry.candMonth = po.cand_month;
+    if (po.cand_product_mismatch) entry.productMismatch = true;
+    openByCustomer.set(key, entry);
+  }
+  const customerTonageMatches = (customerId: string): boolean => {
+    const e = openByCustomer.get(customerId);
+    return !!e && e.candKg.gt(0) && e.candKg.minus(e.poKg).abs().lte(new Decimal(1));
+  };
+
+  for (const po of poRows) {
+    if (po.linked_month) continue;
+    const poKg = toDecimal(po.qty_kg);
+    if (customerTonageMatches(po.customer_id) && po.cand_month) {
+      unlinkedDispatchKg = unlinkedDispatchKg.plus(poKg);
+      unlinkedMonths.add(po.cand_month);
+      const entry = openByCustomer.get(String(po.customer_id));
+      exceptions.push({
+        code: 'DISPATCH_PO_UNLINKED',
+        severity: 'MEDIUM',
+        message:
+          `Purchase order ${po.po_number} (${po.qty_kg} kg) has no dispatch linked to it, but unlinked ` +
+          `dispatches for the same customer in ${po.cand_month} carry the same tonnage ` +
+          `(${entry?.candKg.toFixed(3) ?? po.cand_kg} kg across ${entry?.poKg.toFixed(3) ?? po.qty_kg} kg of open POs). ` +
+          'The goods shipped — link the dispatch to the purchase order so the shipment proves the revenue.' +
+          (entry?.productMismatch
+            ? ' The dispatch was also booked against a DIFFERENT product: correct the product on the dispatch.'
+            : ''),
+        entity: 'PURCHASE_ORDER',
+        entityId: po.id,
+        qtyKg: poKg.toFixed(3),
+      });
+      continue;
+    }
+    if (po.po_month) unsupportedMonths.add(po.po_month);
+    unsupportedRevenueAmount = unsupportedRevenueAmount.plus(toDecimal(po.total_amount));
     exceptions.push({
       code: 'DISPATCH_REVENUE_MISMATCH',
       severity: 'HIGH',
       message:
         `Purchase order ${po.po_number} (${po.qty_kg} kg, ${po.status}) was booked in the period ` +
-        'with no dispatch record. Revenue cannot be matched to COGS until the physical dispatch is recorded.',
+        'with no dispatch record and no matching shipment. ' +
+        'Revenue cannot be matched to COGS until the physical dispatch is recorded.',
       entity: 'PURCHASE_ORDER',
       entityId: po.id,
-      qtyKg: toDecimal(po.qty_kg).toFixed(3),
+      qtyKg: poKg.toFixed(3),
     });
   }
 
@@ -580,6 +805,12 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     totalCleanGeneratedKg: totalCleanGenerated,
     totalDispatchedKg: totalDispatched,
     totalCogsNgn: totalCogs,
+    inventoryWriteOffNgn,
+    writeOffLines,
+    unlinkedDispatchKg,
+    unsupportedRevenueAmount,
+    unlinkedPoMonths: [...unlinkedMonths].sort(),
+    unsupportedPoMonths: [...unsupportedMonths].sort(),
     products: rows,
     exceptions: [...exceptions, ...position.exceptions],
   };

@@ -492,6 +492,18 @@
     border: 1px solid #c8d4c3 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    /* A card that is taller than a page must be allowed to split, or the
+       whole card is pushed onto the next sheet and leaves the previous one
+       blank (the 9-page export with an empty page 1). Only the small cards
+       — the KPI tiles and the ribbon — are kept whole. */
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  /* Only elements EXPLICITLY marked are kept whole. Sizing a rule off a
+     class name is how the 812px movement-chain card became unsplittable and
+     left page 1 of the statement blank. */
+  .print-avoid-break {
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -536,7 +548,10 @@
     text-decoration: none !important;
   }
 
-  a[href^="http"]::after {
+  /* Internal links are navigational, not citations — printing their URL
+     littered the board pack with pluck-erp.vercel.app paths. Only genuinely
+     external references keep the URL. */
+  a[href^="http"]:not([href*="pluck-erp"])::after {
     content: " (" attr(href) ")";
     font-size: 7.5pt;
     color: #475569;
@@ -556,6 +571,13 @@
   .print-avoid-break {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* A heading must not be stranded at the foot of a page without its table. */
+  .cfo-section-heading,
+  .cfo-card > header {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* ---- 8. Statement signature block ---- */

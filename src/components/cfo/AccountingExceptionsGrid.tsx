@@ -43,7 +43,7 @@ export default function AccountingExceptionsGrid({
   dense?: boolean;
 }) {
   return (
-    <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+    <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
         <div className="flex items-center gap-2">
           <BsExclamationTriangle size={13} className="text-cfo-orange" aria-hidden />

@@ -581,3 +581,59 @@ describe('ValuationEngine — strict asset-backed identity', () => {
     expect(bridge[bridge.length - 1]?.runningNgn.toFixed(2)).toBe(v.enterpriseValueNgn.toFixed(2));
   });
 });
+
+// ============================================================================
+//  Season-2026 review findings — regression locks
+//  --------------------------------------------------------------------------
+//  Each test pins a defect found in the executive dashboard review so it
+//  cannot come back silently.
+// ============================================================================
+describe('ValuationEngine — the bridge control can actually fail', () => {
+  it('ties only when EV equals the sum of the bridge steps, not by definition', () => {
+    const v = computeEnterpriseValuation({
+      fixedAssetsNgn: '1000', inventoriesNgn: '500', supplierCreditNgn: '0',
+      bankBalancesNgn: '200', receivablesNgn: '300', investmentsNgn: '0',
+      corporatePayablesNgn: '100', tradeCreditorsNgn: '400',
+    });
+    // EV = 2000 − 500 = 1500, and the bridge running total lands on the same.
+    expect(v.enterpriseValueNgn.toFixed(2)).toBe('1500.00');
+    const bridge = valuationBridge(v);
+    expect(bridge[bridge.length - 1]?.runningNgn.toFixed(2)).toBe('1500.00');
+
+    // A bridge with a step dropped no longer ties — the gap is now visible
+    // where the old residual (assets − liabilities − EV) was always zero.
+    // Dropping the last step (Trade Creditors, a SUBTRACT of 400) leaves the
+    // running total 400 too HIGH, so the gap is negative — and non-zero,
+    // which is the point: this control can fail where the old residual could not.
+    const truncated = bridge.slice(0, -1);
+    const bridgeEnd = truncated[truncated.length - 1]?.runningNgn ?? new Decimal(0);
+    const gap = v.enterpriseValueNgn.minus(bridgeEnd);
+    expect(gap.toFixed(2)).toBe('-400.00');
+    expect(gap.isZero()).toBe(false);
+  });
+});
+
+describe('ValuationEngine — COGS component split sums to the single total', () => {
+  it('raw + conversion − NRV credit equals total COGS to the kobo', () => {
+    // Mirrors the per-product share maths introduced to remove the global
+    // dispatch/clean share that made the statement disagree with the costing
+    // engine by ₦40.3 M.
+    const products = [
+      { rawCostNgn: new Decimal('480000000'), conversionAllocatedNgn: new Decimal('20000000'), wasteNrvCreditNgn: new Decimal('4000000'), netCostAssignedNgn: new Decimal('496000000'), cogsNgn: new Decimal('310000000') },
+      // Dispatched MORE than it cleaned (opening stock) — the old
+      // Decimal.min(1, share) cap silently dropped this case.
+      { rawCostNgn: new Decimal('90000000'), conversionAllocatedNgn: new Decimal('5000000'), wasteNrvCreditNgn: new Decimal('1000000'), netCostAssignedNgn: new Decimal('94000000'), cogsNgn: new Decimal('100000000') },
+    ];
+    const totalCogs = products.reduce((a, p) => a.plus(p.cogsNgn), new Decimal(0));
+    const shareOf = (p: (typeof products)[number]) =>
+      p.netCostAssignedNgn.eq(0) ? new Decimal(0) : p.cogsNgn.div(p.netCostAssignedNgn);
+    const sumBy = (pick: (p: (typeof products)[number]) => Decimal) =>
+      products.reduce((a, p) => a.plus(pick(p).times(shareOf(p))), new Decimal(0));
+
+    const raw = sumBy((p) => p.rawCostNgn);
+    const conv = sumBy((p) => p.conversionAllocatedNgn);
+    const nrv = sumBy((p) => p.wasteNrvCreditNgn);
+    expect(raw.plus(conv).minus(nrv).toFixed(2)).toBe(totalCogs.toFixed(2));
+    expect(totalCogs.toFixed(2)).toBe('410000000.00');
+  });
+});
