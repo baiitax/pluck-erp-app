@@ -1,0 +1,21 @@
+# Build locally, never leak state or secrets into the image.
+node_modules
+.next
+.open-next
+.wrangler
+.git
+.github
+docs
+tests
+probes
+*.log
+
+# Secrets: supplied at runtime by the Worker, never baked into an image layer.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Local Prisma output is regenerated inside the build stage.
+src/generated

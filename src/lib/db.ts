@@ -60,19 +60,6 @@ const globalForPrisma = globalThis as unknown as {
 /** Vercel sets `VERCEL=1` in every Function. */
 const isServerless = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined;
 
-/**
- * Cloudflare Workers identifies itself in `navigator.userAgent`. On Workers the
- * Prisma client is the `workerd` build (static .wasm query compiler) and the
- * connection is a plain Postgres socket from the pool below.
- *
- * Workers forbid reusing a socket across requests, so the pool is capped at ONE
- * connection that is closed the moment it goes idle (`idleTimeoutMillis: 0`):
- * a query opens a socket, returns it, and the socket is gone before the next
- * request arrives. Long-lived pooling is the job of Neon's PgBouncer endpoint
- * (or Hyperdrive) in front of Postgres, not of this isolate.
- */
-const isWorkers =
-  typeof navigator !== 'undefined' && /Cloudflare-Workers/i.test(String(navigator.userAgent ?? ''));
 
 function resolvePoolMax(): number {
   const configured = Number(process.env.DB_POOL_MAX);
@@ -109,14 +96,13 @@ function createPrismaClient(): PrismaClient {
 
   // Pool sizing: 1 on serverless, 10 elsewhere. Set DB_POOL_MAX=1 when running
   // against a single-connection server (e.g. the embedded PGlite dev socket).
-  const poolMax = isWorkers ? 1 : resolvePoolMax();
+  const poolMax = resolvePoolMax();
 
   const adapter = new PrismaPg({
     connectionString: explicitPgTlsMode(connectionString),
     // Absorb a Neon compute resume instead of failing the first request.
     connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS ?? 20_000),
-    // Workers: never hold an idle socket (it could not serve the next request).
-    idleTimeoutMillis: isWorkers || poolMax === 1 ? 0 : 30_000,
+    idleTimeoutMillis: poolMax === 1 ? 0 : 30_000,
     max: poolMax,
     // Detect half-open sockets left by an idle Lambda rather than hanging.
     keepAlive: true,

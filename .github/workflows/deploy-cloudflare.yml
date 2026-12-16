@@ -1,0 +1,60 @@
+name: Deploy to Cloudflare Containers
+
+# Manual by default: run it from the Actions tab, or add a `push:` trigger once
+# the Worker hostname has replaced Vercel as the address people use.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "deploy" to confirm a production deploy
+        required: true
+
+concurrency:
+  group: cloudflare-containers
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build image and deploy Worker
+    runs-on: ubuntu-latest
+    if: github.event.inputs.confirm == 'deploy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and tests
+        run: |
+          npx tsc --noEmit
+          npx vitest run
+
+      # Wrangler builds ./Dockerfile with the runner's Docker daemon, pushes the
+      # image to the Cloudflare registry, and deploys the Worker that fronts it.
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          wranglerVersion: '4.174.0'
+
+      - name: Smoke test the deployment
+        run: |
+          set -euo pipefail
+          HOST="${{ vars.PLUCK_WORKER_URL }}"
+          if [ -z "$HOST" ]; then echo "::warning::set the PLUCK_WORKER_URL repository variable to smoke-test the deploy"; exit 0; fi
+          echo "Waiting for the container to boot…"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$HOST/login")
+            echo "attempt $i: /login -> $code"
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          curl -sf --max-time 30 "$HOST/api/health/db" | tee /tmp/health.json
+          grep -q '"ok":true' /tmp/health.json
