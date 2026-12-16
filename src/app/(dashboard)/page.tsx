@@ -22,11 +22,14 @@ import { InventoryCompositionChart, ProfitTrendChart } from '@/components/cfo/Fi
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { runQuery } from '@/lib/data-result';
-import { getControlCenterData, type ControlCenterData } from '@/lib/queries/control-center';
+import { getControlCenterDataResilient, type ControlCenterData } from '@/lib/queries/control-center';
 import { kgFormat, moneyCompact, moneyNGN, toDecimal } from '@/lib/money';
 import { toDonutDto, toProfitTrendDto } from '@/lib/serializers';
 
 export const metadata: Metadata = { title: 'CFO Financial Control Center' };
+
+/** Headroom for a cold Neon compute on a ~48-statement page (see control-center). */
+export const maxDuration = 30;
 
 /**
  * Flagship CFO Financial Control Center (DIRECTOR / CFO only).
@@ -47,7 +50,7 @@ export default async function ControlCenterPage({
   const period = resolvePeriod(season, year);
   const years = yearOptions(new Date().getUTCFullYear(), 2023);
 
-  const result = await runQuery(() => getControlCenterData(season, year), 'ControlCenter');
+  const result = await runQuery(() => getControlCenterDataResilient(season, year), 'ControlCenter');
 
   return (
     <div className="space-y-5">
@@ -90,7 +93,7 @@ export default async function ControlCenterPage({
       {!result.ok ? (
         <FinancialFailSafe
           source="The CFO Financial Control Center"
-          detail={result.error}
+          detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}
           onRetryHref={`/?season=${season}&year=${year}`}
         />
       ) : (

@@ -63,8 +63,15 @@ const isServerless = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTI
 function resolvePoolMax(): number {
   const configured = Number(process.env.DB_POOL_MAX);
   if (Number.isFinite(configured) && configured > 0) return Math.floor(configured);
-  // A single connection per Function instance: the pooler multiplexes the rest.
-  return isServerless ? 1 : 10;
+  // Three connections per Function instance, not one.
+  //
+  // The control center fans out to ~48 statements across six engines. On a
+  // single connection those run strictly one after another, so an instance
+  // serving two or three concurrent views (a dashboard plus a report tab)
+  // queues past the acquire timeout and the page renders DATA UNAVAILABLE —
+  // the failure that looked like "the dashboard will not load". Three is still
+  // small enough that the PgBouncer endpoint absorbs it.
+  return isServerless ? 3 : 10;
 }
 
 function createPrismaClient(): PrismaClient {
@@ -104,9 +111,14 @@ function createPrismaClient(): PrismaClient {
   return new PrismaClient({
     adapter,
     log:
-      process.env.NODE_ENV === 'development'
-        ? ['warn', 'error']
-        : ['error'],
+      // `DB_LOG_QUERIES=1` adds statement logging: the only way to see the real
+      // fan-out and latency of a heavy page (e.g. the control center) without a
+      // profiler attached. Never enabled in a normal run.
+      process.env.DB_LOG_QUERIES === '1'
+        ? ['query', 'warn', 'error']
+        : process.env.NODE_ENV === 'development'
+          ? ['warn', 'error']
+          : ['error'],
   });
 }
 
