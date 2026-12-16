@@ -581,7 +581,11 @@ explains the implementation in more detail:
 - [`CONCURRENCY_TESTS.md`](./docs/CONCURRENCY_TESTS.md) — concurrency and
   locking test notes;
 - [`PO_PAYMENT_FORENSICS.md`](./docs/PO_PAYMENT_FORENSICS.md) — purchase-order
-  and payment reconciliation findings.
+  and payment reconciliation findings;
+- [`EXECUTIVE_DASHBOARD_REVIEW.md`](./docs/EXECUTIVE_DASHBOARD_REVIEW.md) —
+  review of the CFO Financial Control Center (design, calculation, UX), its
+  §5 prioritised fix list, and the three remediation passes with their
+  verified before/after figures.
 
 When changing a financial rule, update the relevant domain test and the
 associated audit or design document in the same change.
