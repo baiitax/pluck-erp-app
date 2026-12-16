@@ -189,6 +189,74 @@ export async function createDispatchAction(_prev: ActionState, formData: FormDat
   return { ok: true, message: `Dispatch ${trackingRef} created (IN_TRANSIT).` };
 }
 
+/**
+ * Re-point an existing dispatch at the purchase order it shipped against.
+ *
+ * A legacy dispatch was captured without `purchase_order_id` — the goods moved
+ * and the PO exists, but the link was never recorded, so the revenue side of
+ * the Control Center could not prove the shipment supported the order and the
+ * PO sat UNFULFILLED. This is a DATA REPAIR, not a new dispatch: quantities,
+ * dates and stock movements are untouched.
+ *
+ * Deliberately narrower than `createDispatchAction`:
+ *   • the PO must be APPROVED or COMPLETED;
+ *   • the customer must match (the goods went to that buyer — this is the
+ *     evidence that the link is right);
+ *   • the PRODUCT is NOT required to match. Season 2026 has 15 of 16 POs on
+ *     the default product master (`Plck-Prd-0002`) regardless of what was
+ *     actually shipped, so a product test would reject correct links. The
+ *     mismatch is recorded in the audit row instead.
+ *   • the dispatch must currently be unlinked, and the sum dispatched against
+ *     the PO may not exceed its quantity plus the 2 % tolerance.
+ *
+ * Director/CFO only: this changes what an approved PO is worth in the control
+ * totals, so it carries the same authority as an approval.
+ */
+export async function linkDispatchToPoAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  let session;
+  try { session = await requireActionSession('dispatches.capture'); } catch (e) { return { error: (e as Error).message }; }
+  if (!['DIRECTOR', 'CFO'].includes(session.role)) return { error: 'Only a Director or CFO may re-link a dispatch to a purchase order.' };
+  const dispatchId = String(formData.get('dispatchId') ?? '');
+  const purchaseOrderId = String(formData.get('purchaseOrderId') ?? '');
+  const justification = readJustification(formData);
+  if (!dispatchId || !purchaseOrderId) return { error: 'Select both a dispatch and a purchase order.' };
+  if (justification.length < 10) return { error: 'A reason of at least 10 characters is required to re-link a dispatch.' };
+  try {
+    await db.$transaction(async (tx) => {
+      const d = await tx.dispatch.findUniqueOrThrow({ where: { id: dispatchId } });
+      if (d.purchaseOrderId) throw new Error('This dispatch is already linked to a purchase order.');
+      if (d.status === 'CANCELLED') throw new Error('A cancelled dispatch cannot be linked.');
+      await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${purchaseOrderId}::uuid FOR UPDATE`;
+      const po = await tx.purchaseOrder.findUniqueOrThrow({ where: { id: purchaseOrderId } });
+      if (!['APPROVED', 'COMPLETED'].includes(po.status)) throw new Error('Only an APPROVED or COMPLETED purchase order can be linked.');
+      if (po.customerId !== d.customerId) throw new Error('Customer does not match the purchase order — the link would not be evidence.');
+      const existing = await tx.dispatch.aggregate({ where: { purchaseOrderId: po.id, status: { not: 'CANCELLED' } }, _sum: { qtyKg: true } });
+      const already = toDecimal(existing._sum.qtyKg?.toString() ?? '0');
+      if (already.plus(toDecimal(d.qtyKg.toString())).gt(toDecimal(po.qtyKg.toString()).times('1.02'))) {
+        throw new Error('PO_OVER_SHIPMENT: linking this dispatch would exceed the contracted quantity plus 2% tolerance.');
+      }
+      const productMismatch = po.productId !== d.productId;
+      await tx.dispatch.update({ where: { id: d.id }, data: { purchaseOrderId: po.id } });
+      const totalDispatched = already.plus(toDecimal(d.qtyKg.toString()));
+      const fulfillmentStatus = totalDispatched.gte(toDecimal(po.qtyKg.toString())) ? 'FULFILLED' : 'PARTIALLY_DISPATCHED';
+      await tx.purchaseOrder.update({ where: { id: po.id }, data: { fulfillmentStatus } });
+      await recordAuditLog(tx, {
+        actorId: session.userId, actorRole: session.role, entityType: 'DISPATCH', entityId: d.id,
+        action: 'LINK_TO_PO',
+        before: { purchaseOrderId: null, poFulfillmentStatus: po.fulfillmentStatus },
+        after: {
+          purchaseOrderId: po.id, poNumber: po.poNumber, trackingRef: d.trackingRef,
+          qtyKg: toKgString(d.qtyKg.toString()), poFulfillmentStatus: fulfillmentStatus,
+          productMismatch, justification,
+        },
+      });
+    }, { isolationLevel: 'Serializable' });
+  } catch (err) { return { error: `Link rejected: ${(err as Error).message.slice(0, 240)}` }; }
+  revalidatePath('/logistics/dispatches'); revalidatePath('/sales/purchase-orders');
+  revalidatePath('/'); revalidatePath('/dashboard/stock');
+  return { ok: true, message: 'Dispatch linked to its purchase order and fulfilment recomputed.' };
+}
+
 export async function updateDispatchStatusAction(formData: FormData): Promise<void> {
   const session = await requireActionSession('dispatches.capture');
   const id = String(formData.get('id') ?? '');

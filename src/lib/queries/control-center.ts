@@ -19,7 +19,7 @@
 import { db } from '@/lib/db';
 import { Decimal, money, toDecimal, usdToNgn } from '@/lib/money';
 import { resolvePeriod, type PeriodBounds, type Season } from '@/lib/period';
-import { getValuationPayload } from '@/services/valuation-engine';
+import { getValuationPayload, type ValuationPayload } from '@/services/valuation-engine';
 import {
   getInventoryPosition,
   type InventoryPosition,
@@ -30,14 +30,189 @@ import {
   getReceivables,
   getCorporatePayablesPosition,
   type ReceivablesResult,
+  type CorporatePayablesResult,
 } from '@/services/receivables-payables-engine';
-import { getSupplierPositions } from '@/services/supplier-ledger-engine';
+import { getSupplierPositions, type SupplierLedgerOverview } from '@/services/supplier-ledger-engine';
+import { AccountingException } from '@/services/errors';
 import { getClosingFxRate } from '@/services/fx-engine';
 import { isTransientDbError } from '@/lib/db-resilience';
 import { inventoryClosingNote } from '@/lib/inventory-close-note';
 import type { InventoryLedgerProduct, InventoryLedgerStageRow } from '@/lib/serializers';
 
 const utcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+
+/**
+ * Settle one engine load. A rejected section is recorded as a gap and replaced
+ * with a safe EMPTY value, never a plausible number: the page then renders a
+ * degraded card for that section instead of taking the whole control center
+ * down. The error text is scrubbed — a driver message can carry credentials,
+ * connection details and SQL.
+ */
+type Settled<T> = { ok: true; value: T } | { ok: false; error: unknown };
+
+async function settle<T>(load: () => Promise<T>): Promise<Settled<T>> {
+  try {
+    return { ok: true, value: await load() };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+
+/** Safe, already-scrubbed reason for a gap. Never the raw message. */
+function gapDetail(error: unknown): string {
+  if (error instanceof AccountingException) {
+    const first = error.details[0];
+    return first ? `${first.code}: ${first.message}` : 'The engine reported the dataset as unavailable.';
+  }
+  if (isTransientDbError(error)) {
+    return 'The ledger connection dropped before this section could be read. Retry — nothing was changed.';
+  }
+  const code = typeof error === 'object' && error !== null && 'code' in error ? String((error as { code?: unknown }).code ?? '') : '';
+  return code ? `The section could not be read (reference ${code.slice(0, 12)}).` : 'The section could not be read.';
+}
+
+const emptyValuationPayload = (
+  start: Date,
+  end: Date,
+  reportingDate: Date,
+  label: string,
+  fx: Decimal,
+): ValuationPayload => ({
+  period: { start, end, reportingDate, season: null, label },
+  fx: { closing: fx, average: fx, closingDate: reportingDate.toISOString().slice(0, 10) },
+  balanceSheet: {
+    bankBalances: [],
+    bankBalancesNgn: new Decimal(0),
+    tradeReceivablesNgn: new Decimal(0),
+    receivablesUsd: new Decimal(0),
+    receivablesNgn: new Decimal(0),
+    inventories: {
+      rawKg: new Decimal(0), cleanKg: new Decimal(0), wasteKg: new Decimal(0),
+      rawValueNgn: new Decimal(0), cleanValueNgn: new Decimal(0), wasteValueNgn: new Decimal(0),
+      totalNgn: new Decimal(0),
+    },
+    supplierAdvancesNgn: new Decimal(0),
+    investmentsNgn: new Decimal(0),
+    fixedAssetsNgn: new Decimal(0),
+    totalAssetsNgn: new Decimal(0),
+    corporatePayablesNgn: new Decimal(0),
+    corporatePayablesOverdueNgn: new Decimal(0),
+    corporatePayablesMaturing30Ngn: new Decimal(0),
+    tradeCreditorsNgn: new Decimal(0),
+    totalPayablesNgn: new Decimal(0),
+    netWorkingCapitalNgn: new Decimal(0),
+  },
+  valuation: {
+    fixedAssetsNgn: new Decimal(0),
+    inventoriesNgn: new Decimal(0),
+    supplierCreditNgn: new Decimal(0),
+    bankBalancesNgn: new Decimal(0),
+    receivablesNgn: new Decimal(0),
+    investmentsNgn: new Decimal(0),
+    corporatePayablesNgn: new Decimal(0),
+    tradeCreditorsNgn: new Decimal(0),
+    totalAssetsNgn: new Decimal(0),
+    totalLiabilitiesNgn: new Decimal(0),
+    enterpriseValueNgn: new Decimal(0),
+  },
+  bridge: [],
+  bridgeCheck: {
+    totalAssetsNgn: new Decimal(0),
+    totalPayablesNgn: new Decimal(0),
+    enterpriseValueNgn: new Decimal(0),
+    residualNgn: new Decimal(0),
+    bridgeGapNgn: new Decimal(0),
+    ties: false,
+  },
+  incomeStatement: {
+    revenueNgn: new Decimal(0),
+    exportRevenueNgn: new Decimal(0),
+    revenueSupported: false,
+    unsupportedRevenueAmount: new Decimal(0),
+    wasteRevenueNgn: new Decimal(0),
+    netExportRevenueNgn: new Decimal(0),
+    cogsNgn: new Decimal(0),
+    cogsRawNgn: new Decimal(0),
+    cogsConversionNgn: new Decimal(0),
+    cogsWasteNrvCreditNgn: new Decimal(0),
+    grossProfitNgn: new Decimal(0),
+    exportLogisticsNgn: new Decimal(0),
+    adminOverheadNgn: new Decimal(0),
+    stockWriteOffNgn: new Decimal(0),
+    directorDrawNgn: new Decimal(0),
+    operatingProfitNgn: new Decimal(0),
+    netProfitNgn: new Decimal(0),
+  },
+  monthly: [],
+  aging: [],
+  inventoryExceptions: [],
+  exceptions: [],
+});
+
+const emptyInventoryPosition = (start: Date, end: Date): InventoryPosition => ({
+  periodStart: start,
+  periodEnd: end,
+  products: [],
+  totals: {
+    rawOpeningKg: new Decimal(0), rawClosingKg: new Decimal(0),
+    cleanOpeningKg: new Decimal(0), cleanClosingKg: new Decimal(0),
+    wasteOpeningKg: new Decimal(0), wasteClosingKg: new Decimal(0),
+  },
+  exceptions: [],
+});
+
+const emptyCosting = (start: Date, end: Date): PeriodCosting => ({
+  periodStart: start,
+  periodEnd: end,
+  directFactoryPoolNgn: new Decimal(0),
+  totalRawConsumedKg: new Decimal(0),
+  totalCleanGeneratedKg: new Decimal(0),
+  totalDispatchedKg: new Decimal(0),
+  totalCogsNgn: new Decimal(0),
+  inventoryWriteOffNgn: new Decimal(0),
+  writeOffLines: [],
+  unpostedWriteOffNgn: new Decimal(0),
+  postedWriteOffNgn: new Decimal(0),
+  postedWriteOffRefs: [],
+  unlinkedDispatchKg: new Decimal(0),
+  unsupportedRevenueAmount: new Decimal(0),
+  unlinkedPoMonths: [],
+  unsupportedPoMonths: [],
+  products: [],
+  exceptions: [],
+});
+
+const emptyReceivables = (asOf: Date, fx: Decimal): ReceivablesResult => ({
+  asOf,
+  closingFxNgnPerUsd: fx,
+  openReceivables: [],
+  totalNgn: new Decimal(0),
+  totalByCurrency: { NGN: new Decimal(0), USD: new Decimal(0) },
+  aging: [],
+  poPipeline: [],
+  pipelineTotalNgn: new Decimal(0),
+  exceptions: [],
+});
+
+const emptyPayables = (asOf: Date): CorporatePayablesResult => ({
+  asOf,
+  positions: [],
+  currentPayablesNgn: new Decimal(0),
+  overduePayablesNgn: new Decimal(0),
+  maturing30DaysNgn: new Decimal(0),
+  totalOutstandingNgn: new Decimal(0),
+  exceptions: [],
+});
+
+const emptySupplierOverview = (): SupplierLedgerOverview => ({
+  suppliers: [],
+  totals: {
+    prepaidAdvanceNgn: new Decimal(0),
+    tradeCreditorNgn: new Decimal(0),
+    totalDeliveredNgn: new Decimal(0),
+    totalAdvancesNetNgn: new Decimal(0),
+  },
+});
 const s2 = (v: Decimal | string | number) => money(v).toFixed(2);
 const s3 = (v: Decimal | string | number) => toDecimal(v).toDecimalPlaces(3, Decimal.ROUND_HALF_UP).toFixed(3);
 
@@ -58,6 +233,52 @@ export interface ControlCenterException {
   message: string;
   href: string;
   entity?: string;
+  /** Record this exception is about, when the engine knows one. Used to build
+   *  a deep link that opens the offending row rather than the module. */
+  entityId?: string;
+}
+
+/** Per-section load state. A section whose engine could not be read renders a
+ *  degraded card instead of taking the whole control center down with it. */
+export type SectionStatus = 'OK' | 'UNAVAILABLE';
+
+export interface SectionGap {
+  /** Machine name of the section (stable across releases). */
+  section: 'balanceSheet' | 'incomeStatement' | 'valuation' | 'chain' | 'ledger' | 'receivables' | 'payables' | 'suppliers' | 'banks' | 'exceptions';
+  /** Human heading the reader sees. */
+  label: string;
+  /** Which engine failed to supply it. */
+  source: string;
+  /** Safe, already-scrubbed explanation — never a raw driver message. */
+  detail: string;
+}
+
+/** Headline figures the control-summary strip reports, with the prior period's
+ *  value beside them so the reader can see direction, not just level. */
+export interface ControlSummary {
+  severity: { danger: number; warning: number; info: number; total: number };
+  /** Ordered worst-first; the strip shows the first few and the rest a count. */
+  top: ControlCenterException[];
+  hasCritical: boolean;
+  gaps: SectionGap[];
+}
+
+export interface PriorPeriodComparison {
+  label: string;
+  start: string;
+  lastDay: string;
+  netExportRevenueNgn: string;
+  grossProfitNgn: string;
+  operatingProfitNgn: string;
+  netProfitNgn: string;
+  enterpriseValueNgn: string;
+  cashNgn: string;
+  totalAssetsNgn: string;
+  /** TRUE when the prior period could not be read (no bank balance, no FX
+   *  rate, …). The strip then shows "not comparable" rather than a fake delta. */
+  unavailable: boolean;
+  /** Why it is unavailable, when it is. */
+  unavailableReason?: string;
 }
 
 export interface ControlCenterData {
@@ -258,6 +479,16 @@ export interface ControlCenterData {
   bankTotals: { ngnAccountNgn: string; usdAccountUsd: string; totalNgn: string };
 
   exceptions: ControlCenterException[];
+
+  /** Control-summary strip: counts by severity + the worst break first. */
+  summary: ControlSummary;
+
+  /** Prior-period headline for delta chips. */
+  priorPeriod: PriorPeriodComparison;
+
+  /** TRUE when at least one section could not be loaded; the page then shows
+   *  degraded cards for those sections and a banner naming them. */
+  degraded: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -274,9 +505,25 @@ const EXCEPTION_ROUTES: Array<{ match: RegExp; href: string }> = [
   { match: /WORKING_CAPITAL|LIQUIDITY/i, href: '/dashboard/liquidity' },
 ];
 
-export function exceptionHref(code: string): string {
+/**
+ * Where an exception's "Open module" link goes. When the engine named the record
+ * the exception is about, the query string opens THAT record instead of the
+ * module's landing list — a control that points at a list is a control the
+ * reader has to finish themselves.
+ */
+export function exceptionHref(code: string, entityId?: string): string {
   const hit = EXCEPTION_ROUTES.find((r) => r.match.test(code));
-  return hit?.href ?? '/';
+  const href = hit?.href ?? '/';
+  if (!entityId) return href;
+  // Order matters: a PO-level dispatch exception (mismatch / unlinked) carries a
+  // PURCHASE ORDER id, not a dispatch id, and the generic DISPATCH rule below
+  // would send the reader to the wrong module with an id it cannot resolve.
+  if (/DISPATCH_REVENUE_MISMATCH|DISPATCH_PO_UNLINKED|PURCHASE_ORDER/i.test(code)) {
+    return `/sales/purchase-orders?po=${encodeURIComponent(entityId)}`;
+  }
+  if (/^DISPATCH/i.test(code)) return `${href}?dispatch=${encodeURIComponent(entityId)}`;
+  if (/BOOKS_RESET|RECONCILIATION/i.test(code)) return `${href}?ref=${encodeURIComponent(entityId)}`;
+  return href;
 }
 
 export function severityBand(raw: string): 'DANGER' | 'WARNING' | 'INFO' {
@@ -449,73 +696,130 @@ export async function getControlCenterData(
   const closingFxRow = await getClosingFxRate(reportingDate);
   const closingFx = toDecimal(closingFxRow.rateNgnPerUsd);
 
+  // Each engine settles on its own. A section that cannot be read renders a
+  // degraded card and the rest of the control center still stands — before
+  // this, one bank account with no statement before the reporting date took
+  // all twelve sections down (MAIN_SEASON 2025 rendered nothing at all).
   const [
-    payload,
-    position,
-    costing,
-    receivables,
-    payablesPosition,
-    payablesNow,
-    supplierOverview,
-    bankRows,
-    closeCountRows,
-    payableTxnRows,
-    writtenOffRows,
+    payloadSettled,
+    positionSettled,
+    costingSettled,
+    receivablesSettled,
+    payablesPositionSettled,
+    payablesNowSettled,
+    supplierSettled,
+    bankRowsSettled,
+    closeCountSettled,
+    payableTxnSettled,
+    writtenOffSettled,
   ] = await Promise.all([
-    getValuationPayload(start, end, reportingDate, { season, label: period.label }),
-    getInventoryPosition(start, end),
-    getPeriodCosting(start, end),
-    getReceivables(reportingDate, closingFx, { onOrBefore: reportingDate }),
-    getCorporatePayablesPosition(reportingDate),
+    settle(() =>
+      getValuationPayload(start, end, reportingDate, {
+        season,
+        label: period.label,
+        // A closed prior season has bank accounts whose statements were never
+        // imported. Exclude them (cash understated, exception raised) rather
+        // than refusing to render the period at all.
+        onMissingBankBalance: 'exclude',
+      }),
+    ),
+    settle(() => getInventoryPosition(start, end)),
+    settle(() => getPeriodCosting(start, end)),
+    settle(() => getReceivables(reportingDate, closingFx, { onOrBefore: reportingDate })),
+    settle(() => getCorporatePayablesPosition(reportingDate)),
     // The same schedule struck at today's settlement record: a payable settled
     // after the reporting date is still open on paper for the period end, but
     // the owner needs to see that nothing is owed on it now.
-    getCorporatePayablesPosition(utcDay(now)),
-    getSupplierPositions(reportingDate),
+    settle(() => getCorporatePayablesPosition(utcDay(now))),
+    settle(() => getSupplierPositions(reportingDate)),
     // Latest weekly closing balance per active account, as of reporting date.
-    db.$queryRawUnsafe<BankRow[]>(
-      `SELECT b.bank_name, b.account_number, b.currency::text AS currency,
-              cb.closing_balance::text AS closing_balance, cb.week_ending
-       FROM public.bank_accounts b
-       LEFT JOIN LATERAL (
-         SELECT x.closing_balance, x.week_ending
-         FROM public.bank_closing_balances x
-         WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
-         ORDER BY x.week_ending DESC
-         LIMIT 1
-       ) cb ON TRUE
-       WHERE b.is_active = TRUE
-       ORDER BY b.currency, b.bank_name`,
-      reportingDate,
+    settle(() =>
+      db.$queryRawUnsafe<BankRow[]>(
+        `SELECT b.bank_name, b.account_number, b.currency::text AS currency,
+                cb.closing_balance::text AS closing_balance, cb.week_ending
+         FROM public.bank_accounts b
+         LEFT JOIN LATERAL (
+           SELECT x.closing_balance, x.week_ending
+           FROM public.bank_closing_balances x
+           WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
+           ORDER BY x.week_ending DESC
+           LIMIT 1
+         ) cb ON TRUE
+         WHERE b.is_active = TRUE
+         ORDER BY b.currency, b.bank_name`,
+        reportingDate,
+      ),
+    ),
+    // Evidence for a zero inventory line: POSTED counts dated the reporting date.
+    settle(() =>
+      db.$queryRawUnsafe<Array<{ count: number; net_kg: string }>>(
+        `SELECT COUNT(*)::int AS count,
+                COALESCE(SUM(r.adjustment_qty_kg), 0)::text AS net_kg
+         FROM public.stock_reconciliations r
+         WHERE r.status = 'POSTED'
+           AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) = $1::date`,
+        reportingDate,
+      ),
     ),
     // Cash funded vs refunded per supplier — one grouped query.
-    // Evidence for a zero inventory line: POSTED counts dated the reporting date.
-    db.$queryRawUnsafe<Array<{ count: number; net_kg: string }>>(
-      `SELECT COUNT(*)::int AS count,
-              COALESCE(SUM(r.adjustment_qty_kg), 0)::text AS net_kg
-       FROM public.stock_reconciliations r
-       WHERE r.status = 'POSTED'
-         AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) = $1::date`,
-      reportingDate,
-    ),
-    db.$queryRawUnsafe<Array<{ supplier_id: string; disbursed: string; refunded: string }>>(
-      `SELECT supplier_id,
-              COALESCE(SUM(CASE WHEN entry_type = 'DISBURSEMENT' THEN amount_ngn ELSE 0 END), 0)::text AS disbursed,
-              COALESCE(SUM(CASE WHEN entry_type = 'REFUND' THEN ABS(amount_ngn) ELSE 0 END), 0)::text AS refunded
-       FROM public.supplier_advances
-       WHERE transaction_date <= $1::date
-       GROUP BY supplier_id`,
-      reportingDate,
+    settle(() =>
+      db.$queryRawUnsafe<Array<{ supplier_id: string; disbursed: string; refunded: string }>>(
+        `SELECT supplier_id,
+                COALESCE(SUM(CASE WHEN entry_type = 'DISBURSEMENT' THEN amount_ngn ELSE 0 END), 0)::text AS disbursed,
+                COALESCE(SUM(CASE WHEN entry_type = 'REFUND' THEN ABS(amount_ngn) ELSE 0 END), 0)::text AS refunded
+         FROM public.supplier_advances
+         WHERE transaction_date <= $1::date
+         GROUP BY supplier_id`,
+        reportingDate,
+      ),
     ),
     // Written-off / cancelled payables: a row that vanishes from today's
     // position because it was WRITTEN_OFF is NOT the same as one that was
     // paid. Without this the schedule reported the whole obligation as
     // "settled after period", inflating the paid figure.
-    db.$queryRawUnsafe<Array<{ payable_ref: string; status: string }>>(
-      `SELECT payable_ref, status::text AS status FROM public.corporate_payables
-       WHERE status IN ('WRITTEN_OFF','CANCELLED')`,
+    settle(() =>
+      db.$queryRawUnsafe<Array<{ payable_ref: string; status: string }>>(
+        `SELECT payable_ref, status::text AS status FROM public.corporate_payables
+         WHERE status IN ('WRITTEN_OFF','CANCELLED')`,
+      ),
     ),
   ]);
+
+  // ---- Degradation ledger -----------------------------------------------------
+  const gaps: SectionGap[] = [];
+  const noteGap = (
+    section: SectionGap['section'],
+    label: string,
+    source: string,
+    result: Settled<unknown>,
+  ) => {
+    if (!result.ok) {
+      console.warn(`[control-center] section "${section}" unavailable`);
+      gaps.push({ section, label, source, detail: gapDetail(result.error) });
+    }
+  };
+  noteGap('incomeStatement', 'Income statement, valuation and bridge', 'valuation-engine', payloadSettled);
+  noteGap('chain', 'Physical movement chain', 'inventory-engine', positionSettled);
+  noteGap('ledger', 'Inventory ledger and costing', 'costing-engine', costingSettled);
+  noteGap('receivables', 'Trade receivables', 'receivables-payables-engine', receivablesSettled);
+  noteGap('payables', 'Payable schedule', 'receivables-payables-engine', payablesPositionSettled);
+  noteGap('suppliers', 'Supplier credit', 'supplier-ledger-engine', supplierSettled);
+  noteGap('banks', 'Treasury bank liquidity', 'bank_closing_balances', bankRowsSettled);
+
+  const payload = payloadSettled.ok ? payloadSettled.value : emptyValuationPayload(start, end, reportingDate, period.label, closingFx);
+  const position = positionSettled.ok ? positionSettled.value : emptyInventoryPosition(start, end);
+  const costing = costingSettled.ok ? costingSettled.value : emptyCosting(start, end);
+  const receivables = receivablesSettled.ok ? receivablesSettled.value : emptyReceivables(reportingDate, closingFx);
+  const payablesPosition = payablesPositionSettled.ok ? payablesPositionSettled.value : emptyPayables(reportingDate);
+  const payablesNow = payablesNowSettled.ok ? payablesNowSettled.value : emptyPayables(utcDay(now));
+  const supplierOverview = supplierSettled.ok ? supplierSettled.value : emptySupplierOverview();
+  const bankRows = bankRowsSettled.ok ? bankRowsSettled.value : [];
+  const closeCountRows = closeCountSettled.ok ? closeCountSettled.value : [];
+  const payableTxnRows = payableTxnSettled.ok ? payableTxnSettled.value : [];
+  const writtenOffRows = writtenOffSettled.ok ? writtenOffSettled.value : [];
+  if (!closeCountSettled.ok) gaps.push({ section: 'balanceSheet', label: 'Inventory closing evidence', source: 'stock_reconciliations', detail: gapDetail(closeCountSettled.error) });
+  if (!payableTxnSettled.ok) gaps.push({ section: 'suppliers', label: 'Supplier cash funding', source: 'supplier_advances', detail: gapDetail(payableTxnSettled.error) });
+  if (!writtenOffSettled.ok) gaps.push({ section: 'payables', label: 'Written-off payables', source: 'corporate_payables', detail: gapDetail(writtenOffSettled.error) });
 
   const customerLookup = await loadCustomerLookup(receivables);
 
@@ -753,7 +1057,8 @@ export async function getControlCenterData(
     severity: severityBand(e.severity),
     rawSeverity: e.severity,
     message: e.message,
-    href: exceptionHref(e.code),
+    href: exceptionHref(e.code, e.entityId),
+    ...(e.entityId ? { entityId: e.entityId } : {}),
   }));
   if (payload.balanceSheet.netWorkingCapitalNgn.lt(0)) {
     exceptions.push({
@@ -798,6 +1103,42 @@ export async function getControlCenterData(
     });
   }
 
+  // A section that could not be read is itself a control break. It must be
+  // visible on the exception grid, not only on the degraded card.
+  for (const g of gaps) {
+    exceptions.push({
+      code: 'SECTION_UNAVAILABLE',
+      severity: 'WARNING',
+      rawSeverity: 'MEDIUM',
+      message: `${g.label} could not be read from ${g.source}. ${g.detail}`,
+      href: '/',
+    });
+  }
+
+  // Worst first: a critical break is what the reader must see, and the old
+  // array was FIFO in engine order — the ₦191 M books reset sat below a
+  // decimal-place advisory because of where the engine happened to push it.
+  const SEVERITY_RANK: Record<string, number> = { DANGER: 0, WARNING: 1, INFO: 2 };
+  const RAW_RANK: Record<string, number> = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+  exceptions.sort((a, b) => {
+    const s = (SEVERITY_RANK[a.severity] ?? 9) - (SEVERITY_RANK[b.severity] ?? 9);
+    if (s !== 0) return s;
+    return (RAW_RANK[a.rawSeverity] ?? 9) - (RAW_RANK[b.rawSeverity] ?? 9);
+  });
+
+  const severityCounts = {
+    danger: exceptions.filter((e) => e.severity === 'DANGER').length,
+    warning: exceptions.filter((e) => e.severity === 'WARNING').length,
+    info: exceptions.filter((e) => e.severity === 'INFO').length,
+    total: exceptions.length,
+  };
+  const summary: ControlSummary = {
+    severity: severityCounts,
+    top: exceptions.slice(0, 3),
+    hasCritical: severityCounts.danger > 0,
+    gaps,
+  };
+
   // ---------------- Bridge with source labels ----------------
   // The label under each bridge line is read by a Director, so it names the
   // LEDGER in plain English. The physical table names are kept in the
@@ -822,6 +1163,51 @@ export async function getControlCenterData(
   const pctStr = (v: Decimal) => `${v.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1)}%`;
 
   const fmtDay = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+  // ---------------- Prior-period comparison ----------------
+  // Delta chips need the same five headline figures from the period before
+  // this one. It is read through the same valuation engine with missing bank
+  // statements EXCLUDED (not zeroed), and if it still cannot be read the strip
+  // says "not comparable" rather than inventing a delta.
+  const prior = resolvePeriod(season, year - 1, now);
+  const priorStart = utcDay(prior.start);
+  const priorEnd = utcDay(prior.end);
+  const priorReporting = utcDay(prior.reportingDate);
+  const priorSettled = await settle(() =>
+    getValuationPayload(priorStart, priorEnd, priorReporting, {
+      season,
+      label: prior.label,
+      onMissingBankBalance: 'exclude',
+    }),
+  );
+  const priorPeriod: PriorPeriodComparison = priorSettled.ok
+    ? {
+        label: prior.label,
+        start: priorStart.toISOString().slice(0, 10),
+        lastDay: prior.lastDay.toISOString().slice(0, 10),
+        netExportRevenueNgn: s2(priorSettled.value.incomeStatement.netExportRevenueNgn),
+        grossProfitNgn: s2(priorSettled.value.incomeStatement.grossProfitNgn),
+        operatingProfitNgn: s2(priorSettled.value.incomeStatement.operatingProfitNgn),
+        netProfitNgn: s2(priorSettled.value.incomeStatement.netProfitNgn),
+        enterpriseValueNgn: s2(priorSettled.value.valuation.enterpriseValueNgn),
+        cashNgn: s2(priorSettled.value.balanceSheet.bankBalancesNgn),
+        totalAssetsNgn: s2(priorSettled.value.balanceSheet.totalAssetsNgn),
+        unavailable: false,
+      }
+    : {
+        label: prior.label,
+        start: priorStart.toISOString().slice(0, 10),
+        lastDay: prior.lastDay.toISOString().slice(0, 10),
+        netExportRevenueNgn: '0.00',
+        grossProfitNgn: '0.00',
+        operatingProfitNgn: '0.00',
+        netProfitNgn: '0.00',
+        enterpriseValueNgn: '0.00',
+        cashNgn: '0.00',
+        totalAssetsNgn: '0.00',
+        unavailable: true,
+        unavailableReason: gapDetail(priorSettled.error),
+      };
 
   return {
     period: {
@@ -974,6 +1360,9 @@ export async function getControlCenterData(
       totalNgn: s2(bankTotalNgn),
     },
     exceptions,
+    summary,
+    priorPeriod,
+    degraded: gaps.length > 0,
   };
 }
 

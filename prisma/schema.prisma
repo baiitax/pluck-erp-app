@@ -190,6 +190,10 @@ enum CostBucket {
   ADMIN_OVERHEAD
   DIRECTOR_DRAW
   OTHER_REVENUE_OFFSET
+  /// Carrying value destroyed by a stock-count reset. Charged below operating
+  /// profit as its own line, never folded into Admin Overhead — a ₦191 M
+  /// write-off inside "overhead" would be invisible.
+  STOCK_WRITE_OFF
 }
 
 enum ExpenseStatus {

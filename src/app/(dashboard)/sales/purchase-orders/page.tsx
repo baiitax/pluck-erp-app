@@ -45,13 +45,24 @@ async function getPageData() {
   return { pos, customers, products, banks, progress, basis };
 }
 
-export default async function PurchaseOrdersPage() {
+export default async function PurchaseOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ po?: string }>;
+}) {
   const session = await requirePermissionOrRedirect('po.read');
   const canCapture = sessionCan(session, 'po.capture');
   const res = await runQuery(getPageData, 'PurchaseOrders');
   const today = new Date().toISOString().slice(0, 10);
+  // A Control Center exception deep-links here with `?po=<id>`. Pin that PO to
+  // the top of the table so the reader does not have to hunt for it.
+  const focusPoId = (await searchParams).po ?? null;
 
   const rows = res.ok ? res.data.pos : [];
+  if (focusPoId) {
+    const idx = rows.findIndex((r) => r.id === focusPoId);
+    if (idx > 0) rows.unshift(...rows.splice(idx, 1));
+  }
   const progress = res.ok ? res.data.progress : new Map();
   const basis = res.ok ? res.data.basis : null;
 
@@ -100,6 +111,13 @@ export default async function PurchaseOrdersPage() {
         <DataUnavailable message="Purchase orders could not be loaded." detail={res.error} />
       ) : (
         <>
+          {focusPoId && (
+            <div className="rounded-xl border border-cfo-blue/40 bg-cfo-blue-soft px-3 py-2 text-[11.5px] font-semibold text-cfo-ink">
+              {rows[0] && rows[0].id === focusPoId
+                ? `Showing PO ${rows[0].poNumber} first — it was flagged by a control exception.`
+                : 'The purchase order that raised the control exception is not in the current list.'}
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <KpiStatCard
               label="Approved contract value"

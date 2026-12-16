@@ -31,6 +31,7 @@ export type ExceptionCode =
   | 'OPENING_NEGATIVE'
   | 'BOOKS_RESET'
   | 'STALE_CLOSING_FX'
+  | 'BANK_BALANCE_MISSING'
   | 'DATA_UNAVAILABLE';
 
 export interface ExceptionDetail {

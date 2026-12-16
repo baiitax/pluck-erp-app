@@ -39,7 +39,7 @@ function todayIso(): string {
 export default async function ReconciliationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; ref?: string }>;
 }) {
   const session = await requireFinanceOrRedirect();
   const canCapture = sessionCan(session, 'reconciliation.capture');
@@ -82,6 +82,12 @@ export default async function ReconciliationPage({
   }, 'Reconciliation');
 
   const editing = res.ok && params.edit ? res.data.recs.find((r) => r.id === params.edit && r.status === 'PENDING') ?? null : null;
+  // A Control Center exception deep-links here with `?ref=<reconciliation_ref>`.
+  // Pin that row to the top so the reader lands on the posting that raised it.
+  const focusRef = params.ref ?? null;
+  const recRows = res.ok && focusRef
+    ? [...res.data.recs].sort((a, b) => (a.reconciliationRef === focusRef ? -1 : b.reconciliationRef === focusRef ? 1 : 0))
+    : res.ok ? res.data.recs : [];
   const visibleCells = res.ok ? res.data.onHand.filter((c) => c.stage !== 'WASTE' || !c.onHandKg.isZero()) : [];
   const pendingCount = res.ok ? res.data.recs.filter((r) => r.status === 'PENDING').length : 0;
 
@@ -335,7 +341,7 @@ export default async function ReconciliationPage({
                     ),
                 },
               ]}
-              rows={res.data.recs}
+              rows={recRows}
               rowKey={(r) => r.id}
               empty="No store checks recorded yet."
             />

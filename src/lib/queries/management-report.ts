@@ -39,7 +39,7 @@ export interface MonthlyColumn {
 }
 
 export interface MonthlyIasRow {
-  key: 'revenue' | 'cogs' | 'grossProfit' | 'exportLogistics' | 'adminOverhead' | 'operatingProfit' | 'directorDraw' | 'netProfit';
+  key: 'revenue' | 'cogs' | 'grossProfit' | 'exportLogistics' | 'adminOverhead' | 'operatingProfit' | 'stockWriteOff' | 'directorDraw' | 'netProfit';
   label: string;
   kind: 'PLUS' | 'MINUS' | 'SUBTOTAL' | 'RESULT';
   /** One value per monthly column, in column order. */
@@ -137,6 +137,7 @@ const BUCKET_LABELS: Record<string, string> = {
   ADMIN_OVERHEAD: 'Admin Overhead',
   DIRECTOR_DRAW: 'Director Draw',
   OTHER_REVENUE_OFFSET: 'Other Revenue Offset',
+  STOCK_WRITE_OFF: 'Stock Write-off (below operating profit)',
 };
 
 /**
@@ -211,6 +212,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const directFactoryByMonth = zeroRow();
   const logisticsByMonth = zeroRow();
   const adminByMonth = zeroRow();
+  const writeOffByMonth = zeroRow();
   const drawByMonth = zeroRow();
 
   for (const r of revRows) {
@@ -230,6 +232,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     if (e.bucket === 'DIRECT_FACTORY') directFactoryByMonth[i] = directFactoryByMonth[i]!.plus(amt);
     else if (e.bucket === 'EXPORT_LOGISTICS') logisticsByMonth[i] = logisticsByMonth[i]!.plus(amt);
     else if (e.bucket === 'ADMIN_OVERHEAD') adminByMonth[i] = adminByMonth[i]!.plus(amt);
+    else if (e.bucket === 'STOCK_WRITE_OFF') writeOffByMonth[i] = writeOffByMonth[i]!.plus(amt);
     else if (e.bucket === 'DIRECTOR_DRAW') drawByMonth[i] = drawByMonth[i]!.plus(amt);
   }
 
@@ -254,7 +257,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
 
   const gpByMonth = revenueByMonth.map((r, i) => r.minus(cogsByMonth[i]!));
   const opByMonth = gpByMonth.map((g, i) => g.minus(logisticsByMonth[i]!).minus(adminByMonth[i]!));
-  const netByMonth = opByMonth.map((o, i) => o.minus(drawByMonth[i]!));
+  const netByMonth = opByMonth.map((o, i) => o.minus(writeOffByMonth[i]!).minus(drawByMonth[i]!));
 
   const totalRevenue = revenueByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalCogs = cogsByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
@@ -263,6 +266,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const totalAdmin = adminByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalOp = opByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalDraw = drawByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
+  const totalWriteOff = writeOffByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalNet = netByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
 
   const row = (
@@ -287,6 +291,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     row('exportLogistics', 'Export & Logistics Expenses', 'MINUS', logisticsByMonth, totalLog),
     row('adminOverhead', 'Admin Overhead', 'MINUS', adminByMonth, totalAdmin),
     row('operatingProfit', 'Operating Profit', 'SUBTOTAL', opByMonth, totalOp),
+    row('stockWriteOff', 'Stock Write-off (count reset, below operating profit)', 'MINUS', writeOffByMonth, totalWriteOff),
     row('directorDraw', 'Director Draw', 'MINUS', drawByMonth, totalDraw),
     row('netProfit', 'Net Profit', 'RESULT', netByMonth, totalNet),
   ];
@@ -309,7 +314,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const unitCogs = costing.products.reduce((a, p) => a.plus(p.cogsNgn), new Decimal(0));
 
   // ---------------- §3 OpEx by bucket / category ----------------
-  const opexBucketKeys = ['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET'];
+  const opexBucketKeys = ['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET', 'STOCK_WRITE_OFF'];
   const bucketMonthMap = new Map<string, Decimal[]>();
   for (const b of opexBucketKeys) bucketMonthMap.set(b, zeroRow());
   let opexTotal = new Decimal(0);
