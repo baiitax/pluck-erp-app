@@ -1,16 +1,12 @@
 import Link from 'next/link';
 import {
-  BsArrowDownRight,
   BsArrowRight,
-  BsArrowUpRight,
-  BsDash,
   BsExclamationOctagon,
   BsExclamationTriangle,
   BsInfoCircle,
 } from 'react-icons/bs';
 
 import type { ControlCenterException, PriorPeriodComparison } from '@/lib/queries/control-center';
-import { toDecimal } from '@/lib/money';
 
 /**
  * The "read this first" strip under the header.
@@ -22,76 +18,12 @@ import { toDecimal } from '@/lib/money';
  * worst three, and how each headline figure moved on the period before.
  */
 
-function DeltaChip({
-  label,
-  current,
-  prior,
-  priorLabel,
-  priorUnavailable,
-}: {
-  label: string;
-  /** Raw decimal string — never a formatted one: this is parsed, not printed. */
-  current: string;
-  prior: string;
-  priorLabel: string;
-  priorUnavailable: boolean;
-}) {
-  if (priorUnavailable) {
-    return (
-      <div className="cfo-card cfo-card-pad print-avoid-break">
-        <p className="cfo-kpi-label">{label}</p>
-        <p className="mt-1.5 text-[13px] font-bold tabular tracking-tight text-cfo-ink">₦{compactMoney(current)}</p>
-        <p className="mt-0.5 text-[10.5px] leading-snug text-cfo-muted">Not comparable vs {priorLabel}</p>
-      </div>
-    );
-  }
-  const cur = toDecimal(current);
-  const pre = toDecimal(prior);
-  const diff = cur.minus(pre);
-  // Percentage change is meaningless against a zero or negative base; say the
-  // direction and the absolute move instead of printing a fake ±∞%.
-  const pct = pre.gt(0) ? diff.div(pre).times(100) : null;
-  const up = diff.gt(0);
-  const flat = diff.isZero();
-  const tone = flat ? 'text-cfo-muted' : up ? 'text-cfo-green' : 'text-cfo-red';
-  const Icon = flat ? BsDash : up ? BsArrowUpRight : BsArrowDownRight;
-  const sign = up ? '+' : diff.lt(0) ? '−' : '';
-  const absDiff = diff.abs();
-  const compact = (v: typeof absDiff) =>
-    v.gte(1_000_000_000)
-      ? `₦${v.div(1_000_000_000).toDecimalPlaces(2).toFixed(2)} B`
-      : v.gte(1_000_000)
-        ? `₦${v.div(1_000_000).toDecimalPlaces(1).toFixed(1)} M`
-        : `₦${v.toDecimalPlaces(0).toFixed(0)}`;
-  return (
-    <div className="cfo-card cfo-card-pad print-avoid-break">
-      <p className="cfo-kpi-label">{label}</p>
-      <p className="mt-1.5 text-[13px] font-bold tabular tracking-tight text-cfo-ink">₦{compactMoney(current)}</p>
-      <p className={`mt-0.5 flex items-center gap-1 text-[10.5px] font-semibold tabular ${tone}`}>
-        <Icon size={11} aria-hidden />
-        {flat ? 'No change' : `${sign}${compact(absDiff)}${pct !== null ? ` (${sign}${pct.abs().toFixed(1)}%)` : ''}`}
-        <span className="font-normal text-cfo-muted">vs {priorLabel}</span>
-      </p>
-    </div>
-  );
-}
-
 export default function ControlSummaryStrip({
   summary,
   prior,
-  netExportRevenueNgn,
-  grossProfitNgn,
-  operatingProfitNgn,
-  netProfitNgn,
-  enterpriseValueNgn,
 }: {
   summary: { severity: { danger: number; warning: number; info: number; total: number }; top: ControlCenterException[] };
   prior: PriorPeriodComparison;
-  netExportRevenueNgn: string;
-  grossProfitNgn: string;
-  operatingProfitNgn: string;
-  netProfitNgn: string;
-  enterpriseValueNgn: string;
 }) {
   const s = summary.severity;
   const clean = s.total === 0;
@@ -183,44 +115,6 @@ export default function ControlSummaryStrip({
         </ol>
       )}
 
-      {/* Prior-period deltas on the five headline figures */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5 print:grid-cols-5 print:gap-1.5">
-        <DeltaChip
-          label="Net Export Revenue"
-          current={netExportRevenueNgn}
-          prior={prior.netExportRevenueNgn}
-          priorLabel={prior.label}
-          priorUnavailable={prior.unavailable}
-        />
-        <DeltaChip
-          label="Gross Profit"
-          current={grossProfitNgn}
-          prior={prior.grossProfitNgn}
-          priorLabel={prior.label}
-          priorUnavailable={prior.unavailable}
-        />
-        <DeltaChip
-          label="Operating Profit"
-          current={operatingProfitNgn}
-          prior={prior.operatingProfitNgn}
-          priorLabel={prior.label}
-          priorUnavailable={prior.unavailable}
-        />
-        <DeltaChip
-          label="Net Profit"
-          current={netProfitNgn}
-          prior={prior.netProfitNgn}
-          priorLabel={prior.label}
-          priorUnavailable={prior.unavailable}
-        />
-        <DeltaChip
-          label="Enterprise Value"
-          current={enterpriseValueNgn}
-          prior={prior.enterpriseValueNgn}
-          priorLabel={prior.label}
-          priorUnavailable={prior.unavailable}
-        />
-      </div>
       {prior.unavailable && prior.unavailableReason && (
         <p className="text-[10.5px] text-cfo-muted">
           {prior.label} could not be compared: {prior.unavailableReason}
@@ -228,17 +122,4 @@ export default function ControlSummaryStrip({
       )}
     </section>
   );
-}
-
-/** ₦1.2 B / ₦830.0 M for a raw decimal string. */
-function compactMoney(value: string): string {
-  const v = toDecimal(value);
-  const neg = v.lt(0);
-  const abs = v.abs();
-  const body = abs.gte(1_000_000_000)
-    ? `${abs.div(1_000_000_000).toDecimalPlaces(2).toFixed(2)} B`
-    : abs.gte(1_000_000)
-      ? `${abs.div(1_000_000).toDecimalPlaces(1).toFixed(1)} M`
-      : abs.toDecimalPlaces(0).toFixed(0);
-  return `${neg ? '−' : ''}${body}`;
 }

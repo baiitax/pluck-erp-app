@@ -3,7 +3,7 @@ import { hasIncompleteBankEvidence, maskAccountNumber } from '@/lib/executive-ac
 import type { ControlCenterData } from '@/lib/queries/control-center';
 
 type Bank = ControlCenterData['banks'][number];
-const bank = (weekEnding: string | null): Bank => ({ bankName: 'Bank', accountNumber: '1234567890', currency: 'NGN', closingBalance: '123.45', weekEnding, closingNgn: '123.45' });
+const bank = (weekEnding: string | null): Bank => ({ bankName: 'Bank', accountNumber: '1234567890', currency: 'NGN', closingBalance: '123.45', weekEnding, ageDays: null, afterReporting: false, stale: false, closingNgn: '123.45' });
 describe('executive accounting presentation safeguards', () => {
   it('withholds cash-dependent totals if a snapshot is absent or later than the reporting date', () => {
     expect(hasIncompleteBankEvidence([], '2026-05-01')).toBe(true);

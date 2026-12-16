@@ -81,6 +81,14 @@ export function resolvePeriod(season: Season, year: number, today = new Date()):
   };
 }
 
+/** Short label of the exact window a season covers for a given closing year. */
+export function periodRangeLabel(season: Season, year: number): string {
+  const { start, lastDay } = resolvePeriod(season, year);
+  const fmt = (d: Date) =>
+    d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return `${fmt(start)} \u2013 ${fmt(lastDay)}`;
+}
+
 function clampToPeriod(today: Date, start: Date, endExclusive: Date): Date {
   const lastInclusive = new Date(endExclusive.getTime() - 86400_000);
   if (today < start) return start;

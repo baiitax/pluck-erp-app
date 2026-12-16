@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { BsBell, BsBoxArrowLeft, BsList, BsPrinter, BsSearch } from 'react-icons/bs';
+import { BsBell, BsBoxArrowLeft, BsList, BsSearch } from 'react-icons/bs';
 
 import { logoutAction } from '@/actions/auth-actions';
 import { NAV_SECTIONS } from '@/lib/nav';
@@ -90,15 +90,6 @@ export default function Topbar({
             <BsBoxArrowLeft size={14} aria-hidden /><span className="hidden sm:inline">Sign out</span>
           </button>
         </form>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="cfo-actions inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50"
-          title="Print / export the current statement to A4 PDF"
-        >
-          <BsPrinter size={14} aria-hidden />
-          <span className="hidden sm:inline">Print A4</span>
-        </button>
       </div>
     </header>
   );

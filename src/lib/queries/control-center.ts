@@ -268,6 +268,8 @@ export interface PriorPeriodComparison {
   start: string;
   lastDay: string;
   netExportRevenueNgn: string;
+  /** Prior-period cost of sales, so the hero can show the COGS move too. */
+  cogsNgn: string;
   grossProfitNgn: string;
   operatingProfitNgn: string;
   netProfitNgn: string;
@@ -474,9 +476,27 @@ export interface ControlCenterData {
     currency: 'NGN' | 'USD';
     closingBalance: string;
     weekEnding: string | null;
+    /** Whole days between the balance date and the reporting date (null when undated). */
+    ageDays: number | null;
+    /** TRUE when the statement is dated AFTER the reporting date and so is NOT
+     *  in the balance sheet cash figure. */
+    afterReporting: boolean;
+    /** TRUE when the balance is older than the freshness threshold. */
+    stale: boolean;
     closingNgn: string;
   }>;
   bankTotals: { ngnAccountNgn: string; usdAccountUsd: string; totalNgn: string };
+  /** Accounts excluded from the period-end cash figure because their latest
+   *  statement is dated after the reporting date. */
+  bankAfterReporting: { count: number; totalNgn: string };
+  /** Age in days of the closing FX rate relative to the reporting date. */
+  fxAgeDays: number;
+  /** Investments as the bridge carries them, with the currency mix that
+   *  explains why a USD holding reads larger than its NGN cost. */
+  investments: {
+    totalNgn: string;
+    rows: Array<{ assetName: string; currency: string; currentValue: string; valueNgn: string }>;
+  };
 
   exceptions: ControlCenterException[];
 
@@ -695,6 +715,9 @@ export async function getControlCenterData(
 
   const closingFxRow = await getClosingFxRate(reportingDate);
   const closingFx = toDecimal(closingFxRow.rateNgnPerUsd);
+  const fxAgeDays = Math.round(
+    (reportingDate.getTime() - utcDay(closingFxRow.effectiveDate).getTime()) / 86400_000,
+  );
 
   // Each engine settles on its own. A section that cannot be read renders a
   // degraded card and the rest of the control center still stands — before
@@ -712,6 +735,7 @@ export async function getControlCenterData(
     closeCountSettled,
     payableTxnSettled,
     writtenOffSettled,
+    investmentsSettled,
   ] = await Promise.all([
     settle(() =>
       getValuationPayload(start, end, reportingDate, {
@@ -741,13 +765,12 @@ export async function getControlCenterData(
          LEFT JOIN LATERAL (
            SELECT x.closing_balance, x.week_ending
            FROM public.bank_closing_balances x
-           WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
+           WHERE x.bank_account_id = b.id
            ORDER BY x.week_ending DESC
            LIMIT 1
          ) cb ON TRUE
          WHERE b.is_active = TRUE
          ORDER BY b.currency, b.bank_name`,
-        reportingDate,
       ),
     ),
     // Evidence for a zero inventory line: POSTED counts dated the reporting date.
@@ -783,6 +806,17 @@ export async function getControlCenterData(
          WHERE status IN ('WRITTEN_OFF','CANCELLED')`,
       ),
     ),
+    // Investment register: the EV bridge adds these, but a USD-denominated
+    // holding translated at the closing rate is three orders of magnitude
+    // larger than its NGN cost basis, which is not obvious from one number.
+    // Load the rows so the bridge can show `asset · USD x @ ₦rate`.
+    settle(() =>
+      db.investment.findMany({
+        where: { status: 'ACTIVE' },
+        select: { assetName: true, currency: true, currentValue: true },
+        orderBy: { assetName: 'asc' },
+      }),
+    ),
   ]);
 
   // ---- Degradation ledger -----------------------------------------------------
@@ -817,6 +851,15 @@ export async function getControlCenterData(
   const closeCountRows = closeCountSettled.ok ? closeCountSettled.value : [];
   const payableTxnRows = payableTxnSettled.ok ? payableTxnSettled.value : [];
   const writtenOffRows = writtenOffSettled.ok ? writtenOffSettled.value : [];
+  const investmentRowsForBridge = (investmentsSettled.ok ? investmentsSettled.value : []).map((r) => {
+    const v = toDecimal(r.currentValue.toString());
+    return {
+      assetName: r.assetName,
+      currency: String(r.currency),
+      currentValue: v.toFixed(2),
+      valueNgn: r.currency === 'USD' ? usdToNgn(v, closingFx) : v,
+    };
+  });
   if (!closeCountSettled.ok) gaps.push({ section: 'balanceSheet', label: 'Inventory closing evidence', source: 'stock_reconciliations', detail: gapDetail(closeCountSettled.error) });
   if (!payableTxnSettled.ok) gaps.push({ section: 'suppliers', label: 'Supplier cash funding', source: 'supplier_advances', detail: gapDetail(payableTxnSettled.error) });
   if (!writtenOffSettled.ok) gaps.push({ section: 'payables', label: 'Written-off payables', source: 'corporate_payables', detail: gapDetail(writtenOffSettled.error) });
@@ -1035,17 +1078,37 @@ export async function getControlCenterData(
   // ---------------- Banks ----------------
   let ngnAccountNgn = new Decimal(0);
   let usdAccountUsd = new Decimal(0);
+  // The balance-sheet cash figure counts ONLY statements on or before the
+  // reporting date. A later statement is shown (it is the latest fact about
+  // the account) but labelled as after the reporting date, so a reader can
+  // tell which rows are inside the ₦ cash total and which are not.
+  const STALE_BANK_DAYS = 60;
+  let afterReportingNgn = new Decimal(0);
+  let afterReportingCount = 0;
   const banks = bankRows.map((b) => {
     const bal = toDecimal(b.closing_balance ?? '0');
-    if (b.currency === 'USD') usdAccountUsd = usdAccountUsd.plus(bal);
-    else ngnAccountNgn = ngnAccountNgn.plus(bal);
+    const weekEnding = b.week_ending ? toDay(b.week_ending).toISOString().slice(0, 10) : null;
+    const afterReporting = b.week_ending ? toDay(b.week_ending).getTime() > reportingDate.getTime() : false;
+    const ageDays = b.week_ending
+      ? Math.round((reportingDate.getTime() - toDay(b.week_ending).getTime()) / 86400_000)
+      : null;
     const closingNgn = b.currency === 'USD' ? usdToNgn(bal, closingFx) : bal;
+    if (!afterReporting) {
+      if (b.currency === 'USD') usdAccountUsd = usdAccountUsd.plus(bal);
+      else ngnAccountNgn = ngnAccountNgn.plus(bal);
+    } else {
+      afterReportingCount += 1;
+      afterReportingNgn = afterReportingNgn.plus(closingNgn);
+    }
     return {
       bankName: b.bank_name,
       accountNumber: b.account_number,
       currency: b.currency,
       closingBalance: s2(bal),
-      weekEnding: b.week_ending ? toDay(b.week_ending).toISOString().slice(0, 10) : null,
+      weekEnding,
+      ageDays,
+      afterReporting,
+      stale: ageDays !== null && !afterReporting && ageDays > STALE_BANK_DAYS,
       closingNgn: s2(closingNgn),
     };
   });
@@ -1089,7 +1152,6 @@ export async function getControlCenterData(
   // Stale closing FX: the rate used to revalue USD balances was set long
   // before the reporting date. Season 2026 closed 31 Oct on a rate dated
   // 18 Apr — 196 days earlier — with no signal on the page.
-  const fxAgeDays = Math.round((reportingDate.getTime() - utcDay(closingFxRow.effectiveDate).getTime()) / 86400_000);
   if (fxAgeDays > 14) {
     exceptions.push({
       code: 'STALE_CLOSING_FX',
@@ -1186,6 +1248,7 @@ export async function getControlCenterData(
         start: priorStart.toISOString().slice(0, 10),
         lastDay: prior.lastDay.toISOString().slice(0, 10),
         netExportRevenueNgn: s2(priorSettled.value.incomeStatement.netExportRevenueNgn),
+        cogsNgn: s2(priorSettled.value.incomeStatement.cogsNgn),
         grossProfitNgn: s2(priorSettled.value.incomeStatement.grossProfitNgn),
         operatingProfitNgn: s2(priorSettled.value.incomeStatement.operatingProfitNgn),
         netProfitNgn: s2(priorSettled.value.incomeStatement.netProfitNgn),
@@ -1199,6 +1262,7 @@ export async function getControlCenterData(
         start: priorStart.toISOString().slice(0, 10),
         lastDay: prior.lastDay.toISOString().slice(0, 10),
         netExportRevenueNgn: '0.00',
+        cogsNgn: '0.00',
         grossProfitNgn: '0.00',
         operatingProfitNgn: '0.00',
         netProfitNgn: '0.00',
@@ -1358,6 +1422,17 @@ export async function getControlCenterData(
       ngnAccountNgn: s2(ngnAccountNgn),
       usdAccountUsd: s2(usdAccountUsd),
       totalNgn: s2(bankTotalNgn),
+    },
+    bankAfterReporting: { count: afterReportingCount, totalNgn: s2(afterReportingNgn) },
+    fxAgeDays,
+    investments: {
+      totalNgn: s2(payload.balanceSheet.investmentsNgn),
+      rows: investmentRowsForBridge.map((r) => ({
+        assetName: r.assetName,
+        currency: r.currency,
+        currentValue: s2(r.currentValue),
+        valueNgn: s2(r.valueNgn),
+      })),
     },
     exceptions,
     summary,
