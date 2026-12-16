@@ -1,145 +1,185 @@
-# Deploying to Cloudflare (Workers)
+# Deploying Pluck ERP on Cloudflare
 
-Status: **build path workable, runtime needs one more change.** This page records
-what was measured on 16 Dec 2026, so nobody re-discovers it.
+Status: **containers chosen and wired**. The Node build runs unchanged inside a
+Cloudflare Container; a small Worker routes traffic to it. Neon stays the database.
+Vercel remains live as the fallback until the Worker hostname takes over.
 
 ---
 
-## 1. The error that stopped the first attempt
+## 1. The build error that started this
+
+Your Cloudflare **Pages** build died at:
 
 ```
-Failed to load config file "/opt/buildhome/repo" as a TypeScript/JavaScript module.
-Error: PrismaConfigEnvError: Cannot resolve environment variable: DATABASE_URL.
+PrismaConfigEnvError: Cannot resolve environment variable: DATABASE_URL
+Failed: error occurred while running build command
 ```
 
-`prisma.config.ts` called `env('DATABASE_URL')`, which **throws when the variable
-is missing** — and `prisma generate` never connects to a database, so the build
-was made to depend on a database it does not use. Fixed by treating the URL as
-optional:
+`prisma.config.ts` called `env('DATABASE_URL')`, which throws when the variable is
+missing. `prisma generate` only reads the schema and never connects, so a build
+box without credentials should not need a database. Fixed in `c772535`:
 
 ```ts
-const datasourceUrl = process.env.PLUCK_DATABASE_URL?.trim() || process.env.DATABASE_URL?.trim();
-export default defineConfig({ schema: …, migrations: …, ...(datasourceUrl ? { datasource: { url: datasourceUrl } } : {}) });
+datasourceUrl = PLUCK_DATABASE_URL?.trim() || DATABASE_URL?.trim()
+// `datasource` is only set when a URL exists
 ```
 
-Verified: `env -u DATABASE_URL -u PLUCK_DATABASE_URL npx prisma generate` now
-succeeds. `migrate` / `db execute` still get the URL when it is configured.
+Verified with `env -u DATABASE_URL npx prisma generate` — succeeds.
 
-## 2. Use Workers, not Pages
+**Pages was also the wrong product.** It has no Node server runtime, so Next 16 +
+server actions + Prisma cannot run there at all. That is why the build was chased
+to Workers and then to Containers, not repaired on Pages.
 
-The failing log shows a **Pages** build (`/opt/buildhome/repo`, "Executing user
-build command: npm run build"). A Next.js app with server components, server
-actions, Prisma and middleware cannot run on Pages — Pages has no Node runtime.
-The supported path is **Workers + `@opennextjs/cloudflare`**, which runs Next.js
-in its Node runtime on `workerd`.
+---
 
-Files added:
+## 2. Why containers, not Workers
 
-| File | Purpose |
+Workers with `@opennextjs/cloudflare` builds this app — the bundle is 15,384 KiB
+raw / 3,862 KiB gzip, so Workers Paid. But the runtime stops on Prisma 7's query
+compiler: it is WebAssembly, and workerd refuses to compile WASM from bytes
+(`Wasm code generation disallowed by embedder`). The `workerd` Prisma runtime
+imports it as a static module instead, and then Next cannot bundle it — `?module`
+is a Wrangler convention:
+
+| Attempt | Result |
 | --- | --- |
-| `wrangler.jsonc` | Worker name, `main: .open-next/worker.js`, assets binding, `nodejs_compat`, vars |
-| `open-next.config.ts` | `defineCloudflareConfig()` (no ISR/`use cache` to wire) |
-| `package.json` | `cf:build`, `cf:preview`, `cf:deploy`, `cf:typegen` |
-| `.dev.vars.example` | local secrets template for `cf:preview` |
+| Prisma default runtime in workerd | `/login` 200, every DB route 503, `Wasm code generation disallowed by embedder` |
+| Prisma `runtime = "workerd"` + `CompiledWasm` rule, `next build` (Turbopack) | build hangs at "Creating an optimized production build", killed at 28 min |
+| same, `next build --webpack` | server worker `SIGKILL` (out of memory) at 5 min |
 
-Adapter versions that work here: `@opennextjs/cloudflare 1.21.0`, `wrangler 4.174.0`,
-Next.js `16.5.1`, `compatibility_date 2026-11-16`.
+Cloudflare Containers sidesteps all of it: the container is an ordinary
+`linux/amd64` machine running `node server.js`, which is exactly what Vercel runs
+today and what was verified locally below. Nothing about the app, the schema, the
+migrations or the Neon connection changes.
 
-## 3. Measured facts
+---
 
-- `npx opennextjs-cloudflare build` **completes**: `.open-next/worker.js` is produced
-  and the whole route table is transformed (Next 16.5.1 is fully supported).
-- Bundle: **15,384 KiB raw / 3,862 KiB gzip**. Workers Free caps the compressed
-  bundle at 3 MiB, so **Cloudflare Workers Paid ($5/mo) is required**. Paid also
-  lifts the 10 ms CPU cap, which our scrypt/bcrypt password verification needs.
-- Node.js middleware is **experimental** in the adapter (`proxy.ts`). It builds and
-  runs, with a warning. If it ever misbehaves, the fix is to move the session check
-  into the `(dashboard)` layout (which already re-checks the database row).
-- `next build` for Vercel is unaffected by any of this.
-
-## 4. The wall: Prisma 7's WASM query compiler
-
-`wrangler` dev/preview served `/login` fine (static + RSC, no database), but every
-database call returned HTTP 503 with this in the Worker log:
+## 3. Architecture
 
 ```
-prisma:error WebAssembly.Module(): Wasm code generation disallowed by embedder
+browser
+   │  https://pluck-erp.<account>.workers.dev
+   ▼
+Worker  cf/worker.ts            routing + lifecycle only, ~3 KiB
+   │  Durable Object "pluck-erp" (one named instance)
+   ▼
+Container  ./Dockerfile         Next.js standalone server on :3000
+   │  TLS, outbound internet enabled
+   ▼
+Neon Postgres (ep-ancient-fire-bdf5q9kn-pooler, neondb)
 ```
 
-Cause: the generated client decodes its query compiler from a base64 string and
-calls `new WebAssembly.Module(bytes)` at runtime
-(`src/generated/prisma/internal/class.ts`). **Workers refuse dynamic WASM
-compilation by design.**
+One named instance (`idFromName('pluck-erp')`) means a signed-in session always
+lands on the same process, so in-memory state and cookies behave exactly as they
+do on Vercel. The Durable Object suspends the container after 15 minutes without
+traffic (`INACTIVITY_TIMEOUT_MS`) and boots it on the next request.
 
-Known fixes, in the order they were adopted upstream:
-
-1. **Generate a workerd-flavoured client**: add `runtime = "workerd"` to the
-   `prisma-client` generator block. It then emits a *static* `.wasm` import,
-   which the bundler ships as a `CompiledWasm` module instead of compiling at
-   runtime.
-2. **Teach the bundler about it**: in `wrangler.jsonc`,
-   `"rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"] }]`.
-3. **Per-request Prisma client.** Workers cannot reuse a socket across requests;
-   the module-level singleton in `src/lib/db.ts` is only correct on Node. On
-   Workers the client must be created per request (the pool is then Hyperdrive's
-   job). This is a real change to the file every page depends on.
-4. **Hyperdrive** in front of Postgres:
-   ```
-   npx wrangler hyperdrive create pluck-erp \
-     --connection-string="postgres://…"
-   ```
-   then bind it in `wrangler.jsonc` and set `PLUCK_DATABASE_URL` from
-   `env.HYPERDRIVE.connectionString`.
-
-**Implemented here.** `prisma/schema.prisma` now declares two generators —
-`client` (default/Node → `src/generated/prisma`) and `clientWorkerd`
-(`runtime = "workerd"` → `src/generated/prisma-workerd`) — and
-`scripts/prisma-runtime.mjs` installs the workerd build over
-`src/generated/prisma` only when `CF_WORKERD=1` (set by `npm run cf:build`),
-stashing the Node client so the next `prisma generate` restores it. `src/lib/db.ts`
-detects the Workers runtime from `navigator.userAgent`, caps the pool at one
-connection and never keeps an idle socket (Workers cannot reuse a socket across
-requests). `wrangler.jsonc` carries the `CompiledWasm` rule.
-
-**Where it still stops.** The Next.js build cannot swallow Prisma's workerd
-client: its wasm import is `./query_compiler_fast_bg.wasm?module`, a Wrangler
-convention that Next's bundler does not understand. Measured on this repo:
-
-| Build | Result |
+| File | Role |
 | --- | --- |
-| `next build` (Turbopack, default) | hangs at "Creating an optimized production build" — killed at 28 min |
-| `next build --webpack` | server worker `SIGKILL` (out of memory) after 5 min |
+| `cf/worker.ts` | Durable Object `PluckApp`: starts the container, waits for `/login`, forwards requests, passes secrets as env vars, logs container exits |
+| `Dockerfile` | 3 stages (deps → build → runtime), runs as uid 1001, `HEALTHCHECK` on `/login` |
+| `.dockerignore` | keeps `node_modules`, `.next`, `.env*`, `.dev.vars*` out of the image |
+| `next.config.ts` | `output: 'standalone'` + `outputFileTracingIncludes` for the generated Prisma client |
+| `wrangler.jsonc` | Worker + `containers[]` + Durable Object binding/export |
+| `.github/workflows/deploy-cloudflare.yml` | manual deploy job (typecheck, tests, `wrangler deploy`, smoke test) |
 
-So the remaining work is to keep that wasm import out of Next's graph and let
-OpenNext's esbuild + Wrangler compile it (upstream fixed this for
-`@prisma/adapter-pg` in opennextjs/cloudflare#1359; our adapter is 1.21.0, and
-the hang happens before its patch step runs). Until that is solved on this
-codebase, Prisma 7 + Next 16 on Workers is not deployable as-is.
+---
 
-## 5. Secrets and variables
+## 4. Deploy runbook
+
+Prerequisites: Workers **Paid** plan (Containers is a paid product), Docker running
+wherever you deploy from, Node 22 for Wrangler.
 
 ```bash
-npx wrangler secret put PLUCK_DATABASE_URL   # Neon pooled / Hyperdrive connection string
-npx wrangler secret put AUTH_SECRET          # same 32-byte secret as Vercel
-npx wrangler secret put NEXT_PUBLIC_APP_URL  # https://<worker-host>
+# 1. once, on this machine
+npx wrangler login
+
+# 2. secrets — set once, on the Worker; cf/worker.ts hands them to the container
+npx wrangler secret put PLUCK_DATABASE_URL   # Neon POOLED string (…-pooler.…/neondb?sslmode=require)
+npx wrangler secret put DIRECT_DATABASE_URL  # Neon direct string, used by migrations/cron
+npx wrangler secret put AUTH_SECRET          # openssl rand -base64 48
+npx wrangler secret put CRON_SECRET          # optional, protects /api/cron/*
+
+# 3. build the image and deploy
+npm run cf:deploy            # wrangler deploy — builds ./Dockerfile with Docker
+
+# 4. prove it, not assume it
+curl -s https://pluck-erp.<account>.workers.dev/api/health/db   # {"ok":true,…}
+curl -s -o /dev/null -w '%{http_code}\n' https://pluck-erp.<account>.workers.dev/login   # 200
+npx wrangler tail            # live Worker + container logs
+npx wrangler containers list
 ```
 
-Non-secret vars live in `wrangler.jsonc` (`vars`). `npx wrangler deploy` **overwrites**
-dashboard-set variables unless `--keep-vars` is passed — `npm run cf:deploy` does.
+First request after a deploy (or after 15 idle minutes) is slow — the image has to
+boot. Everything after that is normal page latency.
 
-## 6. Three ways to finish, cheapest first
+### CI
 
-1. **Cloudflare Containers** (recommended if the goal is "runs on Cloudflare,
-   keeps Neon"). The Node build already works: package it in a container, bind it
-   to a Worker route. No wasm problem, no OpenNext, `next start` unchanged, Neon
-   connection string untouched. Needs a Dockerfile + `wrangler` container config,
-   and Containers is a paid product.
-2. **Workers + OpenNext** (the purist option). Finish the wasm-bundling work in
-   §4: keep Prisma out of Next's graph, let Wrangler compile the module, then
-   prove it with `npm run cf:preview` hitting `/api/health/db` → `{"ok":true}`
-   before deploying. Uncertain until proven; verify in `preview`, never straight
-   on a deploy.
-3. **Vercel today** (live and verified), with Cloudflare in front for DNS/CDN/WAF.
+`.github/workflows/deploy-cloudflare.yml` is `workflow_dispatch` only: run it from
+the Actions tab, type `deploy` in the confirm box. It needs:
 
-Whichever way it goes, keep Neon: nothing above changes the database, the schema
-or the migrations.
+- secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+- optional repository variable `PLUCK_WORKER_URL`, used for the post-deploy smoke test
+
+Add a `push:` trigger once the Worker is the address people actually use; until
+then Vercel stays the production deploy and a push should not hit both.
+
+---
+
+## 5. What was verified, and where
+
+The image payload is `.next/standalone` — the same artifact the container runs. It
+was built and run locally against the production Neon database:
+
+```
+npm run build && node .next/standalone/server.js
+GET /login            200  39,767 bytes
+GET /api/health/db    200  {"ok":true,"latencyMs":58,"attempts":1}
+GET /dashboard        307  (auth guard, redirects to /login)
+
+signed in as the verify bot (DIRECTOR):
+/                       200  control centre
+/dashboard/executive    200  8,633 chars of real figures
+5 concurrent loads of the executive dashboard: all 200 in 11–13 s
+```
+
+The bot was deactivated immediately afterwards (`scripts/verify-bot.ts off`); no
+data was written.
+
+What is **not** verified here: the container image itself has never been built —
+this sandbox has no Docker daemon. `wrangler deploy --dry-run` validates the
+Worker bundle and bindings (3.27 KiB, `PluckApp` Durable Object, container listed),
+and the same config with a prebuilt-image reference passes. The first real
+`npm run cf:deploy` is therefore the moment to watch `wrangler tail` and
+`/api/health/db`.
+
+---
+
+## 6. Operations notes
+
+- **Secrets are read at container start.** Rotating one needs a container restart
+  (`npx wrangler containers list`, or deploy again) before the app sees it.
+- **One instance.** `max_instances` is not set: a single instance keeps sessions
+  simple. If throughput ever demands more, they must be added behind sticky
+  routing (one Durable Object name per user), not round-robin.
+- **Cold start** after 15 idle minutes is a few seconds; raise
+  `INACTIVITY_TIMEOUT_MS` in `cf/worker.ts` during working hours if it annoys
+  anyone.
+- **Instance size** is `standard-1` in `cf/worker.ts`. The app is memory-hungry
+  only during `next build` (in the image, not at runtime).
+- **Cron**: `/api/cron/keepalive` and `/api/cron/warm` still work — a Worker
+  request wakes the container. `vercel.json`'s cron stays with Vercel while it is
+  live; add a Cloudflare Cron Trigger later if Vercel is retired.
+- **Rollback**: nothing to undo. Vercel keeps deploying from `main`; delete the
+  Worker with `npx wrangler delete` if the experiment is dropped.
+
+## 7. Still open, deliberately
+
+- `docs/` and `tests/` stay out of the image (`.dockerignore`) — no cost, but the
+  build stage cannot run repo scripts like the ETL.
+- Documents are generated and printed by the app, so filing a PDF straight to
+  Cloudflare R2 is a possible next step (share links then stop depending on the
+  Worker being awake).
+- `src/proxy.ts` runs as ordinary Node middleware in the container — the
+  "experimental Node middleware on the Workers adapter" limitation no longer
+  applies to anything we run.

@@ -1,31 +1,29 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pluck-erp",
-  // OpenNext writes the Worker here; `main` must point at the built output.
-  "main": ".open-next/worker.js",
+  // Routing/lifecycle Worker only. The Next.js app runs in the container below,
+  // so nothing here bundles application code.
+  "main": "cf/worker.ts",
   "compatibility_date": "2026-11-16",
-  // Next.js expects Node APIs; Prisma's pg driver needs TCP sockets, which
-  // arrive through the same flag.
-  "compatibility_flags": ["nodejs_compat"],
-  "upload_source_maps": true,
-  // Prisma 7's query compiler is WebAssembly. Workers refuse to compile WASM
-  // from bytes at runtime, so the workerd client imports it as a module and
-  // this rule makes the platform compile it ahead of time.
-  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"] }],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
   "observability": { "enabled": true },
-  // Database access. Neon speaks Postgres over TCP; from Workers that traffic
-  // should go through Hyperdrive, which pools connections at the edge and keeps
-  // the origin connection count low. Create the config with:
-  //   npx wrangler hyperdrive create pluck-erp --connection-string="postgres://…"
-  // then paste the returned id below and set PLUCK_DATABASE_URL to the binding.
-  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive-id>" }]
+  "containers": [
+    {
+      "class_name": "PluckApp",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": { "dockerfile": "./Dockerfile" }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "PLUCK_APP", "class_name": "PluckApp" }]
+  },
+  "exports": {
+    "PluckApp": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // Non-secret runtime configuration handed to the container.
+  // Secrets (PLUCK_DATABASE_URL, AUTH_SECRET, …) are set with `wrangler secret put`.
   "vars": {
-    // Non-secret runtime configuration. Secrets (PLUCK_DATABASE_URL,
-    // AUTH_SECRET) belong in `wrangler secret put`, never in this file.
     "NEXT_PUBLIC_FUNCTIONAL_CURRENCY": "NGN",
     "SESSION_TTL_SECONDS": "28800",
     "FX_FALLBACK_NGN_PER_USD": "1387"
