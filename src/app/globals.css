@@ -8,40 +8,48 @@
    ========================================================================== */
 
 @theme {
-  /* ---- Core executive palette ---- */
-  --color-cfo-navy: #1d3218;
-  --color-cfo-navy-2: #293d23;
-  --color-cfo-blue: #306646;
-  --color-cfo-green: #167437;
-  --color-cfo-red: #dc2626;
-  --color-cfo-orange: #d97706;
-  --color-cfo-bg: #f6f7f0;
+  /* ---- Tier 3 · Executive command surfaces (obsidian navy) ---- */
+  --color-cfo-navy: #0b1220;
+  --color-cfo-navy-2: #132038;
+  /* ---- Interactive accent (institutional blue) ---- */
+  --color-cfo-blue: #2563eb;
+  --color-cfo-green: #059669;
+  --color-cfo-red: #be123c;
+  --color-cfo-orange: #b45309;
+  /* ---- Tier 0 · App canvas: cool architectural alabaster ---- */
+  --color-cfo-bg: #f4f6f9;
 
   /* ---- Supporting neutrals ---- */
-  --color-cfo-ink: #202f1b;
-  --color-cfo-muted: #697965;
-  --color-cfo-line: #e1e8dc;
-  --color-cfo-line-2: #c8d4c3;
+  --color-cfo-ink: #0f172a;
+  --color-cfo-muted: #64748b;
+  --color-cfo-line: #e2e8f0;
+  --color-cfo-line-2: #cbd5e1;
+  /* ---- Tier 1 · Primary content surface ---- */
   --color-cfo-surface: #ffffff;
-  --color-cfo-surface-2: #f5f8f2;
+  /* ---- Tier 2 · Recessed wells ---- */
+  --color-cfo-surface-2: #f8fafc;
 
   /* ---- Semantic tints for pills, callouts & variance chips ---- */
-  --color-cfo-green-soft: #eaf6eb;
-  --color-cfo-red-soft: #fef2f2;
+  --color-cfo-green-soft: #ecfdf5;
+  --color-cfo-red-soft: #fff1f2;
   --color-cfo-orange-soft: #fffbeb;
-  --color-cfo-blue-soft: #edf5ed;
+  --color-cfo-blue-soft: #eff6ff;
 
   /* ---- Typography ---- */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
-  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* UI, headings and prose -> Plus Jakarta Sans (self-hosted by next/font). */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  /* Financial figures, weights, FX and reference codes -> JetBrains Mono. */
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* ---- Elevation: crisp, financial-report shadows (removed on print) ---- */
-  --shadow-cfo-card: 0 1px 2px 0 rgb(15 23 42 / 0.04),
-    0 8px 24px -12px rgb(15 23 42 / 0.14);
+  --shadow-cfo-card: 0 1px 2px rgb(15 23 42 / 0.04),
+    0 4px 12px rgb(15 23 42 / 0.02);
+  --shadow-cfo-raised: 0 1px 2px rgb(15 23 42 / 0.05),
+    0 12px 32px -12px rgb(15 23 42 / 0.16);
   --shadow-cfo-pop: 0 12px 32px -8px rgb(15 23 42 / 0.22);
   --shadow-cfo-inset: inset 0 1px 0 0 rgb(255 255 255 / 0.06);
 
@@ -123,8 +131,8 @@
   /* ---- Cards ---- */
   .cfo-card {
     background-color: var(--color-cfo-surface);
-    border: 1px solid var(--color-cfo-line);
-    border-radius: var(--radius-cfo);
+    border: 1px solid color-mix(in oklab, var(--color-cfo-line) 85%, transparent);
+    border-radius: 1rem;
     box-shadow: var(--shadow-cfo-card);
   }
 
@@ -142,12 +150,15 @@
   }
 
   .cfo-kpi-value {
-    font-size: 1.625rem;
-    line-height: 2rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    /* Mono is wider than the previous sans figures: scale to the column so a
+       six-figure NGN total never breaks a two-line card. */
+    font-size: clamp(1.0625rem, 0.55vw + 0.86rem, 1.4375rem);
+    line-height: 1.75rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--color-cfo-ink);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
   /* ---- Status pills (semantic, used on ledgers & queues) ---- */
@@ -165,25 +176,29 @@
   }
 
   .cfo-pill-green {
-    background-color: var(--color-cfo-green-soft);
-    color: var(--color-cfo-green);
+    background-color: #ecfdf5;
+    color: #047857;
+    box-shadow: inset 0 0 0 1px rgb(5 150 105 / 0.2);
   }
   .cfo-pill-red {
-    background-color: var(--color-cfo-red-soft);
-    color: var(--color-cfo-red);
+    background-color: #fff1f2;
+    color: #be123c;
+    box-shadow: inset 0 0 0 1px rgb(225 29 72 / 0.2);
   }
   .cfo-pill-orange {
-    background-color: var(--color-cfo-orange-soft);
-    color: var(--color-cfo-orange);
+    background-color: #fffbeb;
+    color: #b45309;
+    box-shadow: inset 0 0 0 1px rgb(217 119 6 / 0.2);
   }
   .cfo-pill-blue {
-    background-color: var(--color-cfo-blue-soft);
-    color: var(--color-cfo-blue);
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    box-shadow: inset 0 0 0 1px rgb(37 99 235 / 0.2);
   }
   .cfo-pill-slate {
-    background-color: var(--color-cfo-surface-2);
-    color: var(--color-cfo-muted);
-    border: 1px solid var(--color-cfo-line);
+    background-color: #f8fafc;
+    color: #475569;
+    box-shadow: inset 0 0 0 1px rgb(148 163 184 / 0.35);
   }
 
   /* ---- Variance helpers (signed weight / money deltas) ---- */
@@ -206,27 +221,40 @@
   .cfo-table thead th {
     position: sticky;
     top: 0;
-    z-index: 1;
-    background-color: var(--color-cfo-surface-2);
+    z-index: 2;
+    background-color: color-mix(in oklab, var(--color-cfo-surface-2) 92%, transparent);
+    backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--color-cfo-line);
-    padding: 0.625rem 0.75rem;
+    padding: 0.5rem 0.75rem;
     text-align: left;
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-cfo-muted);
+    color: #64748b;
     white-space: nowrap;
   }
 
+  .cfo-table thead th button {
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    transition: color 150ms ease-out;
+  }
+
   .cfo-table tbody td {
-    border-bottom: 1px solid var(--color-cfo-line);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-cfo-line) 70%, transparent);
     padding: 0.5rem 0.75rem;
     vertical-align: middle;
   }
 
+  .cfo-table tbody tr {
+    transition: background-color 150ms ease-out;
+  }
+
   .cfo-table tbody tr:hover {
-    background-color: var(--color-cfo-surface-2);
+    background-color: rgb(239 246 255 / 0.55);
   }
 
   .cfo-num {
@@ -238,6 +266,141 @@
   /* ---- Print-only header/footer hooks for A4 statements ---- */
   .cfo-print-only {
     display: none;
+  }
+
+  /* ========================================================================
+     TIER SURFACES
+     ------------------------------------------------------------------------
+     Tier 0 canvas comes from body. Tier 1 is a white hairline card, tier 2 a
+     recessed slate well, tier 3 the obsidian command surface. Cards lift off
+     the canvas instead of sitting flat on white-on-white.
+     ===================================================================== */
+
+  .surface {
+    background-color: var(--color-cfo-surface);
+    border: 1px solid color-mix(in oklab, var(--color-cfo-line) 85%, transparent);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-cfo-card);
+  }
+
+  .surface-raised {
+    background-color: var(--color-cfo-surface);
+    border: 1px solid color-mix(in oklab, var(--color-cfo-line) 85%, transparent);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-cfo-raised);
+  }
+
+  .well {
+    background-color: color-mix(in oklab, var(--color-cfo-surface-2) 80%, white);
+    border: 1px solid color-mix(in oklab, var(--color-cfo-line) 60%, transparent);
+    border-radius: 0.75rem;
+  }
+
+  .obsidian {
+    background-image: linear-gradient(135deg, #080e1a 0%, #0d1729 52%, #132038 100%);
+    color: #f8fafc;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 18px 40px -24px rgb(8 14 26 / 0.55);
+  }
+
+  /* ---- Jewel-like inset status pills (no loud card fills) ---- */
+  .jewel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    padding: 0.0625rem 0.5rem;
+    font-size: 0.6875rem;
+    line-height: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    --tw-ring-inset: inset;
+    box-shadow: inset 0 0 0 1px var(--jewel-ring, transparent);
+  }
+
+  .jewel-pos { background-color: #ecfdf5; color: #047857; --jewel-ring: rgb(5 150 105 / 0.2); }
+  .jewel-warn { background-color: #fffbeb; color: #b45309; --jewel-ring: rgb(217 119 6 / 0.2); }
+  .jewel-danger { background-color: #fff1f2; color: #be123c; --jewel-ring: rgb(225 29 72 / 0.2); }
+  .jewel-info { background-color: #eff6ff; color: #1d4ed8; --jewel-ring: rgb(37 99 235 / 0.2); }
+  .jewel-neutral { background-color: #f8fafc; color: #475569; --jewel-ring: rgb(148 163 184 / 0.35); }
+
+  .jewel-dot::before {
+    content: "";
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+    flex: none;
+  }
+
+  /* ---- Reference codes: monospaced, clickable, never wrap ---- */
+  .code-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-cfo-line);
+    background-color: var(--color-cfo-surface-2);
+    padding: 0.0625rem 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  a.code-chip:hover {
+    border-color: color-mix(in oklab, var(--color-cfo-blue) 35%, var(--color-cfo-line));
+    color: var(--color-cfo-blue);
+  }
+
+  /* ---- Every figure is mono + tabular so columns align to the kobo ---- */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- Density toggle for the enterprise grid ---- */
+  .density-compact tbody td {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .density-compact tbody td {
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE CONTAINMENT — phones (360px–430px) never scroll sideways
+   --------------------------------------------------------------------------
+   Legacy statement tables are wider than a phone. Rather than hiding columns
+   (which would lose figures), each table becomes its own horizontal scroll
+   region so the document itself stays at viewport width. Screen-only: the A4
+   print path keeps real table layout.
+   ========================================================================== */
+
+@media screen and (max-width: 1023px) {
+  [data-cfo-main="true"] table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+  }
+
+  [data-cfo-main="true"] table > thead,
+  [data-cfo-main="true"] table > tbody {
+    display: table;
+    width: 100%;
+    min-width: max-content;
+  }
+
+  [data-cfo-main="true"] table thead th {
+    position: static;
   }
 }
 

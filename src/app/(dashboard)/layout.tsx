@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 
 import DashboardShell from '@/components/layout/DashboardShell';
+import { db } from '@/lib/db';
 import { requireProfileSessionOrRedirect } from '@/lib/session';
 import { visibleNavigation } from '@/lib/nav';
 import { ROLE_LABEL } from '@/lib/rbac';
@@ -30,6 +31,11 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // Each protected page enforces the rotation flag using its own server guard.
   const allowedHrefs = user.mustChangePassword ? [] : visibleNavigation(user.role).flatMap((s) => s.items.map((i) => i.href));
   const pendingCounts = await getSidebarPendingCounts(allowedHrefs);
+  // Closing FX for the header ticker — read only, never invented: if there is no
+  // rate on or before today the pill simply does not render.
+  const fx = await db.fxRate
+    .findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } })
+    .catch(() => null);
 
   return (
     <DashboardShell
@@ -39,6 +45,8 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       allowedHrefs={allowedHrefs}
       initialRail={rail}
       pendingCounts={pendingCounts}
+      fx={fx ? { rate: Number(fx.rateNgnPerUsd).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), asOf: fx.effectiveDate.toISOString().slice(0, 10) } : null}
+      pendingApprovals={Object.values(pendingCounts).reduce<number>((sum, value) => sum + (value ?? 0), 0)}
     >
       {children}
     </DashboardShell>

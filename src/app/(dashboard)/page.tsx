@@ -66,13 +66,21 @@ export default async function ControlCenterPage({
         <h2 className="text-lg font-bold text-black">CFO Financial Control Center — {period.label}</h2>
       </header>
 
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-slate-200/80 pb-5">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cfo-muted">Executive Analytics</p>
-          <h2 className="text-2xl font-bold tracking-tight text-cfo-ink">CFO Financial Control Center</h2>
-          <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-cfo-muted">
-            {period.label} · {period.start.toLocaleDateString('en-GB', { timeZone: 'UTC' })} —{' '}
-            {period.lastDay.toLocaleDateString('en-GB', { timeZone: 'UTC' })} · All amounts in NGN unless stated ·
+          <nav aria-label="Breadcrumb" className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+            <span>Executive analytics</span>
+            <span aria-hidden className="text-slate-300">/</span>
+            <span className="text-slate-600">Control center</span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-2xl">CFO Financial Control Center</h2>
+            <span className="jewel jewel-info jewel-dot">Period OPEN</span>
+          </div>
+          <p className="mt-2 max-w-3xl text-[12.5px] leading-relaxed text-slate-500">
+            <span className="font-medium text-slate-700">{period.label}</span> ·{' '}
+            <span className="num">{period.start.toLocaleDateString('en-GB', { timeZone: 'UTC' })}</span> —{' '}
+            <span className="num">{period.lastDay.toLocaleDateString('en-GB', { timeZone: 'UTC' })}</span> · All amounts in NGN unless stated ·
             Enterprise value is the asset-backed accounting identity.
           </p>
         </div>
