@@ -188,7 +188,7 @@ function ControlCenterBody({
             label="Total Inventories"
             value={moneyCompact(bs.totalInventoriesNgn, 'NGN')}
             sub={`${kgFormat(bs.cleanKg, { decimals: 0 })} clean · ${kgFormat(bs.rawKg, { decimals: 0 })} raw`}
-            footnote="IAS 2: AVCO raw + clean cost + waste NRV"
+            footnote={bs.inventoryClosingNote ?? 'IAS 2: AVCO raw + clean cost + waste NRV'}
             icon={<BsBoxSeam size={14} />}
             tone="blue"
           />

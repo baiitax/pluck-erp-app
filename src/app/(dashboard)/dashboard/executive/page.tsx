@@ -67,7 +67,15 @@ function ExecutiveContent({ data, actions, season, year }: { data: ControlCenter
     { label: 'Book net assets', value: cashIncomplete ? 'Unavailable' : money(data.valuation.enterpriseValueNgn), detail: 'Assets less liabilities', icon: LuScale, href: '/' },
     { label: 'Cash & equivalents', value: cashIncomplete ? 'Unavailable' : money(data.balanceSheet.cashNgn), detail: 'Bank closing balances', icon: LuWallet, href: '/treasury/banks' },
     { label: 'Trade receivables', value: money(data.balanceSheet.tradeReceivablesNgn), detail: 'Outstanding customer positions', icon: LuArrowUpRight, href: '/sales/customer-payments' },
-    { label: 'Inventory valuation', value: money(data.balanceSheet.totalInventoriesNgn), detail: 'Raw, clean and by-product', icon: LuLayers3, href: '/dashboard/stock' },
+    {
+      label: 'Inventory valuation',
+      value: money(data.balanceSheet.totalInventoriesNgn),
+      // A season that closed with a physical count holds zero stock — say so,
+      // otherwise ₦0.00 reads like a failed query.
+      detail: data.balanceSheet.inventoryClosingNote ?? 'Raw, clean and by-product',
+      icon: LuLayers3,
+      href: '/dashboard/stock',
+    },
     { label: 'Payables', value: money(data.balanceSheet.totalPayablesNgn), detail: `Corporate and trade, at ${data.period.reportingDate}`, icon: LuLandmark, href: '/finance/payables' },
   ];
   const maxRevenue = data.monthly.reduce((max, row) => Decimal.max(max, toDecimal(row.revenueNgn).abs()), new Decimal(0));

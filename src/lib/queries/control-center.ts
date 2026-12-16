@@ -34,6 +34,7 @@ import {
 import { getSupplierPositions } from '@/services/supplier-ledger-engine';
 import { getClosingFxRate } from '@/services/fx-engine';
 import { isTransientDbError } from '@/lib/db-resilience';
+import { inventoryClosingNote } from '@/lib/inventory-close-note';
 import type { InventoryLedgerProduct, InventoryLedgerStageRow } from '@/lib/serializers';
 
 const utcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
@@ -97,6 +98,8 @@ export interface ControlCenterData {
     cashNgn: string;
     tradeReceivablesNgn: string;
     totalInventoriesNgn: string;
+    /** Non-null when inventory is zero AND a physical count on the reporting date explains it. */
+    inventoryClosingNote: string | null;
     totalPayablesNgn: string;
     fixedAssetsNgn: string;
     supplierCreditNgn: string;
@@ -434,6 +437,7 @@ export async function getControlCenterData(
     payablesNow,
     supplierOverview,
     bankRows,
+    closeCountRows,
     payableTxnRows,
   ] = await Promise.all([
     getValuationPayload(start, end, reportingDate, { season, label: period.label }),
@@ -463,6 +467,15 @@ export async function getControlCenterData(
       reportingDate,
     ),
     // Cash funded vs refunded per supplier — one grouped query.
+    // Evidence for a zero inventory line: POSTED counts dated the reporting date.
+    db.$queryRawUnsafe<Array<{ count: number; net_kg: string }>>(
+      `SELECT COUNT(*)::int AS count,
+              COALESCE(SUM(r.adjustment_qty_kg), 0)::text AS net_kg
+       FROM public.stock_reconciliations r
+       WHERE r.status = 'POSTED'
+         AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) = $1::date`,
+      reportingDate,
+    ),
     db.$queryRawUnsafe<Array<{ supplier_id: string; disbursed: string; refunded: string }>>(
       `SELECT supplier_id,
               COALESCE(SUM(CASE WHEN entry_type = 'DISBURSEMENT' THEN amount_ngn ELSE 0 END), 0)::text AS disbursed,
@@ -788,6 +801,12 @@ export async function getControlCenterData(
       cashNgn: s2(payload.balanceSheet.bankBalancesNgn),
       tradeReceivablesNgn: s2(payload.balanceSheet.tradeReceivablesNgn),
       totalInventoriesNgn: s2(payload.balanceSheet.inventories.totalNgn),
+      inventoryClosingNote: inventoryClosingNote({
+        totalNgn: s2(payload.balanceSheet.inventories.totalNgn),
+        countOnReportingDate: closeCountRows[0]?.count ?? 0,
+        netKgOnReportingDate: closeCountRows[0]?.net_kg ?? '0',
+        reportingDateLabel: reportingDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }),
+      }),
       totalPayablesNgn: s2(payload.balanceSheet.totalPayablesNgn),
       fixedAssetsNgn: s2(payload.balanceSheet.fixedAssetsNgn),
       supplierCreditNgn: s2(payload.balanceSheet.supplierAdvancesNgn),
