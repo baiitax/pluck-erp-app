@@ -147,13 +147,28 @@ export interface ValuationBridgeCheck {
   totalAssetsNgn: Decimal;
   totalPayablesNgn: Decimal;
   enterpriseValueNgn: Decimal;
-  /** totalAssets − totalPayables − EV — must be zero for the bridge to tie. */
+  /** totalAssets − totalPayables − EV. Identically zero by definition; kept
+   *  only so a future change to the EV definition is caught. */
   residualNgn: Decimal;
+  /** EV − the bridge's own running total after the last step. This is the
+   *  control that can actually fail: a dropped, duplicated or mis-signed
+   *  bridge step shows up here. */
+  bridgeGapNgn: Decimal;
   ties: boolean;
 }
 
 export interface ValuationIncomeStatement {
+  /** NGN-denominated PO value only. Kept for the currency split. */
   revenueNgn: Decimal;
+  /** Export sales in NGN: NGN POs + USD POs at the period average FX. This is
+   *  the figure the statement's "Export Sales" line must show — it previously
+   *  displayed revenueNgn alone (₦0.00) and so did not add up to the revenue
+   *  total printed three rows below it. */
+  exportRevenueNgn: Decimal;
+  /** True when every PO in the period has a shipment behind it. */
+  revenueSupported: boolean;
+  /** PO value with no shipment behind it at all (contract currency). */
+  unsupportedRevenueAmount: Decimal;
   wasteRevenueNgn: Decimal;
   netExportRevenueNgn: Decimal;
   cogsNgn: Decimal;
@@ -163,6 +178,9 @@ export interface ValuationIncomeStatement {
   grossProfitNgn: Decimal;
   exportLogisticsNgn: Decimal;
   adminOverheadNgn: Decimal;
+  /** Carrying value destroyed by unvalued stock-count resets (books reset).
+   *  Zero unless such a reset was posted in the period. */
+  stockWriteOffNgn: Decimal;
   directorDrawNgn: Decimal;
   operatingProfitNgn: Decimal;
   netProfitNgn: Decimal;
@@ -207,6 +225,7 @@ export interface ValuationPayload {
     revenueNgn: Decimal;
     cogsNgn: Decimal;
     grossProfitNgn: Decimal;
+    dispatchedKg: Decimal;
   }>;
   aging: Array<{ bucket: string; label: string; amountNgn: Decimal; count: number }>;
   inventoryExceptions: Array<{ code: string; severity: string; message: string }>;
@@ -323,14 +342,23 @@ export async function getValuationPayload(
 
   const bridge = valuationBridge(valuation);
 
-  // Dynamic bridge check — computed, never hardcoded.
+  // Derivation control. EV is DEFINED as totalAssets − totalLiabilities, so
+  // the bare subtraction is zero by construction and proves nothing. What we
+  // actually control is that the two ways of reaching the same number agree:
+  //   (a) valuation.enterpriseValueNgn  — the eight-ledger build, and
+  //   (b) the sum of the bridge steps as the UI renders them.
+  // A difference here means a bridge step was dropped, duplicated, or given
+  // the wrong sign — the only failure mode that can actually occur.
+  const bridgeEnd = bridge.length > 0 ? (bridge[bridge.length - 1]?.runningNgn ?? new Decimal(0)) : new Decimal(0);
   const residual = valuation.totalAssetsNgn.minus(valuation.totalLiabilitiesNgn).minus(valuation.enterpriseValueNgn);
+  const bridgeGap = valuation.enterpriseValueNgn.minus(bridgeEnd);
   const bridgeCheck: ValuationBridgeCheck = {
     totalAssetsNgn: valuation.totalAssetsNgn,
     totalPayablesNgn: valuation.totalLiabilitiesNgn,
     enterpriseValueNgn: valuation.enterpriseValueNgn,
     residualNgn: residual,
-    ties: residual.isZero(),
+    bridgeGapNgn: bridgeGap,
+    ties: residual.isZero() && bridgeGap.isZero(),
   };
 
   const netWorkingCapitalNgn = money(
@@ -343,7 +371,7 @@ export async function getValuationPayload(
   );
 
   // ---- Income statement & monthly trend (five grouped queries total) ----
-  const [revenueRows, wasteRows, expenseRows, monthlyRows, monthlyDispatchRows] = await Promise.all([
+  const [revenueRows, wasteRows, expenseRows, monthlyRows, monthlyDispatchRows, monthlyWasteRows] = await Promise.all([
     db.$queryRawUnsafe<Array<{ ngn: string; usd: string }>>(
       `SELECT COALESCE(SUM(total_amount) FILTER (WHERE currency = 'NGN'), 0)::text AS ngn,
               COALESCE(SUM(total_amount) FILTER (WHERE currency = 'USD'), 0)::text AS usd
@@ -363,11 +391,10 @@ export async function getValuationPayload(
        GROUP BY cost_bucket`,
       start, end,
     ),
-    db.$queryRawUnsafe<Array<{ month: string; ngn: string; usd: string; waste: string }>>(
+    db.$queryRawUnsafe<Array<{ month: string; ngn: string; usd: string }>>(
       `SELECT to_char(date_trunc('month', po_date), 'YYYY-MM') AS month,
               COALESCE(SUM(total_amount) FILTER (WHERE currency = 'NGN'), 0)::text AS ngn,
-              COALESCE(SUM(total_amount) FILTER (WHERE currency = 'USD'), 0)::text AS usd,
-              '0'::text AS waste
+              COALESCE(SUM(total_amount) FILTER (WHERE currency = 'USD'), 0)::text AS usd
        FROM public.purchase_orders
        WHERE status IN ('APPROVED','COMPLETED') AND po_date >= $1::date AND po_date < $2::date
        GROUP BY 1 ORDER BY 1`,
@@ -381,6 +408,13 @@ export async function getValuationPayload(
        GROUP BY 1 ORDER BY 1`,
       start, end,
     ),
+    db.$queryRawUnsafe<Array<{ month: string; ngn: string }>>(
+      `SELECT to_char(date_trunc('month', sale_date), 'YYYY-MM') AS month,
+              COALESCE(SUM(total_amount_ngn), 0)::text AS ngn
+       FROM public.waste_sales WHERE sale_date >= $1::date AND sale_date < $2::date
+       GROUP BY 1 ORDER BY 1`,
+      start, end,
+    ),
   ]);
 
   const revenueNgn = money(toDecimal(revenueRows[0]?.ngn ?? '0'));
@@ -389,33 +423,54 @@ export async function getValuationPayload(
   const netExportRevenueNgn = money(revenueNgn.plus(usdToNgn(revenueUsd, averageFx)).plus(wasteRevenueNgn));
 
   const bucket = (b: string) => toDecimal(expenseRows.find((e) => e.cost_bucket === b)?.total ?? '0');
-  const cogsRaw = money(costing.totalCogsNgn); // clean unit cost already embeds raw + conversion − NRV per KG
-  // Split the clean unit cost back into raw / conversion / NRV credit components.
-  const totalCleanGen = costing.products.reduce((a, p) => a.plus(p.cleanGeneratedKg), new Decimal(0));
-  const totalDispatched = costing.totalDispatchedKg;
-  const share = totalCleanGen.gt(0) ? Decimal.min(1, totalDispatched.div(totalCleanGen)) : new Decimal(0);
-  const cogsRawComponent = money(
-    costing.products.reduce((a, p) => a.plus(p.rawCostNgn.times(share)), new Decimal(0)),
-  );
-  const cogsConversionComponent = money(
-    costing.products.reduce((a, p) => a.plus(p.conversionAllocatedNgn.times(share)), new Decimal(0)),
-  );
-  const cogsNrvCreditComponent = money(
-    costing.products.reduce((a, p) => a.plus(p.wasteNrvCreditNgn.times(share)), new Decimal(0)),
-  );
-  const cogsNgn = money(cogsRawComponent.plus(cogsConversionComponent).minus(cogsNrvCreditComponent));
-  void cogsRaw;
+
+  // ---- COGS: ONE methodology, taken from the per-product costing rows ----
+  // The statement previously recomputed COGS on a global dispatched/clean
+  // share (0.8937 for season 2026), which disagreed with the costing engine's
+  // own per-product figure by ₦40.3 M and made the KPI card irreconcilable
+  // with the ledger. Every stock line is valued per product (assignCleanCost),
+  // so COGS is the sum of the same per-product rows: dispatched kg × clean
+  // unit cost. The three presentation components are then allocated so they
+  // add up to that total exactly.
+  //
+  // The per-product allocation is NOT capped at 1: GR-II dispatches more than
+  // it cleans in the period because it opens with clean stock. The unit cost
+  // is a per-kg rate, so a >1 dispatch/generate ratio is correct, not an
+  // error — and the old global share silently capped it, which is what made
+  // the two figures diverge.
+  const cogsNgn = money(costing.totalCogsNgn);
+  // Each product's COGS as a share of the net cost assigned to its clean
+  // output — that share is exactly dispatched ÷ clean-generated, so the three
+  // components below sum to cogsNgn to the kobo. A product whose net cost is
+  // zero (no production in the period) contributes nothing to any component.
+  const cogsShareOf = (p: (typeof costing.products)[number]) =>
+    p.netCostAssignedNgn.eq(0) ? new Decimal(0) : p.cogsNgn.div(p.netCostAssignedNgn);
+  const sumBy = (pick: (p: (typeof costing.products)[number]) => Decimal) =>
+    money(costing.products.reduce((a, p) => a.plus(pick(p).times(cogsShareOf(p))), new Decimal(0)));
+  const cogsRawComponent = sumBy((p) => p.rawCostNgn);
+  const cogsConversionComponent = sumBy((p) => p.conversionAllocatedNgn);
+  const cogsNrvCreditComponent = sumBy((p) => p.wasteNrvCreditNgn);
 
   const exportLogisticsNgn = money(bucket('EXPORT_LOGISTICS'));
   const adminOverheadNgn = money(bucket('ADMIN_OVERHEAD'));
   const directorDrawNgn = money(bucket('DIRECTOR_DRAW'));
 
+  const exportRevenueNgn = money(revenueNgn.plus(usdToNgn(revenueUsd, averageFx)));
+  const stockWriteOffNgn = money(costing.inventoryWriteOffNgn);
+
   const grossProfitNgn = money(netExportRevenueNgn.minus(cogsNgn));
   const operatingProfitNgn = money(grossProfitNgn.minus(exportLogisticsNgn).minus(adminOverheadNgn));
-  const netProfitNgn = money(operatingProfitNgn.minus(directorDrawNgn));
+  // The write-off is charged below operating profit: it is a stock-count
+  // correction, not trading. Charging it is the point — season 2026 lost
+  // ₦191.2 M of carrying value with no expense anywhere, so operating profit
+  // and net profit disagreed with the balance sheet by that amount.
+  const netProfitNgn = money(operatingProfitNgn.minus(stockWriteOffNgn).minus(directorDrawNgn));
 
   const incomeStatement: ValuationIncomeStatement = {
     revenueNgn,
+    exportRevenueNgn,
+    revenueSupported: costing.unsupportedRevenueAmount.eq(0),
+    unsupportedRevenueAmount: money(costing.unsupportedRevenueAmount),
     wasteRevenueNgn,
     netExportRevenueNgn,
     cogsNgn,
@@ -425,20 +480,44 @@ export async function getValuationPayload(
     grossProfitNgn,
     exportLogisticsNgn,
     adminOverheadNgn,
+    stockWriteOffNgn,
     directorDrawNgn,
     operatingProfitNgn,
     netProfitNgn,
   };
 
   // Monthly trend over the calendar months touched by the period.
+  //
+  // The columns must add up to the statement, so both sides use the same
+  // rules as the totals above:
+  //   revenue  = PO value (NGN + USD @ period average FX) on the PO date,
+  //              PLUS waste sales on the sale date. Waste was previously a
+  //              literal '0' in the monthly query, so the months summed to
+  //              ₦591,110 less than the statement.
+  //   COGS     = month dispatched kg × the SAME average cost per kg the
+  //              statement uses (total COGS ÷ total dispatched). Every month
+  //              dispatched kg sums to the period total, so the column sums
+  //              to COGS to the kobo.
+  //
+  // Note on timing: revenue lands on the PO date and COGS on the dispatch
+  // date. A month with shipments but no new orders (July 2026) therefore
+  // shows a negative margin while the order month shows a wide positive one.
+  // That is a timing artefact of the two event dates, not a trading loss —
+  // the trend chart says so in its caption.
   const months = monthsBetween(start, end);
+  const totalDispatchedKg = costing.totalDispatchedKg;
+  const avgCogsPerKg = totalDispatchedKg.gt(0) ? costing.totalCogsNgn.div(totalDispatchedKg) : new Decimal(0);
   const monthly = months.map((m) => {
     const key = m.key;
     const revRow = monthlyRows.find((r) => r.month === key);
     const dispRow = monthlyDispatchRows.find((r) => r.month === key);
-    const revenue = money(toDecimal(revRow?.ngn ?? '0').plus(usdToNgn(revRow?.usd ?? '0', averageFx)));
+    const wasteRow = monthlyWasteRows.find((r) => r.month === key);
+    const revenue = money(
+      toDecimal(revRow?.ngn ?? '0')
+        .plus(usdToNgn(revRow?.usd ?? '0', averageFx))
+        .plus(toDecimal(wasteRow?.ngn ?? '0')),
+    );
     const dispatched = toDecimal(dispRow?.kg ?? '0');
-    const avgCogsPerKg = totalDispatched.gt(0) ? costing.totalCogsNgn.div(totalDispatched) : new Decimal(0);
     const cogs = money(dispatched.times(avgCogsPerKg));
     return {
       month: key,
@@ -446,6 +525,7 @@ export async function getValuationPayload(
       revenueNgn: revenue,
       cogsNgn: cogs,
       grossProfitNgn: money(revenue.minus(cogs)),
+      dispatchedKg: dispatched,
     };
   });
 

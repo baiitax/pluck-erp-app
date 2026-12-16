@@ -69,6 +69,8 @@ export interface ControlCenterData {
     windowLabel: string;
     closingFxLabel: string;
     bridgeTies: boolean;
+    /** EV − the bridge's own running total. This is the figure that can be
+     *  non-zero; the old assets − liabilities − EV residual cannot. */
     bridgeResidual: string;
     openPoPipelineCount: number;
     bridgeLabel: string;
@@ -135,14 +137,20 @@ export interface ControlCenterData {
 
   bridge: Array<{
     label: string;
+    /** Plain-English ledger name — what the executive sees. */
     source: string;
+    /** Physical table/column reference — shown in the tooltip only. */
+    sourceRef: string;
     kind: 'ADD' | 'SUBTRACT';
     amountNgn: string;
     runningNgn: string;
   }>;
 
   incomeStatement: {
+    /** NGN-denominated PO value only. */
     revenueNgn: string;
+    /** Export sales in NGN: NGN POs + USD POs at the period average FX. */
+    exportRevenueNgn: string;
     wasteRevenueNgn: string;
     netExportRevenueNgn: string;
     cogsRawNgn: string;
@@ -152,9 +160,21 @@ export interface ControlCenterData {
     grossProfitNgn: string;
     exportLogisticsNgn: string;
     adminOverheadNgn: string;
+    /** Carrying value destroyed by unvalued stock-count resets. */
+    stockWriteOffNgn: string;
     operatingProfitNgn: string;
     directorDrawNgn: string;
     netProfitNgn: string;
+  };
+
+  /** Revenue-support control: is every PO in the period backed by a shipment? */
+  revenueSupport: {
+    supported: boolean;
+    unlinkedDispatchKg: string;
+    /** PO value with no shipment behind it, translated at the period average FX. */
+    unsupportedRevenueNgn: string;
+    unlinkedPoMonths: string[];
+    unsupportedPoMonths: string[];
   };
 
   monthly: Array<{ month: string; label: string; revenueNgn: string; cogsNgn: string; grossProfitNgn: string }>;
@@ -245,7 +265,8 @@ export interface ControlCenterData {
 // ---------------------------------------------------------------------------
 
 const EXCEPTION_ROUTES: Array<{ match: RegExp; href: string }> = [
-  { match: /NEGATIVE_STOCK|NEGATIVE_WASTE|RECONCILIATION|MASS_BALANCE/i, href: '/inventory/reconciliation' },
+  { match: /NEGATIVE_STOCK|NEGATIVE_WASTE|OPENING_NEGATIVE|RECONCILIATION|MASS_BALANCE/i, href: '/inventory/reconciliation' },
+  { match: /BOOKS_RESET/i, href: '/inventory/reconciliation' },
   { match: /DISPATCH/i, href: '/logistics/dispatches' },
   { match: /OVER_PAYMENT/i, href: '/sales/customer-payments' },
   { match: /PAYABLE|MATURITY/i, href: '/finance/payables' },
@@ -439,6 +460,7 @@ export async function getControlCenterData(
     bankRows,
     closeCountRows,
     payableTxnRows,
+    writtenOffRows,
   ] = await Promise.all([
     getValuationPayload(start, end, reportingDate, { season, label: period.label }),
     getInventoryPosition(start, end),
@@ -484,6 +506,14 @@ export async function getControlCenterData(
        WHERE transaction_date <= $1::date
        GROUP BY supplier_id`,
       reportingDate,
+    ),
+    // Written-off / cancelled payables: a row that vanishes from today's
+    // position because it was WRITTEN_OFF is NOT the same as one that was
+    // paid. Without this the schedule reported the whole obligation as
+    // "settled after period", inflating the paid figure.
+    db.$queryRawUnsafe<Array<{ payable_ref: string; status: string }>>(
+      `SELECT payable_ref, status::text AS status FROM public.corporate_payables
+       WHERE status IN ('WRITTEN_OFF','CANCELLED')`,
     ),
   ]);
 
@@ -626,15 +656,28 @@ export async function getControlCenterData(
 
   // ---------------- Liability schedule ----------------
   const todayByRef = new Map(payablesNow.positions.map((p) => [p.payableRef, p]));
+  const writtenOffRefs = new Map(writtenOffRows.map((r) => [r.payable_ref, r.status]));
   const seenPayables = new Set<string>();
   const payableRowFor = (p: (typeof payablesPosition.positions)[number]) => {
     seenPayables.add(p.payableRef);
     const now = todayByRef.get(p.payableRef);
-    // A payable missing from today's position is no longer carrying a balance:
-    // it was settled (or written off / cancelled) after the reporting date, so
-    // nothing is owed on it now even though it was open at the period end.
-    const settledToday = now ? now.settledNgn : p.totalObligationNgn;
-    const outstandingToday = now ? now.outstandingNgn : new Decimal(0);
+    // A payable missing from today's position is no longer carrying a balance.
+    // Two very different reasons, and the schedule must not conflate them:
+    //   • settled after the reporting date  → cash left the bank; count it.
+    //   • WRITTEN_OFF / CANCELLED           → no cash left the bank; the
+    //     obligation was extinguished on paper. Counting that as "paid after
+    //     period" overstated the paid figure by the whole written-off balance.
+    const goneByWriteOff = !now && writtenOffRefs.has(p.payableRef);
+    const settledToday = goneByWriteOff
+      ? p.settledNgn
+      : now
+        ? now.settledNgn
+        : p.totalObligationNgn;
+    const outstandingToday = goneByWriteOff
+      ? new Decimal(0)
+      : now
+        ? now.outstandingNgn
+        : new Decimal(0);
     return {
       kind: 'CORPORATE' as const,
       ref: p.payableRef,
@@ -724,25 +767,51 @@ export async function getControlCenterData(
     });
   }
   if (!payload.bridgeCheck.ties) {
+    // The residual between totalAssets − totalLiabilities and EV is zero by
+    // definition; what can and does fail is the bridge's own running total
+    // when a step is dropped, duplicated or mis-signed. Report that gap.
     exceptions.push({
       code: 'VALUATION_BRIDGE_VARIANCE',
       severity: 'DANGER',
       rawSeverity: 'CRITICAL',
-      message: `Asset-backed valuation bridge does not tie: residual ${payload.bridgeCheck.residualNgn.toFixed(2)} NGN.`,
+      message:
+        `Asset-backed valuation bridge does not tie: EV ${payload.bridgeCheck.enterpriseValueNgn.toFixed(2)} NGN ` +
+        `vs bridge total (gap ${payload.bridgeCheck.bridgeGapNgn.toFixed(2)} NGN, residual ${payload.bridgeCheck.residualNgn.toFixed(2)} NGN).`,
       href: '/',
     });
   }
 
+  // Stale closing FX: the rate used to revalue USD balances was set long
+  // before the reporting date. Season 2026 closed 31 Oct on a rate dated
+  // 18 Apr — 196 days earlier — with no signal on the page.
+  const fxAgeDays = Math.round((reportingDate.getTime() - utcDay(closingFxRow.effectiveDate).getTime()) / 86400_000);
+  if (fxAgeDays > 14) {
+    exceptions.push({
+      code: 'STALE_CLOSING_FX',
+      severity: 'WARNING',
+      rawSeverity: 'MEDIUM',
+      message:
+        `The closing FX rate (₦${closingFx.toFixed(2)}/USD) was set ${closingFxRow.effectiveDate.toISOString().slice(0, 10)} — ` +
+        `${fxAgeDays} days before the ${reportingDate.toISOString().slice(0, 10)} reporting date. ` +
+        'USD receivables and bank balances are revalued at it.',
+      href: '/treasury/fx-rates',
+    });
+  }
+
   // ---------------- Bridge with source labels ----------------
-  const bridgeSources: Record<string, string> = {
-    'Fixed Assets (NBV)': 'fixed_assets.net_book_value_ngn',
-    'Inventories': 'stock_purchases · daily_cleaning_logs · waste_sales (IAS 2)',
-    'Supplier Credit (Advances)': 'supplier_advances − stock_purchases (prepaid)',
-    'Bank Balances': 'bank_closing_balances (latest weekly) @ closing FX',
-    'Trade Receivables': 'purchase_orders − customer_payments (approved)',
-    'Investments': 'investments.current_value @ closing FX',
-    'Corporate Payables': 'corporate_payables − payable_settlements',
-    'Trade Creditors': 'suppliers: deliveries in excess of advances',
+  // The label under each bridge line is read by a Director, so it names the
+  // LEDGER in plain English. The physical table names are kept in the
+  // `sourceRef` field for the tooltip — printing `fixed_assets.net_book_value_ngn`
+  // under every line made a board pack read like a schema dump.
+  const bridgeSources: Record<string, { label: string; ref: string }> = {
+    'Fixed Assets (NBV)': { label: 'Fixed asset register', ref: 'fixed_assets.net_book_value_ngn' },
+    'Inventories': { label: 'Stock ledger (purchases → cleaning → waste)', ref: 'stock_purchases · daily_cleaning_logs · waste_sales (IAS 2)' },
+    'Supplier Credit (Advances)': { label: 'Supplier advances less prepaid deliveries', ref: 'supplier_advances − stock_purchases (prepaid)' },
+    'Bank Balances': { label: 'Latest weekly bank statements at closing FX', ref: 'bank_closing_balances (latest weekly) @ closing FX' },
+    'Trade Receivables': { label: 'Approved POs less customer payments', ref: 'purchase_orders − customer_payments (approved)' },
+    'Investments': { label: 'Investment register at closing FX', ref: 'investments.current_value @ closing FX' },
+    'Corporate Payables': { label: 'Corporate payables less settlements', ref: 'corporate_payables − payable_settlements' },
+    'Trade Creditors': { label: 'Supplier deliveries in excess of advances', ref: 'suppliers: deliveries in excess of advances' },
   };
 
   const is = payload.incomeStatement;
@@ -774,9 +843,9 @@ export async function getControlCenterData(
       windowLabel: `${fmtDay(start)} — ${fmtDay(lastDay)}`,
       closingFxLabel: `₦${closingFx.toFixed(2)} / USD`,
       bridgeTies: payload.bridgeCheck.ties,
-      bridgeResidual: payload.bridgeCheck.residualNgn.toFixed(2),
+      bridgeResidual: payload.bridgeCheck.bridgeGapNgn.abs().toFixed(2),
       openPoPipelineCount: receivables.poPipeline.length,
-      bridgeLabel: payload.bridgeCheck.ties ? 'Balanced' : 'Variance Detected',
+      bridgeLabel: payload.bridgeCheck.ties ? 'Bridge ties to EV' : 'Bridge off EV',
     },
     chain: {
       rawOpeningKg: s3(position.totals.rawOpeningKg),
@@ -834,18 +903,20 @@ export async function getControlCenterData(
       enterpriseValueNgn: s2(payload.valuation.enterpriseValueNgn),
       totalAssetsNgn: s2(payload.valuation.totalAssetsNgn),
       totalLiabilitiesNgn: s2(payload.valuation.totalLiabilitiesNgn),
-      residualNgn: payload.bridgeCheck.residualNgn.toFixed(2),
+      residualNgn: payload.bridgeCheck.bridgeGapNgn.abs().toFixed(2),
       ties: payload.bridgeCheck.ties,
     },
     bridge: payload.bridge.map((s) => ({
       label: s.label,
-      source: bridgeSources[s.label] ?? 'ledger',
+      source: bridgeSources[s.label]?.label ?? 'Ledger',
+      sourceRef: bridgeSources[s.label]?.ref ?? '',
       kind: s.kind,
       amountNgn: s2(s.amountNgn),
       runningNgn: s2(s.runningNgn),
     })),
     incomeStatement: {
       revenueNgn: s2(is.revenueNgn),
+      exportRevenueNgn: s2(is.exportRevenueNgn),
       wasteRevenueNgn: s2(is.wasteRevenueNgn),
       netExportRevenueNgn: s2(is.netExportRevenueNgn),
       cogsRawNgn: s2(is.cogsRawNgn),
@@ -855,9 +926,20 @@ export async function getControlCenterData(
       grossProfitNgn: s2(is.grossProfitNgn),
       exportLogisticsNgn: s2(is.exportLogisticsNgn),
       adminOverheadNgn: s2(is.adminOverheadNgn),
+      stockWriteOffNgn: s2(is.stockWriteOffNgn),
       operatingProfitNgn: s2(is.operatingProfitNgn),
       directorDrawNgn: s2(is.directorDrawNgn),
       netProfitNgn: s2(is.netProfitNgn),
+    },
+    revenueSupport: {
+      supported: is.revenueSupported,
+      unlinkedDispatchKg: s3(costing.unlinkedDispatchKg),
+      // The engine reports the unsupported PO value in its contract currency
+      // (all USD in season 2026); translate it with the same period average FX
+      // the revenue line uses so the two are comparable.
+      unsupportedRevenueNgn: s2(usdToNgn(is.unsupportedRevenueAmount, payload.fx.average)),
+      unlinkedPoMonths: costing.unlinkedPoMonths,
+      unsupportedPoMonths: costing.unsupportedPoMonths,
     },
     monthly: payload.monthly.map((m) => ({
       month: m.month,

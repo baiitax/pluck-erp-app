@@ -1,6 +1,9 @@
 export interface ValuationBridgeStepDto {
   label: string;
+  /** Plain-English ledger name shown under the line. */
   source: string;
+  /** Physical table/column reference, shown in the tooltip only. */
+  sourceRef: string;
   kind: 'ADD' | 'SUBTRACT';
   amountNgn: string;
   runningNgn: string;
@@ -94,15 +97,19 @@ export default function ValuationBridgeCard({
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Asset-Backed EV Bridge</h3>
             <p className="mt-0.5 text-[11px] text-cfo-muted">
               Each line shows the ledger it is computed from; the running total lands on Enterprise Value.
+              The pill re-adds the eight steps and compares the result with EV — a dropped or mis-signed step
+              shows up there.
             </p>
           </div>
           <span
             className={`cfo-pill ${
               ties ? 'cfo-pill-green' : 'cfo-pill-red'
             }`}
-            title="Dynamic check: total assets − total payables − EV must equal zero"
+            title="The bridge's own running total is recomputed from the eight ledgers and compared with Enterprise Value. A gap means a step was dropped, duplicated or mis-signed."
           >
-            {ties ? 'Bridge balanced · residual ₦0.00' : `Variance detected · residual ${ngn(residualDisplay)}`}
+            {ties
+              ? 'Bridge recomputes to EV · variance ₦0.00'
+              : `Bridge differs from EV · gap ${ngn(residualDisplay)}`}
           </span>
         </header>
 
@@ -123,7 +130,12 @@ export default function ValuationBridgeCard({
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold text-cfo-ink">{s.label}</span>
-                  <span className="mt-0.5 block truncate font-mono text-[9.5px] text-cfo-muted" title={s.source}>
+                  {/* Ledger named in plain English; the table/column
+                      reference lives in the tooltip for whoever needs it. */}
+                  <span
+                    className="mt-0.5 block truncate text-[10px] text-cfo-muted"
+                    title={s.sourceRef ? `${s.source} — ${s.sourceRef}` : s.source}
+                  >
                     {s.source}
                   </span>
                 </span>

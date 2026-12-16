@@ -64,7 +64,7 @@ export default function ControlStatusRibbon({
         </div>
         <p className="mt-2 text-[15px] font-bold tabular tracking-tight text-cfo-ink">{closingFxLabel}</p>
         <p className="mt-1 text-[11.5px] text-cfo-muted">
-          fx_rates effective {closingFxDate}
+          Rate effective {closingFxDate}
         </p>
       </article>
 
@@ -89,10 +89,10 @@ export default function ControlStatusRibbon({
             bridgeTies ? 'text-cfo-green' : 'text-cfo-red'
           }`}
         >
-          {bridgeTies ? 'Balanced' : 'Variance Detected'}
+          {bridgeTies ? 'Bridge ties to EV' : 'Bridge off EV'}
         </p>
         <p className="mt-1 text-[11.5px] tabular text-cfo-muted">
-          Residual {bridgeResidual} NGN · EV {bridgeNumber}
+          {bridgeTies ? 'Variance' : 'Gap'} {bridgeResidual} NGN · EV {bridgeNumber}
         </p>
       </article>
 

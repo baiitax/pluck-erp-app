@@ -49,8 +49,11 @@ function Node({
     red: 'text-cfo-red',
   }[tone];
 
+  // min-w-0: a flex child defaults to min-width:auto, so a long label
+  // (e.g. "Saleable finished grades (GR-I · GR-II · GR-II Special · PP)")
+  // forced the row 4px wider than a 1024px viewport — a horizontal scrollbar.
   return (
-    <div className={`flex-1 rounded-xl border ${ring} px-3 py-2.5 print:px-2 print:py-1.5`}>
+    <div className={`min-w-0 flex-1 rounded-xl border ${ring} px-3 py-2.5 print:px-2 print:py-1.5`}>
       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">{step}</p>
       <p className={`text-[11.5px] font-bold ${titleTone}`}>{title}</p>
       <p className="mt-1 text-[15px] font-bold tabular tracking-tight text-cfo-ink print:text-[12px]">
@@ -86,12 +89,12 @@ export default function PhysicalMovementChain(props: PhysicalMovementChainProps)
   } = props;
 
   return (
-    <section className="cfo-card cfo-card-pad print-avoid-break">
+    <section className="cfo-card cfo-card-pad">
       <header className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Physical Movement Chain</h3>
           <p className="mt-0.5 text-[11.5px] text-cfo-muted">
-            Total period mass balance across all products · canonical unit KG · stock_purchases → daily_cleaning_logs → dispatches / waste_sales
+            Total period mass balance across all products, in kilograms · stock purchases → daily cleaning → dispatches / waste sales
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

@@ -48,6 +48,7 @@ export default async function ControlCenterPage({
   const year = parseYear(sp.year);
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
+  const todayUtc = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
   const years = yearOptions(new Date().getUTCFullYear(), 2023);
 
   const result = await runQuery(() => getControlCenterDataResilient(season, year), 'ControlCenter');
@@ -77,8 +78,10 @@ export default async function ControlCenterPage({
             <span className="text-slate-600">Control center</span>
           </nav>
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-2xl">CFO Financial Control Center</h2>
-            <span className="jewel jewel-info jewel-dot">Period OPEN</span>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-2xl print:hidden">
+              CFO Financial Control Center
+            </h2>
+            <PeriodStatusJewel period={period} todayUtc={todayUtc} />
           </div>
           <p className="mt-2 max-w-3xl text-[12.5px] leading-relaxed text-slate-500">
             <span className="font-medium text-slate-700">{period.label}</span> ·{' '}
@@ -167,7 +170,7 @@ function ControlCenterBody({
           title="Balance Sheet Snapshot"
           description="Assets and obligations as of the reporting date. Each card cites the ledger it is computed from."
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6 print:grid-cols-6 print:gap-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 print:grid-cols-6 print:gap-2">
           <KpiCard
             label="Cash & Equivalents"
             value={moneyCompact(bs.cashNgn, 'NGN')}
@@ -225,11 +228,11 @@ function ControlCenterBody({
           title="Performance — IAS 2 Income Statement"
           description="Revenue at approved PO value (USD at period average FX); COGS at clean unit cost × dispatched KG."
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5 print:grid-cols-5 print:gap-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 print:grid-cols-5 print:gap-2">
           <KpiCard
             label="Net Export Revenue"
             value={moneyCompact(pnl.netExportRevenueNgn, 'NGN')}
-            sub={`Export ${moneyCompact(is.revenueNgn, 'NGN', { code: false })} + waste ${moneyCompact(is.wasteRevenueNgn, 'NGN', { code: false })}`}
+            sub={`Export ${moneyCompact(is.exportRevenueNgn, 'NGN', { code: false })} + waste ${moneyCompact(is.wasteRevenueNgn, 'NGN', { code: false })}`}
             footnote="purchase_orders (approved/completed) + waste_sales"
             icon={<BsGraphUpArrow size={14} />}
             tone="blue"
@@ -314,7 +317,7 @@ function ControlCenterBody({
       </div>
 
       {/* 7 — Detailed IAS 2 income statement */}
-      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+      <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
             IAS 2 Income Statement — {data.period.label}
@@ -325,14 +328,44 @@ function ControlCenterBody({
           </p>
         </header>
 
+        {/* Revenue support — was every PO in the period backed by a shipment? */}
+        {(!data.revenueSupport.supported || toDecimal(data.revenueSupport.unlinkedDispatchKg).gt(0)) && (
+          <div
+            className={`border-b border-cfo-line px-4 py-2.5 text-[11px] print:px-2 ${
+              data.revenueSupport.supported ? 'bg-cfo-orange-soft' : 'bg-cfo-red-soft'
+            }`}
+          >
+            <p className="font-semibold text-cfo-ink">
+              Revenue support:&nbsp;
+              {data.revenueSupport.supported
+                ? 'every PO in the period has a shipment behind it.'
+                : 'part of this revenue has no shipment behind it.'}
+            </p>
+            <p className="mt-0.5 text-cfo-muted">
+              {toDecimal(data.revenueSupport.unlinkedDispatchKg).gt(0) && (
+                <>
+                  {kgFormat(data.revenueSupport.unlinkedDispatchKg)} kg shipped on dispatches that carry no
+                  purchase-order link — the goods moved, the link is missing.{' '}
+                </>
+              )}
+              {!data.revenueSupport.supported && (
+                <>
+                  {moneyNGN(data.revenueSupport.unsupportedRevenueNgn)} of PO value has no dispatch record at
+                  all.
+                </>
+              )}
+            </p>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 gap-0 lg:grid-cols-2">
           <div className="overflow-x-auto border-b border-cfo-line lg:border-b-0 lg:border-r">
             <table className="cfo-table">
               <tbody>
-                <StmtRow label="Export Sales (approved POs, USD @ period avg FX)" value={is.revenueNgn} />
+                <StmtRow label="Export Sales (approved POs @ period avg FX)" value={is.exportRevenueNgn} />
                 <StmtRow label="Waste / By-Product Sales" value={is.wasteRevenueNgn} />
                 <StmtRow label="Net Export Revenue" value={is.netExportRevenueNgn} bold />
-                <StmtRow label="Raw Material Consumed (dispatched share × raw AVCO)" value={is.cogsRawNgn} negative />
+                <StmtRow label="Raw Material Consumed (dispatched kg × raw AVCO)" value={is.cogsRawNgn} negative />
                 <StmtRow label="Allocated Direct Factory Conversion" value={is.cogsConversionNgn} negative />
                 <StmtRow label="Less: Waste NRV Cost Offset" value={is.cogsWasteNrvCreditNgn} credit />
                 <StmtRow label="Total COGS" value={is.cogsNgn} negative bold />
@@ -348,6 +381,9 @@ function ControlCenterBody({
                 <StmtRow label="Export Logistics & Port Charges" value={is.exportLogisticsNgn} negative />
                 <StmtRow label="Admin & General Overhead" value={is.adminOverheadNgn} negative />
                 <StmtRow label="Operating Profit" value={is.operatingProfitNgn} bold highlight />
+                {toDecimal(is.stockWriteOffNgn).gt(0) && (
+                  <StmtRow label="Stock write-off — unvalued count resets" value={is.stockWriteOffNgn} negative />
+                )}
                 <StmtRow label="Director Draws (equity distribution)" value={is.directorDrawNgn} negative />
                 <StmtRow label="Net Profit" value={is.netProfitNgn} bold highlight />
                 <tr>
@@ -370,7 +406,7 @@ function ControlCenterBody({
           half the row empty. */}
       <div className="grid grid-cols-1 gap-5">
         {/* Trade receivables */}
-        <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
               Trade Receivables — Approved / Completed Unpaid POs
@@ -469,7 +505,7 @@ function ControlCenterBody({
         {/* Supplier credit / prepaid advances — full width: the table carries
             seven columns (credit, delivery, refunds, utilisation, position) and
             a half-width card clipped the last three. */}
-        <section className="cfo-card overflow-hidden xl:col-span-2 print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+        <section className="cfo-card overflow-hidden xl:col-span-2 print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
               Supplier Credit / Prepaid Advances
@@ -585,7 +621,7 @@ function ControlCenterBody({
       </div>
 
       {/* 10 — Combined liability schedule */}
-      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+      <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <div>
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
@@ -686,7 +722,7 @@ function ControlCenterBody({
       </section>
 
       {/* 11 — Treasury bank liquidity */}
-      <section className="cfo-card overflow-hidden print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
+      <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <div>
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Treasury Bank Liquidity</h3>
@@ -765,7 +801,7 @@ function ControlCenterBody({
 
 function SectionHeading({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mb-2.5">
+    <div className="cfo-section-heading mb-2.5">
       <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">{title}</h3>
       <p className="mt-0.5 text-[11.5px] text-cfo-muted">{description}</p>
     </div>
@@ -813,6 +849,31 @@ function KpiCard({
         </p>
       )}
     </article>
+  );
+}
+
+/**
+ * Whether the selected period is still running, has closed, or has not started.
+ * Previously this badge was the hard-coded string "Period OPEN", which said the
+ * same thing about a season that ended 31 October — six weeks before the page
+ * was read.
+ */
+function PeriodStatusJewel({ period, todayUtc }: { period: ReturnType<typeof resolvePeriod>; todayUtc: Date }) {
+  const endExclusive = period.end;
+  const status: 'OPEN' | 'CLOSED' | 'UPCOMING' =
+    todayUtc >= endExclusive ? 'CLOSED' : todayUtc < period.start ? 'UPCOMING' : 'OPEN';
+  const cls =
+    status === 'OPEN' ? 'jewel jewel-info jewel-dot' : status === 'CLOSED' ? 'jewel jewel-neutral' : 'jewel jewel-warn';
+  const label =
+    status === 'OPEN'
+      ? 'Period OPEN'
+      : status === 'CLOSED'
+        ? `Period CLOSED · ${Math.round((todayUtc.getTime() - endExclusive.getTime()) / 86400_000)}d ago`
+        : 'Period NOT STARTED';
+  return (
+    <span className={cls} title={`Reporting period ${period.start.toISOString().slice(0, 10)} → ${period.lastDay.toISOString().slice(0, 10)}`}>
+      {label}
+    </span>
   );
 }
 
