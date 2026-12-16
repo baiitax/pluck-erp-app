@@ -999,13 +999,23 @@ export async function getControlCenterData(
   for (const r of payableTxnRows as unknown as Array<{ supplier_id: string; disbursed: string; refunded: string }>) {
     txnBy.set(r.supplier_id, { disbursed: toDecimal(r.disbursed), refunded: toDecimal(r.refunded) });
   }
-  // Only suppliers that were actually given credit. `credit_sheet` is the legacy
-  // book of cash advanced to buying agents, and it is the sole source of
-  // `supplier_advances` — so a supplier with no advance row never received
-  // credit. Those are unfunded one-off deliveries, not credit lines, and they
-  // were padding this table with rows whose Funded / Refunds columns were zero.
+  // A supplier belongs on this schedule if it holds a live position of either
+  // kind: cash still advanced to it (prepaid asset) OR stock it delivered that
+  // the advances did not cover (trade creditor). The earlier filter kept only
+  // suppliers with a `credit_sheet` row, which dropped 17 suppliers that were
+  // never funded but DO carry a trade creditor — the schedule then listed
+  // ₦47.0 M of trade creditors against the ₦142.9 M on the balance sheet, so
+  // ₦95.9 M of the payable was invisible on the Executive Dashboard.
+  //
+  // Suppliers with neither a position nor any movement (zero funded, zero
+  // delivered, zero creditor) are still excluded — they are noise, not payables.
   const suppliers = supplierOverview.suppliers
-    .filter((s) => txnBy.has(s.supplierId))
+    .filter(
+      (s) =>
+        s.prepaidAdvanceNgn.gt(0) ||
+        s.tradeCreditorNgn.gt(0) ||
+        (txnBy.has(s.supplierId) && !s.totalAdvancesNetNgn.isZero()),
+    )
     .filter((s) => !s.totalAdvancesNetNgn.isZero() || !s.totalDeliveredNgn.isZero())
     .sort((a, b) =>
       b.prepaidAdvanceNgn.plus(b.totalDeliveredNgn).comparedTo(a.prepaidAdvanceNgn.plus(a.totalDeliveredNgn)),

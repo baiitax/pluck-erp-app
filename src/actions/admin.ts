@@ -29,6 +29,7 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'USER', entityId: u.id, action: 'CREATE', after: { email: u.email, role: u.role, isActive: u.isActive, mustChangePassword: u.mustChangePassword } });
   });
   revalidatePath('/settings/users'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `User ${d.fullName} created (${d.role}).` };
 }
 
@@ -51,4 +52,5 @@ export async function toggleUserActiveAction(formData: FormData): Promise<void> 
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'USER', entityId: id, action: u.isActive ? 'DEACTIVATE' : 'ACTIVATE', before: { isActive: u.isActive, role: u.role }, after: { isActive: !u.isActive, role: u.role } });
   }, { isolationLevel: 'Serializable' });
   revalidatePath('/settings/users'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
 }
