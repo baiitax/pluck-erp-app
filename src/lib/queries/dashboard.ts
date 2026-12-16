@@ -74,9 +74,15 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
   const cashTotalNgn = money(ngnBankNgn.plus(usdBankNgn));
 
   // ---- Receivables: unpaid balance of APPROVED/COMPLETED POs ----
+  // Derived from receipts on or before the reporting date, never from the
+  // cached payment_status flag (see src/lib/queries/customers.ts).
+  const cutoff = new Date(Date.UTC(reportingDate.getUTCFullYear(), reportingDate.getUTCMonth(), reportingDate.getUTCDate()));
   const openPos = await db.purchaseOrder.findMany({
-    where: { status: { in: ['APPROVED', 'COMPLETED'] }, paymentStatus: { not: 'PAID' } },
-    select: { id: true, currency: true, totalAmount: true, customerPayments: { select: { amount: true, currency: true, fxRateAtReceipt: true } } },
+    where: { status: { in: ['APPROVED', 'COMPLETED'] }, poDate: { lte: cutoff } },
+    select: {
+      id: true, currency: true, totalAmount: true,
+      customerPayments: { where: { receiptDate: { lte: cutoff } }, select: { amount: true, currency: true, fxRateAtReceipt: true } },
+    },
   });
   let recUsd = new Decimal(0);
   let recNgn = new Decimal(0);
@@ -85,8 +91,10 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
     let paid = new Decimal(0);
     for (const p of po.customerPayments) {
       const amt = toDecimal(p.amount.toString());
-      const inPoCcy = p.currency === po.currency ? amt : amt.times(toDecimal(p.fxRateAtReceipt.toString()));
-      paid = paid.plus(inPoCcy);
+      if (p.currency === po.currency) { paid = paid.plus(amt); continue; }
+      const fx = toDecimal(p.fxRateAtReceipt.toString());
+      if (fx.lte(0)) throw new Error('INVALID_HISTORICAL_FX_RATE');
+      paid = paid.plus(po.currency === 'USD' ? amt.div(fx) : amt.times(fx));
     }
     const outstanding = total.minus(paid);
     if (outstanding.lte(0)) continue;

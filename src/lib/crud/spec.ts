@@ -266,7 +266,15 @@ export const CRUD_SPECS: Record<CrudEntity, EntitySpec> = {
     fields: [
       { name: 'assetName', label: 'Asset name', kind: 'text', required: true },
       { name: 'category', label: 'Category', kind: 'text' },
-      { name: 'usefulLifeMonths', label: 'Useful life (months)', kind: 'number', step: '1', min: '1' },
+      // Revaluation. These three are the inputs to net book value and NBV is
+      // recomputed from them server-side (see `recompute` in
+      // src/lib/crud/service.ts) — an operator sets them, they are never typed
+      // over directly. Editable while the asset is still on the register; a
+      // disposed asset is history and stops there.
+      { name: 'acquisitionCostNgn', label: 'Revalued cost (₦)', kind: 'number', step: '0.01', min: '0.01', editableWhen: ['ACTIVE', 'IMPAIRED', 'FULLY_DEPRECIATED'], hint: 'Revaluation of the asset: NBV is recomputed as cost − accumulated depreciation − impairment.' },
+      { name: 'accumulatedDepreciationNgn', label: 'Accumulated depreciation (₦)', kind: 'number', step: '0.01', min: '0', editableWhen: ['ACTIVE', 'IMPAIRED', 'FULLY_DEPRECIATED'] },
+      { name: 'impairmentNgn', label: 'Impairment (₦)', kind: 'number', step: '0.01', min: '0', editableWhen: ['ACTIVE', 'IMPAIRED', 'FULLY_DEPRECIATED'] },
+      { name: 'usefulLifeMonths', label: 'Useful life (months)', kind: 'number', step: '1', min: '1', editableWhen: ['ACTIVE', 'IMPAIRED', 'FULLY_DEPRECIATED'] },
       { name: 'status', label: 'Status', kind: 'select', options: ASSET_STATUS },
       { name: 'disposalDate', label: 'Disposal date', kind: 'date', hint: 'Required when status is Disposed.' },
       { name: 'disposalProceedsNgn', label: 'Disposal proceeds (₦)', kind: 'number', step: '0.01', min: '0' },

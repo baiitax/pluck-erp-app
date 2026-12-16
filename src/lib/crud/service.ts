@@ -70,7 +70,7 @@ const REVALIDATE: Record<CrudEntity, string[]> = {
   dispatch: ['/logistics/dispatches', '/dashboard/stock'],
   exportLedger: ['/logistics/export-ledger'],
   wasteSale: ['/sales/waste-sales', '/dashboard/stock'],
-  fixedAsset: ['/treasury/fixed-assets', '/reports/closing-year'],
+  fixedAsset: ['/treasury/fixed-assets', '/reports/closing-year', '/', '/dashboard/executive'],
 };
 
 /** Delegate access is necessarily dynamic; the name comes from a closed map. */
@@ -172,6 +172,26 @@ function recompute(entity: CrudEntity, merged: Record<string, unknown>, changed:
     const fx = get('fxRate');
     if (usd !== undefined && fx !== undefined && usd !== null && fx !== null) {
       changed.ngnValue = money(toDecimal(usd as Decimal).times(toDecimal(fx as Decimal)));
+    }
+  }
+
+  // Fixed-asset revaluation: NBV = cost − accumulated depreciation − impairment,
+  // recomputed whenever any of the three moves. The database CHECK enforces the
+  // same identity and NBV ≥ 0, so a revaluation that would breach it raises
+  // rather than silently writing a negative book value.
+  if (entity === 'fixedAsset') {
+    const cost = get('acquisitionCostNgn');
+    const dep = get('accumulatedDepreciationNgn') ?? 0;
+    const imp = get('impairmentNgn') ?? 0;
+    if (cost !== undefined && cost !== null) {
+      const costD = toDecimal(cost as Decimal);
+      const depD = toDecimal(dep as Decimal);
+      const impD = toDecimal(imp as Decimal);
+      const nbv = costD.minus(depD).minus(impD);
+      if (nbv.lt(0)) {
+        throw new Error('Depreciation + impairment cannot exceed the acquisition cost — net book value would be negative.');
+      }
+      changed.netBookValueNgn = money(nbv);
     }
   }
 }

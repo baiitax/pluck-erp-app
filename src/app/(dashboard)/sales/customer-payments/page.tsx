@@ -20,7 +20,7 @@ import { db } from '@/lib/db';
 export const metadata: Metadata = { title: 'Customer Payments' };
 
 async function getPageData() {
-  const [payments, openPos, banks, latestFx] = await Promise.all([
+  const [payments, allPos, banks, latestFx] = await Promise.all([
     db.customerPayment.findMany({
       orderBy: [{ receiptDate: 'desc' }, { createdAt: 'desc' }],
       take: 150,
@@ -31,14 +31,33 @@ async function getPageData() {
         recordedBy: { select: { fullName: true } },
       },
     }),
+    // Open POs are those with money still owed, computed from the receipts
+    // themselves. `payment_status` is a cached flag and cannot be trusted to
+    // decide what is still receivable — it is set when a receipt posts, and a
+    // PO part-settled by an import or reversed receipt can carry the wrong one.
     db.purchaseOrder.findMany({
-      where: { status: { in: ['APPROVED', 'COMPLETED'] }, paymentStatus: { not: 'PAID' } },
+      where: { status: { in: ['APPROVED', 'COMPLETED'] } },
       orderBy: { poDate: 'desc' },
-      select: { id: true, poNumber: true, currency: true, totalAmount: true, paymentStatus: true, customer: { select: { buyerName: true } } },
+      select: {
+        id: true, poNumber: true, currency: true, totalAmount: true, paymentStatus: true,
+        customer: { select: { buyerName: true } },
+        customerPayments: { select: { amount: true, currency: true, fxRateAtReceipt: true } },
+      },
     }),
     db.bankAccount.findMany({ where: { isActive: true }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, currency: true, accountNumber: true } }),
     db.fxRate.findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } }),
   ]);
+  const openPos = allPos.filter((po) => {
+    let paid = 0;
+    for (const p of po.customerPayments) {
+      const amt = Number(p.amount.toString());
+      if (p.currency === po.currency) { paid += amt; continue; }
+      const fx = Number(p.fxRateAtReceipt.toString());
+      if (!Number.isFinite(fx) || fx <= 0) continue;
+      paid += po.currency === 'USD' ? amt / fx : amt * fx;
+    }
+    return Number(po.totalAmount.toString()) - paid > 0.005;
+  }).map(({ customerPayments: _omit, ...po }) => po);
   return { payments, openPos, banks, latestFx };
 }
 

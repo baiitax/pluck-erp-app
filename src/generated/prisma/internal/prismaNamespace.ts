@@ -425,6 +425,7 @@ export const ModelName = {
   CorporatePayable: 'CorporatePayable',
   PayableSettlement: 'PayableSettlement',
   FixedAsset: 'FixedAsset',
+  FixedAssetDepreciation: 'FixedAssetDepreciation',
   Investment: 'Investment',
   AuditLog: 'AuditLog',
   PasswordResetToken: 'PasswordResetToken',
@@ -447,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2523,6 +2524,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FixedAssetDepreciation: {
+      payload: Prisma.$FixedAssetDepreciationPayload<ExtArgs>
+      fields: Prisma.FixedAssetDepreciationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FixedAssetDepreciationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FixedAssetDepreciationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        findFirst: {
+          args: Prisma.FixedAssetDepreciationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FixedAssetDepreciationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        findMany: {
+          args: Prisma.FixedAssetDepreciationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>[]
+        }
+        create: {
+          args: Prisma.FixedAssetDepreciationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        createMany: {
+          args: Prisma.FixedAssetDepreciationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FixedAssetDepreciationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>[]
+        }
+        delete: {
+          args: Prisma.FixedAssetDepreciationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        update: {
+          args: Prisma.FixedAssetDepreciationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        deleteMany: {
+          args: Prisma.FixedAssetDepreciationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FixedAssetDepreciationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FixedAssetDepreciationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>[]
+        }
+        upsert: {
+          args: Prisma.FixedAssetDepreciationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FixedAssetDepreciationPayload>
+        }
+        aggregate: {
+          args: Prisma.FixedAssetDepreciationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFixedAssetDepreciation>
+        }
+        groupBy: {
+          args: Prisma.FixedAssetDepreciationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FixedAssetDepreciationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FixedAssetDepreciationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FixedAssetDepreciationCountAggregateOutputType> | number
+        }
+      }
+    }
     Investment: {
       payload: Prisma.$InvestmentPayload<ExtArgs>
       fields: Prisma.InvestmentFieldRefs
@@ -3657,6 +3732,23 @@ export const FixedAssetScalarFieldEnum = {
 export type FixedAssetScalarFieldEnum = (typeof FixedAssetScalarFieldEnum)[keyof typeof FixedAssetScalarFieldEnum]
 
 
+export const FixedAssetDepreciationScalarFieldEnum = {
+  id: 'id',
+  fixedAssetId: 'fixedAssetId',
+  periodMonth: 'periodMonth',
+  amountNgn: 'amountNgn',
+  accumulatedAfterNgn: 'accumulatedAfterNgn',
+  netBookValueAfterNgn: 'netBookValueAfterNgn',
+  method: 'method',
+  expenseId: 'expenseId',
+  notes: 'notes',
+  postedById: 'postedById',
+  createdAt: 'createdAt'
+} as const
+
+export type FixedAssetDepreciationScalarFieldEnum = (typeof FixedAssetDepreciationScalarFieldEnum)[keyof typeof FixedAssetDepreciationScalarFieldEnum]
+
+
 export const InvestmentScalarFieldEnum = {
   id: 'id',
   assetName: 'assetName',
@@ -4518,6 +4610,7 @@ export type GlobalOmitConfig = {
   corporatePayable?: Prisma.CorporatePayableOmit
   payableSettlement?: Prisma.PayableSettlementOmit
   fixedAsset?: Prisma.FixedAssetOmit
+  fixedAssetDepreciation?: Prisma.FixedAssetDepreciationOmit
   investment?: Prisma.InvestmentOmit
   auditLog?: Prisma.AuditLogOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit

@@ -256,6 +256,7 @@ export type UserWhereInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableListRelationFilter
   recordedPayableSettlements?: Prisma.PayableSettlementListRelationFilter
   registeredFixedAssets?: Prisma.FixedAssetListRelationFilter
+  postedDepreciations?: Prisma.FixedAssetDepreciationListRelationFilter
   managedInvestments?: Prisma.InvestmentListRelationFilter
   createdFxRates?: Prisma.FxRateListRelationFilter
   recordedClosingBalances?: Prisma.BankClosingBalanceListRelationFilter
@@ -308,6 +309,7 @@ export type UserOrderByWithRelationInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableOrderByRelationAggregateInput
   recordedPayableSettlements?: Prisma.PayableSettlementOrderByRelationAggregateInput
   registeredFixedAssets?: Prisma.FixedAssetOrderByRelationAggregateInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationOrderByRelationAggregateInput
   managedInvestments?: Prisma.InvestmentOrderByRelationAggregateInput
   createdFxRates?: Prisma.FxRateOrderByRelationAggregateInput
   recordedClosingBalances?: Prisma.BankClosingBalanceOrderByRelationAggregateInput
@@ -363,6 +365,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   approvedCorporatePayables?: Prisma.CorporatePayableListRelationFilter
   recordedPayableSettlements?: Prisma.PayableSettlementListRelationFilter
   registeredFixedAssets?: Prisma.FixedAssetListRelationFilter
+  postedDepreciations?: Prisma.FixedAssetDepreciationListRelationFilter
   managedInvestments?: Prisma.InvestmentListRelationFilter
   createdFxRates?: Prisma.FxRateListRelationFilter
   recordedClosingBalances?: Prisma.BankClosingBalanceListRelationFilter
@@ -449,6 +452,7 @@ export type UserCreateInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -501,6 +505,7 @@ export type UserUncheckedCreateInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -553,6 +558,7 @@ export type UserUpdateInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -605,6 +611,7 @@ export type UserUncheckedUpdateInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -1195,6 +1202,22 @@ export type UserUpdateOneWithoutRegisteredFixedAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRegisteredFixedAssetsInput, Prisma.UserUpdateWithoutRegisteredFixedAssetsInput>, Prisma.UserUncheckedUpdateWithoutRegisteredFixedAssetsInput>
 }
 
+export type UserCreateNestedOneWithoutPostedDepreciationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPostedDepreciationsInput, Prisma.UserUncheckedCreateWithoutPostedDepreciationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPostedDepreciationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPostedDepreciationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPostedDepreciationsInput, Prisma.UserUncheckedCreateWithoutPostedDepreciationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPostedDepreciationsInput
+  upsert?: Prisma.UserUpsertWithoutPostedDepreciationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPostedDepreciationsInput, Prisma.UserUpdateWithoutPostedDepreciationsInput>, Prisma.UserUncheckedUpdateWithoutPostedDepreciationsInput>
+}
+
 export type UserCreateNestedOneWithoutManagedInvestmentsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutManagedInvestmentsInput, Prisma.UserUncheckedCreateWithoutManagedInvestmentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutManagedInvestmentsInput
@@ -1336,6 +1359,7 @@ export type UserCreateWithoutRequestedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -1387,6 +1411,7 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1443,6 +1468,7 @@ export type UserCreateWithoutDecidedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -1494,6 +1520,7 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1561,6 +1588,7 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -1612,6 +1640,7 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -1674,6 +1703,7 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -1725,6 +1755,7 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -1776,6 +1807,7 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -1827,6 +1859,7 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -1883,6 +1916,7 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -1934,6 +1968,7 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2001,6 +2036,7 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -2052,6 +2088,7 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2114,6 +2151,7 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -2165,6 +2203,7 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2216,6 +2255,7 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -2267,6 +2307,7 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2334,6 +2375,7 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -2385,6 +2427,7 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2436,6 +2479,7 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -2487,6 +2531,7 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2543,6 +2588,7 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -2594,6 +2640,7 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2661,6 +2708,7 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -2712,6 +2760,7 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2774,6 +2823,7 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -2825,6 +2875,7 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -2876,6 +2927,7 @@ export type UserCreateWithoutCreatedTransfersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -2927,6 +2979,7 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -2994,6 +3047,7 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -3045,6 +3099,7 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3096,6 +3151,7 @@ export type UserCreateWithoutCountedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -3147,6 +3203,7 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3204,6 +3261,7 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -3255,6 +3313,7 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3310,6 +3369,7 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -3361,6 +3421,7 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3428,6 +3489,7 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -3479,6 +3541,7 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3542,6 +3605,7 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -3593,6 +3657,7 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3654,6 +3719,7 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -3705,6 +3771,7 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -3756,6 +3823,7 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -3807,6 +3875,7 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3863,6 +3932,7 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -3914,6 +3984,7 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -3981,6 +4052,7 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -4032,6 +4104,7 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4094,6 +4167,7 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -4145,6 +4219,7 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4196,6 +4271,7 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -4247,6 +4323,7 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4303,6 +4380,7 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -4354,6 +4432,7 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4421,6 +4500,7 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -4472,6 +4552,7 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4534,6 +4615,7 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -4585,6 +4667,7 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4636,6 +4719,7 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -4687,6 +4771,7 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4754,6 +4839,7 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -4805,6 +4891,7 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4856,6 +4943,7 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -4907,6 +4995,7 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4974,6 +5063,7 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -5025,6 +5115,7 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5076,6 +5167,7 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -5127,6 +5219,7 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5194,6 +5287,7 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -5245,6 +5339,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5297,6 +5392,7 @@ export type UserCreateWithoutRecordedWasteNrvRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -5348,6 +5444,7 @@ export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5415,6 +5512,7 @@ export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -5466,6 +5564,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5517,6 +5616,7 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
   approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
@@ -5568,6 +5668,7 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
   approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
@@ -5624,6 +5725,7 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -5675,6 +5777,7 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5742,6 +5845,7 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
   approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
@@ -5793,6 +5897,7 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
   approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -5855,6 +5960,7 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -5906,6 +6012,7 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5957,6 +6064,7 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
@@ -6008,6 +6116,7 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
@@ -6075,6 +6184,7 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
@@ -6126,6 +6236,7 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -6176,6 +6287,7 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -6227,6 +6339,7 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6283,6 +6396,7 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -6334,6 +6448,7 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6401,6 +6516,7 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -6452,6 +6568,7 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6514,6 +6631,7 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -6565,6 +6683,7 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6616,6 +6735,7 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -6667,6 +6787,7 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6734,6 +6855,7 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -6785,6 +6907,7 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -6836,6 +6959,7 @@ export type UserCreateWithoutRecordedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -6887,6 +7011,7 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -6943,6 +7068,7 @@ export type UserCreateWithoutApprovedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -6994,6 +7120,7 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7061,6 +7188,7 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -7112,6 +7240,7 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7174,6 +7303,7 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -7225,6 +7355,7 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7276,6 +7407,7 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -7327,6 +7459,7 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7383,6 +7516,7 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -7434,6 +7568,7 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7501,6 +7636,7 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -7552,6 +7688,7 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7614,6 +7751,7 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -7665,6 +7803,7 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7716,6 +7855,7 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -7767,6 +7907,7 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -7834,6 +7975,7 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -7885,6 +8027,7 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -7936,6 +8079,7 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -7987,6 +8131,7 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8054,6 +8199,7 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -8105,6 +8251,231 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutPostedDepreciationsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutPostedDepreciationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPostedDepreciationsInput, Prisma.UserUncheckedCreateWithoutPostedDepreciationsInput>
+}
+
+export type UserUpsertWithoutPostedDepreciationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPostedDepreciationsInput, Prisma.UserUncheckedUpdateWithoutPostedDepreciationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPostedDepreciationsInput, Prisma.UserUncheckedCreateWithoutPostedDepreciationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPostedDepreciationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPostedDepreciationsInput, Prisma.UserUncheckedUpdateWithoutPostedDepreciationsInput>
+}
+
+export type UserUpdateWithoutPostedDepreciationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8157,6 +8528,7 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
   approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
@@ -8208,6 +8580,7 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
   approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
@@ -8275,6 +8648,7 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
   approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
@@ -8326,6 +8700,7 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
   approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -8377,6 +8752,7 @@ export type UserCreateWithoutAuditLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -8428,6 +8804,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8495,6 +8872,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -8546,6 +8924,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8597,6 +8976,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -8648,6 +9028,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8715,6 +9096,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -8766,6 +9148,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -8817,6 +9200,7 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -8868,6 +9252,7 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -8935,6 +9320,7 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -8986,6 +9372,7 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9037,6 +9424,7 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -9088,6 +9476,7 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9155,6 +9544,7 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -9206,6 +9596,7 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9257,6 +9648,7 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -9308,6 +9700,7 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9375,6 +9768,7 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -9426,6 +9820,7 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9477,6 +9872,7 @@ export type UserCreateWithoutImprestAccountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
@@ -9528,6 +9924,7 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
   managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
   createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
@@ -9595,6 +9992,7 @@ export type UserUpdateWithoutImprestAccountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
@@ -9646,6 +10044,7 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
   recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
   registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
   managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
   createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -9691,6 +10090,7 @@ export type UserCountOutputType = {
   approvedCorporatePayables: number
   recordedPayableSettlements: number
   registeredFixedAssets: number
+  postedDepreciations: number
   managedInvestments: number
   createdFxRates: number
   recordedClosingBalances: number
@@ -9732,6 +10132,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   approvedCorporatePayables?: boolean | UserCountOutputTypeCountApprovedCorporatePayablesArgs
   recordedPayableSettlements?: boolean | UserCountOutputTypeCountRecordedPayableSettlementsArgs
   registeredFixedAssets?: boolean | UserCountOutputTypeCountRegisteredFixedAssetsArgs
+  postedDepreciations?: boolean | UserCountOutputTypeCountPostedDepreciationsArgs
   managedInvestments?: boolean | UserCountOutputTypeCountManagedInvestmentsArgs
   createdFxRates?: boolean | UserCountOutputTypeCountCreatedFxRatesArgs
   recordedClosingBalances?: boolean | UserCountOutputTypeCountRecordedClosingBalancesArgs
@@ -9941,6 +10342,13 @@ export type UserCountOutputTypeCountRegisteredFixedAssetsArgs<ExtArgs extends ru
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountPostedDepreciationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FixedAssetDepreciationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountManagedInvestmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.InvestmentWhereInput
 }
@@ -10061,6 +10469,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   approvedCorporatePayables?: boolean | Prisma.User$approvedCorporatePayablesArgs<ExtArgs>
   recordedPayableSettlements?: boolean | Prisma.User$recordedPayableSettlementsArgs<ExtArgs>
   registeredFixedAssets?: boolean | Prisma.User$registeredFixedAssetsArgs<ExtArgs>
+  postedDepreciations?: boolean | Prisma.User$postedDepreciationsArgs<ExtArgs>
   managedInvestments?: boolean | Prisma.User$managedInvestmentsArgs<ExtArgs>
   createdFxRates?: boolean | Prisma.User$createdFxRatesArgs<ExtArgs>
   recordedClosingBalances?: boolean | Prisma.User$recordedClosingBalancesArgs<ExtArgs>
@@ -10146,6 +10555,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approvedCorporatePayables?: boolean | Prisma.User$approvedCorporatePayablesArgs<ExtArgs>
   recordedPayableSettlements?: boolean | Prisma.User$recordedPayableSettlementsArgs<ExtArgs>
   registeredFixedAssets?: boolean | Prisma.User$registeredFixedAssetsArgs<ExtArgs>
+  postedDepreciations?: boolean | Prisma.User$postedDepreciationsArgs<ExtArgs>
   managedInvestments?: boolean | Prisma.User$managedInvestmentsArgs<ExtArgs>
   createdFxRates?: boolean | Prisma.User$createdFxRatesArgs<ExtArgs>
   recordedClosingBalances?: boolean | Prisma.User$recordedClosingBalancesArgs<ExtArgs>
@@ -10192,6 +10602,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     approvedCorporatePayables: Prisma.$CorporatePayablePayload<ExtArgs>[]
     recordedPayableSettlements: Prisma.$PayableSettlementPayload<ExtArgs>[]
     registeredFixedAssets: Prisma.$FixedAssetPayload<ExtArgs>[]
+    postedDepreciations: Prisma.$FixedAssetDepreciationPayload<ExtArgs>[]
     managedInvestments: Prisma.$InvestmentPayload<ExtArgs>[]
     createdFxRates: Prisma.$FxRatePayload<ExtArgs>[]
     recordedClosingBalances: Prisma.$BankClosingBalancePayload<ExtArgs>[]
@@ -10641,6 +11052,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   approvedCorporatePayables<T extends Prisma.User$approvedCorporatePayablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedCorporatePayablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorporatePayablePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedPayableSettlements<T extends Prisma.User$recordedPayableSettlementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedPayableSettlementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableSettlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registeredFixedAssets<T extends Prisma.User$registeredFixedAssetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$registeredFixedAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FixedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  postedDepreciations<T extends Prisma.User$postedDepreciationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postedDepreciationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FixedAssetDepreciationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   managedInvestments<T extends Prisma.User$managedInvestmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$managedInvestmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvestmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdFxRates<T extends Prisma.User$createdFxRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFxRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FxRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedClosingBalances<T extends Prisma.User$recordedClosingBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedClosingBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankClosingBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11707,6 +12119,30 @@ export type User$registeredFixedAssetsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.FixedAssetScalarFieldEnum | Prisma.FixedAssetScalarFieldEnum[]
+}
+
+/**
+ * User.postedDepreciations
+ */
+export type User$postedDepreciationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FixedAssetDepreciation
+   */
+  select?: Prisma.FixedAssetDepreciationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FixedAssetDepreciation
+   */
+  omit?: Prisma.FixedAssetDepreciationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FixedAssetDepreciationInclude<ExtArgs> | null
+  where?: Prisma.FixedAssetDepreciationWhereInput
+  orderBy?: Prisma.FixedAssetDepreciationOrderByWithRelationInput | Prisma.FixedAssetDepreciationOrderByWithRelationInput[]
+  cursor?: Prisma.FixedAssetDepreciationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FixedAssetDepreciationScalarFieldEnum | Prisma.FixedAssetDepreciationScalarFieldEnum[]
 }
 
 /**

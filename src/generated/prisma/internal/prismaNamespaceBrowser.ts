@@ -79,6 +79,7 @@ export const ModelName = {
   CorporatePayable: 'CorporatePayable',
   PayableSettlement: 'PayableSettlement',
   FixedAsset: 'FixedAsset',
+  FixedAssetDepreciation: 'FixedAssetDepreciation',
   Investment: 'Investment',
   AuditLog: 'AuditLog',
   PasswordResetToken: 'PasswordResetToken',
@@ -679,6 +680,23 @@ export const FixedAssetScalarFieldEnum = {
 } as const
 
 export type FixedAssetScalarFieldEnum = (typeof FixedAssetScalarFieldEnum)[keyof typeof FixedAssetScalarFieldEnum]
+
+
+export const FixedAssetDepreciationScalarFieldEnum = {
+  id: 'id',
+  fixedAssetId: 'fixedAssetId',
+  periodMonth: 'periodMonth',
+  amountNgn: 'amountNgn',
+  accumulatedAfterNgn: 'accumulatedAfterNgn',
+  netBookValueAfterNgn: 'netBookValueAfterNgn',
+  method: 'method',
+  expenseId: 'expenseId',
+  notes: 'notes',
+  postedById: 'postedById',
+  createdAt: 'createdAt'
+} as const
+
+export type FixedAssetDepreciationScalarFieldEnum = (typeof FixedAssetDepreciationScalarFieldEnum)[keyof typeof FixedAssetDepreciationScalarFieldEnum]
 
 
 export const InvestmentScalarFieldEnum = {

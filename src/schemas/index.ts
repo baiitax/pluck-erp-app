@@ -298,7 +298,7 @@ export const batchExpenseSchema = z.object({
 });
 export const expenseCategorySchema = z.object({
   name: z.string().trim().min(2).max(120),
-  costBucket: z.enum(['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET', 'STOCK_WRITE_OFF']),
+  costBucket: z.enum(['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET', 'STOCK_WRITE_OFF', 'DEPRECIATION']),
   description: z.string().trim().max(500).optional().or(z.literal('')),
 });
 export const payableSchema = z.object({

@@ -526,6 +526,9 @@ function ControlCenterBody({
                 <StmtRow label="Gross Profit (brought forward)" value={is.grossProfitNgn} bold />
                 <StmtRow label="Export Logistics & Port Charges" value={is.exportLogisticsNgn} negative />
                 <StmtRow label="Admin & General Overhead" value={is.adminOverheadNgn} negative />
+                {toDecimal(is.depreciationNgn).gt(0) && (
+                  <StmtRow label="Depreciation (non-cash)" value={is.depreciationNgn} negative />
+                )}
                 <StmtRow label="Operating Profit" value={is.operatingProfitNgn} bold highlight />
                 {toDecimal(is.stockWriteOffNgn).gt(0) && (
                   <StmtRow label="Stock write-off — count resets (posted expense)" value={is.stockWriteOffNgn} negative />

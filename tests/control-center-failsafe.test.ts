@@ -58,7 +58,7 @@ const okValuation = (revenue = '1000') => ({
     revenueNgn: d(revenue), exportRevenueNgn: d(revenue), revenueSupported: true, unsupportedRevenueAmount: d(),
     wasteRevenueNgn: d(), netExportRevenueNgn: d(revenue), cogsNgn: d(), cogsRawNgn: d(), cogsConversionNgn: d(),
     cogsWasteNrvCreditNgn: d(), grossProfitNgn: d(), exportLogisticsNgn: d(), adminOverheadNgn: d(),
-    stockWriteOffNgn: d(), directorDrawNgn: d(), operatingProfitNgn: d(), netProfitNgn: d(),
+    depreciationNgn: d(), stockWriteOffNgn: d(), directorDrawNgn: d(), operatingProfitNgn: d(), netProfitNgn: d(),
   },
   monthly: [], aging: [], inventoryExceptions: [], exceptions: [],
 });

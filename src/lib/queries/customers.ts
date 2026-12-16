@@ -3,10 +3,22 @@
  * invoice (PO) by days past the PO date, in the PO's own currency.
  *   Current: not yet due / < 1 day
  *   1–30, 31–60, 61–90, 90+
+ *
+ * The outstanding balance is derived from the receipts themselves: total less
+ * every payment received ON OR BEFORE `asOf`. It is never read from
+ * `payment_status`, because that flag is a snapshot of today. Filtering on it
+ * hid a PO settled after the period end (its 31 Oct exposure vanished) and
+ * showed a PO dated after the period end as if it were receivable. Two screens
+ * then disagreed about the same customer.
  */
 
 import { db } from '@/lib/db';
 import { Decimal, toDecimal } from '@/lib/money';
+
+/** UTC day boundary — a Date column compared to an instant would shift a receipt. */
+function toDay(value: Date): Date {
+  return new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()));
+}
 
 export interface AgingBuckets {
   current: Decimal;
@@ -30,11 +42,15 @@ export interface CustomerAgingRow {
 }
 
 export async function getCustomerAgingDetail(customerId: string, asOf = new Date()): Promise<{ rows: CustomerAgingRow[]; buckets: AgingBuckets }> {
+  const day = toDay(asOf);
   const pos = await db.purchaseOrder.findMany({
-    where: { customerId, status: { in: ['APPROVED', 'COMPLETED'] }, paymentStatus: { not: 'PAID' } },
+    where: { customerId, status: { in: ['APPROVED', 'COMPLETED'] }, poDate: { lte: day } },
     select: {
       id: true, poNumber: true, poDate: true, currency: true, totalAmount: true,
-      customerPayments: { select: { amount: true, currency: true, fxRateAtReceipt: true } },
+      customerPayments: {
+        where: { receiptDate: { lte: day } },
+        select: { amount: true, currency: true, fxRateAtReceipt: true },
+      },
     },
     orderBy: { poDate: 'asc' },
   });
@@ -49,7 +65,10 @@ export async function getCustomerAgingDetail(customerId: string, asOf = new Date
     let paid = new Decimal(0);
     for (const p of po.customerPayments) {
       const amt = toDecimal(p.amount.toString());
-      paid = paid.plus(p.currency === po.currency ? amt : amt.times(toDecimal(p.fxRateAtReceipt.toString())));
+      if (p.currency === po.currency) { paid = paid.plus(amt); continue; }
+      const fx = toDecimal(p.fxRateAtReceipt.toString());
+      if (fx.lte(0)) throw new Error('INVALID_HISTORICAL_FX_RATE');
+      paid = paid.plus(po.currency === 'USD' ? amt.div(fx) : amt.times(fx));
     }
     const outstanding = total.minus(paid);
     if (outstanding.lte(0)) continue;
@@ -73,13 +92,17 @@ export interface AllCustomersAgingRow {
  * Open receivable per customer, split by invoice currency (no FX mixed in).
  * Used by the customer master list.
  */
-export async function getOpenReceivablesByCustomer(): Promise<AllCustomersAgingRow[]> {
+export async function getOpenReceivablesByCustomer(asOf = new Date()): Promise<AllCustomersAgingRow[]> {
+  const day = toDay(asOf);
   const pos = await db.purchaseOrder.findMany({
-    where: { status: { in: ['APPROVED', 'COMPLETED'] }, paymentStatus: { not: 'PAID' } },
+    where: { status: { in: ['APPROVED', 'COMPLETED'] }, poDate: { lte: day } },
     select: {
       customerId: true, currency: true, totalAmount: true,
       customer: { select: { buyerName: true } },
-      customerPayments: { select: { amount: true, currency: true, fxRateAtReceipt: true } },
+      customerPayments: {
+        where: { receiptDate: { lte: day } },
+        select: { amount: true, currency: true, fxRateAtReceipt: true },
+      },
     },
   });
   const acc = new Map<string, AllCustomersAgingRow>();
@@ -88,7 +111,10 @@ export async function getOpenReceivablesByCustomer(): Promise<AllCustomersAgingR
     let paid = new Decimal(0);
     for (const p of po.customerPayments) {
       const amt = toDecimal(p.amount.toString());
-      paid = paid.plus(p.currency === po.currency ? amt : amt.times(toDecimal(p.fxRateAtReceipt.toString())));
+      if (p.currency === po.currency) { paid = paid.plus(amt); continue; }
+      const fx = toDecimal(p.fxRateAtReceipt.toString());
+      if (fx.lte(0)) throw new Error('INVALID_HISTORICAL_FX_RATE');
+      paid = paid.plus(po.currency === 'USD' ? amt.div(fx) : amt.times(fx));
     }
     const outstanding = total.minus(paid);
     if (outstanding.lte(0)) continue;
