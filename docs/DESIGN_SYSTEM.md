@@ -165,8 +165,11 @@ correction (no amount moves) and is awaiting sign-off.
 The shell and primitives are done; these page-level jobs are not, and are deliberately
 sequenced by traffic:
 
-1. **Procurement** — stock purchase, supplier advance and approval queue to `SlideOverDrawer`;
-   decision cards showing `Unit Price vs Current Raw AVCO %`.
+1. ~~**Procurement**~~ — **done (`7b4c001`+)**: stock purchase and supplier advance are
+   slide-overs with live financial wells; the approval queue is AVCO-variance decision
+   cards. Raw AVCO comes from `getRawAvcoByProduct(2020-01-01, tomorrow)`, i.e. the same
+   costing basis the engine uses, so the card, the drawer badge and the confirm dialog all
+   quote one number. Variance tone: >15% spike (rose), >5% above (amber), ±5% in line (emerald).
 2. **Sales & logistics** — PO ledger dual progress bars (physical dispatched % / financial
    paid %), deal-authorisation drawer, shipment milestone stepper, export compliance pills.
 3. **Treasury** — NGN operational vs USD domiciliary account cards, bank mandate A4 preview,

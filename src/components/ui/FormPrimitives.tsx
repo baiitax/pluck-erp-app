@@ -8,12 +8,12 @@ const FIELD =
 
 const LABEL = 'block text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500';
 
-const thousands = (raw: string) => {
+const thousands = (raw: string, decimals = 2) => {
   const clean = raw.replace(/[^\d.-]/g, '');
   if (clean === '') return '';
   const [whole, fraction] = clean.split('.');
   const grouped = (whole ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return fraction === undefined ? grouped : `${grouped}.${fraction.slice(0, 2)}`;
+  return fraction === undefined ? grouped : `${grouped}.${fraction.slice(0, decimals)}`;
 };
 
 export function FieldShell({
@@ -40,26 +40,29 @@ export function FieldShell({
  * what gets submitted.
  */
 export function CurrencyInput({
-  name, id, label, currency = 'NGN', defaultValue = '', hint, error, placeholder, required, disabled,
+  name, id, label, currency = 'NGN', defaultValue = '', hint, error, placeholder, required, disabled, decimals = 2,
 }: {
   name: string; id?: string; label: string; currency?: 'NGN' | 'USD';
   defaultValue?: string | number; hint?: string; error?: string; placeholder?: string;
-  required?: boolean; disabled?: boolean;
+  required?: boolean; disabled?: boolean; decimals?: number;
 }) {
   const fieldId = id ?? name;
   const [value, setValue] = useState(String(defaultValue ?? ''));
   const symbol = currency === 'USD' ? '$' : '₦';
-  const shown = thousands(value);
+  const shown = thousands(value, decimals);
+  // The visible field is cosmetic (thousands grouping); the submitted value is
+  // the raw number, because the server action validates a numeric string.
+  const raw = value.replace(/[^\d.-]/g, '');
 
   return (
     <FieldShell label={label} htmlFor={fieldId} hint={hint} error={error}>
       <div className="relative">
+        <input type="hidden" name={name} value={raw} />
         <span className="pointer-events-none absolute left-0 top-0 grid h-9 w-8 place-items-center rounded-l-lg border-r border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-500">
           {symbol}
         </span>
         <input
           id={fieldId}
-          name={name}
           inputMode="decimal"
           autoComplete="off"
           required={required}
@@ -93,14 +96,14 @@ export function WeightInput({
   return (
     <FieldShell label={label} htmlFor={fieldId} hint={hint} error={error}>
       <div className="relative">
+        <input type="hidden" name={name} value={value.replace(/[^\d.-]/g, '')} />
         <input
           id={fieldId}
-          name={name}
           inputMode="decimal"
           autoComplete="off"
           required={required}
           disabled={disabled}
-          value={thousands(value)}
+          value={thousands(value, 3)}
           onChange={(event) => setValue(event.target.value)}
           aria-invalid={error ? true : undefined}
           className={`${FIELD} num pr-12 text-right ${error ? 'border-rose-300 focus-visible:border-rose-500 focus-visible:ring-rose-500/25' : ''}`}
@@ -126,11 +129,13 @@ export interface SelectOption { value: string; label: string; hint?: string }
  * actions and tests that read the form value are unaffected.
  */
 export function SearchableSelect({
-  name, id, label, options, defaultValue = '', placeholder = 'Select…', hint, error, required, disabled,
+  name, id, label, options, defaultValue = '', placeholder = 'Select…', hint, error, required, disabled, onValueChange,
 }: {
   name: string; id?: string; label: string; options: SelectOption[];
   defaultValue?: string; placeholder?: string; hint?: string; error?: string;
   required?: boolean; disabled?: boolean;
+  /** Lets a parent drive a live calculation from the chosen value. */
+  onValueChange?: (value: string) => void;
 }) {
   const fieldId = id ?? name;
   const listId = useId();
@@ -160,6 +165,7 @@ export function SearchableSelect({
     setValue(option.value);
     setQuery('');
     setOpen(false);
+    onValueChange?.(option.value);
   }
 
   return (

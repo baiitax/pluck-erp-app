@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
+import KpiStatCard from '@/components/ui/KpiStatCard';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
-import Section from '@/components/ui/Section';
 import Money from '@/components/ui/Money';
-import FormShell from '@/components/forms/FormShell';
-import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
-import SubmitButton from '@/components/forms/SubmitButton';
+import SupplierAdvanceDrawer from '@/components/procurement/SupplierAdvanceDrawer';
 import { createSupplierAdvanceAction } from '@/actions/procurement';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
+import { moneyCompact } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Supplier Advances' };
 
@@ -46,14 +44,54 @@ export default async function SupplierAdvancesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Procurement & Suppliers"
+        breadcrumb={['Procurement & suppliers', 'Supplier advances']}
         title="Supplier Advances (Prepaid Inventory Asset)"
         description="Cash disbursed to buying agents before goods arrive. DISBURSEMENT increases the advance asset; REFUND reduces it and may be negative when the agent returns cash; ADJUSTMENT corrects either way."
+        primaryAction={res.ok && canCapture ? (
+          <SupplierAdvanceDrawer
+            action={createSupplierAdvanceAction}
+            today={today}
+            suppliers={res.data.suppliers}
+            products={res.data.products}
+            banks={res.data.banks}
+          />
+        ) : undefined}
       />
       {!res.ok ? (
         <DataUnavailable message="Supplier advances could not be loaded." detail={res.error} />
       ) : (
         <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiStatCard
+              label="Entries on file"
+              value={String(res.data.advances.length)}
+              sub="Most recent 200 records"
+              tone="info"
+              source="supplier_advances"
+            />
+            <KpiStatCard
+              label="Prepaid asset (net)"
+              value={moneyCompact(res.data.advances.reduce((sum, a) => sum + Number(a.amountNgn), 0), 'NGN')}
+              sub="Signed sum of every entry on file"
+              tone={res.data.advances.reduce((sum, a) => sum + Number(a.amountNgn), 0) >= 0 ? 'positive' : 'negative'}
+              source="supplier_advances.amount_ngn"
+            />
+            <KpiStatCard
+              label="Disbursed cash"
+              value={moneyCompact(res.data.advances.filter((a) => a.entryType === 'DISBURSEMENT').reduce((sum, a) => sum + Number(a.amountNgn), 0), 'NGN')}
+              sub="Advances paid to agents"
+              tone="warning"
+              source="entry_type = DISBURSEMENT"
+            />
+            <KpiStatCard
+              label="Returned by agents"
+              value={moneyCompact(Math.abs(res.data.advances.filter((a) => a.entryType === 'REFUND').reduce((sum, a) => sum + Number(a.amountNgn), 0)), 'NGN')}
+              sub="Refunds and reversals"
+              tone="positive"
+              source="entry_type = REFUND"
+            />
+          </div>
+
           <DataTable
             columns={[
               { key: 'ref', header: 'Ref', render: (a) => <span className="font-mono text-[11px] font-semibold">{a.transactionRef}</span> },
@@ -71,39 +109,6 @@ export default async function SupplierAdvancesPage() {
             empty="No supplier advances recorded."
           />
 
-          {canCapture && (
-            <Section title="Record Advance / Refund" description="Disbursement amounts are positive; refunds may be entered negative when cash returns from the agent.">
-              <FormShell action={createSupplierAdvanceAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <Field label="Supplier">
-                  <Select name="supplierId" required defaultValue="">
-                    <option value="" disabled>Select supplier…</option>
-                    {res.data.suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-                  </Select>
-                </Field>
-                <Field label="Entry type">
-                  <Select name="entryType" defaultValue="DISBURSEMENT">
-                    <option value="DISBURSEMENT">Disbursement</option>
-                    <option value="REFUND">Refund</option>
-                    <option value="ADJUSTMENT">Adjustment</option>
-                  </Select>
-                </Field>
-                <Field label="Amount (NGN)" hint="Negative allowed for REFUND/ADJUSTMENT">
-                  <TextInput name="amountNgn" type="number" step="0.01" required />
-                </Field>
-                <Field label="Transaction date"><TextInput name="transactionDate" type="date" defaultValue={today} required /></Field>
-                <Field label="Product (optional)">
-                  <Select name="productId" defaultValue=""><option value="">—</option>{res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}</Select>
-                </Field>
-                <Field label="Bank account (optional)">
-                  <Select name="bankAccountId" defaultValue=""><option value="">—</option>{res.data.banks.map((b) => <option key={b.id} value={b.id}>{b.bankName} · {b.accountNumber}</option>)}</Select>
-                </Field>
-                <Field label="Description"><TextArea name="description" /></Field>
-                <div className="flex items-end">
-                  <SubmitButton><BsPlusCircle size={13} aria-hidden /> Record Entry</SubmitButton>
-                </div>
-              </FormShell>
-            </Section>
-          )}
         </>
       )}
     </div>
