@@ -474,20 +474,26 @@ export interface ControlCenterData {
     bankName: string;
     accountNumber: string;
     currency: 'NGN' | 'USD';
+    /** Balance AT the reporting date: latest statement on or before it.
+     *  This — and only this — is what the balance-sheet cash figure sums. */
     closingBalance: string;
     weekEnding: string | null;
     /** Whole days between the balance date and the reporting date (null when undated). */
     ageDays: number | null;
-    /** TRUE when the statement is dated AFTER the reporting date and so is NOT
-     *  in the balance sheet cash figure. */
-    afterReporting: boolean;
+    /** TRUE when this account has a statement dated AFTER the reporting date
+     *  (carried separately as `latest*`; it is NOT the balance-sheet figure). */
+    hasLaterStatement: boolean;
     /** TRUE when the balance is older than the freshness threshold. */
     stale: boolean;
     closingNgn: string;
+    /** Latest statement overall, when it post-dates the reporting date. */
+    latestWeekEnding: string | null;
+    latestClosingBalance: string | null;
+    latestClosingNgn: string | null;
   }>;
   bankTotals: { ngnAccountNgn: string; usdAccountUsd: string; totalNgn: string };
-  /** Accounts excluded from the period-end cash figure because their latest
-   *  statement is dated after the reporting date. */
+  /** Accounts whose latest statement is dated after the reporting date, with
+   *  that later balance — information only, never part of cash. */
   bankAfterReporting: { count: number; totalNgn: string };
   /** Age in days of the closing FX rate relative to the reporting date. */
   fxAgeDays: number;
@@ -698,8 +704,12 @@ interface BankRow {
   bank_name: string;
   account_number: string;
   currency: 'NGN' | 'USD';
+  /** Latest statement ON OR BEFORE the reporting date — the balance-sheet figure. */
   closing_balance: string | null;
   week_ending: Date | string | null;
+  /** Latest statement overall, which may be dated after the reporting date. */
+  latest_week_ending: Date | string | null;
+  latest_closing_balance: string | null;
 }
 
 export async function getControlCenterData(
@@ -760,17 +770,26 @@ export async function getControlCenterData(
     settle(() =>
       db.$queryRawUnsafe<BankRow[]>(
         `SELECT b.bank_name, b.account_number, b.currency::text AS currency,
-                cb.closing_balance::text AS closing_balance, cb.week_ending
+                cb.closing_balance::text AS closing_balance, cb.week_ending,
+                lb.closing_balance::text AS latest_closing_balance, lb.week_ending AS latest_week_ending
          FROM public.bank_accounts b
+         LEFT JOIN LATERAL (
+           SELECT x.closing_balance, x.week_ending
+           FROM public.bank_closing_balances x
+           WHERE x.bank_account_id = b.id AND x.week_ending <= $1::date
+           ORDER BY x.week_ending DESC
+           LIMIT 1
+         ) cb ON TRUE
          LEFT JOIN LATERAL (
            SELECT x.closing_balance, x.week_ending
            FROM public.bank_closing_balances x
            WHERE x.bank_account_id = b.id
            ORDER BY x.week_ending DESC
            LIMIT 1
-         ) cb ON TRUE
+         ) lb ON TRUE
          WHERE b.is_active = TRUE
          ORDER BY b.currency, b.bank_name`,
+        reportingDate,
       ),
     ),
     // Evidence for a zero inventory line: POSTED counts dated the reporting date.
@@ -1078,27 +1097,43 @@ export async function getControlCenterData(
   // ---------------- Banks ----------------
   let ngnAccountNgn = new Decimal(0);
   let usdAccountUsd = new Decimal(0);
-  // The balance-sheet cash figure counts ONLY statements on or before the
-  // reporting date. A later statement is shown (it is the latest fact about
-  // the account) but labelled as after the reporting date, so a reader can
-  // tell which rows are inside the ₦ cash total and which are not.
+  // Two facts per account, kept apart on purpose:
+  //   (a) the latest statement ON OR BEFORE the reporting date — the only
+  //       balance that may enter the balance-sheet cash figure
+  //   (b) the latest statement overall — shown for information, never summed
+  // Carrying only (b) is what made five accounts read as "after the reporting
+  // date" and silently dropped them from cash.
   const STALE_BANK_DAYS = 60;
   let afterReportingNgn = new Decimal(0);
   let afterReportingCount = 0;
   const banks = bankRows.map((b) => {
     const bal = toDecimal(b.closing_balance ?? '0');
     const weekEnding = b.week_ending ? toDay(b.week_ending).toISOString().slice(0, 10) : null;
-    const afterReporting = b.week_ending ? toDay(b.week_ending).getTime() > reportingDate.getTime() : false;
     const ageDays = b.week_ending
       ? Math.round((reportingDate.getTime() - toDay(b.week_ending).getTime()) / 86400_000)
       : null;
     const closingNgn = b.currency === 'USD' ? usdToNgn(bal, closingFx) : bal;
-    if (!afterReporting) {
+    // (a) always enters cash when there is an at-date snapshot
+    if (weekEnding) {
       if (b.currency === 'USD') usdAccountUsd = usdAccountUsd.plus(bal);
       else ngnAccountNgn = ngnAccountNgn.plus(bal);
-    } else {
+    }
+    // (b) carried separately, only when it post-dates the reporting date
+    const latestWeekEnding = b.latest_week_ending
+      ? toDay(b.latest_week_ending).toISOString().slice(0, 10)
+      : null;
+    const hasLaterStatement = b.latest_week_ending
+      ? toDay(b.latest_week_ending).getTime() > reportingDate.getTime()
+      : false;
+    let latestClosingBalance: string | null = null;
+    let latestClosingNgn: string | null = null;
+    if (hasLaterStatement) {
+      const latestBal = toDecimal(b.latest_closing_balance ?? '0');
+      const latestNgn = b.currency === 'USD' ? usdToNgn(latestBal, closingFx) : latestBal;
+      latestClosingBalance = s2(latestBal);
+      latestClosingNgn = s2(latestNgn);
       afterReportingCount += 1;
-      afterReportingNgn = afterReportingNgn.plus(closingNgn);
+      afterReportingNgn = afterReportingNgn.plus(latestNgn);
     }
     return {
       bankName: b.bank_name,
@@ -1107,9 +1142,12 @@ export async function getControlCenterData(
       closingBalance: s2(bal),
       weekEnding,
       ageDays,
-      afterReporting,
-      stale: ageDays !== null && !afterReporting && ageDays > STALE_BANK_DAYS,
+      hasLaterStatement,
+      stale: ageDays !== null && ageDays > STALE_BANK_DAYS,
       closingNgn: s2(closingNgn),
+      latestWeekEnding,
+      latestClosingBalance,
+      latestClosingNgn,
     };
   });
   const bankTotalNgn = ngnAccountNgn.plus(usdToNgn(usdAccountUsd, closingFx));
