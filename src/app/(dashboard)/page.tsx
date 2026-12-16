@@ -894,8 +894,11 @@ function ControlCenterBody({
         </header>
 
         {(() => {
-          const atDate = data.banks.filter((b) => !b.afterReporting);
-          const after = data.banks.filter((b) => b.afterReporting);
+          // Every row in `atDate` carries its balance-sheet snapshot (a statement
+          // on or before the reporting date). `after` is the later statement on
+          // the same accounts, shown for information only.
+          const atDate = data.banks;
+          const after = data.banks.filter((b) => b.hasLaterStatement);
           const bankRow = (b: typeof data.banks[number]) => (
             <tr key={b.accountNumber + b.bankName}>
               <td className="font-semibold">{b.bankName}</td>
@@ -912,15 +915,17 @@ function ControlCenterBody({
                     className={`ml-1.5 rounded px-1 py-px text-[9.5px] font-bold ${
                       b.stale ? 'bg-cfo-orange-soft text-cfo-orange' : 'bg-cfo-surface-2 text-cfo-muted'
                     }`}
-                    title={
-                      b.ageDays < 0
-                        ? `Statement is dated ${Math.abs(b.ageDays)} days AFTER the reporting date — excluded from the balance-sheet cash figure`
-                        : `Statement is ${b.ageDays} days old at the reporting date`
-                    }
+                    title={`Statement is ${b.ageDays} days old at the reporting date`}
                   >
-                    {b.ageDays < 0
-                      ? `${Math.abs(b.ageDays)}d after`
-                      : `${b.ageDays}d${b.stale ? ' · STALE' : ''}`}
+                    {b.ageDays}d{b.stale ? ' · STALE' : ''}
+                  </span>
+                )}
+                {b.hasLaterStatement && (
+                  <span
+                    className="ml-1.5 rounded bg-cfo-surface-2 px-1 py-px text-[9.5px] font-bold text-cfo-muted"
+                    title={`A later statement is dated ${b.latestWeekEnding} — shown below, not in the cash figure`}
+                  >
+                    later stmt ↓
                   </span>
                 )}
               </td>
@@ -928,11 +933,44 @@ function ControlCenterBody({
               <td className="cfo-num font-bold">{moneyNGN(b.closingNgn)}</td>
             </tr>
           );
+          const afterRow = (b: typeof data.banks[number]) => {
+            const days = b.latestWeekEnding
+              ? Math.round((new Date(b.latestWeekEnding).getTime() - new Date(data.period.reportingDate).getTime()) / 86400_000)
+              : null;
+            return (
+              <tr key={`after-${b.accountNumber}${b.bankName}`}>
+                <td className="font-semibold">{b.bankName}</td>
+                <td className="font-mono text-[11px]">{b.accountNumber}</td>
+                <td>
+                  <span className={`cfo-pill ${b.currency === 'USD' ? 'cfo-pill-green' : 'cfo-pill-blue'}`}>
+                    {b.currency}
+                  </span>
+                </td>
+                <td className="text-[11px] tabular">
+                  {b.latestWeekEnding ?? '—'}
+                  {days !== null && (
+                    <span
+                      className="ml-1.5 rounded px-1 py-px text-[9.5px] font-bold bg-cfo-orange-soft text-cfo-orange"
+                      title="Statement is dated after the reporting date — excluded from the balance-sheet cash figure"
+                    >
+                      {days}d after
+                    </span>
+                  )}
+                </td>
+                <td className="cfo-num font-semibold">
+                  {b.latestClosingBalance ? fmtCurrency(b.latestClosingBalance, b.currency) : '—'}
+                </td>
+                <td className="cfo-num font-bold">
+                  {b.latestClosingNgn ? moneyNGN(b.latestClosingNgn) : '—'}
+                </td>
+              </tr>
+            );
+          };
           return (
             <div className="overflow-x-auto">
               <table className="cfo-table">
                 <caption className="sr-only">
-                  Bank account closing balances split between those at the reporting date and those after it
+                  Bank account closing balances at the reporting date, followed by later statements on the same accounts
                 </caption>
                 <thead>
                   <tr>
@@ -979,10 +1017,10 @@ function ControlCenterBody({
                           Statements after the reporting date — NOT in the balance sheet
                         </td>
                       </tr>
-                      {after.map(bankRow)}
+                      {after.map(afterRow)}
                       <tr className="bg-cfo-surface-2 font-bold">
                         <td colSpan={4}>
-                          Latest known balance on accounts not yet reported at {data.period.reportingDate}
+                          Latest statements after{' '}{data.period.reportingDate} — information only, excluded from cash
                         </td>
                         <td className="cfo-num">—</td>
                         <td className="cfo-num">{moneyNGN(data.bankAfterReporting.totalNgn)}</td>
