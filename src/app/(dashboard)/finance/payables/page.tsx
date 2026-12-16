@@ -15,6 +15,7 @@ import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { moneyCompact, moneyNGN } from '@/lib/money';
+import { computePayableLedger } from '@/services/receivables-payables-engine';
 
 export const metadata: Metadata = { title: 'Corporate Payables' };
 
@@ -24,7 +25,7 @@ export default async function PayablesPage() {
   const canSettle = sessionCan(session, 'settlements.capture');
 
   const res = await runQuery(async () => {
-    const [payables, positions, banks] = await Promise.all([
+    const [payables, banks] = await Promise.all([
       db.corporatePayable.findMany({
         orderBy: [{ status: 'asc' }, { dueDate: 'asc' }],
         select: {
@@ -32,24 +33,51 @@ export default async function PayablesPage() {
           settlements: { orderBy: { settlementDate: 'desc' }, select: { id: true, settlementRef: true, amountNgn: true, settlementDate: true, bankAccount: { select: { bankName: true } } } },
         },
       }),
-      db.$queryRawUnsafe<Array<{ payable_ref: string; outstanding_ngn: string }>>(
-        `SELECT payable_ref, outstanding_ngn::text FROM public.v_corporate_payable_position`,
-      ),
       db.bankAccount.findMany({ where: { isActive: true, currency: 'NGN' }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountNumber: true } }),
     ]);
-    return { payables, positions, banks };
+    return { payables, banks };
   }, 'Payables');
   const today = new Date().toISOString().slice(0, 10);
-  const outstandingByRef = new Map(res.ok ? res.data.positions.map((p) => [p.payable_ref, p.outstanding_ngn]) : []);
 
-  const totalOutstanding = res.ok ? res.data.payables.filter((p) => p.status !== 'SETTLED' && p.status !== 'CANCELLED').reduce((s, p) => s + Number(outstandingByRef.get(p.payableRef) ?? 0), 0) : 0;
+  // One definition of outstanding for the cards, the row headers and the
+  // ledger PDF: obligation (principal + markup) less settlements dated to
+  // today, floored at zero, cancelled and written-off excluded. The old cards
+  // were read from a view that summed every settlement ever posted, and the
+  // third card added up principal + markup across ALL payables — settled ones
+  // included — so it read as an accumulated ₦1.9 bn beside ₦55 m outstanding.
+  const ledger = res.ok
+    ? computePayableLedger(
+        res.data.payables.map((p) => ({
+          id: p.id,
+          payableRef: p.payableRef,
+          creditorName: p.creditorName,
+          principalNgn: p.principalNgn.toString(),
+          markupNgn: p.markupNgn.toString(),
+          dueDate: p.dueDate,
+          status: p.status,
+          settlements: p.settlements.map((s) => ({ amountNgn: s.amountNgn.toString(), settlementDate: s.settlementDate })),
+        })),
+        new Date(`${today}T23:59:59.999Z`),
+      )
+    : null;
+  const lineByRef = new Map(ledger ? ledger.lines.map((line) => [line.payableRef, line]) : []);
+  const openFacilities = ledger?.openCount ?? 0;
+  const overdueOutstanding = ledger
+    ? ledger.lines.reduce(
+        (sum, line) =>
+          line.live && line.outstandingNgn.gt(0) && line.dueDate && line.dueDate.getTime() < Date.parse(`${today}T00:00:00Z`)
+            ? sum.plus(line.outstandingNgn)
+            : sum,
+        ledger.outstandingNgn.minus(ledger.outstandingNgn),
+      )
+    : null;
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Finance & Governance"
         title="Corporate Payables & Sukuk-like Facilities"
-        description="Structured creditor obligations with principal plus contractual markup. Settlement tracks OUTSTANDING → PARTIALLY_SETTLED → SETTLED; over-settlement is blocked server-side. Total payables are an EV deduction."
+        description="Structured creditor obligations with principal plus contractual markup. Settlement tracks OUTSTANDING → PARTIALLY_SETTLED → SETTLED; over-settlement is blocked server-side. Only the outstanding balance is deducted in the enterprise valuation — settled obligations are already out of it."
               actions={
           <Link
             href="/documents/payable-ledger/all"
@@ -64,14 +92,26 @@ export default async function PayablesPage() {
       ) : (
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Total Outstanding</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-orange">{moneyCompact(totalOutstanding, 'NGN')}</p></div>
-            <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Open Facilities</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{res.data.payables.filter((p) => p.status === 'OUTSTANDING' || p.status === 'PARTIALLY_SETTLED').length}</p></div>
-            <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Total Principal + Markup</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(res.data.payables.reduce((s, p) => s + Number(p.principalNgn.toString()) + Number(p.markupNgn.toString()), 0), 'NGN')}</p></div>
+            <div className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">Total Outstanding</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-orange">{moneyCompact(ledger?.outstandingNgn ?? 0, 'NGN')}</p>
+              <p className="mt-1 text-[10.5px] text-cfo-muted">Owed now: obligation less settlements to {today}</p>
+            </div>
+            <div className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">Open Facilities</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{openFacilities}</p>
+              <p className="mt-1 text-[10.5px] text-cfo-muted">Payables still carrying a balance</p>
+            </div>
+            <div className="cfo-card cfo-card-pad">
+              <p className="cfo-kpi-label">Overdue Outstanding</p>
+              <p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(overdueOutstanding ?? 0, 'NGN')}</p>
+              <p className="mt-1 text-[10.5px] text-cfo-muted">Outstanding past its due date</p>
+            </div>
           </div>
 
           <div className="space-y-4">
             {res.data.payables.map((p) => {
-              const outstanding = outstandingByRef.get(p.payableRef) ?? p.principalNgn.plus(p.markupNgn).toString();
+              const outstanding = lineByRef.get(p.payableRef)?.outstandingNgn ?? p.principalNgn.plus(p.markupNgn);
               return (
                 <article key={p.id} className="cfo-card p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">

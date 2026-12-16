@@ -1255,7 +1255,7 @@ export async function getControlCenterData(
     'Bank Balances': { label: 'Latest weekly bank statements at closing FX', ref: 'bank_closing_balances (latest weekly) @ closing FX' },
     'Trade Receivables': { label: 'Approved POs less customer payments', ref: 'purchase_orders − customer_payments (approved)' },
     'Investments': { label: 'Investment register at closing FX', ref: 'investments.current_value @ closing FX' },
-    'Corporate Payables': { label: 'Corporate payables less settlements', ref: 'corporate_payables − payable_settlements' },
+    'Corporate Payables': { label: 'Corporate payables outstanding only — settled obligations are not deducted again', ref: 'corporate_payables (principal_ngn + markup_ngn) − payable_settlements to the reporting date' },
     'Trade Creditors': { label: 'Supplier deliveries in excess of advances', ref: 'suppliers: deliveries in excess of advances' },
   };
 

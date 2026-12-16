@@ -322,6 +322,115 @@ export function computeCorporatePayables(
   };
 }
 
+/**
+ * One register line with its obligation, settlements and balance.
+ */
+export interface PayableLedgerLine {
+  id: string;
+  payableRef: string;
+  creditorName: string;
+  status: CorporatePayableRow['status'];
+  dueDate: Date | null;
+  principalNgn: Decimal;
+  markupNgn: Decimal;
+  obligationNgn: Decimal;
+  settledNgn: Decimal;
+  /** Never negative: an over-settlement is reported as an exception, not a credit. */
+  outstandingNgn: Decimal;
+  /** Cancelled and written-off obligations are shown on the register but not owed. */
+  live: boolean;
+}
+
+export interface PayableLedger {
+  asOf: Date;
+  lines: PayableLedgerLine[];
+  /** Register lines that are neither cancelled nor written off. */
+  liveCount: number;
+  /** Live lines still carrying a balance — the open facilities. */
+  openCount: number;
+  principalNgn: Decimal;
+  markupNgn: Decimal;
+  obligationNgn: Decimal;
+  settledNgn: Decimal;
+  outstandingNgn: Decimal;
+}
+
+/**
+ * The one definition of the payable register, for every reader of it.
+ *
+ *   obligation  = principal + contractual markup
+ *   settled     = settlements dated on or before `asOf`
+ *   outstanding = max(0, obligation − settled)
+ *
+ * Two traps this closes, both of which produced wrong figures on a real
+ * document:
+ *
+ *   • The payable ledger used to total PRINCIPAL only while settlements clear
+ *     principal + markup, so its "Outstanding" read NEGATIVE once settlements
+ *     ran past principal.
+ *   • Cancelled and written-off obligations are not owed. They stay on the
+ *     register so the audit trail is visible, but never enter the totals.
+ */
+export function computePayableLedger(
+  rows: readonly CorporatePayableRow[],
+  asOf: Date,
+): PayableLedger {
+  const lines: PayableLedgerLine[] = [];
+  let liveCount = 0;
+  let openCount = 0;
+  let principal = new Decimal(0);
+  let markup = new Decimal(0);
+  let settledTotal = new Decimal(0);
+  let outstandingTotal = new Decimal(0);
+
+  for (const p of rows) {
+    const live = p.status !== 'CANCELLED' && p.status !== 'WRITTEN_OFF';
+    const pPrincipal = toDecimal(p.principalNgn);
+    const pMarkup = toDecimal(p.markupNgn);
+    const obligation = pPrincipal.plus(pMarkup);
+
+    let pSettled = new Decimal(0);
+    for (const s of p.settlements) {
+      if (s.settlementDate.getTime() <= asOf.getTime()) pSettled = pSettled.plus(toDecimal(s.amountNgn));
+    }
+    const outstanding = Decimal.max(new Decimal(0), obligation.minus(pSettled));
+
+    lines.push({
+      id: p.id,
+      payableRef: p.payableRef,
+      creditorName: p.creditorName,
+      status: p.status,
+      dueDate: p.dueDate,
+      principalNgn: money(pPrincipal),
+      markupNgn: money(pMarkup),
+      obligationNgn: money(obligation),
+      settledNgn: money(pSettled),
+      outstandingNgn: money(outstanding),
+      live,
+    });
+
+    if (!live) continue;
+    liveCount += 1;
+    if (outstanding.gt(0)) openCount += 1;
+    principal = principal.plus(pPrincipal);
+    markup = markup.plus(pMarkup);
+    settledTotal = settledTotal.plus(pSettled);
+    outstandingTotal = outstandingTotal.plus(outstanding);
+  }
+
+  return {
+    asOf,
+    lines,
+    liveCount,
+    openCount,
+    principalNgn: money(principal),
+    markupNgn: money(markup),
+    obligationNgn: money(principal.plus(markup)),
+    settledNgn: money(settledTotal),
+    outstandingNgn: money(outstandingTotal),
+  };
+}
+
 // ---------------------------------------------------------------------------
 //  DB loaders — grouped, bounded queries
 // ---------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Decimal } from '@/lib/money';
 import { contractTotal, receiptsInPoCurrency } from '@/services/commercial-controls';
-import { computeReceivables, computeCorporatePayables } from '@/services/receivables-payables-engine';
+import { computeReceivables, computeCorporatePayables, computePayableLedger } from '@/services/receivables-payables-engine';
 
 describe('golden ledger: audited formula slice', () => {
   it('rounds the rate and each contract component at the defined boundaries', () => {
@@ -24,5 +24,79 @@ describe('golden ledger: audited formula slice', () => {
   it('does not subtract settlements dated after the reporting cutoff', () => {
     const payable = { id: 'a', payableRef: 'PAY-1', creditorName: 'Creditor', principalNgn: '1000.00', markupNgn: '100.00', dueDate: null, status: 'SETTLED' as const, settlements: [{ amountNgn: '1100.00', settlementDate: new Date('2026-07-15T00:00:00Z') }] };
     expect(computeCorporatePayables([payable], new Date('2026-06-30T00:00:00Z')).totalOutstandingNgn.toFixed(2)).toBe('1100.00');
+  });
+});
+
+// ============================================================================
+//  Payable register — one definition of "outstanding"
+//  --------------------------------------------------------------------------
+//  The Payable ledger document used to total PRINCIPAL only while settlement
+//  clears principal + markup, so its "Outstanding" read −81,609,937.50 on the
+//  live ledger. These pin the corrected rule: obligation less settlements to
+//  the day, floored at zero, cancelled and written-off excluded from totals.
+// ============================================================================
+describe('payable register — outstanding is obligation less settlements', () => {
+  const DAY = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+  const rows = [
+    {
+      id: 'a', payableRef: 'Inv-A', creditorName: 'Investor A', principalNgn: '250000000.00', markupNgn: '24725000.00',
+      dueDate: DAY('2026-12-31'), status: 'OUTSTANDING' as const,
+      settlements: [{ amountNgn: '219725000.00', settlementDate: DAY('2026-12-09') }],
+    },
+    {
+      id: 'b', payableRef: 'Inv-B', creditorName: 'Investor B', principalNgn: '100000000.00', markupNgn: '18000000.00',
+      dueDate: DAY('2025-01-10'), status: 'SETTLED' as const,
+      settlements: [{ amountNgn: '118000000.00', settlementDate: DAY('2025-09-23') }],
+    },
+    {
+      id: 'c', payableRef: 'Inv-C', creditorName: 'Investor C', principalNgn: '50000000.00', markupNgn: '5000000.00',
+      dueDate: null, status: 'CANCELLED' as const,
+      settlements: [{ amountNgn: '20000000.00', settlementDate: DAY('2026-01-15') }],
+    },
+    {
+      id: 'd', payableRef: 'Inv-D', creditorName: 'Investor D', principalNgn: '30000000.00', markupNgn: '0.00',
+      dueDate: null, status: 'WRITTEN_OFF' as const,
+      settlements: [],
+    },
+  ];
+
+  it('totals obligation (principal + markup) less settlements, not principal alone', () => {
+    const ledger = computePayableLedger(rows, DAY('2026-12-16'));
+    expect(ledger.obligationNgn.toFixed(2)).toBe('392725000.00');
+    expect(ledger.settledNgn.toFixed(2)).toBe('337725000.00');
+    expect(ledger.outstandingNgn.toFixed(2)).toBe('55000000.00'); // never negative
+    expect(ledger.liveCount).toBe(2);
+  });
+
+  it('keeps one row per register line but excludes closed obligations from totals', () => {
+    const ledger = computePayableLedger(rows, DAY('2026-12-16'));
+    expect(ledger.lines).toHaveLength(4);
+    const cancelled = ledger.lines.find((l) => l.payableRef === 'Inv-C');
+    expect(cancelled?.live).toBe(false);
+    // The closed row still reports its own balance for the audit trail.
+    expect(cancelled?.obligationNgn.toFixed(2)).toBe('55000000.00');
+    expect(cancelled?.settledNgn.toFixed(2)).toBe('20000000.00');
+    expect(cancelled?.outstandingNgn.toFixed(2)).toBe('35000000.00');
+  });
+
+  it('is point-in-time: a settlement after the cutoff leaves the balance open', () => {
+    const ledger = computePayableLedger(rows, DAY('2026-11-30'));
+    // Inv-A's 219.7 M settlement is dated 9 Dec — after 30 Nov.
+    expect(ledger.settledNgn.toFixed(2)).toBe('118000000.00');
+    expect(ledger.outstandingNgn.toFixed(2)).toBe('274725000.00');
+  });
+
+  it('floors an over-settled line at zero instead of reporting a credit', () => {
+    const over = [{ ...rows[0]!, settlements: [{ amountNgn: '300000000.00', settlementDate: DAY('2026-12-09') }] }];
+    const ledger = computePayableLedger(over, DAY('2026-12-16'));
+    expect(ledger.outstandingNgn.toFixed(2)).toBe('0.00');
+    expect(ledger.lines[0]?.outstandingNgn.toFixed(2)).toBe('0.00');
+  });
+
+  it('agrees with computeCorporatePayables on the live total', () => {
+    const ledger = computePayableLedger(rows, DAY('2026-12-16'));
+    const position = computeCorporatePayables(rows, DAY('2026-12-16'));
+    expect(ledger.outstandingNgn.toFixed(2)).toBe(position.totalOutstandingNgn.toFixed(2));
   });
 });

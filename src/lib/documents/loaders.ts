@@ -13,6 +13,7 @@
 
 import { Decimal, kgFormat, moneyNGN, moneyUSD, pct, toDecimal } from '@/lib/money';
 import { db } from '@/lib/db';
+import { computePayableLedger, type CorporatePayableRow } from '@/services/receivables-payables-engine';
 import { computeSupplierLedger } from '@/services/supplier-ledger-engine';
 
 export type DocType =
@@ -519,35 +520,51 @@ export async function loadDocument(type: DocType, id: string): Promise<DocumentP
 
     /* ------------------------------------------------------------------ */
     case 'payable-ledger': {
+      // The ledger is a read of the payable register through the same pure
+      // function the Corporate Payables page and the tests use: obligation =
+      // principal + markup, less settlements to the day, floored at zero, with
+      // cancelled/written-off obligations kept on the table but out of totals.
+      const asOf = new Date();
       const payables = await db.corporatePayable.findMany({
         orderBy: [{ status: 'asc' }, { dueDate: 'asc' }],
         select: {
-          payableRef: true, creditorName: true, principalNgn: true, markupNgn: true, dueDate: true, status: true,
+          id: true, payableRef: true, creditorName: true, principalNgn: true, markupNgn: true, dueDate: true, status: true,
           settlements: { orderBy: { settlementDate: 'desc' }, select: { settlementRef: true, amountNgn: true, settlementDate: true } },
         },
       });
-      const totalPrincipal = payables.reduce((total, payable) => total.plus(toDecimal(payable.principalNgn.toString())), new Decimal(0));
-      const settled = payables.reduce(
-        (total, payable) => payable.settlements.reduce((inner, settlement) => inner.plus(toDecimal(settlement.amountNgn.toString())), total),
-        new Decimal(0),
+      const ledger = computePayableLedger(
+        payables.map((p) => ({
+          id: p.id,
+          payableRef: p.payableRef,
+          creditorName: p.creditorName,
+          principalNgn: p.principalNgn.toString(),
+          markupNgn: p.markupNgn.toString(),
+          dueDate: p.dueDate,
+          status: p.status as CorporatePayableRow['status'],
+          settlements: p.settlements.map((s) => ({ amountNgn: s.amountNgn.toString(), settlementDate: s.settlementDate })),
+        })),
+        asOf,
       );
+
       return {
         title: 'Payable ledger',
-        reference: 'All corporate payables',
-        subtitle: `${payables.length} payable(s) · ${dmy(new Date())}`,
+        reference: 'Live corporate obligations',
+        subtitle: `${ledger.openCount} open obligation(s) · ${payables.length} on the register · ${dmy(asOf)}`,
         meta: [
-          { label: 'Principal', value: moneyNGN(totalPrincipal) },
-          { label: 'Settled', value: moneyNGN(settled) },
-          { label: 'Outstanding', value: moneyNGN(totalPrincipal.minus(settled)) },
-          { label: 'Payables', value: String(payables.length) },
+          { label: 'Obligation', value: moneyNGN(ledger.obligationNgn) },
+          { label: 'Settled', value: moneyNGN(ledger.settledNgn) },
+          { label: 'Outstanding', value: moneyNGN(ledger.outstandingNgn) },
+          { label: 'Open obligations', value: String(ledger.openCount) },
         ],
         sections: [
           {
-            title: 'Position',
+            title: 'Position — live obligations only (NGN)',
             rows: [
-              { label: 'Total principal', value: moneyNGN(totalPrincipal), strong: true },
-              { label: 'Total settled', value: moneyNGN(settled) },
-              { label: 'Outstanding', value: moneyNGN(totalPrincipal.minus(settled)), strong: true },
+              { label: 'Total principal', value: moneyNGN(ledger.principalNgn) },
+              { label: 'Total markup', value: moneyNGN(ledger.markupNgn) },
+              { label: 'Total obligation (principal + markup)', value: moneyNGN(ledger.obligationNgn), strong: true },
+              { label: 'Total settled', value: moneyNGN(ledger.settledNgn) },
+              { label: 'Outstanding', value: moneyNGN(ledger.outstandingNgn), strong: true },
             ],
           },
         ],
@@ -555,27 +572,25 @@ export async function loadDocument(type: DocType, id: string): Promise<DocumentP
           columns: [
             { key: 'ref', header: 'Payable' },
             { key: 'creditor', header: 'Creditor' },
-            { key: 'principal', header: 'Principal', num: true },
+            { key: 'obligation', header: 'Obligation', num: true },
             { key: 'settled', header: 'Settled', num: true },
             { key: 'outstanding', header: 'Outstanding', num: true },
             { key: 'due', header: 'Due' },
             { key: 'status', header: 'Status' },
           ],
-          rows: payables.map((payable) => {
-            const payableSettled = payable.settlements.reduce((total, settlement) => total.plus(toDecimal(settlement.amountNgn.toString())), new Decimal(0));
-            const principal = toDecimal(payable.principalNgn.toString()).plus(toDecimal(payable.markupNgn.toString()));
-            return {
-              ref: payable.payableRef,
-              creditor: payable.creditorName,
-              principal: moneyNGN(principal),
-              settled: moneyNGN(payableSettled),
-              outstanding: moneyNGN(principal.minus(payableSettled)),
-              due: dmy(payable.dueDate),
-              status: payable.status.replaceAll('_', ' '),
-            };
-          }),
+          // Naira glyph only — the section states the currency once, and a
+          // 7-column ledger has no room for "NGN" on every cell.
+          rows: ledger.lines.map((line) => ({
+            ref: line.payableRef,
+            creditor: line.creditorName,
+            obligation: moneyNGN(line.obligationNgn, { code: false }),
+            settled: moneyNGN(line.settledNgn, { code: false }),
+            outstanding: moneyNGN(line.outstandingNgn, { code: false }),
+            due: dmy(line.dueDate),
+            status: line.status.replaceAll('_', ' '),
+          })),
         },
-        source: 'corporate_payables (principal_ngn, markup_ngn) · payable_settlements (amount_ngn)',
+        source: 'corporate_payables (principal_ngn + markup_ngn) − payable_settlements (amount_ngn) · cancelled and written-off obligations excluded from totals',
         signatures: ['Finance manager', 'CFO'],
       };
     }
