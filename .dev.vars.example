@@ -1,0 +1,5 @@
+# Local `.dev.vars` for `npm run cf:preview` (Wrangler reads this file).
+# Copy to `.dev.vars` — never commit it.
+PLUCK_DATABASE_URL="postgres://user:password@host/db?sslmode=require"
+AUTH_SECRET="paste-a-32-byte-secret"
+NEXT_PUBLIC_APP_URL="http://localhost:8787"
