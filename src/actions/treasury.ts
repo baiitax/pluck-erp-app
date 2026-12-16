@@ -49,6 +49,7 @@ export async function createFxRateAction(_prev: ActionState, formData: FormData)
     });
   } catch (err) { return { error: `FX rate rejected: ${(err as Error).message.slice(0, 200)}` }; }
   revalidatePath('/treasury/fx-rates'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `FX rate ${toRateString(d.rateNgnPerUsd)} effective ${d.effectiveDate}.` };
 }
 
@@ -74,6 +75,7 @@ export async function createBankClosingAction(_prev: ActionState, formData: Form
       return Boolean(existing);
     });
     revalidatePath('/treasury/banks'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+    revalidatePath('/dashboard/executive');
     return { ok: true, message: updated ? 'Closing balance updated.' : 'Closing balance recorded.' };
   } catch (err) { return { error: `Closing balance rejected: ${(err as Error).message.slice(0, 200)}` }; }
 }
@@ -230,6 +232,7 @@ export async function createInvestmentAction(_prev: ActionState, formData: FormD
     });
   } catch (err) { return { error: `Investment rejected: ${(err as Error).message.slice(0, 200)}` }; }
   revalidatePath('/treasury/investments'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Investment "${d.assetName}" recorded.` };
 }
 
@@ -253,6 +256,7 @@ export async function updateInvestmentPriceAction(_prev: ActionState, formData: 
     });
   } catch (err) { return { error: `Reprice rejected: ${(err as Error).message.slice(0, 200)}` }; }
   revalidatePath('/treasury/investments'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: 'Market valuation updated.' };
 }
 
@@ -268,6 +272,7 @@ export async function liquidateInvestmentAction(formData: FormData): Promise<voi
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'INVESTMENT', entityId: id, action: 'LIQUIDATE', before: { status: inv.status, currentValue: inv.currentValue.toString() }, after: { status: updated.status, disposedAt: updated.disposedAt?.toISOString() } });
   });
   revalidatePath('/treasury/investments'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
 }
 
 export async function createFixedAssetAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -286,6 +291,7 @@ export async function createFixedAssetAction(_prev: ActionState, formData: FormD
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'FIXED_ASSET', entityId: fa.id, action: 'CREATE', after: { assetCode: d.assetCode, acquisitionCostNgn: toMoneyString(cost), accumulatedDepreciationNgn: toMoneyString(dep), impairmentNgn: toMoneyString(imp), netBookValueNgn: toMoneyString(nbv) } });
   });
   revalidatePath('/treasury/fixed-assets'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Fixed asset ${d.assetCode} registered (NBV ${toMoneyString(nbv)}).` };
 }
 
@@ -315,7 +321,8 @@ export async function createPayableAction(_prev: ActionState, formData: FormData
     });
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CORPORATE_PAYABLE', entityId: p.id, action: 'CREATE', after: { payableRef, principalNgn: toMoneyString(d.principalNgn) } });
   });
-  revalidatePath('/finance/payables');
+  revalidatePath('/finance/payables'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Payable ${payableRef} created.` };
 }
 
@@ -347,6 +354,7 @@ export async function settlePayableAction(_prev: ActionState, formData: FormData
     });
   } catch (err) { return { error: `Settlement rejected: ${(err as Error).message.slice(0, 200)}` }; }
   revalidatePath('/finance/payables'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Settlement ${settlementRef} posted.` };
 }
 

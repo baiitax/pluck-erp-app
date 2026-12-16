@@ -274,13 +274,26 @@ export async function getClosingYearData(year: number, period: PeriodBounds): Pr
   const totalCleanValue = closingCosting.products.reduce((a, p) => a.plus(p.closingCleanValueNgn), new Decimal(0));
   const totalWasteValue = closingCosting.products.reduce((a, p) => a.plus(p.closingWasteValueNgn), new Decimal(0));
 
-  const totalCleanGen = closingCosting.products.reduce((a, p) => a.plus(p.cleanGeneratedKg), new Decimal(0));
+  // COGS = the costing engine's per-product figure (dispatched kg × that
+  // product's clean unit cost), which is what the valuation engine and the
+  // Control Center report. The former global dispatched ÷ clean-generated share
+  // was capped at 1, so a product that ships more than it cleans (GR-II opens
+  // with clean stock) lost the excess and the pack overstated COGS.
+  const cogs = money(closingCosting.totalCogsNgn);
   const totalDispatched = closingCosting.totalDispatchedKg;
-  const dispatchShare = totalCleanGen.gt(0) ? Decimal.min(1, totalDispatched.div(totalCleanGen)) : new Decimal(0);
-  const rawCogs = closingCosting.products.reduce((a, p) => a.plus(p.rawCostNgn.times(dispatchShare)), new Decimal(0));
-  const convCogs = closingCosting.products.reduce((a, p) => a.plus(p.conversionAllocatedNgn.times(dispatchShare)), new Decimal(0));
-  const nrvCogs = closingCosting.products.reduce((a, p) => a.plus(p.wasteNrvCreditNgn.times(dispatchShare)), new Decimal(0));
-  const cogs = rawCogs.plus(convCogs).minus(nrvCogs);
+  // Presentation split: each product's COGS as a share of the net cost assigned
+  // to its clean output (dispatched ÷ clean-generated — NOT capped, so a >1
+  // ratio is preserved). The three components then sum to cogs to the kobo.
+  const cogsShareOf = (p: (typeof closingCosting.products)[number]) =>
+    p.netCostAssignedNgn.eq(0) ? new Decimal(0) : p.cogsNgn.div(p.netCostAssignedNgn);
+  const component = (pick: (p: (typeof closingCosting.products)[number]) => Decimal) =>
+    money(closingCosting.products.reduce((a, p) => a.plus(pick(p).times(cogsShareOf(p))), new Decimal(0)));
+  const convCogs = component((p) => p.conversionAllocatedNgn);
+  const nrvCogs = component((p) => p.wasteNrvCreditNgn);
+  // Raw cost is the balancing component: per-product rounding can leave the
+  // three components a kobo off the engine total, and a COGS build-up that does
+  // not add up to its own COGS line is worse than absorbing the kobo here.
+  const rawCogs = money(cogs.minus(convCogs).plus(nrvCogs));
 
   // ---------------- §3 PPE schedule ----------------
   const ppe: ClosingYearData['ppe']['rows'] = ppeRows.map((r) => ({

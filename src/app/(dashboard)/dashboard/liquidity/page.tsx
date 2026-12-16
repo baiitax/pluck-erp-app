@@ -16,6 +16,8 @@ import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
 import PrintButton from '@/components/ui/PrintButton';
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
+import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { getLiquidityData, type LiquidityData } from '@/lib/queries/liquidity';
 import { moneyCompact, moneyNGN } from '@/lib/money';
 import type { ControlCenterException } from '@/lib/queries/control-center';
@@ -37,10 +39,22 @@ const RUNWAY_TONE: Record<LiquidityData['burn']['runwayStatus'], { card: string;
  *   • 30 / 60 / 90 / 90+ maturity ladder: payables vs receivable aging
  *   • Imprest / petty-cash float summary
  */
-export default async function LiquidityPage() {
+export default async function LiquidityPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ season?: string; year?: string }>;
+}) {
   await requireFinanceOrRedirect();
-
-  const result = await runQuery(() => getLiquidityData(new Date()), 'Liquidity');
+  const params = await searchParams;
+  const season = parseSeason(params.season);
+  const year = parseYear(params.year);
+  const period = resolvePeriod(season, year);
+  // The position is struck at the SAME reporting date the CFO Control Center
+  // and Executive Dashboard use for this period, not at "today". Today's date
+  // silently settled payables and picked up newer bank snapshots, which is why
+  // this page reported +₦230.3 M of working capital against the −₦121.6 M the
+  // Control Center showed for the same selection.
+  const result = await runQuery(() => getLiquidityData(period.reportingDate), 'Liquidity');
 
   return (
     <div className="space-y-5">
@@ -58,8 +72,19 @@ export default async function LiquidityPage() {
             supplier obligations against export receivables.
           </p>
         </div>
-        <PrintButton label="Print Report" />
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          <div className="rounded-xl bg-white p-1 shadow-sm">
+            <PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} />
+          </div>
+          <PrintButton label="Print Report" />
+        </div>
       </div>
+      <p className="num text-[11px] text-cfo-muted">
+        {period.label} <span className="mx-1.5">·</span> Period {period.start.toISOString().slice(0, 10)} to{' '}
+        {period.lastDay.toISOString().slice(0, 10)} <span className="mx-1.5">·</span> Reporting date{' '}
+        {period.reportingDate.toISOString().slice(0, 10)} — the same date the Control Center and Executive Dashboard
+        use.
+      </p>
 
       {!result.ok ? (
         <FinancialFailSafe source="The liquidity position" detail={result.error} onRetryHref="/dashboard/liquidity" />
@@ -185,8 +210,9 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
                 <WcRow label="Cash & equivalents (NGN + USD @ closing FX)" value={wc.cashNgn} />
                 <WcRow label="Trade receivables (unpaid approved POs)" value={wc.receivablesNgn} />
                 <WcRow label="Inventories (IAS 2 carrying value)" value={wc.inventoryNgn} />
+                <WcRow label="Supplier advances (prepaid supplier credit)" value={wc.supplierAdvancesNgn} />
                 <WcRow label="Current assets" value={wc.currentAssetsNgn} bold />
-                <WcRow label="Corporate payables due within 90 days (incl. overdue)" value={wc.corporatePayablesNgn} negative />
+                <WcRow label="Corporate payables outstanding (all due dates, incl. overdue)" value={wc.corporatePayablesNgn} negative />
                 <WcRow label="Trade creditors (unpaid supplier deliveries)" value={wc.tradeCreditorsNgn} negative />
                 <WcRow label="Current liabilities" value={wc.currentLiabilitiesNgn} bold />
                 <WcRow label="Net working capital" value={wc.netWorkingCapitalNgn} bold highlight />
@@ -194,8 +220,9 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
             </table>
           </div>
           <p className="mt-2 text-[10.5px] text-cfo-muted">
-            Corporate payables shown here are the obligations falling due within 90 days of {data.asOf} (overdue
-            items included); longer-dated investor principal is scheduled in the maturity ladder below.
+            Corporate payables shown here are every obligation still outstanding at {data.asOf} (overdue items
+            included) — the same basis the Control Center uses — so working capital ties across the executive
+            screens. The maturity ladder below buckets the same obligations by due date (30/60/90 day windows).
           </p>
         </section>
       </div>

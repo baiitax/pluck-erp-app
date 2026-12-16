@@ -52,6 +52,8 @@ export interface LiquidityData {
     cashNgn: string;
     receivablesNgn: string;
     inventoryNgn: string;
+    /** Prepaid supplier credit — a current asset in the engine's NWC identity. */
+    supplierAdvancesNgn: string;
     currentAssetsNgn: string;
     corporatePayablesNgn: string;
     tradeCreditorsNgn: string;
@@ -202,19 +204,25 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
   const corporatePayablesNgn = payablePos.totalOutstandingNgn;
   const tradeCreditorsNgn = supplierOverview.totals.tradeCreditorNgn;
 
-  // Current liabilities: obligations due within 90 days plus unpaid trade creditors
-  // (supplier deliveries are short-dated obligations with no contractual due date).
-  const dueWithin90 = payablePos.positions
-    .filter((p) => {
-      if (!p.dueDate) return false;
-      const daysToDue = Math.round((toUtcDay(p.dueDate).getTime() - asOf.getTime()) / 86_400_000);
-      return daysToDue <= 90;
-    })
-    .reduce((acc, p) => acc.plus(p.outstandingNgn), new Decimal(0));
-  const currentLiabilities = dueWithin90.plus(tradeCreditorsNgn);
-
-  const currentAssets = totalCashNgn.plus(receivablesNgn).plus(inventoryNgn);
-  const quickAssets = totalCashNgn.plus(receivablesNgn);
+  // Working capital — ONE definition across the app, matching the valuation
+  // engine behind the CFO Control Center and Executive Dashboard:
+  //
+  //   current assets      = cash + trade receivables + inventories + supplier
+  //                         advances (prepaid supplier credit is a current asset)
+  //   current liabilities = ALL corporate payables outstanding + unpaid trade
+  //                         creditors
+  //   NWC                 = current assets − current liabilities
+  //
+  // The page previously (a) read items due within 90 days only, so a payable
+  // falling due in month four vanished from liabilities, and (b) omitted the
+  // supplier advances from current assets. Together those printed +₦230.3 M of
+  // net working capital against the −₦121.6 M the Control Center reported for
+  // the same date. The maturity ladder below still buckets by due date, so the
+  // 90-day view is preserved where it belongs.
+  const supplierAdvancesNgn = supplierOverview.totals.prepaidAdvanceNgn;
+  const currentLiabilities = corporatePayablesNgn.plus(tradeCreditorsNgn);
+  const currentAssets = totalCashNgn.plus(receivablesNgn).plus(inventoryNgn).plus(supplierAdvancesNgn);
+  const quickAssets = totalCashNgn.plus(receivablesNgn).plus(supplierAdvancesNgn);
   const nwc = currentAssets.minus(currentLiabilities);
 
   // ---------------- Burn & runway ----------------
@@ -350,6 +358,7 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
       cashNgn: s2(totalCashNgn),
       receivablesNgn: s2(receivablesNgn),
       inventoryNgn: s2(inventoryNgn),
+      supplierAdvancesNgn: s2(supplierAdvancesNgn),
       currentAssetsNgn: s2(currentAssets),
       corporatePayablesNgn: s2(corporatePayablesNgn),
       tradeCreditorsNgn: s2(tradeCreditorsNgn),

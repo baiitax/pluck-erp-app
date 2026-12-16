@@ -674,7 +674,9 @@ function ControlCenterBody({
             </h3>
             <p className="mt-0.5 text-[11px] text-cfo-muted">
               Cash advanced to buying agents on the legacy <span className="font-mono text-[10.5px]">credit_sheet</span>{' '}
-              against approved physical stock delivered. Only suppliers that were granted credit appear here.
+              against approved physical stock delivered. Every supplier still holding a position appears — cash
+              advanced (prepaid) or stock delivered beyond the cash (trade creditor) — so the rows sum to the
+              supplier-advance and trade-creditor lines on the balance sheet.
             </p>
           </header>
           <div className="overflow-x-auto">
@@ -707,8 +709,12 @@ function ControlCenterBody({
                   const rawPct = funded.gt(0) ? delivered.div(funded).times(100) : toDecimal(0);
                   const appliedPct = Math.min(100, Math.max(0, rawPct.toDecimalPlaces(0).toNumber()));
                   const overApplied = net.lt(0);
+                  // Funded at zero with stock delivered = an unfunded supplier
+                  // that now carries a trade creditor. Calling that "over-delivered"
+                  // implies a credit line that never existed.
+                  const unfunded = funded.isZero() && delivered.gt(0);
                   const tone = net.gt(0) ? 'cfo-pill-green' : overApplied ? 'cfo-pill-orange' : 'cfo-pill-slate';
-                  const label = net.gt(0) ? 'Prepaid' : overApplied ? 'Over-delivered' : 'Fully applied';
+                  const label = net.gt(0) ? 'Prepaid' : unfunded ? 'Unfunded delivery' : overApplied ? 'Over-delivered' : 'Fully applied';
                   return (
                     <tr key={s.legacyCode + s.name}>
                       <td className="min-w-[170px]">
@@ -750,8 +756,8 @@ function ControlCenterBody({
                   <>
                     <tr className="bg-cfo-surface-2 font-bold">
                       <td colSpan={5}>
-                        Prepaid advance asset (suppliers still holding cash) · {data.suppliers.length} credited
-                        supplier{data.suppliers.length === 1 ? '' : 's'}
+                        Prepaid advance asset (suppliers still holding cash) · {data.suppliers.length} supplier
+                        {data.suppliers.length === 1 ? '' : 's'} carrying a position
                       </td>
                       <td className="cfo-num text-cfo-green">{moneyNGN(bs.supplierCreditNgn)}</td>
                       <td />

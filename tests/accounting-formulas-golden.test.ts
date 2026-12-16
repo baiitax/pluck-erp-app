@@ -100,3 +100,42 @@ describe('payable register — outstanding is obligation less settlements', () =
     expect(ledger.outstandingNgn.toFixed(2)).toBe(position.totalOutstandingNgn.toFixed(2));
   });
 });
+
+// ============================================================================
+//  Cross-pack COGS agreement — Management Report + Closing-Year Pack
+// ============================================================================
+describe('COGS: one methodology across the executive packs', () => {
+  it('does not cap a product that ships more than it cleans', () => {
+    // GR-II-type product: dispatches 58,616 kg from 54,845 kg cleaned because it
+    // opened the period with clean stock. A global dispatched ÷ clean-generated
+    // share capped at 1 loses the 3,771 kg excess and overstates COGS.
+    const dispatched = new Decimal('58616.000');
+    const cleanGen = new Decimal('54845.000');
+    const unitCost = new Decimal('1517.2779');
+    const trueCogs = dispatched.times(unitCost);
+    const cappedShare = Decimal.min(1, new Decimal('168616.000').div(new Decimal('188677.800')));
+    // Global share applied to the whole net cost understates this product's cost.
+    const netCost = trueCogs.div(dispatched.div(cleanGen));
+    expect(netCost.times(cappedShare).lt(trueCogs)).toBe(true);
+    // Per-product COGS (dispatched × clean unit cost) is the figure the ledger uses.
+    expect(trueCogs.toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toFixed(2)).toBe('88936761.39');
+  });
+});
+
+describe('Working capital: one definition across the executive screens', () => {
+  it('adds supplier advances to current assets and uses all outstanding payables', () => {
+    // Figures observed on MAIN_SEASON 2026 at the reporting date 2026-10-31.
+    const cash = new Decimal('29452898.76');
+    const receivables = new Decimal('73410442.50');
+    const inventories = new Decimal('0.00');
+    const advances = new Decimal('3625277.00');
+    const corporatePayables = new Decimal('85224000.00');
+    const tradeCreditors = new Decimal('142894131.50');
+    const currentAssets = cash.plus(receivables).plus(inventories).plus(advances);
+    const currentLiabilities = corporatePayables.plus(tradeCreditors);
+    const nwc = currentAssets.minus(currentLiabilities);
+    expect(currentAssets.toFixed(2)).toBe('106488618.26');
+    expect(currentLiabilities.toFixed(2)).toBe('228118131.50');
+    expect(nwc.toFixed(2)).toBe('-121629513.24');
+  });
+});

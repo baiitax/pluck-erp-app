@@ -239,16 +239,17 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     else if (e.bucket === 'DIRECTOR_DRAW') drawByMonth[i] = drawByMonth[i]!.plus(amt);
   }
 
-  // Monthly COGS: dispatched kg × period-wide weighted clean unit cost
-  // (the same allocation basis the valuation engine uses, so the pack ties
-  // to the Control Center to the kobo).
-  const totalCleanGen = costing.products.reduce((a, p) => a.plus(p.cleanGeneratedKg), new Decimal(0));
-  const totalDispatched = costing.products.reduce((a, p) => a.plus(p.dispatchedKg), new Decimal(0));
-  const dispatchShare = totalCleanGen.gt(0) ? Decimal.min(1, totalDispatched.div(totalCleanGen)) : new Decimal(0);
-  const rawCostAllocated = costing.products.reduce((a, p) => a.plus(p.rawCostNgn.times(dispatchShare)), new Decimal(0));
-  const convAllocated = costing.products.reduce((a, p) => a.plus(p.conversionAllocatedNgn.times(dispatchShare)), new Decimal(0));
-  const nrvAllocated = costing.products.reduce((a, p) => a.plus(p.wasteNrvCreditNgn.times(dispatchShare)), new Decimal(0));
-  const periodCogs = rawCostAllocated.plus(convAllocated).minus(nrvAllocated);
+  // Monthly COGS: dispatched kg × period-wide weighted clean unit cost.
+  //
+  // The PERIOD total is the costing engine's per-product COGS — dispatched kg
+  // × that product's clean unit cost, summed — which is the same figure the
+  // valuation engine and the Control Center report. It must NOT be recomputed
+  // on a global dispatched ÷ clean-generated share: that share is capped at 1,
+  // so a product that ships more than it cleans in the period (GR-II opens with
+  // clean stock) loses its excess and the pack overstates COGS by ~₦40 M,
+  // breaking the tie to the Control Center.
+  const periodCogs = money(costing.totalCogsNgn);
+  const totalDispatched = costing.totalDispatchedKg;
   const avgCogsPerKg = totalDispatched.gt(0) ? periodCogs.div(totalDispatched) : new Decimal(0);
 
   const cogsByMonth = zeroRow();
@@ -256,6 +257,17 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     const i = monthIndex.get(d.month);
     if (i === undefined) continue;
     cogsByMonth[i] = toDecimal(d.kg).times(avgCogsPerKg).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  }
+  // Monthly allocation is rounded to the kobo, so it can differ from the
+  // period total by a few kobo. Park the residual on the last active month so
+  // the column sums to the costing engine's COGS exactly.
+  let lastActive = -1;
+  for (let i = cogsByMonth.length - 1; i >= 0; i -= 1) {
+    if (cogsByMonth[i]!.gt(0)) { lastActive = i; break; }
+  }
+  if (lastActive >= 0) {
+    const allocated = cogsByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
+    cogsByMonth[lastActive] = cogsByMonth[lastActive]!.plus(periodCogs.minus(allocated));
   }
 
   const gpByMonth = revenueByMonth.map((r, i) => r.minus(cogsByMonth[i]!));

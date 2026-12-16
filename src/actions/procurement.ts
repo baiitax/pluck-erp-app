@@ -62,6 +62,7 @@ export async function createStockPurchaseAction(_prev: ActionState, formData: Fo
   revalidatePath('/procurement/stock-purchases');
   revalidatePath('/procurement/stock-purchases/approve');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
   return { ok: true, message: `Stock purchase ${stockRef} recorded (PENDING approval).` };
 }
@@ -100,6 +101,7 @@ export async function approveStockPurchaseAction(formData: FormData): Promise<vo
   revalidatePath('/procurement/stock-purchases');
   revalidatePath('/procurement/stock-purchases/approve');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
 }
 
@@ -146,6 +148,7 @@ export async function createSupplierAdvanceAction(_prev: ActionState, formData: 
   revalidatePath('/procurement/supplier-advances');
   revalidatePath('/suppliers');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
   return { ok: true, message: `${d.entryType} ${ref} recorded.` };
 }
@@ -168,6 +171,7 @@ export async function createSupplierAction(_prev: ActionState, formData: FormDat
   });
   revalidatePath('/suppliers');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
   return { ok: true, message: `Supplier ${d.name} added.` };
 }

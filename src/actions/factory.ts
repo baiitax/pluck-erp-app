@@ -46,6 +46,7 @@ export async function createCleaningLogAction(_prev: ActionState, formData: Form
   revalidatePath('/inventory/daily-cleaning');
   revalidatePath('/inventory/daily-cleaning/approve');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
   return { ok: true, message: `Cleaning log ${logRef} submitted for approval.` };
 }
@@ -113,6 +114,7 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
   revalidatePath('/inventory/daily-cleaning');
   revalidatePath('/inventory/daily-cleaning/approve');
   revalidatePath('/');
+  revalidatePath('/dashboard/executive');
   revalidatePath('/dashboard/stock');
 }
 

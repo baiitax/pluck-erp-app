@@ -64,6 +64,7 @@ export async function createPurchaseOrderAction(_prev: ActionState, formData: Fo
   revalidatePath('/sales/purchase-orders');
   revalidatePath('/sales/approve-po');
   revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Purchase order ${d.poNumber} created (PENDING approval).` };
 }
 
@@ -97,6 +98,7 @@ export async function decidePurchaseOrderAction(formData: FormData): Promise<voi
   revalidatePath('/sales/approve-po');
   revalidatePath('/sales/purchase-orders');
   revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
 }
 
 export async function createCustomerPaymentAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -132,6 +134,7 @@ export async function createCustomerPaymentAction(_prev: ActionState, formData: 
   } catch (err) { return { error: `Payment rejected: ${(err as Error).message.slice(0, 200)}` }; }
   revalidatePath('/sales/customer-payments'); revalidatePath('/sales/purchase-orders');
   revalidatePath('/customers'); revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Payment ${paymentRef} recorded and PO status updated.` };
 }
 
@@ -186,6 +189,7 @@ export async function createDispatchAction(_prev: ActionState, formData: FormDat
   } catch (err) { return { error: `Dispatch rejected: ${(err as Error).message.slice(0, 240)}` }; }
   revalidatePath('/logistics/dispatches'); revalidatePath('/sales/purchase-orders');
   revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Dispatch ${trackingRef} created (IN_TRANSIT).` };
 }
 
@@ -254,6 +258,7 @@ export async function linkDispatchToPoAction(_prev: ActionState, formData: FormD
   } catch (err) { return { error: `Link rejected: ${(err as Error).message.slice(0, 240)}` }; }
   revalidatePath('/logistics/dispatches'); revalidatePath('/sales/purchase-orders');
   revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: 'Dispatch linked to its purchase order and fulfilment recomputed.' };
 }
 
@@ -282,6 +287,7 @@ export async function updateDispatchStatusAction(formData: FormData): Promise<vo
   }, { isolationLevel: 'Serializable' });
   revalidatePath('/logistics/dispatches'); revalidatePath('/sales/purchase-orders');
   revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
 }
 
 export async function createWasteSaleAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -308,5 +314,6 @@ export async function createCustomerAction(_prev: ActionState, formData: FormDat
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CUSTOMER', entityId: c.id, action: 'CREATE', after: { buyerName: d.buyerName } });
   });
   revalidatePath('/customers'); revalidatePath('/'); revalidatePath('/dashboard/stock');
+  revalidatePath('/dashboard/executive');
   return { ok: true, message: `Customer ${d.companyName || d.buyerName} added.` };
 }
