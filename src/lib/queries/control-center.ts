@@ -33,6 +33,7 @@ import {
 } from '@/services/receivables-payables-engine';
 import { getSupplierPositions } from '@/services/supplier-ledger-engine';
 import { getClosingFxRate } from '@/services/fx-engine';
+import { isTransientDbError } from '@/lib/db-resilience';
 import type { InventoryLedgerProduct, InventoryLedgerStageRow } from '@/lib/serializers';
 
 const utcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
@@ -963,4 +964,44 @@ export function buildWasteMatrix(position: InventoryPosition): WasteMatrixRow[] 
 export async function getClosingFxFor(day: Date): Promise<Decimal> {
   const row = await getClosingFxRate(utcDay(day));
   return toDecimal(row.rateNgnPerUsd);
+}
+
+// ---------------------------------------------------------------------------
+//  Resilience wrapper
+// ---------------------------------------------------------------------------
+
+/**
+ * The control center as a page should call it.
+ *
+ * A single load is ~48 statements across six engines. Per-statement retry
+ * (`withReadRetry`) already replays a dropped connection, but when the pool is
+ * momentarily saturated the failure surfaces at the *bundle* level: one engine
+ * exhausts its attempts while the others succeed. Replaying the whole bundle
+ * once, after the queue has drained, is what turns that transient into a
+ * successful render — and it is safe because every step is a read.
+ *
+ * The loader is injectable so the retry can be tested without a database.
+ */
+export async function getControlCenterDataResilient(
+  season: Season,
+  year: number,
+  now = new Date(),
+  options: { attempts?: number; delayMs?: number; loader?: typeof getControlCenterData } = {},
+): Promise<ControlCenterData> {
+  const attempts = options.attempts ?? 2;
+  const delayMs = options.delayMs ?? 400;
+  const loader = options.loader ?? getControlCenterData;
+
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await loader(season, year, now);
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts || !isTransientDbError(error)) throw error;
+      console.warn(`[control-center] transient failure, replaying the bundle (attempt ${attempt + 1}/${attempts})`);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+  throw lastError;
 }

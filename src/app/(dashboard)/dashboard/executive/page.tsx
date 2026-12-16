@@ -8,11 +8,18 @@ import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import { runQuery } from '@/lib/data-result';
 import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
 import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
-import { getControlCenterData, type ControlCenterData } from '@/lib/queries/control-center';
+import { getControlCenterDataResilient, type ControlCenterData } from '@/lib/queries/control-center';
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { getExecutiveActions, type ExecutiveAction } from '@/services/executive-actions';
 
 export const metadata: Metadata = { title: 'Executive Dashboard' };
+
+/**
+ * The control center runs ~48 statements across six engines. A cold Neon
+ * compute can add a few seconds, so the route gets headroom rather than being
+ * cut off mid-render (which the user would see as a failed page, not a slow one).
+ */
+export const maxDuration = 30;
 
 const card = 'min-w-0 rounded-2xl border border-slate-200 bg-white shadow-[0_2px_14px_rgba(15,23,42,0.04)] print:break-inside-avoid print:rounded-none print:border-slate-400 print:shadow-none';
 const money = (value: string) => moneyNGN(value, { code: false });
@@ -24,7 +31,7 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
   const year = parseYear(params.year);
   const period = resolvePeriod(season, year);
   const [result, actions] = await Promise.all([
-    runQuery(() => getControlCenterData(season, year), 'ExecutiveDashboard'),
+    runQuery(() => getControlCenterDataResilient(season, year), 'ExecutiveDashboard'),
     getExecutiveActions(),
   ]);
   return <div className="space-y-5 text-slate-900">
@@ -44,7 +51,11 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
       </div>
     </header>
     <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950"><strong>Decision-use caution:</strong> Independent reconciliation is outstanding. Existing source engines use different date cutoffs for some balances and period movements; figures are not a certified statement. Confirm cash snapshots, FX dates and ledger completeness before acting.</div>
-    {!result.ok ? <FinancialFailSafe source="The Executive Dashboard" onRetryHref={`/dashboard/executive?season=${season}&year=${year}`} /> : <ExecutiveContent data={result.data} actions={actions} season={season} year={year} />}
+    {!result.ok ? <FinancialFailSafe
+      source="The Executive Dashboard"
+      detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}
+      onRetryHref={`/dashboard/executive?season=${season}&year=${year}`}
+    /> : <ExecutiveContent data={result.data} actions={actions} season={season} year={year} />}
   </div>;
 }
 
