@@ -53,9 +53,21 @@ export default async function FixedAssetsPage() {
   const totalImpairment = active.reduce((s, a) => s + Number(a.impairmentNgn.toString()), 0);
   const totalAnnual = active.reduce((s, a) => s + Number(annualChargeNgn(a as unknown as DepreciableAsset).toString()), 0);
   const currentMonth = `${new Date().getUTCFullYear()}-${String(new Date().getUTCMonth() + 1).padStart(2, '0')}`;
-  const postedThisMonth = depreciations.filter((d) => monthKey(d.periodMonth) === currentMonth).length;
-  const postedAssetsThisMonth = new Set(depreciations.filter((d) => monthKey(d.periodMonth) === currentMonth).map((d) => d.fixedAssetId)).size;
-  const neverDepreciated = active.filter((a) => !a.usefulLifeMonths || Number(a.accumulatedDepreciationNgn.toString()) === 0).length;
+  // Depreciable assets only. Land is indefinite-life by IAS 16 and is never
+  // charged, so it is not "missing" depreciation and must not trip the warning.
+  const isDepreciable = (a: (typeof active)[number]) => {
+    const cat = (a.category ?? '').trim().toLowerCase();
+    return !cat.includes('land');
+  };
+  const depreciable = active.filter(isDepreciable);
+  const neverDepreciated = depreciable.filter(
+    (a) => !a.usefulLifeMonths || Number(a.accumulatedDepreciationNgn.toString()) === 0,
+  );
+  const noLifeCount = depreciable.filter((a) => !a.usefulLifeMonths).length;
+  const postedDepreciable = new Set(
+    depreciations.filter((d) => monthKey(d.periodMonth) === currentMonth).map((d) => d.fixedAssetId),
+  );
+  const postedCount = depreciable.filter((a) => postedDepreciable.has(a.id)).length;
 
   return (
     <div className="space-y-5">
@@ -72,13 +84,14 @@ export default async function FixedAssetsPage() {
             <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Total Cost</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(totalCost, 'NGN')}</p></div>
             <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Net Book Value</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-green">{moneyCompact(totalNbv, 'NGN')}</p></div>
             <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Accumulated Depreciation</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-orange">{moneyCompact(totalAccum, 'NGN')}</p>{totalImpairment > 0 && <p className="mt-0.5 text-[10.5px] text-cfo-muted">Impairment {moneyCompact(totalImpairment, 'NGN')}</p>}</div>
-            <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Annual Charge</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(totalAnnual, 'NGN')}</p><p className="mt-0.5 text-[10.5px] text-cfo-muted">Straight line · {postedAssetsThisMonth}/{active.length} posted for {currentMonth}</p></div>
+            <div className="cfo-card cfo-card-pad"><p className="cfo-kpi-label">Annual Charge</p><p className="mt-1 text-[20px] font-bold tabular text-cfo-ink">{moneyCompact(totalAnnual, 'NGN')}</p><p className="mt-0.5 text-[10.5px] text-cfo-muted">Straight line · {postedCount}/{depreciable.length} depreciable assets posted for {currentMonth}</p></div>
           </div>
 
-          {neverDepreciated > 0 && (
+          {neverDepreciated.length > 0 && (
             <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950">
-              <strong>{neverDepreciated} active asset{neverDepreciated === 1 ? '' : 's'} carry no accumulated depreciation or no useful life.</strong>{' '}
-              Net book value equals gross cost for {neverDepreciated === 1 ? 'that asset' : 'those assets'}, which overstates book net assets and the P&amp;L by the charge that has not been posted. Set a useful life on each asset, then post a depreciation run below.
+              <strong>{neverDepreciated.length} depreciable asset{neverDepreciated.length === 1 ? '' : 's'} carry no depreciation charged{noLifeCount > 0 ? `, ${noLifeCount} with no useful life set` : ''}.</strong>{' '}
+              Net book value equals gross cost for {neverDepreciated.length === 1 ? 'that asset' : 'those assets'}, which overstates book net assets and the P&amp;L by the charge that has not been posted. Set a useful life on each asset, then post a depreciation run below.
+              <span className="block text-[10.5px] text-amber-800">Land is indefinite-life and is not depreciated, so it is excluded from this count.</span>
             </div>
           )}
 
@@ -168,7 +181,7 @@ export default async function FixedAssetsPage() {
             </Section>
           )}
 
-          <Section title="Depreciation Ledger" description="Every posted charge: one row per asset per month, with the running accumulated depreciation and net book value after the charge.">
+          <Section title="Depreciation Ledger" description="Posted charges, most recent first: one row per asset per month, with the net book value after the charge. The table shows the latest 24 rows; the full ledger is on the asset record.">
             {depreciations.length === 0 ? (
               <p className="text-[12px] text-cfo-muted">No depreciation has been posted yet.</p>
             ) : (

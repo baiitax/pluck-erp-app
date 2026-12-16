@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BsArrowLeft } from 'react-icons/bs';
 
-import DocumentView from '@/components/documents/DocumentView';
+import DocumentViewDispatcher from '@/components/documents/DocumentViewDispatcher';
 import DocumentToolbar from '@/components/documents/DocumentToolbar';
 import ShareSnapshotButton from '@/components/documents/ShareSnapshotButton';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import { findDoc } from '@/lib/documents/registry';
-import { loadDocument } from '@/lib/documents/loaders';
+import { loadDocumentBody } from '@/lib/documents/body';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 
@@ -29,7 +29,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
   await requirePermissionOrRedirect(definition.permission as Parameters<typeof requirePermissionOrRedirect>[0]);
 
   const id = decodeURIComponent(rawId);
-  const res = await runQuery(() => loadDocument(definition.type, id), `Document:${definition.type}`);
+  const res = await runQuery(() => loadDocumentBody(definition.type, id), `Document:${definition.type}`);
   // A mistyped or retired reference is a 404, not a data fault: Prisma reports
   // P2025 for a record that no longer exists.
   if (!res.ok && res.code === 'P2025') notFound();
@@ -50,7 +50,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
       </div>
 
       {res.ok ? (
-        <DocumentView payload={res.data} />
+        <DocumentViewDispatcher body={res.data} />
       ) : (
         <DataUnavailable message={`${definition.label} could not be loaded`} detail={res.error} />
       )}

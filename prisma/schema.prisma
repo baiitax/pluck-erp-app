@@ -951,6 +951,8 @@ model BankAccount {
   swiftCode        String?  @map("swift_code") @db.VarChar(20)
   sortCode         String?  @map("sort_code") @db.VarChar(20)
   intermediaryBank String?  @map("intermediary_bank") @db.VarChar(200)
+  /// Branch address of the beneficiary bank, printed on wire instructions.
+  bankAddress      String?  @map("bank_address") @db.VarChar(240)
   isActive         Boolean  @default(true) @map("is_active")
   notes            String?  @db.Text
   createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
