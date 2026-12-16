@@ -58,6 +58,27 @@ export interface ProfitTrendChartProps {
   height?: number;
 }
 
+
+/**
+ * Dark-obsidian floating tooltip used by every chart on the platform. Figures
+ * are mono/tabular so a tooltip value lines up with the table below it.
+ */
+const OBSIDIAN_TOOLTIP = {
+  contentStyle: {
+    background: '#0B1220',
+    border: '1px solid rgba(255,255,255,0.10)',
+    borderRadius: 12,
+    padding: '10px 14px',
+    boxShadow: '0 12px 32px -12px rgba(15,23,42,0.55)',
+    fontSize: 12,
+  },
+  itemStyle: { color: '#F8FAFC', fontVariantNumeric: 'tabular-nums' as const },
+  labelStyle: { color: '#94A3B8', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 },
+  cursor: { stroke: '#CBD5E1', strokeDasharray: '3 3' },
+} as const;
+
+const GRID_STROKE = { stroke: '#E2E8F0', strokeDasharray: '3 3', strokeOpacity: 0.9 } as const;
+
 export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) {
   if (data.length === 0) {
     return (
@@ -71,7 +92,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
+          <CartesianGrid {...GRID_STROKE} vertical={false} />
           <XAxis
             dataKey="month"
             tick={{ fontSize: 11, fill: '#64748b' }}
@@ -88,14 +109,14 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
           />
           <Tooltip
             formatter={(value, name) => [fullNgnLabel(Number(value ?? 0)), String(name)]}
-            contentStyle={{ borderRadius: 10, border: '1px solid #e5e7eb', fontSize: 12 }}
+            {...OBSIDIAN_TOOLTIP}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} />
           <Line
             type="monotone"
             dataKey="revenue"
             name="Net Export Revenue"
-            stroke="#306646"
+            stroke="#2563EB"
             strokeWidth={2.5}
             dot={{ r: 2.5 }}
             activeDot={{ r: 4 }}
@@ -170,7 +191,7 @@ export function InventoryCompositionChart({
           </Pie>
           <Tooltip
             formatter={(value, name) => [fullNgnLabel(Number(value ?? 0)), String(name)]}
-            contentStyle={{ borderRadius: 10, border: '1px solid #e5e7eb', fontSize: 12 }}
+            {...OBSIDIAN_TOOLTIP}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} />
         </PieChart>
