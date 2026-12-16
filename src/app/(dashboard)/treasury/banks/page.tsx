@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { BsPlusCircle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Kpi from '@/components/ui/Kpi';
@@ -11,6 +13,7 @@ import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
 import { createBankClosingAction } from '@/actions/treasury';
+import CreateBankAccountDrawer from '@/components/treasury/CreateBankAccountDrawer';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
@@ -30,7 +33,7 @@ export default async function BanksPage() {
       db.bankAccount.findMany({
         orderBy: [{ currency: 'asc' }, { bankName: 'asc' }],
         select: {
-          id: true, bankName: true, accountName: true, accountNumber: true, currency: true, swiftCode: true, intermediaryBank: true, isActive: true,
+          id: true, bankName: true, accountName: true, accountNumber: true, currency: true, swiftCode: true, sortCode: true, intermediaryBank: true, isActive: true, notes: true,
           closingBalances: { where: { weekEnding: { lte: asOf } }, orderBy: { weekEnding: 'desc' }, take: 8, select: { id: true, weekEnding: true, closingBalance: true } },
         },
       }),
@@ -52,6 +55,7 @@ export default async function BanksPage() {
         eyebrow="Treasury & Capital"
         title="Bank Accounts & Weekly Closings"
         description="NGN and USD accounts. Recorded closing checkpoints are displayed through today. They are not a bank reconciliation and may differ from other reporting cutoffs."
+        actions={canWrite ? <CreateBankAccountDrawer /> : undefined}
       />
       {!res.ok ? (
         <DataUnavailable message="Bank accounts could not be loaded." detail={res.error} />
@@ -73,6 +77,16 @@ export default async function BanksPage() {
               { key: 'bal', header: 'Latest closing', num: true, render: (b) => b.closingBalances[0] ? <Money value={b.closingBalances[0].closingBalance.toString()} currency={b.currency} className="font-bold" /> : 'Not recorded' },
               { key: 'asof', header: 'As of', render: (b) => b.closingBalances[0] ? b.closingBalances[0].weekEnding.toLocaleDateString('en-GB') : '—' },
               { key: 'status', header: 'Status', render: (b) => <span className={`cfo-pill ${b.isActive ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{b.isActive ? 'Active' : 'Inactive'}</span> },
+              { key: 'actions', header: '', className: 'w-10', render: (b) => (
+                <RecordActions
+                  entity="bankAccount"
+                  id={b.id}
+                  reference={`${b.bankName} · ${b.accountNumber}`}
+                  status={b.isActive ? 'ACTIVE' : 'INACTIVE'}
+                  active={b.isActive}
+                  values={toFormValues('bankAccount', b)}
+                />
+              ) },
             ]}
             rows={res.data.accounts}
             rowKey={(b) => b.id}

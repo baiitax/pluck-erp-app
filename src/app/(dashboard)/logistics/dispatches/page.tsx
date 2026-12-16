@@ -9,6 +9,9 @@ import PageHeader from '@/components/ui/PageHeader';
 import DecisionForm from '@/components/forms/DecisionForm';
 import DispatchMilestoneStepper from '@/components/logistics/DispatchMilestoneStepper';
 import CreateDispatchDrawer from '@/components/logistics/CreateDispatchDrawer';
+import RecordActions from '@/components/ui/RecordActions';
+import DocLink from '@/components/ui/DocLink';
+import { toFormValues } from '@/lib/crud/spec';
 import { createDispatchAction, updateDispatchStatusAction } from '@/actions/sales';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -24,7 +27,7 @@ async function getPageData() {
       orderBy: [{ dispatchDate: 'desc' }, { createdAt: 'desc' }],
       take: 150,
       select: {
-        id: true, trackingRef: true, dispatchDate: true, expectedArrivalDate: true, status: true, waybillNo: true, batchNo: true, containerNo: true, qtyKg: true, bagsCount: true, truckNo: true, driverName: true,
+        id: true, trackingRef: true, dispatchDate: true, expectedArrivalDate: true, status: true, waybillNo: true, batchNo: true, containerNo: true, qtyKg: true, bagsCount: true, truckNo: true, driverName: true, driverPhone: true, agentName: true, agentPhone: true, escortName: true, escortPhone: true, notes: true,
         product: { select: { id: true, legacyCode: true, name: true } },
         customer: { select: { buyerName: true } },
         purchaseOrder: { select: { poNumber: true } },
@@ -137,6 +140,19 @@ export default async function DispatchesPage() {
                   />
                 ),
               },
+              { key: 'actions', header: '', className: 'w-10', render: (d) => (
+                <div className="flex items-center justify-end gap-0.5">
+                  <DocLink href={`/documents/exit-permit/${d.id}`} label="Open exit permit" />
+                  <DocLink href={`/documents/waybill/${d.id}`} label="Open waybill" />
+                  <RecordActions
+                    entity="dispatch"
+                    id={d.id}
+                    reference={d.trackingRef}
+                    status={d.status}
+                    values={toFormValues('dispatch', d)}
+                  />
+                </div>
+              ) },
               { key: 'adv', header: '', render: (d) => {
                 if (d.status === 'IN_TRANSIT') return <DecisionForm action={updateDispatchStatusAction} id={d.id} name="status" approveValue="OFFLOADED" approveLabel="Offloaded" />;
                 if (d.status === 'OFFLOADED') return <DecisionForm action={updateDispatchStatusAction} id={d.id} name="status" approveValue="DELIVERED" approveLabel="Delivered" />;

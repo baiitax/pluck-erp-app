@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import DocLink from '@/components/ui/DocLink';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import EmptyState from '@/components/ui/EmptyState';
 import KpiStatCard from '@/components/ui/KpiStatCard';
@@ -28,7 +31,7 @@ async function getPageData() {
       orderBy: [{ purchaseDate: 'desc' }, { createdAt: 'desc' }],
       take: 200,
       select: {
-        id: true, stockRef: true, qtyKg: true, bagsCount: true, unitCostNgn: true, totalNgn: true, purchaseDate: true, status: true, isOpeningStock: true,
+        id: true, stockRef: true, qtyKg: true, bagsCount: true, unitCostNgn: true, totalNgn: true, purchaseDate: true, status: true, isOpeningStock: true, notes: true,
         supplier: { select: { id: true, name: true } }, product: { select: { id: true, legacyCode: true, name: true } },
       },
     }),
@@ -90,6 +93,18 @@ export default async function StockPurchasesPage() {
               { key: 'unit', header: 'Unit cost', num: true, render: (p) => <Money value={p.unitCostNgn} currency="NGN" /> },
               { key: 'total', header: 'Total', num: true, render: (p) => <Money value={p.totalNgn} currency="NGN" className="font-bold" /> },
               { key: 'status', header: 'Status', render: (p) => <Pill status={p.status} /> },
+              { key: 'actions', header: '', className: 'w-10', render: (p) => (
+                <div className="flex items-center justify-end gap-0.5">
+                  <DocLink href={`/documents/grn/${p.id}`} label="Open goods received note" />
+                  <RecordActions
+                    entity="stockPurchase"
+                    id={p.id}
+                    reference={p.stockRef}
+                    status={p.status}
+                    values={toFormValues('stockPurchase', p)}
+                  />
+                </div>
+              ) },
             ]}
             rows={res.data.purchases}
             rowKey={(p) => p.id}

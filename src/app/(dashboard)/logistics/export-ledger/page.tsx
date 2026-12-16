@@ -11,7 +11,10 @@ import Pill from '@/components/ui/Pill';
 import Money from '@/components/ui/Money';
 import Section from '@/components/ui/Section';
 import CompliancePills, { COMPLIANCE_DOCS, requiredOnFile } from '@/components/logistics/CompliancePills';
-import { requirePermissionOrRedirect } from '@/lib/session';
+import RecordActions from '@/components/ui/RecordActions';
+import CreateExportContainerDrawer from '@/components/logistics/CreateExportContainerDrawer';
+import { toFormValues } from '@/lib/crud/spec';
+import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { Decimal, kgFormat, moneyUSD, toDecimal } from '@/lib/money';
@@ -19,7 +22,8 @@ import { Decimal, kgFormat, moneyUSD, toDecimal } from '@/lib/money';
 export const metadata: Metadata = { title: 'Export Ledger' };
 
 export default async function ExportLedgerPage() {
-  await requirePermissionOrRedirect('dispatches.read');
+  const session = await requirePermissionOrRedirect('dispatches.read');
+  const canCapture = sessionCan(session, 'dispatches.capture');
 
   const res = await runQuery(async () => {
     const entries = await db.exportLedger.findMany({
@@ -35,10 +39,19 @@ export default async function ExportLedgerPage() {
         documents: { select: { id: true, documentType: true, documentNo: true, fileUrl: true, createdAt: true } },
       },
     });
-    return entries;
+
+    const [products, customers, purchaseOrders, dispatches, fx] = await Promise.all([
+      db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
+      db.customer.findMany({ where: { isActive: true }, orderBy: { buyerName: 'asc' }, select: { id: true, buyerName: true, companyName: true } }),
+      db.purchaseOrder.findMany({ where: { status: 'APPROVED' }, orderBy: { poDate: 'desc' }, select: { id: true, poNumber: true } }),
+      db.dispatch.findMany({ orderBy: { dispatchDate: 'desc' }, take: 200, select: { id: true, trackingRef: true, waybillNo: true } }),
+      db.fxRate.findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true } }),
+    ]);
+
+    return { entries, products, customers, purchaseOrders, dispatches, fx };
   }, 'ExportLedger');
 
-  const entries = res.ok ? res.data : [];
+  const entries = res.ok ? res.data.entries : [];
   const totalKg = entries.reduce((a, e) => a.plus(toDecimal(e.qtyKg.toString())), new Decimal(0));
   const totalUsd = entries.reduce((a, e) => a.plus(toDecimal(e.usdValue.toString())), new Decimal(0));
   const docsOnFile = entries.reduce((a, e) => a + e.documents.length, 0);
@@ -51,6 +64,18 @@ export default async function ExportLedgerPage() {
         eyebrow="Sales & Export"
         title="Export Container Registry & Document Vault"
         description="One row per container shipment: BL, NXP, phytosanitary, certificate of origin, invoice and packing list are attached to the container record. NGN value is stored at the shipment FX rate."
+        actions={
+          canCapture && res.ok ? (
+            <CreateExportContainerDrawer
+              products={res.data.products.map((p) => ({ value: p.id, label: `${p.legacyCode} — ${p.name}` }))}
+              customers={res.data.customers.map((c) => ({ value: c.id, label: c.companyName ?? c.buyerName }))}
+              purchaseOrders={res.data.purchaseOrders.map((p) => ({ value: p.id, label: p.poNumber }))}
+              dispatches={res.data.dispatches.map((d) => ({ value: d.id, label: `${d.waybillNo} · ${d.trackingRef}` }))}
+              today={new Date().toISOString().slice(0, 10)}
+              defaultFx={res.data.fx ? res.data.fx.rateNgnPerUsd.toString() : null}
+            />
+          ) : undefined
+        }
       />
       {!res.ok ? (
         <DataUnavailable message="Export ledger could not be loaded." detail={res.error} />
@@ -128,6 +153,18 @@ export default async function ExportLedgerPage() {
                   render: (e) => <CompliancePills documents={e.documents} />,
                 },
                 { key: 'status', header: 'Status', render: (e) => <Pill status={e.status} /> },
+                {
+                  key: 'actions', header: '', className: 'w-10',
+                  render: (e) => (
+                    <RecordActions
+                      entity="exportLedger"
+                      id={e.id}
+                      reference={e.containerNo}
+                      status={e.status}
+                      values={toFormValues('exportLedger', e)}
+                    />
+                  ),
+                },
               ]}
               rows={entries}
               rowKey={(e) => e.id}

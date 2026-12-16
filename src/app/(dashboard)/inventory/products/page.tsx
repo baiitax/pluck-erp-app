@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 import DataTable from '@/components/ui/DataTable';
+import RecordActions from '@/components/ui/RecordActions';
+import { toFormValues } from '@/lib/crud/spec';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
@@ -59,6 +61,16 @@ export default async function ProductsPage() {
             { key: 'template', header: 'Cost template', render: (p) => p.costTemplates[0] ? <span className="text-[11.5px]">{p.costTemplates[0].templateName}<span className="block text-[10.5px] text-cfo-muted">{p.costTemplates[0].containerCount} × {p.costTemplates[0].tonnagePerContainer.toFixed(1)} MT</span></span> : <span className="text-cfo-muted">—</span> },
             { key: 'activity', header: 'Activity', render: (p) => <span className="text-[11px] text-cfo-muted">{p._count.stockPurchases} buys · {p._count.purchaseOrders} POs · {p._count.dispatches} dispatches</span> },
             { key: 'status', header: 'Status', render: (p) => <Pill status={p.isActive ? 'ACTIVE' : 'CLOSED'} /> },
+            { key: 'actions', header: '', className: 'w-10', render: (p) => (
+              <RecordActions
+                entity="product"
+                id={p.id}
+                reference={p.legacyCode}
+                status={p.isActive ? 'ACTIVE' : 'INACTIVE'}
+                active={p.isActive}
+                values={toFormValues('product', { ...p, isActive: p.isActive ? 'true' : 'false' })}
+              />
+            ) },
           ]}
           rows={res.data}
           rowKey={(p) => p.id}

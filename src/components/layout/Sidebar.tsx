@@ -12,6 +12,7 @@ import {
   BsShop, BsSpeedometer2, BsTruck, BsWallet2, BsX, BsListCheck, BsWater, BsClipboard2Check,
   BsBoxes, BsJournalText, BsFileEarmarkRichtext, BsPeople, BsCheck2Circle, BsTicketPerforated,
   BsCashStack, BsBuilding, BsChevronLeft, BsChevronRight, BsBoxArrowLeft,
+  BsFileEarmarkPdf,
 } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
 import { logoutAction } from '@/actions/auth-actions';
@@ -28,7 +29,7 @@ const ICONS: Record<NavIconName, IconType> = {
   dispatch: BsTruck, waybill: BsFileEarmarkText, export: BsFileEarmarkRichtext, waste: BsShop,
   bank: BsBank, fx: BsCurrencyDollar, instruction: BsListCheck, imprest: BsWallet2,
   investment: BsGraphUpArrow, asset: BsBriefcase, expense: BsReceipt, payable: BsPiggyBank,
-  ticket: BsTicketPerforated, users: BsPersonBadge, profile: BsPersonBadge,
+  ticket: BsTicketPerforated, users: BsPersonBadge, profile: BsPersonBadge, documents: BsFileEarmarkPdf,
 };
 
 interface SidebarProps {

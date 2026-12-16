@@ -12,7 +12,7 @@ export type NavIconName =
   | 'transfer' | 'count' | 'reconcile' | 'calculator' | 'customer' | 'po'
   | 'payment' | 'dispatch' | 'waybill' | 'export' | 'waste' | 'bank' | 'fx'
   | 'instruction' | 'imprest' | 'investment' | 'asset' | 'expense' | 'payable'
-  | 'ticket' | 'users' | 'profile';
+  | 'ticket' | 'users' | 'profile' | 'documents';
 
 export interface NavItem {
   label: string;
@@ -85,6 +85,15 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Imprest / Petty Cash', href: '/treasury/imprest', icon: 'imprest', permission: 'imprest.read' },
       { label: 'Investments', href: '/treasury/investments', roles: ['DIRECTOR', 'CFO'], icon: 'investment', permission: 'investments.read' },
       { label: 'Fixed Assets', href: '/treasury/fixed-assets', icon: 'asset', permission: 'assets.read' },
+    ],
+  },
+  {
+    id: 'documents', title: 'Documents', icon: 'documents',
+    items: [
+      { label: 'Shareable Documents', href: '/documents', icon: 'documents', permission: 'po.read' },
+      { label: 'Invoices & Terms', href: '/documents#purchase-orders', icon: 'waybill', permission: 'po.read' },
+      { label: 'Waybills & Permits', href: '/documents#logistics', icon: 'dispatch', permission: 'dispatches.read' },
+      { label: 'Ledgers & Reports', href: '/documents#ledgers-reports', icon: 'report', permission: 'payables.read' },
     ],
   },
   {
