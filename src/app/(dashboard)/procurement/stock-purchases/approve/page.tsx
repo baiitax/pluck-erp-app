@@ -18,7 +18,7 @@ import { kgFormat, moneyCompact, toDecimal } from '@/lib/money';
 export const metadata: Metadata = { title: 'Approve Stock Purchases' };
 
 export default async function ApproveStockPage() {
-  await requirePermissionOrRedirect('stock.approve');
+  const session = await requirePermissionOrRedirect('stock.approve');
 
   // AVCO basis: every approved layer (opening + purchases) through tomorrow, so
   // a delivery dated today is compared against the price book it will join.
@@ -30,7 +30,7 @@ export default async function ApproveStockPage() {
       db.stockPurchase.findMany({
         orderBy: [{ purchaseDate: 'asc' }, { createdAt: 'asc' }],
         select: {
-          id: true, stockRef: true, qtyKg: true, bagsCount: true, unitCostNgn: true, totalNgn: true, purchaseDate: true, status: true, notes: true,
+          id: true, stockRef: true, qtyKg: true, bagsCount: true, unitCostNgn: true, totalNgn: true, purchaseDate: true, status: true, notes: true, createdById: true,
           supplier: { select: { name: true } }, product: { select: { id: true, legacyCode: true, name: true } },
           createdBy: { select: { fullName: true } },
         },
@@ -62,6 +62,7 @@ export default async function ApproveStockPage() {
         notes: p.notes,
         avcoPerKg: avco.toString(),
         avcoValueNgn: qty.times(avco).toString(),
+        selfCaptured: p.createdById === session.userId,
       };
     });
 

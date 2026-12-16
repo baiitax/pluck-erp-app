@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { writeAudit } from '@/lib/audit';
 import { requireActionSession } from '@/lib/session';
 import { money, toDecimal, toKgString, toMoneyString } from '@/lib/money';
+import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { cleaningLogSchema, powderMillingSchema, reconciliationSchema, stockCountSchema, transferSchema, expenseCategorySchema } from '@/schemas';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
@@ -53,6 +54,7 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
   const session = await requireActionSession('cleaning.approve');
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'APPROVED');
+  const justification = readJustification(formData);
   if (!id) return;
 
   if (!['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid cleaning log decision.');
@@ -60,6 +62,10 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
     await tx.$queryRaw`SELECT id FROM public.daily_cleaning_logs WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.dailyCleaningLog.findUniqueOrThrow({ where: { id } });
     if (before.status !== 'SUBMITTED') return;
+    // DUAL CONTROL — the officer who recorded the shift may not also approve it.
+    const dual = decision === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: before.recordedById, justification })
+      : { selfApproval: false, reason: null };
     await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${before.productId}::uuid FOR UPDATE`;
     const output = [before.cleanOutputKg, before.redGumKg, before.dangerKg, before.stoneGumKg, before.tsakiKg, before.dustKg, before.grade3Kg, before.powderKg, before.grade2SpecialKg].reduce((sum, value) => sum.plus(value.toString()), toDecimal('0'));
     if (decision === 'APPROVED' && (output.gt(before.rawUsedKg.toString()) || !toDecimal(before.rawUsedKg.toString()).minus(output).eq(before.unseenLossKg.toString()))) throw new Error('MASS_BALANCE_EXCEEDED_OR_UNSEEN_LOSS_MISMATCH');
@@ -96,9 +102,13 @@ export async function approveCleaningLogAction(formData: FormData): Promise<void
     }
     await tx.dailyCleaningLog.update({
       where: { id },
-      data: { status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED', ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}) },
+      data: {
+        status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED',
+        ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}),
+        ...(selfApprovalReasonSuffix(dual) ? { notes: [before.notes, selfApprovalReasonSuffix(dual)].filter(Boolean).join(' | ') } : {}),
+      },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'CANCEL', before: { status: before.status }, after: { status: decision } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'CANCEL', before: { status: before.status }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });
   revalidatePath('/inventory/daily-cleaning');
   revalidatePath('/inventory/daily-cleaning/approve');
@@ -166,7 +176,9 @@ export async function createStockCountAction(_prev: ActionState, formData: FormD
 }
 
 export async function verifyStockCountAction(formData: FormData): Promise<void> {
-  const session = await requireActionSession('reconciliation.read');
+  // VERIFY is a write: it must be gated by the capture permission, not the
+  // read permission (any role could previously advance a stock count).
+  const session = await requireActionSession('reconciliation.capture');
   if (!['DIRECTOR', 'CFO', 'HOD'].includes(session.role)) throw new Error('FORBIDDEN: stock count verification');
   const id = String(formData.get('id') ?? '');
   if (!id) return;

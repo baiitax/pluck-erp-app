@@ -22,7 +22,7 @@ export const metadata: Metadata = { title: 'Approve Purchase Orders' };
 const daysSince = (date: Date) => Math.max(0, Math.floor((Date.now() - date.getTime()) / 86_400_000));
 
 export default async function ApprovePoPage() {
-  await requirePermissionOrRedirect('po.approve');
+  const session = await requirePermissionOrRedirect('po.approve');
   const res = await runQuery(
     async () => {
       const [pos, basis] = await Promise.all([
@@ -30,7 +30,7 @@ export default async function ApprovePoPage() {
           orderBy: [{ poDate: 'asc' }, { createdAt: 'asc' }],
           select: {
             id: true, poNumber: true, poDate: true, currency: true, qtyKg: true, unitPrice: true, totalAmount: true, productId: true,
-            freightAmount: true, incoterms: true, status: true, notes: true, bagsCount: true, bagSizeKg: true,
+            freightAmount: true, incoterms: true, status: true, notes: true, bagsCount: true, bagSizeKg: true, createdById: true,
             customer: { select: { buyerName: true, companyName: true } },
             product: { select: { legacyCode: true, name: true } },
             createdBy: { select: { fullName: true } },
@@ -195,6 +195,7 @@ export default async function ApprovePoPage() {
                             notes: p.notes,
                             bagsCount: p.bagsCount,
                             bagSizeKg: p.bagSizeKg ? p.bagSizeKg.toString() : null,
+                            selfCaptured: p.createdById === session.userId,
                           }}
                           basis={costBasisFor(p.productId ?? '')}
                           action={decidePurchaseOrderAction}

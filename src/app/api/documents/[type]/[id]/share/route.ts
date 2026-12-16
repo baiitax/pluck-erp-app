@@ -6,6 +6,7 @@ import { findDoc } from '@/lib/documents/registry';
 import { createDocumentSnapshot, snapshotConfigured } from '@/lib/documents/snapshot';
 import { getCurrentUser } from '@/lib/auth';
 import { can } from '@/lib/rbac';
+import { sameOrigin } from '@/lib/request-origin';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,6 +31,11 @@ function originOf(request: Request): string | null {
 }
 
 export async function POST(request: Request, context: { params: Promise<{ type: string; id: string }> }): Promise<Response> {
+  // Minting a public link is a state change on the strength of the session
+  // cookie, so it must come from this origin (Server Actions get this check
+  // from Next; Route Handlers must do it themselves).
+  if (!sameOrigin(request)) return NextResponse.json({ ok: false, error: 'INVALID_ORIGIN' }, { status: 403 });
+
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ ok: false, error: 'UNAUTHENTICATED' }, { status: 401 });
 

@@ -101,6 +101,20 @@ export interface CredentialCheck {
 }
 
 /**
+ * A throwaway scrypt hash used to keep the failure path the same cost as the
+ * success path (see `authenticateUser`). Generated once per process; no
+ * password is ever verified against it as a credential — it only absorbs the
+ * work factor so an unknown email cannot be told apart by response time.
+ */
+let dummyHashPromise: Promise<string> | null = null;
+function getDummyHash(): Promise<string> {
+  if (!dummyHashPromise) {
+    dummyHashPromise = hashPassword('pluck-timing-equaliser-not-a-credential');
+  }
+  return dummyHashPromise;
+}
+
+/**
  * Validate an identifier (email or staff code) and password against `users`.
  * Returns `null` for any failure — callers surface a single constant message,
  * never revealing which field was wrong. A successful bcrypt verification is
@@ -126,8 +140,19 @@ export async function authenticateUser(identifier: string, password: string): Pr
       ],
     },
   });
-  if (!user || !user.isActive) return null;
-  if (isPlaceholderHash(user.passwordHash)) return null;
+
+  // TIMING-EQUAL FAILURE PATH.
+  // Returning early for an unknown or inactive identifier answered in ~290 ms
+  // while a real account with a wrong password took ~410 ms — the scrypt
+  // verification. That difference let an unauthenticated caller enumerate which
+  // emails exist. Unknown, inactive, placeholder-hash and wrong-password cases
+  // now all burn one verification against a throwaway hash, so the response
+  // time is the same whatever happened. (The dummy hash is produced once per
+  // process; it is never a valid credential.)
+  if (!user || !user.isActive || isPlaceholderHash(user.passwordHash)) {
+    await verifyPassword(password, await getDummyHash());
+    return null;
+  }
 
   const ok = await verifyPassword(password, user.passwordHash);
   if (!ok) return null;

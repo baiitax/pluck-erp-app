@@ -30,10 +30,15 @@ function authorize(request: Request): Auth {
   const header = request.headers.get('authorization') ?? '';
   const token = new URL(request.url).searchParams.get('token');
 
-  if (secret && (header === `Bearer ${secret}` || token === secret)) return 'secret';
-  // Vercel's scheduler identifies itself with the `vercel-cron/1.0` user agent
-  // and, on newer runtimes, an `x-vercel-cron` header. Accept either so the job
-  // still fires before CRON_SECRET is configured.
+  // When a secret exists it is the ONLY way in: the scheduler headers below are
+  // trivially forgeable by any caller (x-vercel-cron: 1 was enough), so they
+  // must not be an alternate credential once the real one is configured.
+  if (secret) {
+    return header === `Bearer ${secret}` || token === secret ? 'secret' : 'none';
+  }
+
+  // No secret configured: accept Vercel's scheduler identity so the job still
+  // fires, but return only the minimal body (see GET).
   const userAgent = request.headers.get('user-agent') ?? '';
   if (request.headers.get('x-vercel-cron') !== null || /vercel-cron/i.test(userAgent)) return 'scheduler';
   return 'none';

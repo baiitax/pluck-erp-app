@@ -32,7 +32,7 @@ export default async function BankInstructionsPage() {
         take: 150,
         select: {
           id: true, instructionRef: true, instructionType: true, beneficiaryName: true, beneficiaryBank: true, beneficiaryAccount: true,
-          amount: true, currency: true, fxRate: true, purpose: true, status: true, createdAt: true, processedAt: true,
+          amount: true, currency: true, fxRate: true, purpose: true, status: true, createdAt: true, processedAt: true, createdById: true,
           sourceBank: { select: { bankName: true, accountNumber: true } },
           createdBy: { select: { fullName: true } },
           approvedBy: { select: { fullName: true } },
@@ -75,7 +75,7 @@ export default async function BankInstructionsPage() {
                     <td><Pill status={i.status} /></td>
                     <td>
                       <div className="flex flex-wrap gap-1.5">
-                        {i.status === 'PENDING' && canApprove && <DecisionForm action={decideBankInstructionAction} id={i.id} approveValue="APPROVE" rejectValue="REJECT" />}
+                        {i.status === 'PENDING' && canApprove && <DecisionForm action={decideBankInstructionAction} id={i.id} approveValue="APPROVE" rejectValue="REJECT" selfCaptured={i.createdById === session.userId} />}
                         {i.status === 'APPROVED' && canApprove && <DecisionForm action={advanceBankInstructionAction} id={i.id} name="next" approveValue="SENT" approveLabel="Mark Sent" />}
                         {i.status === 'SENT' && canApprove && <DecisionForm action={advanceBankInstructionAction} id={i.id} name="next" approveValue="PROCESSED" approveLabel="Processed" />}
                         {i.status === 'PROCESSED' && canApprove && <DecisionForm action={advanceBankInstructionAction} id={i.id} name="next" approveValue="COMPLETED" approveLabel="Completed" />}

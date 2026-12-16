@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { writeAudit } from '@/lib/audit';
 import { requireActionSession } from '@/lib/session';
+import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { money, toDecimal, toKgString, toMoneyString, toRateString } from '@/lib/money';
 import { stockPurchaseSchema, supplierAdvanceSchema, supplierSchema } from '@/schemas';
 
@@ -69,6 +70,7 @@ export async function approveStockPurchaseAction(formData: FormData): Promise<vo
   const session = await requireActionSession('stock.approve');
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'APPROVED');
+  const justification = readJustification(formData);
   if (!id) return;
 
   if (!['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid stock purchase decision.');
@@ -76,17 +78,23 @@ export async function approveStockPurchaseAction(formData: FormData): Promise<vo
     await tx.$queryRaw`SELECT id FROM public.stock_purchases WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.stockPurchase.findUniqueOrThrow({ where: { id } });
     if (before.status !== 'PENDING') return;
+    // DUAL CONTROL — the officer who recorded the delivery may not also approve it.
+    const dual = decision === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: before.createdById, justification })
+      : { selfApproval: false, reason: null };
     await tx.$queryRaw`SELECT id FROM public.products WHERE id = ${before.productId}::uuid FOR UPDATE`;
     const computed = money(toDecimal(before.qtyKg.toString()).times(before.unitCostNgn.toString()));
     if (decision === 'APPROVED' && !computed.eq(before.totalNgn.toString())) throw new Error('STOCK_PURCHASE_ARITHMETIC_MISMATCH');
+    const suffix = selfApprovalReasonSuffix(dual);
     await tx.stockPurchase.update({
       where: { id },
       data: {
         status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED',
         ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}),
+        ...(suffix ? { notes: [before.notes, suffix].filter(Boolean).join(' | ') } : {}),
       },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_PURCHASE', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'CANCEL', before: { status: before.status }, after: { status: decision } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_PURCHASE', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'CANCEL', before: { status: before.status }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });
 
   revalidatePath('/procurement/stock-purchases');

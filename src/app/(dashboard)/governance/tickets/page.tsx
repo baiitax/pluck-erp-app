@@ -28,7 +28,7 @@ export default async function TicketsPage() {
       take: 150,
       select: {
         id: true, ticketRef: true, ticketType: true, title: true, description: true, amountNgn: true, amountUsd: true, status: true, decisionNote: true,
-        requestedAt: true, decidedAt: true,
+        requestedAt: true, decidedAt: true, requestedById: true,
         requestedBy: { select: { fullName: true } },
         decidedBy: { select: { fullName: true } },
       },
@@ -59,7 +59,7 @@ export default async function TicketsPage() {
                       <p className="text-[11px] text-cfo-muted">{t.ticketType.replaceAll('_', ' ')} · raised by {t.requestedBy.fullName} on {t.requestedAt.toLocaleDateString('en-GB')}{t.amountNgn ? ` · ${moneyNGN(t.amountNgn)}` : ''}{t.amountUsd ? ` · ${moneyUSD(t.amountUsd)}` : ''}</p>
                       {t.description && <p className="mt-0.5 text-[11px] text-cfo-muted">{t.description}</p>}
                     </div>
-                    {canApprove ? <DecisionForm action={decideTicketAction} id={t.id} note rejectValue="REJECTED" rejectLabel="Reject" approveLabel="Approve" /> : <span className="cfo-pill cfo-pill-orange">Pending</span>}
+                    {canApprove ? <DecisionForm action={decideTicketAction} id={t.id} note rejectValue="REJECTED" rejectLabel="Reject" approveLabel="Approve" selfCaptured={t.requestedById === session.userId} /> : <span className="cfo-pill cfo-pill-orange">Pending</span>}
                   </li>
                 ))}
               </ul>

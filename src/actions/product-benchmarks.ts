@@ -26,7 +26,9 @@ class BenchmarkError extends Error {}
 
 export async function saveProductBenchmarkAction(_prev: State, form: FormData): Promise<State> {
   let session;
-  try { session = await requireActionSession('master.read'); } catch { return { error: 'Authentication or password change required.' }; }
+  // A write to the benchmark table must be gated by the write permission, not
+  // the read permission (the action was previously reachable by any reader).
+  try { session = await requireActionSession('master.write'); } catch { return { error: 'Authentication or password change required.' }; }
   if (session.role !== 'CFO' && session.role !== 'DIRECTOR') return { error: 'Only the CFO or Director may change benchmark prices.' };
   const parsed = input.safeParse({
     productId: form.get('productId'), priceId: form.get('priceId') || '', currency: form.get('currency'),

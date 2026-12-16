@@ -3,6 +3,8 @@ import { db } from '@/lib/db';
 import { writeAudit } from '@/lib/audit';
 import { isExportDataset, toCsv, type ExportDataset } from '@/lib/database-export-format';
 import type { Prisma } from '@/generated/prisma/client';
+import { sameOrigin } from '@/lib/request-origin';
+import { checkPublicPrivileges } from '@/lib/db-privilege-probe';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,18 +25,18 @@ async function loadDataset(tx: Prisma.TransactionClient, dataset: ExportDataset)
   }
 }
 
-function sameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  if (!origin || !host || host.includes(',')) return false;
-  try { return new URL(origin).host === host; } catch { return false; }
-}
 
 export async function POST(request: Request): Promise<Response> {
   if (!sameOrigin(request)) return new Response('Invalid request origin.', { status: 403 });
   const user = await getCurrentUser();
   if (!user) return new Response('Authentication required.', { status: 401 });
   if (user.role !== 'DIRECTOR' || user.mustChangePassword) return new Response('Access denied.', { status: 403 });
+  // FAIL CLOSED — a full-table export is the most damaging dump available; it
+  // must not run while the database is standing open to the anon role.
+  const privileges = await checkPublicPrivileges();
+  if (!privileges.anonLockedDown || privileges.viewsExposed) {
+    return new Response('Database privileges are not locked down. Apply migration 0008 before exporting.', { status: 503 });
+  }
   const form = await request.formData();
   const dataset = String(form.get('dataset') ?? '');
   const format = String(form.get('format') ?? '');

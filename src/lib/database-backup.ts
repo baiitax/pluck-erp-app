@@ -7,14 +7,33 @@ import { spawn } from 'node:child_process';
 export const BACKUP_MAX_BYTES = 3 * 1024 * 1024;
 const BACKUP_TIMEOUT_MS = 30_000;
 
+/**
+ * The verified direct (session-mode) endpoint for pg_dump.
+ *
+ * `v1.1`... the deployment defines this as `DIRECT_DATABASE_URL`, while the
+ * Supabase/Vercel integration supplies the non-pooling URL as `DIRECT_URL`
+ * (and `POSTGRES_URL_NON_POOLING`). Runbook said the two were configured but
+ * the backup route only read the first, so it answered 503 while the direct
+ * URL sat right there in the environment. Accept the aliases, in the order of
+ * preference the deployment documents.
+ */
+export function directDatabaseUrl(): string | undefined {
+  return (
+    process.env.DIRECT_DATABASE_URL?.trim() ||
+    process.env.DIRECT_URL?.trim() ||
+    process.env.POSTGRES_URL_NON_POOLING?.trim() ||
+    undefined
+  );
+}
+
 export function backupConfigured(): boolean {
-  return process.env.ENABLE_DATABASE_BACKUP_DOWNLOAD === 'true' && !!process.env.DIRECT_DATABASE_URL;
+  return process.env.ENABLE_DATABASE_BACKUP_DOWNLOAD === 'true' && !!directDatabaseUrl();
 }
 
 /** Return a complete custom-format pg_dump, or fail without returning bytes. */
 export async function createDatabaseBackup(): Promise<Buffer> {
   if (!backupConfigured()) throw new Error('BACKUP_NOT_CONFIGURED');
-  const url = new URL(process.env.DIRECT_DATABASE_URL!);
+  const url = new URL(directDatabaseUrl()!);
   if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname || !url.username || !url.pathname.slice(1)) throw new Error('BACKUP_CONNECTION_INVALID');
   const sslmode = url.searchParams.get('sslmode') ?? 'verify-full';
   if (!['verify-full', 'verify-ca', 'require'].includes(sslmode)) throw new Error('BACKUP_SSL_REQUIRED');

@@ -56,7 +56,9 @@ export interface AuditTrailActionResult {
 }
 
 export async function getProductAuditTrailAction(input: AuditTrailActionInput): Promise<AuditTrailActionResult> {
-  await requireActionSession();
+  // The full product ledger trail (supplier names, costs, waste customers) is
+  // master data — gate it on master.read instead of any authenticated session.
+  await requireActionSession('master.read');
 
   const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!input?.productId || !uuidRe.test(input.productId)) {
