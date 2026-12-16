@@ -20,6 +20,21 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+// Cloudflare Workers copy. Identical schema, different runtime: `workerd`
+// imports the query compiler as a STATIC .wasm module (bundled as CompiledWasm)
+// instead of compiling base64 bytes at runtime, which workerd forbids
+// ("Wasm code generation disallowed by embedder").
+//
+// Two clients, one generate: `npm run build` ships the Node client, and
+// `npm run cf:build` copies this one into place first (scripts/prisma-runtime.mjs).
+// The `?module` import below only resolves under Wrangler's bundler, so this
+// output must never be the one the Vercel build reads.
+generator clientWorkerd {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-workerd"
+  runtime  = "workerd"
+}
+
 datasource db {
   provider = "postgresql"
 }

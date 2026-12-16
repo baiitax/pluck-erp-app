@@ -57,7 +57,7 @@ Next.js `16.5.1`, `compatibility_date 2026-11-16`.
   into the `(dashboard)` layout (which already re-checks the database row).
 - `next build` for Vercel is unaffected by any of this.
 
-## 4. The wall that comes next: Prisma 7's WASM query compiler
+## 4. The wall: Prisma 7's WASM query compiler
 
 `wrangler` dev/preview served `/login` fine (static + RSC, no database), but every
 database call returned HTTP 503 with this in the Worker log:
@@ -91,11 +91,30 @@ Known fixes, in the order they were adopted upstream:
    then bind it in `wrangler.jsonc` and set `PLUCK_DATABASE_URL` from
    `env.HYPERDRIVE.connectionString`.
 
-Because Node loads the query compiler from base64 and workerd needs the module
-import, the usual arrangement is **two generators** (one per runtime) and a build
-step that swaps in the workerd client only for `cf:build`. Doing it clumsily
-would break the Vercel deployment that is live today, which is why it is scoped
-separately rather than smuggled in.
+**Implemented here.** `prisma/schema.prisma` now declares two generators —
+`client` (default/Node → `src/generated/prisma`) and `clientWorkerd`
+(`runtime = "workerd"` → `src/generated/prisma-workerd`) — and
+`scripts/prisma-runtime.mjs` installs the workerd build over
+`src/generated/prisma` only when `CF_WORKERD=1` (set by `npm run cf:build`),
+stashing the Node client so the next `prisma generate` restores it. `src/lib/db.ts`
+detects the Workers runtime from `navigator.userAgent`, caps the pool at one
+connection and never keeps an idle socket (Workers cannot reuse a socket across
+requests). `wrangler.jsonc` carries the `CompiledWasm` rule.
+
+**Where it still stops.** The Next.js build cannot swallow Prisma's workerd
+client: its wasm import is `./query_compiler_fast_bg.wasm?module`, a Wrangler
+convention that Next's bundler does not understand. Measured on this repo:
+
+| Build | Result |
+| --- | --- |
+| `next build` (Turbopack, default) | hangs at "Creating an optimized production build" — killed at 28 min |
+| `next build --webpack` | server worker `SIGKILL` (out of memory) after 5 min |
+
+So the remaining work is to keep that wasm import out of Next's graph and let
+OpenNext's esbuild + Wrangler compile it (upstream fixed this for
+`@prisma/adapter-pg` in opennextjs/cloudflare#1359; our adapter is 1.21.0, and
+the hang happens before its patch step runs). Until that is solved on this
+codebase, Prisma 7 + Next 16 on Workers is not deployable as-is.
 
 ## 5. Secrets and variables
 
@@ -108,11 +127,19 @@ npx wrangler secret put NEXT_PUBLIC_APP_URL  # https://<worker-host>
 Non-secret vars live in `wrangler.jsonc` (`vars`). `npx wrangler deploy` **overwrites**
 dashboard-set variables unless `--keep-vars` is passed — `npm run cf:deploy` does.
 
-## 6. Recommendation while §4 is open
+## 6. Three ways to finish, cheapest first
 
-- **Today**: keep serving on Vercel (working, verified), and put Cloudflare in
-  front for DNS/CDN/WAF if the goal is Cloudflare in the stack. Nothing to rewrite.
-- **To actually run on Workers**: do §4 on a branch, prove it with
-  `npm run cf:preview` (workerd, real Prisma, real Postgres) hitting
-  `/api/health/db` → `{"ok":true}`, then deploy a Worker and re-run the live probe
-  set against it.
+1. **Cloudflare Containers** (recommended if the goal is "runs on Cloudflare,
+   keeps Neon"). The Node build already works: package it in a container, bind it
+   to a Worker route. No wasm problem, no OpenNext, `next start` unchanged, Neon
+   connection string untouched. Needs a Dockerfile + `wrangler` container config,
+   and Containers is a paid product.
+2. **Workers + OpenNext** (the purist option). Finish the wasm-bundling work in
+   §4: keep Prisma out of Next's graph, let Wrangler compile the module, then
+   prove it with `npm run cf:preview` hitting `/api/health/db` → `{"ok":true}`
+   before deploying. Uncertain until proven; verify in `preview`, never straight
+   on a deploy.
+3. **Vercel today** (live and verified), with Cloudflare in front for DNS/CDN/WAF.
+
+Whichever way it goes, keep Neon: nothing above changes the database, the schema
+or the migrations.

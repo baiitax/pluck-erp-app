@@ -8,6 +8,10 @@
   // arrive through the same flag.
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
+  // Prisma 7's query compiler is WebAssembly. Workers refuse to compile WASM
+  // from bytes at runtime, so the workerd client imports it as a module and
+  // this rule makes the platform compile it ahead of time.
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"] }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
