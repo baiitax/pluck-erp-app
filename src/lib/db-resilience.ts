@@ -30,6 +30,8 @@ export const TRANSIENT_DB_CODES = new Set<string>([
   '08000', '08001', '08003', '08004', '08006', '08007',
   // PostgreSQL class 57 — operator intervention / cannot connect now
   '57P01', '57P02', '57P03',
+  // PostgreSQL class 53 — insufficient resources (connection slots exhausted)
+  '53000', '53100', '53200', '53300',
   // libuv / node sockets
   'ECONNRESET', 'ECONNREFUSED', 'EPIPE', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENOTFOUND', 'EAI_AGAIN',
 ]);
@@ -51,6 +53,12 @@ const TRANSIENT_MESSAGES = [
   'neondberror: error connecting to database',
   'error connecting to database',
   'fetch failed',
+  // Supabase Supavisor: session-mode client cap reached
+  'max clients reached in session mode',
+  'emaxconnsession',
+  // PostgreSQL: server has no free connection slots
+  'remaining connection slots are reserved',
+  'too many clients already',
 ];
 
 function codeOf(error: unknown): string | undefined {

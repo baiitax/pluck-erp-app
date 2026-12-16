@@ -1,7 +1,9 @@
+import fs from 'node:fs';
+
 import { PrismaPg } from '@prisma/adapter-pg';
 
 import { PrismaClient } from '@/generated/prisma/client';
-import { explicitPgTlsMode } from '@/lib/database-url';
+import { explicitPgTlsMode, toTransactionPooler } from '@/lib/database-url';
 import { RETRYABLE_READ_OPERATIONS, withDbRetry } from '@/lib/db-resilience';
 
 /**
@@ -61,6 +63,71 @@ const globalForPrisma = globalThis as unknown as {
 const isServerless = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined;
 
 
+/**
+ * Decide the `ssl` option for node-postgres.
+ *
+ * node-postgres only ever reads a TOP-LEVEL `ssl` option: `sslmode` in the URL
+ * is parsed by pg-connection-string and then ignored by `ConnectionParameters`.
+ * A Supabase URL without `sslmode` therefore connects in PLAINTEXT — which is
+ * how this app was running against production.
+ *
+ * Supabase's pooler presents a certificate signed by its own private CA
+ * ("Supabase Root 2021 CA"), so `sslmode=require` / `verify-full` fail with
+ * "self-signed certificate in certificate chain" unless that CA is supplied.
+ *
+ * Precedence:
+ *   1. `DB_SSL=disable`                        -> no TLS (local socket, trusted VPC)
+ *   2. `DB_SSL=verify-full` + `DB_SSL_CA` (PEM) -> TLS verified against the CA
+ *   3. `DB_SSL=require`                        -> TLS, no verification
+ *   4. URL already names an sslmode            -> honour it
+ *   5. remote host                             -> TLS, no verification
+ *   6. loopback host                           -> no TLS
+ */
+function pgSslOption(connectionString: string): boolean | { rejectUnauthorized: boolean; ca?: string } {
+  const mode = process.env.DB_SSL?.trim().toLowerCase();
+  if (mode === 'disable' || mode === 'false' || mode === '0') return false;
+
+  // PEM may be given inline (Vercel: no filesystem guarantee) or as a path
+  // (local development, Docker image).
+  let ca = process.env.DB_SSL_CA?.replace(/\\n/g, '\n').trim();
+  if (ca && !ca.includes('BEGIN CERTIFICATE')) {
+    try {
+      ca = fs.readFileSync(ca, 'utf8');
+    } catch {
+      ca = undefined;
+    }
+  }
+
+  if (mode === 'verify-full' || mode === 'verify-ca') {
+    if (!ca) {
+      throw new Error(
+        '[pluck-agro/db] DB_SSL=verify-full needs DB_SSL_CA — the Supabase Root 2021 CA, as a PEM string or a file path.',
+      );
+    }
+    return { rejectUnauthorized: true, ca };
+  }
+  if (mode === 'require') return { rejectUnauthorized: false };
+
+  // Explicit URL configuration wins over the automatic default.
+  try {
+    const url = new URL(connectionString);
+    const urlMode = url.searchParams.getAll('sslmode').at(-1);
+    if (urlMode === 'disable') return false;
+    if (urlMode === 'no-verify') return { rejectUnauthorized: false };
+    if (urlMode === 'verify-full' || urlMode === 'verify-ca' || urlMode === 'require' || urlMode === 'prefer') {
+      return ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: false };
+    }
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '::1') return false;
+  } catch {
+    // Not a URL: fall through to the environment-level default.
+  }
+
+  if (process.env.PGSSLMODE === 'disable') return false;
+  // Remote host and no explicit choice: encrypt without verification. Same
+  // posture as libpq `require`, and strictly better than plaintext.
+  return { rejectUnauthorized: false };
+}
+
 function resolvePoolMax(): number {
   const configured = Number(process.env.DB_POOL_MAX);
   if (Number.isFinite(configured) && configured > 0) return Math.floor(configured);
@@ -94,12 +161,44 @@ function createPrismaClient(): PrismaClient {
     );
   }
 
-  // Pool sizing: 1 on serverless, 10 elsewhere. Set DB_POOL_MAX=1 when running
+  // Pool sizing: 3 on serverless, 10 elsewhere. Set DB_POOL_MAX=1 when running
   // against a single-connection server (e.g. the embedded PGlite dev socket).
   const poolMax = resolvePoolMax();
 
+  // SUPABASE: always use the TRANSACTION pooler (:6543) at runtime.
+  //
+  // Vercel's Supabase integration writes its env vars onto the SESSION pooler
+  // (:5432). Session mode pins one backend per client and refuses new clients
+  // past Supavisor's `pool_size` (15) with
+  //   FATAL: (EMAXCONNSESSION) max clients reached in session mode
+  // — which is exactly what took the dashboard down under load: every
+  // concurrent Function instance holds its own pg pool. Transaction mode
+  // returns the backend at COMMIT, so the same load is absorbed.
+  //
+  // Rewriting here (rather than relying on the dashboard value alone) means a
+  // re-attached integration or a re-pasted connection string cannot silently
+  // reintroduce the cap. Migrations still use DIRECT_URL (session mode) via
+  // prisma.config.direct.ts.
+  const runtimeConnectionString = toTransactionPooler(connectionString);
+
   const adapter = new PrismaPg({
-    connectionString: explicitPgTlsMode(connectionString),
+    connectionString: explicitPgTlsMode(runtimeConnectionString),
+    // SUPABASE TLS: node-postgres must be TOLD to encrypt.
+    //
+    // pg-connection-string parses `sslmode` but node-postgres ignores the
+    // parsed field — `ConnectionParameters` only ever reads a top-level `ssl`
+    // option. A Supabase URL with no `sslmode` therefore connects in
+    // PLAINTEXT, which is how this app was running. Supabase's pooler presents
+    // a certificate signed by its own private CA ("Supabase Root 2021 CA"),
+    // so `sslmode=require` / `verify-full` fail with "self-signed certificate in
+    // certificate chain" unless that CA is supplied.
+    //
+    // `DB_SSL=verify-full` + `DB_SSL_CA` (PEM) gives encrypted, verified TLS.
+    // `DB_SSL=require` encrypts without verification. Default: encrypt without
+    // verification when the host is remote (same posture as libpq `require`),
+    // which is strictly better than the plaintext connection in use today and
+    // needs no extra configuration. Loopback / unix sockets stay unencrypted.
+    ssl: pgSslOption(runtimeConnectionString),
     // Absorb a Neon compute resume instead of failing the first request.
     connectionTimeoutMillis: Number(process.env.DB_CONNECT_TIMEOUT_MS ?? 20_000),
     idleTimeoutMillis: poolMax === 1 ? 0 : 30_000,
