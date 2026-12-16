@@ -124,9 +124,10 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
               rows.push(
                 <tr
                   key={`${product.productId}-head`}
-                  className="cursor-pointer bg-cfo-surface-2/60 hover:bg-cfo-blue-soft/40"
+                  className="cursor-pointer bg-cfo-surface-2/60 align-middle hover:bg-cfo-blue-soft/40"
                   onClick={() => toggle(product.productId)}
                   aria-expanded={isOpen}
+                  title={isOpen ? 'Collapse the source-transaction ledger' : 'Open the source-transaction ledger'}
                 >
                   <td className="font-semibold text-cfo-ink">
                     <span className="inline-flex flex-wrap items-center gap-1.5">
@@ -143,8 +144,17 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
                       Yield {product.yieldPct} · Waste {product.wastePct} · Unaccounted {product.unaccountedPct}
                     </span>
                   </td>
-                  <td colSpan={8} className="text-[11px] text-cfo-muted">
-                    {isOpen ? 'Hide source transactions' : 'Click to expand source transactions'}
+                  <td colSpan={7} className="text-right text-[11px] text-cfo-muted">
+                    <span
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 text-[11px] font-semibold transition-colors ${
+                        isOpen
+                          ? 'border-cfo-navy bg-cfo-navy text-white'
+                          : 'border-cfo-line bg-white text-cfo-ink hover:bg-cfo-blue-soft'
+                      }`}
+                    >
+                      {isOpen ? <BsChevronDown size={11} aria-hidden /> : <BsChevronRight size={11} aria-hidden />}
+                      {isOpen ? 'Hide ledger' : 'View ledger'}
+                    </span>
                   </td>
                 </tr>,
               );
@@ -180,7 +190,19 @@ export default function ExpandableInventoryLedger({ products, season, year }: Ex
                     <td className={`cfo-num font-bold ${stage.closingKg.startsWith('-') ? 'text-cfo-red' : 'text-cfo-ink'}`}>
                       {kg(stage.closingKg)}
                     </td>
-                    <td className="cfo-num">{ngn(stage.unitCostNgnPerKg).replace('₦', '')}</td>
+                    <td className="cfo-num">
+                      {stage.unitCostNgnPerKg.startsWith('0.00') || stage.unitCostNgnPerKg === '0' ? (
+                        <span
+                          className="inline-flex items-center gap-1 font-semibold text-cfo-orange"
+                          title="No cost basis: this cell carries stock quantity at a zero unit cost (no production or purchase in the period to value it)."
+                        >
+                          <BsExclamationTriangle size={10} aria-hidden />
+                          0.00
+                        </span>
+                      ) : (
+                        ngn(stage.unitCostNgnPerKg).replace('₦', '')
+                      )}
+                    </td>
                     <td className="cfo-num font-semibold">{ngn(stage.carryingValueNgn)}</td>
                     <td>
                       <span className={`cfo-pill ${TONE_PILL[stage.controlTone]}`}>{stage.controlStatus}</span>

@@ -12,6 +12,8 @@ export interface ControlStatusRibbonProps {
   windowLabel: string;
   closingFxLabel: string;
   closingFxDate: string;
+  /** Days between the rate's effective date and the reporting date. */
+  closingFxAgeDays: number;
   bridgeNumber: string;
   bridgeTies: boolean;
   bridgeResidual: string;
@@ -32,6 +34,7 @@ export default function ControlStatusRibbon({
   windowLabel,
   closingFxLabel,
   closingFxDate,
+  closingFxAgeDays,
   bridgeNumber,
   bridgeTies,
   bridgeResidual,
@@ -65,7 +68,21 @@ export default function ControlStatusRibbon({
         <p className="mt-2 text-[15px] font-bold tabular tracking-tight text-cfo-ink">{closingFxLabel}</p>
         <p className="mt-1 text-[11.5px] text-cfo-muted">
           Rate effective {closingFxDate}
+          {closingFxAgeDays > 0 && (
+            <>
+              {' · '}
+              <span className={closingFxAgeDays > 14 ? 'font-semibold text-cfo-orange' : ''}>
+                {closingFxAgeDays} days before the reporting date
+              </span>
+            </>
+          )}
         </p>
+        {closingFxAgeDays > 14 && (
+          <p className="mt-1 text-[10.5px] leading-snug text-cfo-orange">
+            Stale — USD balances are revalued at this rate. Record a later rate in the FX registry to
+            revalue at the period end.
+          </p>
+        )}
       </article>
 
       {/* 3 — Asset-backed bridge control (dynamic) */}

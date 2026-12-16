@@ -28,11 +28,36 @@ export interface PeriodFilterBarProps {
   preserve?: Record<string, string | undefined>;
 }
 
-const SEASONS: Array<{ value: PeriodFilterBarProps['season']; label: string; hint: string }> = [
-  { value: 'MAIN_SEASON', label: 'Main Season', hint: '01 Nov (prev. year) — 31 Oct' },
-  { value: 'OFF_SEASON', label: 'Off Season', hint: '01 Jul — 31 Oct' },
-  { value: 'FULL_YEAR', label: 'Full Year', hint: '01 Jan — 31 Dec' },
+const SEASONS: Array<{ value: PeriodFilterBarProps['season']; label: string }> = [
+  { value: 'MAIN_SEASON', label: 'Main Season' },
+  { value: 'OFF_SEASON', label: 'Off Season' },
+  { value: 'FULL_YEAR', label: 'Full Year' },
 ];
+
+/** `01 Nov 2025 – 31 Oct 2026` for a season + closing year. */
+function resolvedRange(season: PeriodFilterBarProps['season'], year: number): string {
+  const fmt = (d: Date) =>
+    d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  if (season === 'MAIN_SEASON') return `${fmt(new Date(Date.UTC(year - 1, 10, 1)))} – ${fmt(new Date(Date.UTC(year, 9, 31)))}`;
+  if (season === 'OFF_SEASON') return `${fmt(new Date(Date.UTC(year, 6, 1)))} – ${fmt(new Date(Date.UTC(year, 9, 31)))}`;
+  return `${fmt(new Date(Date.UTC(year, 0, 1)))} – ${fmt(new Date(Date.UTC(year, 11, 31)))}`;
+}
+
+/** Reporting date for a resolved range: today clamped into the window. */
+function resolvedReportingDate(season: PeriodFilterBarProps['season'], year: number): string {
+  const today = new Date();
+  const todayUtc = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  let start: Date; let last: Date;
+  if (season === 'MAIN_SEASON') {
+    start = new Date(Date.UTC(year - 1, 10, 1)); last = new Date(Date.UTC(year, 9, 31));
+  } else if (season === 'OFF_SEASON') {
+    start = new Date(Date.UTC(year, 6, 1)); last = new Date(Date.UTC(year, 9, 31));
+  } else {
+    start = new Date(Date.UTC(year, 0, 1)); last = new Date(Date.UTC(year, 11, 31));
+  }
+  const d = todayUtc < start ? start : todayUtc > last ? last : todayUtc;
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
 
 export default function PeriodFilterBar({ year, season, years, preserve }: PeriodFilterBarProps) {
   const router = useRouter();
@@ -53,6 +78,8 @@ export default function PeriodFilterBar({ year, season, years, preserve }: Perio
   };
 
   const activeSeason = SEASONS.find((s) => s.value === season) ?? SEASONS[0]!;
+  const activeRange = resolvedRange(season, year);
+  const reportingDate = resolvedReportingDate(season, year);
 
   return (
     <div className="cfo-filters flex flex-wrap items-center gap-2" data-cfo-print="hide">
@@ -62,11 +89,11 @@ export default function PeriodFilterBar({ year, season, years, preserve }: Perio
         value={season}
         onChange={(e) => update('season', e.target.value)}
         className="h-9 rounded-lg border border-cfo-line bg-white px-2.5 text-[12px] font-semibold text-cfo-ink"
-        title={activeSeason.hint}
+        title={`${activeSeason.label} · ${activeRange}`}
       >
         {SEASONS.map((s) => (
           <option key={s.value} value={s.value}>
-            {s.label} — {s.hint}
+            {s.label} — {resolvedRange(s.value, year)}
           </option>
         ))}
       </select>
@@ -84,6 +111,10 @@ export default function PeriodFilterBar({ year, season, years, preserve }: Perio
           </option>
         ))}
       </select>
+
+      <span className="hidden items-center gap-1.5 text-[11px] font-semibold text-cfo-muted lg:inline-flex" title="Reporting date the statements are struck at">
+        Reporting date <span className="tabular text-cfo-ink">{reportingDate}</span>
+      </span>
 
       {pending && (
         <span
@@ -103,7 +134,7 @@ export default function PeriodFilterBar({ year, season, years, preserve }: Perio
         title="Print or save this report as A4 PDF"
       >
         <BsPrinter size={13} aria-hidden />
-        Print Report
+        Print A4
       </button>
     </div>
   );
