@@ -26,7 +26,8 @@
     "etl:legacy:dry": "tsx scripts/etl-mysql-to-pg.ts --dry-run",
     "test:engines": "vitest run tests",
     "db:refresh-archive": "tsx scripts/archive-to-json.ts",
-    "sql:qualify": "python3 scripts/qualify-sql-schema.py src"
+    "sql:qualify": "python3 scripts/qualify-sql-schema.py src",
+    "db:keepalive": "tsx --env-file=.env scripts/db-keepalive.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

@@ -1,6 +1,15 @@
 import { BsExclamationTriangle } from 'react-icons/bs';
 
-/** Financial fail-safe banner — shown instead of a misleading ₦0. */
+import RetryButton from '@/components/ui/RetryButton';
+
+/**
+ * Financial fail-safe banner — shown instead of a misleading ₦0.
+ *
+ * Always carries a manual Retry: the read layer retries transient Neon
+ * connection failures itself, so if this banner is visible the automatic
+ * attempts are exhausted and the operator should be able to trigger the next
+ * one without reloading the browser.
+ */
 export default function DataUnavailable({ message, detail }: { message: string; detail?: string }) {
   return (
     <div
@@ -16,6 +25,7 @@ export default function DataUnavailable({ message, detail }: { message: string; 
         </p>
         <p className="mt-0.5 text-[12px] leading-relaxed text-cfo-ink">{message}</p>
         {detail && <p className="mt-1 font-mono text-[10px] text-cfo-muted">{detail}</p>}
+        <RetryButton />
       </div>
     </div>
   );

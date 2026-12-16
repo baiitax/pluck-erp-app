@@ -2,6 +2,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 
 import { PrismaClient } from '@/generated/prisma/client';
 import { explicitPgTlsMode } from '@/lib/database-url';
+import { RETRYABLE_READ_OPERATIONS, withDbRetry } from '@/lib/db-resilience';
 
 /**
  * Prisma client singleton for Next.js App Router.
@@ -41,6 +42,15 @@ import { explicitPgTlsMode } from '@/lib/database-url';
  * 4. `channel_binding` is stripped by `explicitPgTlsMode()` because
  *    node-postgres does not implement channel binding; Neon's dashboard adds
  *    the parameter to copy/paste connection strings.
+ *
+ * 5. TRANSIENT RETRY. Neon also CLOSES connections that a warm Lambda is still
+ *    holding, and suspends the compute when no one queries it. Either shows up
+ *    as P1001/P1017/57P01/ECONNRESET — a connection failure, not a data
+ *    failure — and used to render "DATA UNAVAILABLE" on the first request after
+ *    a quiet period. Read operations (and read-only raw SQL) are therefore
+ *    replayed up to three times with exponential backoff through the
+ *    `read-retry` extension below. Writes and `$transaction` are NEVER retried:
+ *    a committed transaction whose acknowledgement was lost must not run twice.
  */
 
 const globalForPrisma = globalThis as unknown as {
@@ -100,8 +110,39 @@ function createPrismaClient(): PrismaClient {
   });
 }
 
+/**
+ * Every read survives a dropped connection.
+ *
+ * The extension intercepts model reads and read-only raw SQL and replays them
+ * through `withDbRetry`; `create`, `update`, `delete`, `upsert`, `*Many` and
+ * `$transaction` pass straight through, so no write can ever be duplicated by
+ * this layer.
+ *
+ * The result is cast back to `PrismaClient` because the extension only changes
+ * runtime behaviour, never the model surface — call sites keep full typing.
+ */
+export function withReadRetry(client: PrismaClient): PrismaClient {
+  const extended = client.$extends({
+    name: 'read-retry',
+    query: {
+      $allOperations({ operation, args, query }) {
+        if (!RETRYABLE_READ_OPERATIONS.has(operation)) return query(args);
+        return withDbRetry(() => query(args), {
+          attempts: 3,
+          baseDelayMs: 300,
+          maxDelayMs: 3_000,
+          onRetry: ({ attempt, delayMs, code }) => {
+            console.warn(`[db] transient read failure, retry ${attempt} in ${delayMs}ms${code ? ` (${code})` : ''}`);
+          },
+        });
+      },
+    },
+  });
+  return extended as unknown as PrismaClient;
+}
+
 export const db: PrismaClient =
-  globalForPrisma.prisma ?? createPrismaClient();
+  globalForPrisma.prisma ?? withReadRetry(createPrismaClient());
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = db;
