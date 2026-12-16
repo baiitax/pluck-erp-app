@@ -545,3 +545,51 @@ On instruction, **no FX rate was inserted**. The registry stays on ₦1,387 (eff
 ### 9.9 Still open (none from §5)
 
 Every item in the §5 prioritised list is now addressed. Remaining, not in that list: the closing FX rate itself is still stale (a data decision left with the owner); the seven `REC-ADJ-119-*` reconciliation rows carry no count date; and the July monthly timing artefact (revenue on PO date, COGS on dispatch date) is captioned but not eliminated — it would need a period-allocation policy decision, not a code change.
+
+---
+
+## 10. The regression C11 introduced, and the fix (`e03e1e3`)
+
+Reported from a screenshot of `/dashboard/executive`: **"Book net assets: Unavailable"**, **"Cash & equivalents: Unavailable"**, and the rose alert *"Bank evidence incomplete or outside the reporting date"*.
+
+### 10.1 What was wrong
+
+The C11 treasury split (§9) rewrote the bank query to return the **latest statement overall** so post-date balances could be shown. It dropped the `x.week_ending <= $1::date` predicate in the same edit. With the reporting date at 2026-10-31, **five of nine active accounts** then carried a `weekEnding` after that date:
+
+| Account | Statement now returned | Date |
+|---|---|---|
+| Summit Bank | ₦274,014,044.55 | 2026-12-14 |
+| ZENITH BANK | ₦528,682.94 | 2026-11-19 |
+| TAJ BANK | ₦260,347.62 | 2026-12-16 |
+| TAJ BANK (OPS) | ₦15,694.65 | 2026-12-16 |
+| First Bank USD | $1,957.62 | 2026-11-13 |
+
+`hasIncompleteBankEvidence` is `banks.length === 0 || banks.some(b => !b.weekEnding || b.weekEnding > reportingDate)`. A future-dated *at-date balance* is exactly what it is meant to catch, so it fired — and `page.tsx` withheld Book net assets, Cash & equivalents, Total assets and the valuation tie-out.
+
+**The second, quieter half:** because the query returned only the latest row per account, those five accounts lost their at-date snapshot entirely. Cash would have read **₦4,983,471.31** instead of **₦29,452,898.76** — understated by **₦24,469,427.45**. Relaxing the guard would have shipped a wrong number, not fixed the page.
+
+### 10.2 The fix
+
+`hasIncompleteBankEvidence` is **unchanged** — the guard was right. The query now returns **both facts per account**, via two lateral subqueries:
+
+- `cb` — latest statement with `week_ending <= reportingDate` → drives `weekEnding`, `closingBalance`, `closingNgn`, and the balance-sheet cash total;
+- `lb` — latest statement overall → drives `latestWeekEnding`, `latestClosingBalance`, `latestClosingNgn` and the "statements after the reporting date" split, only when it post-dates the reporting date.
+
+The DTO's `afterReporting` boolean was replaced by `hasLaterStatement`; the treasury table renders each account **once** under *At the reporting date* (with a `later stmt ↓` chip) and the later statements as a **separate, flagged block, excluded from cash**. `stale` once again means "the at-date balance is more than 60 days old".
+
+### 10.3 Verified
+
+`tsc --noEmit` clean · **292 tests pass** (38 files, 6 skipped; one new regression test in `tests/executive-accounting.test.ts`) · `next build` clean.
+
+| Check | Result |
+|---|---|
+| `/dashboard/executive` 2026 | 200, **0 page errors**, alert **gone**, **0** "Unavailable" |
+| Book net assets | **₦625,287,343.76** |
+| Cash & equivalents | **₦29,452,898.76** — ties to the EV bridge, residual ₦0.00 |
+| Control Center treasury | cash per balance sheet **₦29,452,898.76**; 9 at-date accounts; **5** later statements flagged, **₦277,533,988.70**, excluded |
+| Season 2025 | still withholds **correctly** — three accounts genuinely have no statement ≤ 2025-10-31 (13 exceptions, 12 critical) |
+| Season 2024 | fail-safe with the curated reason, as before |
+
+Commit **`e03e1e3`** pushed; both Vercel checks success; `/api/health/db` 200.
+
+> Note: an earlier working figure of ₦277,257,946.43 for the after-reporting block was mis-recorded; independent arithmetic gives ₦274,818,769.76 NGN + $1,957.62 @ ₦1,387 = **₦277,533,988.70**.
