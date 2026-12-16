@@ -225,16 +225,29 @@ export async function postReconciliationAction(formData: FormData): Promise<void
   const session = await requireActionSession('reconciliation.approve');
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'POSTED');
+  const justification = readJustification(formData);
   if (!id || !['POSTED', 'REJECTED'].includes(decision)) throw new Error('Invalid reconciliation decision.');
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM public.stock_reconciliations WHERE id = ${id}::uuid FOR UPDATE`;
     const r = await tx.stockReconciliation.findUniqueOrThrow({ where: { id } });
     if (r.status !== 'PENDING') return;
+    // DUAL CONTROL — same rule as the store-check path: the officer who raised
+    // the variance may not also post it without a director's written reason.
+    const dual = decision === 'POSTED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: r.createdById, justification })
+      : { selfApproval: false, reason: null };
+    const suffix = selfApprovalReasonSuffix(dual);
     await tx.stockReconciliation.update({
       where: { id },
-      data: { status: decision === 'POSTED' ? 'POSTED' : 'REJECTED', approvedById: session.userId, approvedAt: new Date(), ...(decision === 'POSTED' ? { postedAt: new Date() } : {}) },
+      data: {
+        status: decision === 'POSTED' ? 'POSTED' : 'REJECTED',
+        approvedById: session.userId,
+        approvedAt: new Date(),
+        ...(decision === 'POSTED' ? { postedAt: new Date() } : {}),
+        ...(suffix ? { reason: `${r.reason} | ${suffix}` } : {}),
+      },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: id, action: decision === 'POSTED' ? 'POST' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: id, action: decision === 'POSTED' ? 'POST' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });
   revalidatePath('/inventory/reconciliation');
 }
