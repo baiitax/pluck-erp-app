@@ -26,6 +26,9 @@ type Env = {
   CRON_SECRET?: string;
   NEXT_PUBLIC_FUNCTIONAL_CURRENCY?: string;
   FX_FALLBACK_NGN_PER_USD?: string;
+  /** `pluck-documents` Worker that stores shareable snapshots (R2). */
+  DOCUMENTS_WORKER_URL?: string;
+  DOCUMENTS_ARCHIVE_SECRET?: string;
 };
 
 /** The subset of the Containers Durable Object API used below. */
@@ -75,6 +78,8 @@ function containerEnv(env: Env, instanceId: string): Record<string, string> {
     'CRON_SECRET',
     'NEXT_PUBLIC_FUNCTIONAL_CURRENCY',
     'FX_FALLBACK_NGN_PER_USD',
+    'DOCUMENTS_WORKER_URL',
+    'DOCUMENTS_ARCHIVE_SECRET',
   ];
   for (const key of keys) {
     const value = env[key];
@@ -159,9 +164,36 @@ export class PluckApp {
   }
 }
 
+/** Cron entry points that hit the app. Both are reads; see src/app/api/cron. */
+async function runScheduledJob(env: Env, path: string, label: string): Promise<void> {
+  const id = env.PLUCK_APP.idFromName(INSTANCE_NAME);
+  const headers: Record<string, string> = { 'x-pluck-scheduler': 'cloudflare' };
+  // The routes accept a Bearer secret, so the cron can never be an open proxy.
+  if (env.CRON_SECRET) headers.authorization = `Bearer ${env.CRON_SECRET}`;
+  try {
+    const response = await env.PLUCK_APP.get(id).fetch(new Request(`https://${INSTANCE_NAME}${path}`, { headers }));
+    const body = await response.text();
+    console.log(`[cron] ${label} -> ${response.status} ${body.slice(0, 200)}`);
+  } catch (error) {
+    console.error(`[cron] ${label} failed`, error);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const id = env.PLUCK_APP.idFromName(INSTANCE_NAME);
     return env.PLUCK_APP.get(id).fetch(request);
+  },
+
+  /**
+   * Cloudflare Cron Triggers — they replace `vercel.json`'s cron once Vercel is
+   * retired. The nightly keepalive is the same job Vercel runs today; waking the
+   * container for it is fine (it sleeps again after 15 idle minutes), while the
+   * every-4-minute Neon warm ping lives on the documents Worker so it costs no
+   * container time at all.
+   */
+  async scheduled(controller: { cron?: string }, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }): Promise<void> {
+    const cron = controller?.cron ?? '0 3 * * *';
+    ctx.waitUntil(runScheduledJob(env, '/api/cron/keepalive', `keepalive (${cron})`));
   },
 };

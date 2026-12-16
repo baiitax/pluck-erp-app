@@ -22,3 +22,7 @@ tsconfig.tsbuildinfo
 .wrangler/
 .dev.vars
 cloudflare-env.d.ts
+
+# Wrangler local secrets
+cf/.dev.vars
+cf/.dev.vars.*
