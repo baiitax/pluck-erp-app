@@ -154,11 +154,52 @@ export function withReadRetry(client: PrismaClient): PrismaClient {
   return extended as unknown as PrismaClient;
 }
 
-export const db: PrismaClient =
-  globalForPrisma.prisma ?? withReadRetry(createPrismaClient());
+/**
+ * The client is created on FIRST USE, not on import.
+ *
+ * Importing this module must never require a database. `next build` imports
+ * every route while collecting page data — on a CI box, a Docker build or a
+ * Cloudflare build there is no DATABASE_URL at that moment, and an eager client
+ * there aborted the whole build:
+ *
+ *   Error: [pluck-agro/db] DATABASE_URL is not set
+ *   Error: Failed to collect page data for /api/cron/warm
+ *
+ * A missing connection string is still a hard error, just at the moment a query
+ * is actually attempted — where it can be reported instead of killing a build.
+ */
+function lazyClient(): PrismaClient {
+  let client: PrismaClient | undefined;
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = db;
+  const resolve = (): PrismaClient => {
+    if (client) return client;
+    client = globalForPrisma.prisma ?? withReadRetry(createPrismaClient());
+    if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = client;
+    return client;
+  };
+
+  return new Proxy({} as PrismaClient, {
+    get(_target, property, receiver) {
+      const value = Reflect.get(resolve() as object, property, receiver);
+      // Model delegates and `$` methods rely on `this`; keep them bound to the
+      // real client rather than to the proxy.
+      return typeof value === 'function' ? value.bind(resolve()) : value;
+    },
+    set(_target, property, value) {
+      return Reflect.set(resolve() as object, property, value);
+    },
+    has(_target, property) {
+      return Reflect.has(resolve() as object, property);
+    },
+    ownKeys() {
+      return Reflect.ownKeys(resolve() as object);
+    },
+    getOwnPropertyDescriptor(_target, property) {
+      return Reflect.getOwnPropertyDescriptor(resolve() as object, property);
+    },
+  });
 }
+
+export const db: PrismaClient = lazyClient();
 
 export default db;

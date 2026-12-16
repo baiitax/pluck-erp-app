@@ -155,7 +155,47 @@ and the same config with a prebuilt-image reference passes. The first real
 
 ---
 
-## 6. Operations notes
+## 6. Cron triggers (replacing the Vercel cron)
+
+Two crons, deliberately on different Workers so the cheap job never wakes the app:
+
+| Trigger | Worker | What it does |
+| --- | --- | --- |
+| `0 3 * * *` | `pluck-erp` (app) | `scheduled()` forwards to `/api/cron/keepalive` with `CRON_SECRET` — same nightly job `vercel.json` runs today |
+| `*/4 5-19 * * 1-6` | `pluck-documents` | one `SELECT 1` over Neon's HTTP driver: keeps the compute resident during WAT working hours for **zero container time** |
+
+`vercel.json`'s cron stays while Vercel is live; delete it when it is retired.
+
+## 7. Document snapshots (share links that do not need the container)
+
+`pluck-documents` is a second, container-free Worker (R2 only, Workers Free is
+enough) that stores and serves frozen document renders:
+
+- `POST /_internal/documents` — archives a render (secret required), returns
+  `https://…/d/<token>`;
+- `GET /d/<token>` — serves the snapshot with `immutable` caching, `noindex`,
+  zero scripts and a locked-down CSP;
+- `GET /health` (bucket reachability), `GET /_internal/warm` (Neon ping);
+- cron: the every-4-minute warm above.
+
+Verified locally under `wrangler dev` with real Neon and emulated R2: `/health`
+`{"ok":true}`, `/_internal/warm` `{"ok":true,"latencyMs":228}`, an archived
+invoice fetched anonymously `200` (110 KB, no scripts, no external CSS), a bogus
+token `404`.
+
+## 8. Account findings from the live token (2026-12-16)
+
+Checked against the Cloudflare API with the token supplied for this work:
+
+| Finding | Detail |
+| --- | --- |
+| **Workers plan** | Free. `containers/applications` → *"Deploying containers requires the Workers Paid plan"*. **Nothing container-based can deploy until the plan is upgraded** (`dash.cloudflare.com` → Workers & Pages → Plans, $5/mo). |
+| **R2** | `POST /r2/buckets` → `Authentication error` (code 10000) even though the token carries the *Super Administrator* role. This is the signature of R2 not being enabled on the account: enable it once at **R2 → Get started** (free tier: 10 GB). |
+| **Existing scripts** | `hatsi360`, `mizan-app` and **`pluck-erp`** already exist on this account. The last name is what `npm run cf:deploy` will overwrite — check it before deploying. |
+| **workers.dev subdomain** | `baiita`, so the URLs will be `pluck-erp.baiita.workers.dev` and `pluck-documents.baiita.workers.dev` (matches `PUBLIC_BASE_URL` in `cf/wrangler.documents.jsonc`). |
+| **Token hygiene** | The token was pasted into chat; rotate it after the deploy. |
+
+## 9. Operations notes
 
 - **Secrets are read at container start.** Rotating one needs a container restart
   (`npx wrangler containers list`, or deploy again) before the app sees it.

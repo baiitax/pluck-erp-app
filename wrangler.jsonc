@@ -21,11 +21,15 @@
   "exports": {
     "PluckApp": { "type": "durable-object", "storage": "sqlite" }
   },
+  // Nightly database keepalive, replacing the Vercel cron once Vercel is retired.
+  // cf/worker.ts#scheduled forwards it to /api/cron/keepalive with CRON_SECRET.
+  "triggers": { "crons": ["0 3 * * *"] },
   // Non-secret runtime configuration handed to the container.
   // Secrets (PLUCK_DATABASE_URL, AUTH_SECRET, …) are set with `wrangler secret put`.
   "vars": {
     "NEXT_PUBLIC_FUNCTIONAL_CURRENCY": "NGN",
     "SESSION_TTL_SECONDS": "28800",
-    "FX_FALLBACK_NGN_PER_USD": "1387"
+    "FX_FALLBACK_NGN_PER_USD": "1387",
+    "DOCUMENTS_WORKER_URL": "https://pluck-documents.baiita.workers.dev"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "pluck-documents",
+  "main": "documents-worker.ts",
+  "compatibility_date": "2026-11-16",
+  "observability": { "enabled": true },
+  "r2_buckets": [{ "binding": "DOCUMENTS", "bucket_name": "pluck-erp-documents" }],
+  // Keep the Neon compute resident during Nigerian working hours (05:00–19:55 UTC
+  // = 06:00–20:55 WAT, Mon–Sat) with an HTTP SELECT 1 — no app container involved.
+  "triggers": { "crons": ["*/4 5-19 * * 1-6"] },
+  "vars": {
+    "PUBLIC_BASE_URL": "https://pluck-documents.baiita.workers.dev"
+  }
+}
