@@ -1,4 +1,5 @@
 import { isTransientDbError } from '@/lib/db-resilience';
+import { DataUnavailableException } from '@/services/errors';
 
 /** Query failures must render as unavailable, not as zero or raw errors. */
 export type DataResult<T> =
@@ -15,6 +16,19 @@ export async function runQuery<T>(fn: () => Promise<T>, context?: string): Promi
   try {
     return { ok: true, data: await fn() };
   } catch (err) {
+    // Our own domain "this dataset is absent" error is authored by the
+    // application, not by the driver: its message names the missing dataset
+    // ("No USD/NGN rate is effective on or before 2024-10-31") and is safe to
+    // show. Without this, choosing a period with no FX rate produced the same
+    // generic "contact an administrator" text and the reader could not tell
+    // whether the page was broken or the period simply has no data.
+    if (err instanceof DataUnavailableException) {
+      const first = err.details[0];
+      const safe = first && /^[A-Za-z0-9 .,:/()\-–—]{4,300}$/.test(first.message) ? first.message : null;
+      // No `code`: the UI prefixes anything in that field with "Reference …",
+      // and this is a plain business fact about the period, not a fault code.
+      return { ok: false, error: safe ?? 'A required dataset is not recorded for this period.' };
+    }
     // Database and driver messages can contain credentials, connection details,
     // SQL, or personal data. Never send or log the raw message here.
     const rawCode = typeof err === 'object' && err !== null && 'code' in err ? (err as { code?: unknown }).code : undefined;

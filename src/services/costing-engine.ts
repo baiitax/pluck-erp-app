@@ -402,10 +402,17 @@ export interface PeriodCosting {
   totalCleanGeneratedKg: Decimal;
   totalDispatchedKg: Decimal;
   totalCogsNgn: Decimal;
-  /** Carrying value removed by stock-count resets that were posted WITHOUT a
+  /** The write-off charged in the P&L: the posted STOCK_WRITE_OFF expense when
+   *  one exists, otherwise the computed value of count resets posted with no
    *  value (adjustment_value_ngn null or 0). Zero when every count is valued. */
   inventoryWriteOffNgn: Decimal;
   writeOffLines: WriteOffLine[];
+  /** What the unvalued count rows are worth at ledger unit cost, whatever was
+   *  posted. Equals `inventoryWriteOffNgn` until the expense is posted. */
+  unpostedWriteOffNgn: Decimal;
+  /** The posted expense that carries the charge (zero when nothing is posted). */
+  postedWriteOffNgn: Decimal;
+  postedWriteOffRefs: string[];
   /** PO tonnage that shipped but whose dispatch lost its purchase_order_id. */
   unlinkedDispatchKg: Decimal;
   /** PO value (contract currency) with no shipment behind it at all. */
@@ -445,7 +452,7 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   const { db } = await import('@/lib/db');
   const { getInventoryPosition } = await import('./inventory-engine');
 
-  const [position, purchaseRows, poolRows, dispatchRows, poRows, resetRows] = await Promise.all([
+  const [position, purchaseRows, poolRows, dispatchRows, poRows, resetRows, postedWriteOffRows] = await Promise.all([
     getInventoryPosition(periodStart, periodEnd),
     db.$queryRawUnsafe<CostingPurchaseRow[]>(
       `SELECT sp.product_id, SUM(sp.qty_kg)::text AS qty_kg, SUM(sp.total_ngn)::text AS total_ngn
@@ -541,8 +548,24 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
          AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) >= $1::date
          AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) <  $2::date
          AND r.adjustment_qty_kg <> 0
-         AND (r.adjustment_value_ngn IS NULL OR r.adjustment_value_ngn = 0)
+         -- NULL = nobody valued the row. An explicit 0.00 is a valuation: a
+         -- product with no clean production carries its clean stock at zero.
+         AND r.adjustment_value_ngn IS NULL
        GROUP BY r.product_id, r.stage::text, r.waste_grade::text`,
+      periodStart,
+      periodEnd,
+    ),
+    // The write-off as POSTED: an approved/paid expense in the STOCK_WRITE_OFF
+    // bucket for this period. Once a count reset has been valued on its
+    // reconciliation row, the expense below carries it — and this query is what
+    // stops the engine charging the same naira a second time.
+    db.$queryRawUnsafe<Array<{ total: string; refs: string }>>(
+      `SELECT COALESCE(SUM(e.amount_ngn), 0)::text AS total,
+              COALESCE(string_agg(e.expense_ref, ', ' ORDER BY e.expense_ref), '') AS refs
+       FROM public.expenses e
+       WHERE e.status IN ('APPROVED','PAID')
+         AND e.cost_bucket = 'STOCK_WRITE_OFF'
+         AND e.expense_date >= $1::date AND e.expense_date < $2::date`,
       periodStart,
       periodEnd,
     ),
@@ -649,6 +672,23 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     };
   });
 
+  // ---- Books-reset write-off ----------------------------------------------------
+  // Two states, and the accounting treatment differs:
+  //
+  //   1. POSTED. A stock write-off expense exists in the STOCK_WRITE_OFF bucket
+  //      for this period. That is the charge; the P&L line is that expense and
+  //      nothing is recomputed here. (Charging it again from the count rows is
+  //      the double-count the ₦191.2 M figure would have become.)
+  //   2. UNPOSTED. No expense and no value on the count rows. The engine still
+  //      values the movement at the ledger's own unit cost so the page can state
+  //      what left the books instead of showing a silent zero, and raises
+  //      BOOKS_RESET as an open control break.
+  const postedWriteOffNgn = money(toDecimal(postedWriteOffRows[0]?.total ?? '0'));
+  const postedWriteOffRefs = (postedWriteOffRows[0]?.refs ?? '')
+    .split(',')
+    .map((r) => r.trim())
+    .filter(Boolean);
+
   // ---- Books-reset write-off: value the counts that were posted with none ----
   // A posted count that moves kg but carries no value leaves the balance sheet
   // and the P&L disagreeing. Value it here at the same unit cost the ledger
@@ -683,8 +723,16 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   // magnitude, with the sign carried separately in `writeOffNetKg`.
   const writeOffSignedNgn = money(writeOffLines.reduce((a, w) => a.plus(w.valueNgn), new Decimal(0)));
   const writeOffNetKg = writeOffLines.reduce((a, w) => a.plus(w.qtyKg), new Decimal(0));
-  const inventoryWriteOffNgn = writeOffSignedNgn.lt(0) ? money(writeOffSignedNgn.negated()) : money(0);
-  if (writeOffLines.length > 0) {
+  const unpostedWriteOffNgn = writeOffSignedNgn.lt(0) ? money(writeOffSignedNgn.negated()) : money(0);
+  // Once the expense is posted, the P&L line is the expense (it is authoritative
+  // and carries a real journal reference); the computed figure survives only as
+  // the `unpostedWriteOffNgn` control total.
+  const inventoryWriteOffNgn = postedWriteOffNgn.gt(0) ? postedWriteOffNgn : unpostedWriteOffNgn;
+  // Only a NET loss is a write-off. Seven waste rows that reclassify 20,406 kg
+  // between grades net to zero kg and zero naira — that is a grade correction,
+  // not value leaving the books, and raising "₦0.00 of inventory left the
+  // balance sheet" as a CRITICAL break is a false alarm.
+  if (writeOffLines.length > 0 && postedWriteOffNgn.isZero() && unpostedWriteOffNgn.gt(0)) {
     const netKg = writeOffNetKg;
     // A count posted well after the day it claims to count is the back-dated
     // books reset, not a store check.
@@ -807,6 +855,9 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     totalCogsNgn: totalCogs,
     inventoryWriteOffNgn,
     writeOffLines,
+    unpostedWriteOffNgn,
+    postedWriteOffNgn,
+    postedWriteOffRefs,
     unlinkedDispatchKg,
     unsupportedRevenueAmount,
     unlinkedPoMonths: [...unlinkedMonths].sort(),

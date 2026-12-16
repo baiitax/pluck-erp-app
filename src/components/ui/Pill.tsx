@@ -13,7 +13,7 @@ const MAP: Record<string, string> = {
 const LABELS: Record<string, string> = {
   GR_I: 'GR-I', GR_II: 'GR-II', GR_II_SPECIAL: 'GR-II Special', PP: 'PP',
   DIRECT_FACTORY: 'Direct Factory', EXPORT_LOGISTICS: 'Export Logistics', ADMIN_OVERHEAD: 'Admin Overhead',
-  DIRECTOR_DRAW: 'Director Draw', OTHER_REVENUE_OFFSET: 'Revenue Offset',
+  DIRECTOR_DRAW: 'Director Draw', OTHER_REVENUE_OFFSET: 'Revenue Offset', STOCK_WRITE_OFF: 'Stock Write-off',
   MAIN_SEASON: 'Main Season', OFF_SEASON: 'Off Season', FULL_YEAR: 'Full Year',
   GR_2_SPECIAL: 'GR-II Special', IN_TRANSIT: 'In Transit', PARTIALLY_PAID: 'Partially Paid',
   PARTIALLY_SETTLED: 'Partially Settled', PARTIALLY_DISPATCHED: 'Partially Dispatched',

@@ -662,7 +662,7 @@ async function main() {
   // ---------------------------------------------------------------------
   // 16. Expenses — DIRECT_FACTORY (daily push), EXPORT_LOGISTICS, ADMIN, DIRECTOR_DRAW
   // ---------------------------------------------------------------------
-  const expRows = [] as Array<{ expenseRef: string; categoryId: string; costBucket: 'DIRECT_FACTORY' | 'EXPORT_LOGISTICS' | 'ADMIN_OVERHEAD' | 'DIRECTOR_DRAW' | 'OTHER_REVENUE_OFFSET'; description: string; amountNgn: string; expenseDate: Date; vendorName?: string; truckNo?: string; bankAccountId?: string; status: 'APPROVED' | 'PENDING' | 'PAID'; expenseById: string; approvedById?: string; approvedAt?: Date }>;
+  const expRows = [] as Array<{ expenseRef: string; categoryId: string; costBucket: import('../src/generated/prisma/enums').CostBucket; description: string; amountNgn: string; expenseDate: Date; vendorName?: string; truckNo?: string; bankAccountId?: string; status: 'APPROVED' | 'PENDING' | 'PAID'; expenseById: string; approvedById?: string; approvedAt?: Date }>;
   let expSeq = 1;
   const addExp = (catName: string, amount: number, date: Date, status: 'APPROVED' | 'PENDING' | 'PAID', extra: { vendorName?: string; truckNo?: string } = {}) => {
     const cat = catByName(catName);

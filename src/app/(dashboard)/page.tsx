@@ -12,6 +12,8 @@ import {
 
 import AccountingExceptionsGrid from '@/components/cfo/AccountingExceptionsGrid';
 import ControlStatusRibbon from '@/components/cfo/ControlStatusRibbon';
+import ControlSummaryStrip from '@/components/cfo/ControlSummaryStrip';
+import SectionUnavailable from '@/components/cfo/SectionUnavailable';
 import ExpandableInventoryLedger from '@/components/cfo/ExpandableInventoryLedger';
 import FinancialCharts from '@/components/cfo/FinancialCharts';
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
@@ -122,6 +124,10 @@ function ControlCenterBody({
   const bs = data.balanceSheet;
   const pnl = data.pnl;
   const is = data.incomeStatement;
+  // A section whose engine failed renders its own card, in place — the rest of
+  // the control center stands.
+  const gapFor = (section: string) => data.summary.gaps.find((g) => g.section === section);
+  const coreGap = gapFor('incomeStatement') ?? gapFor('balanceSheet') ?? gapFor('valuation');
 
   const trend = toProfitTrendDto(
     data.monthly.map((m) => ({
@@ -149,7 +155,34 @@ function ControlCenterBody({
         openPoPipelineCount={data.ribbon.openPoPipelineCount}
       />
 
+      {data.degraded && (
+        <div
+          role="status"
+          className="cfo-card border-cfo-orange/45 bg-cfo-orange-soft px-4 py-2.5 text-[11.5px] font-semibold text-cfo-ink print-avoid-break"
+        >
+          Partially loaded — {data.summary.gaps.length} of the sections below could not be read from the ledger
+          {': '}
+          <span className="font-normal">
+            {data.summary.gaps.map((g) => g.label).join(', ')}. Those cards say so; every other figure is live.
+          </span>
+        </div>
+      )}
+
+      {/* 1b — Control summary: verdict, worst three, prior-period deltas */}
+      <ControlSummaryStrip
+        summary={{ severity: data.summary.severity, top: data.summary.top }}
+        prior={data.priorPeriod}
+        netExportRevenueNgn={pnl.netExportRevenueNgn}
+        grossProfitNgn={pnl.grossProfitNgn}
+        operatingProfitNgn={pnl.operatingProfitNgn}
+        netProfitNgn={pnl.netProfitNgn}
+        enterpriseValueNgn={data.valuation.enterpriseValueNgn}
+      />
+
       {/* 2 — Physical movement chain */}
+      {gapFor('chain') ? (
+        <SectionUnavailable gap={gapFor('chain')!} what="The physical movement chain" />
+      ) : (
       <PhysicalMovementChain
         rawPurchasedKg={data.chain.rawPurchasedKg}
         rawProcessedKg={data.chain.rawProcessedKg}
@@ -163,8 +196,12 @@ function ControlCenterBody({
         wastePct={data.chain.wastePct}
         unaccountedPct={data.chain.unaccountedPct}
       />
+      )}
 
       {/* 3 — Balance sheet snapshot */}
+      {coreGap ? (
+        <SectionUnavailable gap={coreGap} what="The balance sheet snapshot" />
+      ) : (
       <section aria-label="Balance sheet snapshot">
         <SectionHeading
           title="Balance Sheet Snapshot"
@@ -221,8 +258,10 @@ function ControlCenterBody({
           />
         </div>
       </section>
+      )}
 
       {/* 4 — Performance P&L strip */}
+      {coreGap ? null : (
       <section aria-label="Performance">
         <SectionHeading
           title="Performance — IAS 2 Income Statement"
@@ -271,8 +310,10 @@ function ControlCenterBody({
           />
         </div>
       </section>
+      )}
 
       {/* 5 — Asset-backed valuation bridge */}
+      {coreGap ? null : (
       <ValuationBridgeCard
         enterpriseValueNgn={data.valuation.enterpriseValueNgn}
         enterpriseValueDisplay={moneyCompact(data.valuation.enterpriseValueNgn, 'NGN')}
@@ -285,6 +326,7 @@ function ControlCenterBody({
         ties={data.valuation.ties}
         steps={data.bridge}
       />
+      )}
 
       {/* 6 — Charts */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3 print:hidden">
@@ -317,6 +359,7 @@ function ControlCenterBody({
       </div>
 
       {/* 7 — Detailed IAS 2 income statement */}
+      {coreGap ? null : (
       <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
@@ -382,7 +425,7 @@ function ControlCenterBody({
                 <StmtRow label="Admin & General Overhead" value={is.adminOverheadNgn} negative />
                 <StmtRow label="Operating Profit" value={is.operatingProfitNgn} bold highlight />
                 {toDecimal(is.stockWriteOffNgn).gt(0) && (
-                  <StmtRow label="Stock write-off — unvalued count resets" value={is.stockWriteOffNgn} negative />
+                  <StmtRow label="Stock write-off — count resets (posted expense)" value={is.stockWriteOffNgn} negative />
                 )}
                 <StmtRow label="Director Draws (equity distribution)" value={is.directorDrawNgn} negative />
                 <StmtRow label="Net Profit" value={is.netProfitNgn} bold highlight />
@@ -397,15 +440,23 @@ function ControlCenterBody({
           </div>
         </div>
       </section>
+      )}
 
       {/* 8 — Expandable inventory ledger */}
+      {gapFor('ledger') ? (
+        <SectionUnavailable gap={gapFor('ledger')!} what="The inventory ledger and unit costing" />
+      ) : (
       <ExpandableInventoryLedger products={data.ledger} season={season} year={year} />
+      )}
 
       {/* 9 — Customer & supplier exposure. Single column: both tables are now
           wide (the supplier table carries seven columns), so a two-up grid left
           half the row empty. */}
       <div className="grid grid-cols-1 gap-5">
         {/* Trade receivables */}
+        {gapFor('receivables') ? (
+          <SectionUnavailable gap={gapFor('receivables')!} what="The trade receivables schedule" />
+        ) : (
         <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
@@ -502,9 +553,14 @@ function ControlCenterBody({
           </div>
         </section>
 
+        )}
+
         {/* Supplier credit / prepaid advances — full width: the table carries
             seven columns (credit, delivery, refunds, utilisation, position) and
             a half-width card clipped the last three. */}
+        {gapFor('suppliers') ? (
+          <SectionUnavailable gap={gapFor('suppliers')!} what="The supplier credit schedule" />
+        ) : (
         <section className="cfo-card overflow-hidden xl:col-span-2 print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <header className="border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">
@@ -618,9 +674,13 @@ function ControlCenterBody({
             />
           </div>
         </section>
+        )}
       </div>
 
       {/* 10 — Combined liability schedule */}
+      {gapFor('payables') ? (
+        <SectionUnavailable gap={gapFor('payables')!} what="The payable schedule" />
+      ) : (
       <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <div>
@@ -720,8 +780,12 @@ function ControlCenterBody({
           </table>
         </div>
       </section>
+      )}
 
       {/* 11 — Treasury bank liquidity */}
+      {gapFor('banks') ? (
+        <SectionUnavailable gap={gapFor('banks')!} what="The treasury bank liquidity table" />
+      ) : (
       <section className="cfo-card overflow-hidden print:rounded-none print:border print:border-gray-900 print:shadow-none">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3 print:px-2 print:py-1.5">
           <div>
@@ -783,6 +847,7 @@ function ControlCenterBody({
           </table>
         </div>
       </section>
+      )}
 
       {/* 12 — Accounting exceptions */}
       <AccountingExceptionsGrid exceptions={data.exceptions} />

@@ -229,7 +229,7 @@ export interface ValuationPayload {
   }>;
   aging: Array<{ bucket: string; label: string; amountNgn: Decimal; count: number }>;
   inventoryExceptions: Array<{ code: string; severity: string; message: string }>;
-  exceptions: Array<{ code: string; severity: string; message: string }>;
+  exceptions: Array<{ code: string; severity: string; message: string; entityId?: string }>;
 }
 
 function toDay(v: Date): Date {
@@ -240,11 +240,32 @@ function toDay(v: Date): Date {
  * Full valuation payload for a reporting period. Every sub-engine is invoked
  * with `Promise.all`; there are no per-product or per-supplier SQL loops.
  */
+export interface ValuationPayloadOptions {
+  season?: Season;
+  label?: string;
+  /**
+   * What to do when an active bank account has no closing balance on or before
+   * the reporting date.
+   *
+   *   'throw'   (default) — refuse to value the statement. Cash on the balance
+   *             sheet would be understated by an unknown amount, and a wrong
+   *             balance sheet is worse than no balance sheet.
+   *   'exclude' — leave that account out of cash and raise a named
+   *             `BANK_BALANCE_MISSING` exception, so the reader sees which
+   *             account is unvalued instead of losing the whole page. Used by
+   *             the Control Center for a closed prior season, where the
+   *             statements that would cover the date were never imported.
+   *
+   * Neither mode values a missing balance at zero silently.
+   */
+  onMissingBankBalance?: 'throw' | 'exclude';
+}
+
 export async function getValuationPayload(
   periodStart: Date,
   periodEnd: Date,
   reportingDate: Date,
-  opts: { season?: Season; label?: string } = {},
+  opts: ValuationPayloadOptions = {},
 ): Promise<ValuationPayload> {
   const { db } = await import('@/lib/db');
   const { getClosingFxRate, getPeriodAverageFxRate } = await import('./fx-engine');
@@ -287,19 +308,27 @@ export async function getValuationPayload(
     ]);
 
   // ---- Bank balances (latest closing per active account) ----
-  const bankBalances: ValuationBankBalance[] = bankAccounts.map((b) => {
+  const missingBankRows: Array<{ bankName: string; currency: string }> = [];
+  const bankBalances: ValuationBankBalance[] = [];
+  for (const b of bankAccounts) {
     const closing = b.closingBalances[0]?.closingBalance;
-    if (closing == null) throw new DataUnavailableException('A bank account has no closing balance on or before the reporting date.', 'BANK');
+    if (closing == null) {
+      if (opts.onMissingBankBalance === 'exclude') {
+        missingBankRows.push({ bankName: b.bankName, currency: String(b.currency) });
+        continue;
+      }
+      throw new DataUnavailableException('A bank account has no closing balance on or before the reporting date.', 'BANK');
+    }
     const bal = toDecimal(closing.toString());
     const ngn = b.currency === 'USD' ? usdToNgn(bal, closingFx) : bal;
-    return {
+    bankBalances.push({
       bankAccountId: b.id,
       bankName: b.bankName,
       currency: b.currency as 'NGN' | 'USD',
       closingBalance: bal.toFixed(2),
       closingBalanceNgn: money(ngn),
-    };
-  });
+    });
+  }
   const bankBalancesNgn = bankBalances.reduce((a, b) => a.plus(b.closingBalanceNgn), new Decimal(0));
 
   // ---- Fixed assets & investments ----
@@ -530,7 +559,7 @@ export async function getValuationPayload(
   });
 
   const exceptions: ValuationPayload['exceptions'] = [
-    ...costing.exceptions.map((e) => ({ code: e.code, severity: e.severity, message: e.message })),
+    ...costing.exceptions.map((e) => ({ code: e.code, severity: e.severity, message: e.message, ...(e.entityId ? { entityId: e.entityId } : {}) })),
     ...receivables.exceptions.map((e) => ({ code: e.code, severity: 'MEDIUM', message: e.message })),
     ...payablesPosition.exceptions.map((e) => ({ code: e.code, severity: 'MEDIUM', message: e.message })),
   ];
@@ -539,6 +568,17 @@ export async function getValuationPayload(
       code: 'RECONCILIATION_PENDING',
       severity: 'MEDIUM',
       message: `${exceptionRows} reconciliation(s) awaiting sign-off.`,
+    });
+  }
+  // Cash is understated by whatever those accounts hold — say so, by name.
+  if (missingBankRows.length > 0) {
+    exceptions.push({
+      code: 'BANK_BALANCE_MISSING',
+      severity: 'HIGH',
+      message:
+        `${missingBankRows.length} active bank account(s) have no statement closing on or before ` +
+        `${reportDate.toISOString().slice(0, 10)}: ${missingBankRows.map((b) => `${b.bankName} (${b.currency})`).join(', ')}. ` +
+        'They are excluded from the cash balance — cash is understated, not complete.',
     });
   }
 

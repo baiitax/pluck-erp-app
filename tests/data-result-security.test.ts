@@ -22,3 +22,28 @@ describe('financial data error boundary', () => {
     expect(result).toEqual({ ok: false, error: 'Data could not be loaded. Please contact an administrator.', code: 'P2021' });
   });
 });
+
+describe('financial data error boundary — curated domain errors', () => {
+  it('passes through the application-authored "dataset absent" reason', async () => {
+    const { DataUnavailableException } = await import('@/services/errors');
+    const err = new DataUnavailableException(
+      'No USD/NGN rate is effective on or before 2024-10-31. Record a rate in the FX registry before revaluing USD exposures.',
+      'FX',
+    );
+    const result = await runQuery(async () => { throw err; }, 'ControlCenter');
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toMatch(/No USD\/NGN rate is effective on or before 2024-10-31/);
+      // Not a fault code — the page would print it as "Reference …".
+      expect(result.code).toBeUndefined();
+    }
+  });
+
+  it('still refuses a driver-authored message even when raised as data-unavailable', async () => {
+    const { DataUnavailableException } = await import('@/services/errors');
+    const err = new DataUnavailableException('password authentication failed for user postgres host=10.0.0.1', 'BANK');
+    const result = await runQuery(async () => { throw err; }, 'Banks');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toBe('A required dataset is not recorded for this period.');
+  });
+});

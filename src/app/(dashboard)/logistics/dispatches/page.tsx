@@ -10,6 +10,7 @@ import DecisionForm from '@/components/forms/DecisionForm';
 import DispatchMilestoneStepper from '@/components/logistics/DispatchMilestoneStepper';
 import CreateDispatchDrawer from '@/components/logistics/CreateDispatchDrawer';
 import RecordActions from '@/components/ui/RecordActions';
+import LinkDispatchToPo from '@/components/logistics/LinkDispatchToPo';
 import DocLink from '@/components/ui/DocLink';
 import { toFormValues } from '@/lib/crud/spec';
 import { createDispatchAction, updateDispatchStatusAction } from '@/actions/sales';
@@ -29,7 +30,7 @@ async function getPageData() {
       select: {
         id: true, trackingRef: true, dispatchDate: true, expectedArrivalDate: true, status: true, waybillNo: true, batchNo: true, containerNo: true, qtyKg: true, bagsCount: true, truckNo: true, driverName: true, driverPhone: true, agentName: true, agentPhone: true, escortName: true, escortPhone: true, notes: true,
         product: { select: { id: true, legacyCode: true, name: true } },
-        customer: { select: { buyerName: true } },
+        customer: { select: { id: true, buyerName: true } },
         purchaseOrder: { select: { poNumber: true } },
       },
     }),
@@ -42,11 +43,17 @@ async function getPageData() {
   return { dispatches, products, customers, pos, counts, basis };
 }
 
-export default async function DispatchesPage() {
+export default async function DispatchesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ dispatch?: string }>;
+}) {
   const session = await requirePermissionOrRedirect('dispatches.read');
   const canCapture = sessionCan(session, 'dispatches.capture');
   const res = await runQuery(getPageData, 'Dispatches');
   const today = new Date().toISOString().slice(0, 10);
+  // A Control Center exception deep-links here with `?dispatch=<id>`.
+  const focusDispatchId = (await searchParams).dispatch ?? null;
 
   const counts = res.ok ? res.data.counts : [];
   const countOf = (status: string) => counts.find((c) => c.status === status)?._count._all ?? 0;
@@ -81,6 +88,11 @@ export default async function DispatchesPage() {
         <DataUnavailable message="Dispatches could not be loaded." detail={res.error} />
       ) : (
         <>
+          {focusDispatchId && res.data.dispatches.some((d) => d.id === focusDispatchId) && (
+            <div className="rounded-xl border border-cfo-blue/40 bg-cfo-blue-soft px-3 py-2 text-[11.5px] font-semibold text-cfo-ink">
+              The dispatch flagged by the control exception is pinned to the top of the list.
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <KpiStatCard
               label="In transit"
@@ -124,7 +136,21 @@ export default async function DispatchesPage() {
               { key: 'waybill', header: 'Waybill', render: (d) => <Link href={`/logistics/dispatches/${d.id}/waybill`} target="_blank" className="font-mono text-[11px] font-semibold text-cfo-blue hover:underline">{d.waybillNo} ↗</Link> },
               { key: 'product', header: 'Product', render: (d) => `${d.product.legacyCode} · ${d.product.name}` },
               { key: 'customer', header: 'Customer', render: (d) => d.customer.buyerName },
-              { key: 'po', header: 'PO', render: (d) => d.purchaseOrder?.poNumber ?? '—' },
+              { key: 'po', header: 'PO', render: (d) => {
+                if (d.purchaseOrder?.poNumber) return d.purchaseOrder.poNumber;
+                if (!canCapture) return <span className="text-cfo-orange">unlinked</span>;
+                // Only POs for the SAME CUSTOMER are offered — a link is evidence
+                // only if the goods went to that buyer.
+                const candidates = res.data.pos
+                  .filter((po) => po.customerId === d.customer.id)
+                  .map((po) => ({ id: po.id, label: `${po.poNumber} · ${po.qtyKg.toString()} kg` }));
+                return (
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10.5px] font-semibold text-cfo-orange">unlinked</span>
+                    <LinkDispatchToPo dispatchId={d.id} trackingRef={d.trackingRef} candidates={candidates} />
+                  </div>
+                );
+              } },
               { key: 'qty', header: 'Qty', num: true, render: (d) => <span className="font-semibold">{kgFormat(d.qtyKg)}</span> },
               { key: 'bags', header: 'Bags', num: true, render: (d) => d.bagsCount },
               { key: 'truck', header: 'Truck / driver', render: (d) => <>{d.truckNo}<span className="block text-[10.5px] text-cfo-muted">{d.driverName}</span></> },
@@ -159,7 +185,11 @@ export default async function DispatchesPage() {
                 return null;
               } },
             ]}
-            rows={res.data.dispatches}
+            rows={
+              focusDispatchId
+                ? [...res.data.dispatches].sort((a, b) => (a.id === focusDispatchId ? -1 : b.id === focusDispatchId ? 1 : 0))
+                : res.data.dispatches
+            }
             rowKey={(d) => d.id}
             empty="No dispatches recorded."
           />
