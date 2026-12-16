@@ -55,17 +55,23 @@ function toSortKey(text: string, numeric: boolean): number | string {
  * layer never has to know how a cell is built.
  */
 export default function DataTable<T>({
-  columns, rows, rowKey, empty = 'No records for this filter.', onRowClickHref,
+  columns, rows, rowKey, empty = 'No records for this filter.', onRowClickHref, facetKey,
 }: {
   columns: Column<T>[];
   rows: T[];
   rowKey: (row: T) => string;
   empty?: string;
   onRowClickHref?: (row: T) => string;
+  /**
+   * Column to derive status/category filter pills from. Defaults to a column
+   * keyed `status`, which is what every ledger uses — so facets appear without
+   * any page being edited.
+   */
+  facetKey?: string;
 }) {
   if (rows.length === 0) {
     return (
-      <div className="cfo-card border-dashed px-6 py-14 text-center text-sm text-cfo-muted">{empty}</div>
+      <div className="surface border-dashed px-6 py-14 text-center text-sm text-slate-500">{empty}</div>
     );
   }
 
@@ -97,5 +103,16 @@ export default function DataTable<T>({
     return { key: rowKey(row), href, cells: rendered, text, sort };
   });
 
-  return <DataTableShell columns={shellColumns} rows={shellRows} empty={empty} />;
+  const facetIndex = columns.findIndex((c) => c.key === (facetKey ?? 'status'));
+  const facetColumn = facetIndex >= 0 ? columns[facetIndex] : undefined;
+
+  return (
+    <DataTableShell
+      columns={shellColumns}
+      rows={shellRows}
+      empty={empty}
+      facetIndex={facetIndex >= 0 ? facetIndex : undefined}
+      facetLabel={facetColumn ? `Filter by ${facetColumn.header.toLowerCase()}` : undefined}
+    />
+  );
 }

@@ -42,8 +42,8 @@ function PendingBadge({ href, counts }: { href: string; counts: Record<string, n
   if (!Object.prototype.hasOwnProperty.call(counts, href)) return null;
   const value = counts[href];
   if (value === 0) return null;
-  if (value === null || value === undefined) return <span aria-label="Pending count unavailable" title="Pending count unavailable" className="ml-auto rounded-full bg-amber-100 px-1.5 text-[10px] font-bold text-amber-800">!</span>;
-  return <span aria-label={`${value} pending`} className="ml-auto rounded-full bg-amber-100 px-1.5 text-[10px] font-bold tabular-nums text-amber-800">{value}</span>;
+  if (value === null || value === undefined) return <span aria-label="Pending count unavailable" title="Pending count unavailable" className="ml-auto rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">!</span>;
+  return <span aria-label={`${value} pending`} className="num ml-auto rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{value}</span>;
 }
 
 export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pendingCounts, mobileOpen, onCloseMobile, rail, onToggleRail }: SidebarProps) {
@@ -102,10 +102,10 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pen
     <>
       {mobileOpen && <button type="button" aria-label="Close navigation" onClick={onCloseMobile} className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden print:hidden" />}
       <aside ref={aside} tabIndex={-1} role={mobileOpen ? 'dialog' : undefined} aria-modal={mobileOpen ? true : undefined} aria-label={mobileOpen ? 'Navigation menu' : undefined} onKeyDown={trapMobileFocus} data-cfo-chrome="true" className={[
-        'cfo-sidebar fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-white/10 bg-[#0b1220] text-slate-300 transition-[width,transform] duration-200 ease-out lg:translate-x-0 print:hidden',
+        'cfo-sidebar fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col bg-gradient-to-b from-[#080E1A] via-[#0B1220] to-[#132038] text-slate-300 ring-1 ring-inset ring-white/10 transition-[width,transform] duration-200 ease-out lg:translate-x-0 print:hidden',
         isRail ? 'lg:w-[72px]' : 'lg:w-[264px]', mobileOpen ? 'translate-x-0' : '-translate-x-full',
       ].join(' ')}>
-        <button type="button" onClick={onToggleRail} title={`${rail ? 'Expand' : 'Collapse'} sidebar (Ctrl/⌘ + B)`} aria-label={`${rail ? 'Expand' : 'Collapse'} sidebar`} aria-expanded={!rail} className="absolute -right-3 top-7 z-10 hidden h-6 w-6 place-items-center rounded-full border border-slate-600 bg-slate-800 text-white shadow-sm hover:bg-slate-700 lg:grid">
+        <button type="button" onClick={onToggleRail} title={`${rail ? 'Expand' : 'Collapse'} sidebar (Ctrl/⌘ + B)`} aria-label={`${rail ? 'Expand' : 'Collapse'} sidebar`} aria-expanded={!rail} className="absolute -right-3 top-7 z-10 hidden h-6 w-6 place-items-center rounded-full border border-white/15 bg-[#16233B] text-white shadow-sm transition-colors duration-150 hover:bg-[#1F3050] lg:grid">
           {rail ? <BsChevronRight size={12} aria-hidden /> : <BsChevronLeft size={12} aria-hidden />}
         </button>
         <div className={`flex h-20 items-center border-b border-white/10 ${isRail ? 'justify-center px-2' : 'justify-between gap-2 px-4'}`}>
@@ -115,7 +115,7 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pen
           </Link>
           {!isRail && <button type="button" onClick={onCloseMobile} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/5 lg:hidden" aria-label="Close navigation"><BsX size={20} /></button>}
         </div>
-        {!isRail && <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300/80">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>}
+        {!isRail && <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>}
         <nav aria-label="Primary" onScroll={() => setFlyout(null)} className={`cfo-scrollbar flex-1 overflow-y-auto py-4 ${isRail ? 'px-2' : 'px-3'}`}>
           {sections.map(section => {
             const SectionIcon = ICONS[section.icon];
@@ -124,18 +124,18 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pen
             const pendingUnavailable = section.items.some(item => Object.prototype.hasOwnProperty.call(pendingCounts, item.href) && pendingCounts[item.href] === null);
             const isCollapsed = collapsed[section.id] ?? false;
             if (isRail) return <div key={section.id} className="mb-2 flex justify-center" onMouseLeave={scheduleClose}>
-              <button type="button" title={section.title} aria-label={section.title} aria-expanded={flyout?.id === section.id} aria-controls={`rail-flyout-${section.id}`} onMouseEnter={event => openFlyout(section.id, event.currentTarget)} onFocus={event => openFlyout(section.id, event.currentTarget)} onBlur={scheduleClose} onClick={event => enterFlyout(section.id, event.currentTarget)} onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); enterFlyout(section.id, event.currentTarget); } }} className={`relative grid h-11 w-11 place-items-center rounded-xl transition-colors ${sectionHasActive ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+              <button type="button" title={section.title} aria-label={section.title} aria-expanded={flyout?.id === section.id} aria-controls={`rail-flyout-${section.id}`} onMouseEnter={event => openFlyout(section.id, event.currentTarget)} onFocus={event => openFlyout(section.id, event.currentTarget)} onBlur={scheduleClose} onClick={event => enterFlyout(section.id, event.currentTarget)} onKeyDown={event => { if (event.key === 'ArrowRight') { event.preventDefault(); enterFlyout(section.id, event.currentTarget); } }} className={`relative grid h-11 w-11 place-items-center rounded-xl transition-colors duration-150 ${sectionHasActive ? 'bg-blue-600/15 text-white ring-1 ring-inset ring-blue-500/30' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
                 {sectionHasActive && <span className="absolute -left-1 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-blue-500" aria-hidden />}<SectionIcon size={20} aria-hidden />{(hasPending || pendingUnavailable) && <span className={`absolute right-1 top-1 h-2 w-2 rounded-full ${pendingUnavailable ? 'bg-amber-300' : 'bg-amber-500'}`} aria-label={pendingUnavailable ? 'Some pending counts unavailable' : 'Pending approvals'} />}
               </button>
             </div>;
             return <div key={section.id} className="mb-4">
               <button type="button" onClick={() => setCollapsed(previous => ({ ...previous, [section.id]: !isCollapsed }))} aria-expanded={!isCollapsed} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
-                <SectionIcon size={12} className={sectionHasActive ? 'text-emerald-300' : 'text-slate-500'} />
+                <SectionIcon size={12} className={sectionHasActive ? 'text-blue-400' : 'text-slate-500'} />
                 <span className={`flex-1 text-[10px] font-bold uppercase tracking-[0.15em] ${sectionHasActive ? 'text-slate-200' : 'text-slate-500'}`}>{section.title}</span><BsChevronRight size={10} className={isCollapsed ? '' : 'rotate-90'} aria-hidden />
               </button>
               {!isCollapsed && <ul className="mt-1 space-y-0.5">{section.items.map(item => {
                 const Icon = ICONS[item.icon]; const active = activeHref === item.href;
-                return <li key={item.href}><Link href={item.href} onClick={onCloseMobile} aria-current={active ? 'page' : undefined} className={`relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[12.5px] font-medium transition-colors ${active ? 'bg-white/10 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                return <li key={item.href}><Link href={item.href} onClick={onCloseMobile} aria-current={active ? 'page' : undefined} className={`relative flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[12.5px] font-medium transition-colors duration-150 ${active ? 'bg-blue-600/15 text-white ring-1 ring-inset ring-blue-500/30' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
                   {active && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-blue-500" aria-hidden />}<Icon size={15} aria-hidden /><span className="truncate">{item.label}</span><PendingBadge href={item.href} counts={pendingCounts} />
                 </Link></li>;
               })}</ul>}

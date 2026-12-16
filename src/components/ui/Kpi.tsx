@@ -1,27 +1,21 @@
 import type { ReactNode } from 'react';
 
-const TONESTYLES: Record<string, string> = {
-  green: 'bg-cfo-green-soft text-cfo-green',
-  blue: 'bg-cfo-blue-soft text-cfo-blue',
-  orange: 'bg-cfo-orange-soft text-cfo-orange',
-  red: 'bg-cfo-red-soft text-cfo-red',
-  slate: 'bg-cfo-surface-2 text-cfo-muted',
-};
+import KpiStatCard, { type KpiTone } from '@/components/ui/KpiStatCard';
 
+/**
+ * Back-compatible alias of `KpiStatCard`.
+ *
+ * Every existing call site (`<Kpi label value sub icon tone />`, 20+ pages)
+ * inherits the new tier-1 card, mono figure and medallion without being edited;
+ * new call sites should use `KpiStatCard` directly to pass `delta`, `source`
+ * and `exact`.
+ */
 export default function Kpi({
-  label, value, sub, icon, tone = 'slate',
+  label, value, sub, icon, tone = 'slate', delta, source, exact,
 }: {
   label: string; value: string; sub?: string; icon?: ReactNode;
-  tone?: 'green' | 'blue' | 'orange' | 'red' | 'slate';
+  tone?: KpiTone | 'green' | 'blue' | 'orange' | 'red' | 'slate';
+  delta?: string; source?: string; exact?: string;
 }) {
-  return (
-    <article className="cfo-card cfo-card-pad">
-      <div className="flex items-start justify-between gap-3">
-        <p className="cfo-kpi-label">{label}</p>
-        {icon && <span className={`grid h-7 w-7 place-items-center rounded-lg ${TONESTYLES[tone]}`}>{icon}</span>}
-      </div>
-      <p className="cfo-kpi-value mt-2">{value}</p>
-      {sub && <p className="mt-1 text-[11px] leading-snug text-cfo-muted">{sub}</p>}
-    </article>
-  );
+  return <KpiStatCard label={label} value={value} sub={sub} icon={icon} tone={tone} delta={delta} source={source} exact={exact} />;
 }

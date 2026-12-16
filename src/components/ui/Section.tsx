@@ -8,15 +8,15 @@ export default function Section({
   tone?: 'plain' | 'warn' | 'good'; id?: string;
 }) {
   const ring =
-    tone === 'warn' ? 'border-cfo-orange/40 bg-cfo-orange-soft'
-    : tone === 'good' ? 'border-cfo-green/30 bg-cfo-green-soft'
-    : 'bg-cfo-surface';
+    tone === 'warn' ? 'border-amber-200/80'
+    : tone === 'good' ? 'border-emerald-200/80'
+    : '';
   return (
-    <section id={id} className={`cfo-card ${ring} overflow-hidden`}>
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3">
+    <section id={id} className={`surface overflow-hidden ${ring}`}>
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 px-4 py-3">
         <div className="min-w-0">
-          <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">{title}</h3>
-          {description && <p className="mt-0.5 max-w-3xl text-[11.5px] leading-relaxed text-cfo-muted">{description}</p>}
+          <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-slate-900">{title}</h3>
+          {description && <p className="mt-0.5 max-w-3xl text-[11.5px] leading-relaxed text-slate-500">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </header>

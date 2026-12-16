@@ -5,12 +5,18 @@ import { usePathname } from 'next/navigation';
 import Sidebar from '@/components/layout/Sidebar';
 import Topbar from '@/components/layout/Topbar';
 import MobileBottomNav from '@/components/layout/MobileBottomNav';
+import CommandPalette from '@/components/ui/CommandPalette';
+import ToastViewport from '@/components/ui/ToastViewport';
 import { isSidebarShortcut, sidebarCookie } from '@/lib/sidebar-preference';
 
 export default function DashboardShell({
-  userName, userRole, roleKey, allowedHrefs, initialRail, pendingCounts, children,
+  userName, userRole, roleKey, allowedHrefs, initialRail, pendingCounts, fx, pendingApprovals, children,
 }: {
-  userName: string; userRole: string; roleKey: string; allowedHrefs: string[]; initialRail: boolean; pendingCounts: Record<string, number | null>; children: ReactNode;
+  userName: string; userRole: string; roleKey: string; allowedHrefs: string[]; initialRail: boolean;
+  pendingCounts: Record<string, number | null>;
+  fx?: { rate: string; asOf: string } | null;
+  pendingApprovals?: number;
+  children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [rail, setRail] = useState(initialRail);
@@ -38,10 +44,10 @@ export default function DashboardShell({
   }, [toggleRail]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-cfo-bg">
       <Sidebar userName={userName} userRole={userRole} roleKey={roleKey} allowedHrefs={allowedHrefs} pendingCounts={pendingCounts} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} rail={rail} onToggleRail={toggleRail} />
       <div className={`flex min-h-screen flex-col transition-[padding] duration-200 ease-out print:!pl-0 ${rail ? 'lg:pl-[72px]' : 'lg:pl-[264px]'}`}>
-        <Topbar onOpenMobile={() => setMobileOpen(true)} />
+        <Topbar onOpenMobile={() => setMobileOpen(true)} fx={fx} pendingApprovals={pendingApprovals} />
         <main data-cfo-main="true" className={`min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-9 lg:py-8 ${showDock ? 'pb-24 lg:pb-10' : ''}`}>
           <div className="mx-auto w-full max-w-[1440px]">{children}</div>
         </main>
@@ -52,6 +58,8 @@ export default function DashboardShell({
           </div>
         </footer>
       </div>
+      <CommandPalette allowedHrefs={allowedHrefs} />
+      <ToastViewport />
       {showDock && <MobileBottomNav role={roleKey as 'HOD' | 'OPERATIONS_STAFF'} allowedHrefs={allowedHrefs} counts={pendingCounts} />}
     </div>
   );
