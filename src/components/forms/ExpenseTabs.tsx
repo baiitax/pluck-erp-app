@@ -117,6 +117,7 @@ export default function ExpenseTabs({
                     <option value="DIRECTOR_DRAW">Director Draw</option>
                     <option value="OTHER_REVENUE_OFFSET">Other Revenue Offset</option>
                     <option value="STOCK_WRITE_OFF">Stock Write-off (below operating profit)</option>
+                    <option value="DEPRECIATION">Depreciation (non-cash)</option>
                   </Select>
                 </Field>
                 <Field label="Description"><TextInput name="description" /></Field>

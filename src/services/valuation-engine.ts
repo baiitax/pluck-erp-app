@@ -178,6 +178,10 @@ export interface ValuationIncomeStatement {
   grossProfitNgn: Decimal;
   exportLogisticsNgn: Decimal;
   adminOverheadNgn: Decimal;
+  /** Non-cash charge for fixed-asset depreciation, posted as DEPRECIATION
+   *  expenses by the fixed-asset depreciation run. Its own line so the
+   *  charge is visible and can be tied to the depreciation ledger. */
+  depreciationNgn: Decimal;
   /** Carrying value destroyed by unvalued stock-count resets (books reset).
    *  Zero unless such a reset was posted in the period. */
   stockWriteOffNgn: Decimal;
@@ -483,12 +487,19 @@ export async function getValuationPayload(
   const exportLogisticsNgn = money(bucket('EXPORT_LOGISTICS'));
   const adminOverheadNgn = money(bucket('ADMIN_OVERHEAD'));
   const directorDrawNgn = money(bucket('DIRECTOR_DRAW'));
+  // Depreciation is a real posted expense (DEPRECIATION bucket, raised by the
+  // fixed-asset depreciation run) — not derived. Before the register carried
+  // accumulated depreciation and useful lives, the P&L had no such charge and
+  // book net assets overstated the position.
+  const depreciationNgn = money(bucket('DEPRECIATION'));
 
   const exportRevenueNgn = money(revenueNgn.plus(usdToNgn(revenueUsd, averageFx)));
   const stockWriteOffNgn = money(costing.inventoryWriteOffNgn);
 
   const grossProfitNgn = money(netExportRevenueNgn.minus(cogsNgn));
-  const operatingProfitNgn = money(grossProfitNgn.minus(exportLogisticsNgn).minus(adminOverheadNgn));
+  const operatingProfitNgn = money(
+    grossProfitNgn.minus(exportLogisticsNgn).minus(adminOverheadNgn).minus(depreciationNgn),
+  );
   // The write-off is charged below operating profit: it is a stock-count
   // correction, not trading. Charging it is the point — season 2026 lost
   // ₦191.2 M of carrying value with no expense anywhere, so operating profit
@@ -509,6 +520,7 @@ export async function getValuationPayload(
     grossProfitNgn,
     exportLogisticsNgn,
     adminOverheadNgn,
+    depreciationNgn,
     stockWriteOffNgn,
     directorDrawNgn,
     operatingProfitNgn,

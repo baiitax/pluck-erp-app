@@ -138,6 +138,7 @@ const emptyValuationPayload = (
     grossProfitNgn: new Decimal(0),
     exportLogisticsNgn: new Decimal(0),
     adminOverheadNgn: new Decimal(0),
+    depreciationNgn: new Decimal(0),
     stockWriteOffNgn: new Decimal(0),
     directorDrawNgn: new Decimal(0),
     operatingProfitNgn: new Decimal(0),
@@ -344,6 +345,7 @@ export interface ControlCenterData {
     grossProfitNgn: string;
     grossMarginPct: string;
     operatingExpensesNgn: string;
+    depreciationNgn: string;
     operatingProfitNgn: string;
     operatingMarginPct: string;
     netProfitNgn: string;
@@ -383,6 +385,8 @@ export interface ControlCenterData {
     grossProfitNgn: string;
     exportLogisticsNgn: string;
     adminOverheadNgn: string;
+    /** Non-cash fixed-asset depreciation posted by the depreciation run. */
+    depreciationNgn: string;
     /** Carrying value destroyed by unvalued stock-count resets. */
     stockWriteOffNgn: string;
     operatingProfitNgn: string;
@@ -1256,7 +1260,7 @@ export async function getControlCenterData(
   };
 
   const is = payload.incomeStatement;
-  const opex = is.exportLogisticsNgn.plus(is.adminOverheadNgn);
+  const opex = is.exportLogisticsNgn.plus(is.adminOverheadNgn).plus(is.depreciationNgn);
   const grossMargin = is.netExportRevenueNgn.gt(0) ? is.grossProfitNgn.div(is.netExportRevenueNgn).times(100) : new Decimal(0);
   const opMargin = is.netExportRevenueNgn.gt(0) ? is.operatingProfitNgn.div(is.netExportRevenueNgn).times(100) : new Decimal(0);
   const netMargin = is.netExportRevenueNgn.gt(0) ? is.netProfitNgn.div(is.netExportRevenueNgn).times(100) : new Decimal(0);
@@ -1382,6 +1386,7 @@ export async function getControlCenterData(
       grossProfitNgn: s2(is.grossProfitNgn),
       grossMarginPct: pctStr(grossMargin),
       operatingExpensesNgn: s2(opex),
+      depreciationNgn: s2(is.depreciationNgn),
       operatingProfitNgn: s2(is.operatingProfitNgn),
       operatingMarginPct: pctStr(opMargin),
       netProfitNgn: s2(is.netProfitNgn),
@@ -1414,6 +1419,7 @@ export async function getControlCenterData(
       grossProfitNgn: s2(is.grossProfitNgn),
       exportLogisticsNgn: s2(is.exportLogisticsNgn),
       adminOverheadNgn: s2(is.adminOverheadNgn),
+      depreciationNgn: s2(is.depreciationNgn),
       stockWriteOffNgn: s2(is.stockWriteOffNgn),
       operatingProfitNgn: s2(is.operatingProfitNgn),
       directorDrawNgn: s2(is.directorDrawNgn),

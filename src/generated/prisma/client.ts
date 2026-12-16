@@ -205,6 +205,17 @@ export type PayableSettlement = Prisma.PayableSettlementModel
  */
 export type FixedAsset = Prisma.FixedAssetModel
 /**
+ * Model FixedAssetDepreciation
+ * One posted depreciation charge for one asset for one period.
+ * 
+ * Depreciation is a real posting, not a derived display number: the row is
+ * written in the same transaction that raises `fixed_assets.accumulated_depreciation_ngn`
+ * and writes the P&L expense, so the register, the ledger and the income
+ * statement cannot drift apart. `(fixed_asset_id, period_month)` is unique —
+ * the same asset cannot be depreciated twice for the same month.
+ */
+export type FixedAssetDepreciation = Prisma.FixedAssetDepreciationModel
+/**
  * Model Investment
  * Maps legacy `investments`.
  */

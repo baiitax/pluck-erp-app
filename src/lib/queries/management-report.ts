@@ -39,7 +39,7 @@ export interface MonthlyColumn {
 }
 
 export interface MonthlyIasRow {
-  key: 'revenue' | 'cogs' | 'grossProfit' | 'exportLogistics' | 'adminOverhead' | 'operatingProfit' | 'stockWriteOff' | 'directorDraw' | 'netProfit';
+  key: 'revenue' | 'cogs' | 'grossProfit' | 'exportLogistics' | 'adminOverhead' | 'depreciation' | 'operatingProfit' | 'stockWriteOff' | 'directorDraw' | 'netProfit';
   label: string;
   kind: 'PLUS' | 'MINUS' | 'SUBTOTAL' | 'RESULT';
   /** One value per monthly column, in column order. */
@@ -138,6 +138,7 @@ const BUCKET_LABELS: Record<string, string> = {
   DIRECTOR_DRAW: 'Director Draw',
   OTHER_REVENUE_OFFSET: 'Other Revenue Offset',
   STOCK_WRITE_OFF: 'Stock Write-off (below operating profit)',
+  DEPRECIATION: 'Depreciation (non-cash)',
 };
 
 /**
@@ -212,6 +213,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const directFactoryByMonth = zeroRow();
   const logisticsByMonth = zeroRow();
   const adminByMonth = zeroRow();
+  const depreciationByMonth = zeroRow();
   const writeOffByMonth = zeroRow();
   const drawByMonth = zeroRow();
 
@@ -233,6 +235,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     else if (e.bucket === 'EXPORT_LOGISTICS') logisticsByMonth[i] = logisticsByMonth[i]!.plus(amt);
     else if (e.bucket === 'ADMIN_OVERHEAD') adminByMonth[i] = adminByMonth[i]!.plus(amt);
     else if (e.bucket === 'STOCK_WRITE_OFF') writeOffByMonth[i] = writeOffByMonth[i]!.plus(amt);
+    else if (e.bucket === 'DEPRECIATION') depreciationByMonth[i] = depreciationByMonth[i]!.plus(amt);
     else if (e.bucket === 'DIRECTOR_DRAW') drawByMonth[i] = drawByMonth[i]!.plus(amt);
   }
 
@@ -256,7 +259,9 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   }
 
   const gpByMonth = revenueByMonth.map((r, i) => r.minus(cogsByMonth[i]!));
-  const opByMonth = gpByMonth.map((g, i) => g.minus(logisticsByMonth[i]!).minus(adminByMonth[i]!));
+  // Depreciation is an operating charge, but it is non-cash and so sits on its
+  // own line beside Admin Overhead rather than inside it.
+  const opByMonth = gpByMonth.map((g, i) => g.minus(logisticsByMonth[i]!).minus(adminByMonth[i]!).minus(depreciationByMonth[i]!));
   const netByMonth = opByMonth.map((o, i) => o.minus(writeOffByMonth[i]!).minus(drawByMonth[i]!));
 
   const totalRevenue = revenueByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
@@ -264,6 +269,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const totalGp = gpByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalLog = logisticsByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalAdmin = adminByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
+  const totalDepreciation = depreciationByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalOp = opByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalDraw = drawByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
   const totalWriteOff = writeOffByMonth.reduce((a, v) => a.plus(v), new Decimal(0));
@@ -290,6 +296,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
     row('grossProfit', 'Gross Profit', 'SUBTOTAL', gpByMonth, totalGp),
     row('exportLogistics', 'Export & Logistics Expenses', 'MINUS', logisticsByMonth, totalLog),
     row('adminOverhead', 'Admin Overhead', 'MINUS', adminByMonth, totalAdmin),
+    row('depreciation', 'Depreciation (non-cash)', 'MINUS', depreciationByMonth, totalDepreciation),
     row('operatingProfit', 'Operating Profit', 'SUBTOTAL', opByMonth, totalOp),
     row('stockWriteOff', 'Stock Write-off (count reset, below operating profit)', 'MINUS', writeOffByMonth, totalWriteOff),
     row('directorDraw', 'Director Draw', 'MINUS', drawByMonth, totalDraw),
@@ -314,7 +321,7 @@ export async function getManagementReportData(period: PeriodBounds): Promise<Man
   const unitCogs = costing.products.reduce((a, p) => a.plus(p.cogsNgn), new Decimal(0));
 
   // ---------------- §3 OpEx by bucket / category ----------------
-  const opexBucketKeys = ['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET', 'STOCK_WRITE_OFF'];
+  const opexBucketKeys = ['DIRECT_FACTORY', 'EXPORT_LOGISTICS', 'ADMIN_OVERHEAD', 'DIRECTOR_DRAW', 'OTHER_REVENUE_OFFSET', 'STOCK_WRITE_OFF', 'DEPRECIATION'];
   const bucketMonthMap = new Map<string, Decimal[]>();
   for (const b of opexBucketKeys) bucketMonthMap.set(b, zeroRow());
   let opexTotal = new Decimal(0);

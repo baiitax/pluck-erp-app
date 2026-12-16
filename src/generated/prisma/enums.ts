@@ -202,7 +202,8 @@ export const CostBucket = {
   ADMIN_OVERHEAD: 'ADMIN_OVERHEAD',
   DIRECTOR_DRAW: 'DIRECTOR_DRAW',
   OTHER_REVENUE_OFFSET: 'OTHER_REVENUE_OFFSET',
-  STOCK_WRITE_OFF: 'STOCK_WRITE_OFF'
+  STOCK_WRITE_OFF: 'STOCK_WRITE_OFF',
+  DEPRECIATION: 'DEPRECIATION'
 } as const
 
 export type CostBucket = (typeof CostBucket)[keyof typeof CostBucket]

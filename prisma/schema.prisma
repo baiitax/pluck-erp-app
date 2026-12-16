@@ -194,6 +194,10 @@ enum CostBucket {
   /// profit as its own line, never folded into Admin Overhead — a ₦191 M
   /// write-off inside "overhead" would be invisible.
   STOCK_WRITE_OFF
+  /// Fixed-asset depreciation. Its own bucket so the charge is visible on the
+  /// P&L as a non-cash line and can be reconciled to the depreciation ledger —
+  /// buried in Admin Overhead it would be indistinguishable from cash spend.
+  DEPRECIATION
 }
 
 enum ExpenseStatus {
@@ -337,6 +341,7 @@ model User {
   approvedCorporatePayables   CorporatePayable[]     @relation("PayableApprovedBy")
   recordedPayableSettlements  PayableSettlement[]    @relation("SettlementRecordedBy")
   registeredFixedAssets       FixedAsset[]           @relation("FixedAssetRegisteredBy")
+  postedDepreciations         FixedAssetDepreciation[] @relation("FixedAssetDepreciationPostedBy")
   managedInvestments          Investment[]           @relation("InvestmentManagedBy")
   createdFxRates              FxRate[]               @relation("FxRateCreatedBy")
   recordedClosingBalances     BankClosingBalance[]   @relation("ClosingBalanceRecordedBy")
@@ -1170,10 +1175,45 @@ model FixedAsset {
   updatedAt                  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   registeredBy User? @relation("FixedAssetRegisteredBy", fields: [registeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  depreciations FixedAssetDepreciation[]
 
   @@index([status, purchaseDate])
   @@index([category])
   @@map("fixed_assets")
+}
+
+/// One posted depreciation charge for one asset for one period.
+///
+/// Depreciation is a real posting, not a derived display number: the row is
+/// written in the same transaction that raises `fixed_assets.accumulated_depreciation_ngn`
+/// and writes the P&L expense, so the register, the ledger and the income
+/// statement cannot drift apart. `(fixed_asset_id, period_month)` is unique —
+/// the same asset cannot be depreciated twice for the same month.
+model FixedAssetDepreciation {
+  id                String   @id @default(uuid()) @db.Uuid
+  fixedAssetId      String   @map("fixed_asset_id") @db.Uuid
+  /// Month the charge belongs to, stored as the first day of that month (UTC).
+  periodMonth       DateTime @map("period_month") @db.Date
+  amountNgn         Decimal  @map("amount_ngn") @db.Decimal(20, 2)
+  /// Accumulated depreciation AFTER this charge — the running balance, so a
+  /// point-in-time NBV can be read without re-summing history every time.
+  accumulatedAfterNgn Decimal @map("accumulated_after_ngn") @db.Decimal(20, 2)
+  /// Net book value AFTER this charge.
+  netBookValueAfterNgn Decimal @map("net_book_value_after_ngn") @db.Decimal(20, 2)
+  method            String   @default("STRAIGHT_LINE") @db.VarChar(40)
+  /// The expense row raised for this charge (one per batch, shared by lines).
+  expenseId         String?  @map("expense_id") @db.Uuid
+  notes             String?  @db.Text
+  postedById        String?  @map("posted_by_id") @db.Uuid
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  fixedAsset FixedAsset @relation(fields: [fixedAssetId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  postedBy   User?      @relation("FixedAssetDepreciationPostedBy", fields: [postedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([fixedAssetId, periodMonth])
+  @@index([periodMonth])
+  @@index([expenseId])
+  @@map("fixed_asset_depreciations")
 }
 
 /// Maps legacy `investments`.
