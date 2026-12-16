@@ -170,8 +170,17 @@ sequenced by traffic:
    cards. Raw AVCO comes from `getRawAvcoByProduct(2020-01-01, tomorrow)`, i.e. the same
    costing basis the engine uses, so the card, the drawer badge and the confirm dialog all
    quote one number. Variance tone: >15% spike (rose), >5% above (amber), ±5% in line (emerald).
-2. **Sales & logistics** — PO ledger dual progress bars (physical dispatched % / financial
-   paid %), deal-authorisation drawer, shipment milestone stepper, export compliance pills.
+2. ~~**Sales & logistics**~~ — **done**: the PO ledger carries two independent bars per row
+   (physical = Σ`dispatches.qty_kg` ÷ `purchase_orders.qty_kg`, financial = Σ
+   `customer_payments` in PO currency ÷ `total_amount`), so a shipped-but-unpaid contract is
+   visible at a glance. PO capture and the approve/decline decision are drawers
+   (`CreatePoDrawer`, `DealAuthorizationDrawer`) whose wells quote the IAS 2 clean unit cost
+   from `getDealBasis()` (the management-pack engine) and the FX on file — with the same
+   `qty × unit + freight = total` identity the approve action enforces shown as a jewel.
+   Dispatches carry a three-stage milestone stepper driven by `dispatches.status` (dates only
+   from `dispatch_date` / `expected_arrival_date`); the export ledger renders per-container
+   compliance pills from `export_documents.document_type`, with a missing mandatory
+   instrument printed as MISSING rather than left blank.
 3. **Treasury** — NGN operational vs USD domiciliary account cards, bank mandate A4 preview,
    investment mode switcher with `Units × Unit Price` P&L.
 4. **Finance** — spreadsheet-grade batch expense grid (`Enter`/`Tab`, sticky batch total).

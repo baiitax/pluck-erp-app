@@ -1,14 +1,20 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { BsBox, BsFileEarmarkCheck, BsGlobe2, BsCashStack } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
+import EmptyState from '@/components/ui/EmptyState';
+import KpiStatCard from '@/components/ui/KpiStatCard';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
 import Money from '@/components/ui/Money';
+import Section from '@/components/ui/Section';
+import CompliancePills, { COMPLIANCE_DOCS, requiredOnFile } from '@/components/logistics/CompliancePills';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { kgFormat } from '@/lib/money';
+import { Decimal, kgFormat, moneyUSD, toDecimal } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Export Ledger' };
 
@@ -32,6 +38,13 @@ export default async function ExportLedgerPage() {
     return entries;
   }, 'ExportLedger');
 
+  const entries = res.ok ? res.data : [];
+  const totalKg = entries.reduce((a, e) => a.plus(toDecimal(e.qtyKg.toString())), new Decimal(0));
+  const totalUsd = entries.reduce((a, e) => a.plus(toDecimal(e.usdValue.toString())), new Decimal(0));
+  const docsOnFile = entries.reduce((a, e) => a + e.documents.length, 0);
+  const compliant = entries.filter((e) => requiredOnFile(e.documents) === COMPLIANCE_DOCS.filter((d) => d.required).length).length;
+  const incomplete = entries.length - compliant;
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -43,37 +56,111 @@ export default async function ExportLedgerPage() {
         <DataUnavailable message="Export ledger could not be loaded." detail={res.error} />
       ) : (
         <>
-          <DataTable
-            columns={[
-              { key: 'container', header: 'Container', render: (e) => <span className="font-mono text-[11px] font-semibold">{e.containerNo}</span> },
-              { key: 'date', header: 'Shipment', render: (e) => e.shipmentDate.toLocaleDateString('en-GB') },
-              { key: 'product', header: 'Product', render: (e) => `${e.product.legacyCode} · ${e.product.name}` },
-              { key: 'customer', header: 'Customer', render: (e) => `${e.customer.buyerName}${e.customer.country ? ` (${e.customer.country})` : ''}` },
-              { key: 'route', header: 'Route', render: (e) => <span className="text-[11px]">{e.portOfLoading}{e.portOfDischarge ? ` → ${e.portOfDischarge}` : ''}</span> },
-              { key: 'bl', header: 'BL / Vessel', render: (e) => <span className="text-[11px] font-mono">{e.billOfLadingNo ?? '—'}{e.vesselName ? ` · ${e.vesselName}` : ''}</span> },
-              { key: 'qty', header: 'Qty', num: true, render: (e) => kgFormat(e.qtyKg) },
-              { key: 'usd', header: 'USD value', num: true, render: (e) => <Money value={e.usdValue} currency="USD" className="font-bold" /> },
-              { key: 'fx', header: 'FX', num: true, render: (e) => `₦${Number(e.fxRate).toLocaleString()}` },
-              { key: 'ngn', header: 'NGN value', num: true, render: (e) => <Money value={e.ngnValue} currency="NGN" /> },
-              { key: 'status', header: 'Status', render: (e) => <Pill status={e.status} /> },
-              { key: 'docs', header: 'Docs', render: (e) => e.documents.length === 0 ? <span className="text-cfo-muted">—</span> : (
-                <div className="flex flex-wrap gap-1">
-                  {e.documents.map((doc) => (
-                    <a key={doc.id} href={doc.fileUrl} target="_blank" rel="noreferrer" className="cfo-pill cfo-pill-blue hover:underline">{doc.documentType.replaceAll('_', ' ').slice(0, 12)}</a>
-                  ))}
-                </div>
-              ) },
-            ]}
-            rows={res.data}
-            rowKey={(e) => e.id}
-            empty="No export containers recorded."
-          />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiStatCard
+              label="Containers on file"
+              value={entries.length.toLocaleString('en-GB')}
+              sub={`${compliant} export-ready · ${incomplete} with gaps`}
+              icon={<BsBox size={16} />}
+              tone={incomplete > 0 ? 'warning' : 'neutral'}
+              source="export_ledger rows"
+            />
+            <KpiStatCard
+              label="Shipped weight"
+              value={kgFormat(totalKg)}
+              sub="Physical tonnage across containers"
+              icon={<BsGlobe2 size={16} />}
+              tone="info"
+              source="SUM(export_ledger.qty_kg)"
+              exact={totalKg.toFixed(3)}
+            />
+            <KpiStatCard
+              label="Declared USD value"
+              value={moneyUSD(totalUsd)}
+              sub="At each container's own FX rate"
+              icon={<BsCashStack size={16} />}
+              tone="positive"
+              source="SUM(export_ledger.usd_value)"
+              exact={totalUsd.toFixed(2)}
+            />
+            <KpiStatCard
+              label="Documents in vault"
+              value={docsOnFile.toLocaleString('en-GB')}
+              sub={`${COMPLIANCE_DOCS.filter((d) => d.required).length} mandatory instruments per container`}
+              icon={<BsFileEarmarkCheck size={16} />}
+              tone={incomplete > 0 ? 'warning' : 'neutral'}
+              source="COUNT(export_documents)"
+            />
+          </div>
 
-          {res.data.some((e) => e.billOfLadingNo || e.sealNo) && (
-            <section className="cfo-card cfo-card-pad">
-              <h3 className="mb-2 text-[13px] font-bold text-cfo-ink">Container Detail</h3>
+          {entries.length === 0 ? (
+            <EmptyState
+              title="No containers registered yet"
+              description="The vault opens when the first container is logged against a dispatch. Until then the mandatory document set is listed below so nothing ships undocumented."
+              actionLabel="Go to dispatches"
+              actionHref="/logistics/dispatches"
+            />
+          ) : (
+            <DataTable
+              columns={[
+                { key: 'container', header: 'Container', render: (e) => <span className="font-mono text-[11px] font-semibold">{e.containerNo}</span> },
+                { key: 'date', header: 'Shipment', render: (e) => e.shipmentDate.toLocaleDateString('en-GB') },
+                { key: 'product', header: 'Product', render: (e) => `${e.product.legacyCode} · ${e.product.name}` },
+                { key: 'customer', header: 'Customer', render: (e) => `${e.customer.buyerName}${e.customer.country ? ` (${e.customer.country})` : ''}` },
+                { key: 'route', header: 'Route', render: (e) => <span className="text-[11px]">{e.portOfLoading}{e.portOfDischarge ? ` → ${e.portOfDischarge}` : ''}</span> },
+                { key: 'bl', header: 'BL / Vessel', render: (e) => <span className="text-[11px] font-mono">{e.billOfLadingNo ?? '—'}{e.vesselName ? ` · ${e.vesselName}` : ''}</span> },
+                { key: 'qty', header: 'Qty', num: true, render: (e) => kgFormat(e.qtyKg) },
+                { key: 'usd', header: 'USD value', num: true, render: (e) => <Money value={e.usdValue} currency="USD" className="font-bold" /> },
+                {
+                  key: 'ngn', header: 'NGN value', num: true,
+                  sortValue: (e) => Number(e.ngnValue),
+                  render: (e) => (
+                    <span className="inline-flex flex-col items-end">
+                      <Money value={e.ngnValue} currency="NGN" />
+                      <span className="num text-[9.5px] text-slate-400">@ ₦{Number(e.fxRate).toLocaleString()}/$</span>
+                    </span>
+                  ),
+                },
+                {
+                  key: 'compliance',
+                  header: 'Compliance',
+                  sortValue: (e) => requiredOnFile(e.documents),
+                  render: (e) => <CompliancePills documents={e.documents} />,
+                },
+                { key: 'status', header: 'Status', render: (e) => <Pill status={e.status} /> },
+              ]}
+              rows={entries}
+              rowKey={(e) => e.id}
+              empty="No export containers recorded."
+            />
+          )}
+
+          <Section
+            title="Mandatory export instruments"
+            description="Presence is read from export_documents.document_type — a missing instrument is shown as missing, never left blank."
+          >
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {COMPLIANCE_DOCS.map((doc) => (
+                <div key={doc.type} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-slate-900">{doc.short}</span>
+                    <span className={`jewel ${doc.required ? 'jewel-danger' : 'jewel-neutral'}`}>{doc.required ? 'mandatory' : 'conditional'}</span>
+                  </div>
+                  <p className="mt-0.5 text-[11.5px] text-slate-600">{doc.label}</p>
+                  <p className="font-mono text-[10px] text-slate-400">{doc.type}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-[11px] leading-4 text-slate-500">
+              Containers missing a mandatory instrument are flagged in red on the ledger and stay visible until the document is filed —{' '}
+              <Link href="/logistics/dispatches" className="font-semibold text-cfo-blue hover:underline">link a container to a dispatch</Link> to open the vault.
+            </p>
+          </Section>
+
+          {entries.some((e) => e.billOfLadingNo || e.sealNo) && (
+            <Section title="Container detail" description="Seal, BL, vessel and the source documents behind each shipment.">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {res.data.filter((e) => e.billOfLadingNo || e.sealNo).slice(0, 6).map((e) => (
+                {entries.filter((e) => e.billOfLadingNo || e.sealNo).slice(0, 6).map((e) => (
                   <div key={e.id} className="rounded-lg border border-cfo-line bg-cfo-surface-2 p-3 text-[11.5px]">
                     <p className="font-mono font-bold text-cfo-ink">{e.containerNo}</p>
                     <p className="text-cfo-muted">Seal: <b className="text-cfo-ink">{e.sealNo ?? '—'}</b></p>
@@ -83,7 +170,7 @@ export default async function ExportLedgerPage() {
                   </div>
                 ))}
               </div>
-            </section>
+            </Section>
           )}
         </>
       )}

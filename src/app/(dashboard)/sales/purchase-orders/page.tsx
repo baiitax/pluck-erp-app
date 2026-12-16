@@ -1,32 +1,32 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BsPlusCircle } from 'react-icons/bs';
+import { BsCheckCircle, BsClipboardCheck, BsTruck, BsWallet2 } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
-import Section from '@/components/ui/Section';
 import Money from '@/components/ui/Money';
-import FormShell from '@/components/forms/FormShell';
-import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
-import SubmitButton from '@/components/forms/SubmitButton';
+import KpiStatCard from '@/components/ui/KpiStatCard';
+import PoProgressBars from '@/components/sales/PoProgressBars';
+import CreatePoDrawer from '@/components/sales/CreatePoDrawer';
 import { createPurchaseOrderAction } from '@/actions/sales';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { kgFormat } from '@/lib/money';
+import { Decimal, kgFormat, moneyNGN, moneyUSD, toDecimal } from '@/lib/money';
+import { getDealBasis, getPoProgressMap } from '@/lib/queries/sales-progress';
 
 export const metadata: Metadata = { title: 'Purchase Orders' };
 
 async function getPageData() {
-  const [pos, customers, products, banks] = await Promise.all([
+  const [pos, customers, products, banks, progress, basis] = await Promise.all([
     db.purchaseOrder.findMany({
       orderBy: [{ poDate: 'desc' }, { createdAt: 'desc' }],
       take: 150,
       select: {
         id: true, poNumber: true, poDate: true, currency: true, unitPrice: true, totalAmount: true, freightAmount: true, incoterms: true, qtyKg: true,
-        paymentStatus: true, fulfillmentStatus: true, status: true,
+        bagsCount: true, bagSizeKg: true, paymentStatus: true, fulfillmentStatus: true, status: true,
         customer: { select: { buyerName: true, companyName: true } },
         product: { select: { legacyCode: true, name: true } },
         createdBy: { select: { fullName: true } },
@@ -35,8 +35,11 @@ async function getPageData() {
     db.customer.findMany({ where: { isActive: true }, orderBy: { buyerName: 'asc' }, select: { id: true, buyerName: true, companyName: true } }),
     db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
     db.bankAccount.findMany({ where: { isActive: true }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, currency: true, accountNumber: true } }),
+    getPoProgressMap(),
+    // The costing engine is allowed to fail without taking the ledger down.
+    getDealBasis().catch(() => null),
   ]);
-  return { pos, customers, products, banks };
+  return { pos, customers, products, banks, progress, basis };
 }
 
 export default async function PurchaseOrdersPage() {
@@ -45,18 +48,94 @@ export default async function PurchaseOrdersPage() {
   const res = await runQuery(getPageData, 'PurchaseOrders');
   const today = new Date().toISOString().slice(0, 10);
 
+  const rows = res.ok ? res.data.pos : [];
+  const progress = res.ok ? res.data.progress : new Map();
+  const basis = res.ok ? res.data.basis : null;
+
+  // KPI figures — all from the fetched ledger, no estimation.
+  const approved = rows.filter((p) => p.status === 'APPROVED' || p.status === 'COMPLETED');
+  const approvedUsd = approved.filter((p) => p.currency === 'USD').reduce((a, p) => a.plus(toDecimal(p.totalAmount.toString())), new Decimal(0));
+  const approvedNgn = approved.filter((p) => p.currency === 'NGN').reduce((a, p) => a.plus(toDecimal(p.totalAmount.toString())), new Decimal(0));
+  const pendingCount = rows.filter((p) => p.status === 'PENDING').length;
+
+  const orderedKg = approved.reduce((a, p) => a.plus(toDecimal(progress.get(p.id)?.orderedKg.toString() ?? '0')), new Decimal(0));
+  const dispatchedKg = approved.reduce((a, p) => a.plus(toDecimal(progress.get(p.id)?.dispatchedKg.toString() ?? '0')), new Decimal(0));
+  const paidUsd = approved.filter((p) => p.currency === 'USD').reduce((a, p) => a.plus(toDecimal(progress.get(p.id)?.paid.toString() ?? '0')), new Decimal(0));
+  const totalUsd = approvedUsd;
+
+  const physicalPct = orderedKg.gt(0) ? dispatchedKg.div(orderedKg).times(100).toNumber() : 0;
+  const financialPct = totalUsd.gt(0) ? paidUsd.div(totalUsd).times(100).toNumber() : 0;
+
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Sales & Export"
         title="Purchase Orders (Export & Domestic Sales)"
         description="Every sales contract enters PENDING. Only APPROVED POs count toward revenue and receivables; total = qty × unit price + freight in the PO currency."
-        actions={<Link href="/sales/approve-po" className="inline-flex h-9 items-center rounded-lg border border-cfo-line bg-white px-3 text-[12px] font-semibold text-cfo-ink">Approval Queue →</Link>}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/sales/approve-po" className="inline-flex h-9 items-center rounded-lg border border-cfo-line bg-white px-3 text-[12px] font-semibold text-cfo-ink">Approval Queue →</Link>
+            {canCapture && res.ok && (
+              <CreatePoDrawer
+                action={createPurchaseOrderAction}
+                customers={res.data.customers.map((c) => ({ id: c.id, label: c.companyName ? `${c.companyName} — ${c.buyerName}` : c.buyerName }))}
+                products={res.data.products.map((p) => ({
+                  ...p,
+                  cleanCostPerKg: basis?.products[p.id]?.cleanCostPerKg,
+                  closingCleanKg: basis?.products[p.id]?.closingCleanKg,
+                }))}
+                banks={res.data.banks.map((b) => ({ id: b.id, label: `${b.bankName} (${b.currency}) · ${b.accountNumber}` }))}
+                today={today}
+                fx={basis && Number(basis.fx) > 0 ? basis.fx : null}
+                fxSource={basis?.fxSource ?? 'No FX rate on file'}
+              />
+            )}
+          </div>
+        }
       />
       {!res.ok ? (
         <DataUnavailable message="Purchase orders could not be loaded." detail={res.error} />
       ) : (
         <>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiStatCard
+              label="Approved contract value"
+              value={moneyUSD(approvedUsd)}
+              sub={`${approved.length} approved · ${pendingCount} awaiting authorisation`}
+              icon={<BsWallet2 size={16} />}
+              tone="info"
+              source="purchase_orders.total_amount · USD contracts"
+              exact={approvedUsd.toFixed(2)}
+            />
+            <KpiStatCard
+              label="NGN domestic contracts"
+              value={moneyNGN(approvedNgn)}
+              sub="Approved domestic sales"
+              icon={<BsClipboardCheck size={16} />}
+              tone={approvedNgn.gt(0) ? 'positive' : 'neutral'}
+              source="purchase_orders.total_amount · NGN contracts"
+              exact={approvedNgn.toFixed(2)}
+            />
+            <KpiStatCard
+              label="Physically dispatched"
+              value={`${physicalPct.toFixed(1)}%`}
+              sub={`${kgFormat(dispatchedKg)} of ${kgFormat(orderedKg)} contracted`}
+              icon={<BsTruck size={16} />}
+              tone={physicalPct >= 99 ? 'positive' : physicalPct >= 50 ? 'warning' : 'negative'}
+              source="SUM(dispatches.qty_kg) ÷ SUM(purchase_orders.qty_kg)"
+              exact={`${physicalPct.toFixed(4)}%`}
+            />
+            <KpiStatCard
+              label="Financially collected"
+              value={`${financialPct.toFixed(1)}%`}
+              sub={`${moneyUSD(paidUsd)} of ${moneyUSD(totalUsd)} received`}
+              icon={<BsCheckCircle size={16} />}
+              tone={financialPct >= 99 ? 'positive' : financialPct >= 50 ? 'warning' : 'negative'}
+              source="SUM(customer_payments) ÷ SUM(purchase_orders.total_amount)"
+              exact={`${financialPct.toFixed(4)}%`}
+            />
+          </div>
+
           <DataTable
             columns={[
               { key: 'po', header: 'PO No.', render: (p) => <span className="font-mono text-[11px] font-semibold">{p.poNumber}</span> },
@@ -64,6 +143,21 @@ export default async function PurchaseOrdersPage() {
               { key: 'customer', header: 'Customer', render: (p) => p.customer.companyName ?? p.customer.buyerName },
               { key: 'product', header: 'Product', render: (p) => `${p.product.legacyCode} · ${p.product.name}` },
               { key: 'qty', header: 'Qty', num: true, render: (p) => kgFormat(p.qtyKg) },
+              {
+                key: 'progress', header: 'Physical / financial',
+                sortValue: (p) => progress.get(p.id)?.financialPct ?? 0,
+                render: (p) => {
+                  const row = progress.get(p.id);
+                  if (!row) return <span className="text-[11px] text-cfo-muted">—</span>;
+                  return (
+                    <PoProgressBars
+                      physical={{ pct: row.physicalPct, done: row.dispatchedKg.toFixed(3), total: row.orderedKg.toFixed(3) }}
+                      financial={{ pct: row.financialPct, done: row.paid.toFixed(2), total: row.total.toFixed(2) }}
+                      currency={p.currency}
+                    />
+                  );
+                },
+              },
               { key: 'unit', header: 'Unit price', num: true, render: (p) => <Money value={p.unitPrice} currency={p.currency} /> },
               { key: 'terms', header: 'Incoterms', render: (p) => <span className="cfo-pill cfo-pill-slate">{p.incoterms}</span> },
               { key: 'total', header: 'Total', num: true, render: (p) => <Money value={p.totalAmount} currency={p.currency} className="font-bold" /> },
@@ -71,41 +165,18 @@ export default async function PurchaseOrdersPage() {
               { key: 'fulfil', header: 'Fulfilment', render: (p) => <Pill status={p.fulfillmentStatus} /> },
               { key: 'status', header: 'Status', render: (p) => <Pill status={p.status} /> },
             ]}
-            rows={res.data.pos}
+            rows={rows}
             rowKey={(p) => p.id}
             empty="No purchase orders recorded."
           />
 
-          {canCapture && (
-            <Section title="Create Purchase Order" description="PO number must be unique. USD orders are revalued at closing FX in the valuation engine.">
-              <FormShell action={createPurchaseOrderAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <Field label="PO number"><TextInput name="poNumber" required placeholder="e.g. PO-2026-014" /></Field>
-                <Field label="PO date"><TextInput name="poDate" type="date" defaultValue={today} required /></Field>
-                <Field label="Customer">
-                  <Select name="customerId" required defaultValue=""><option value="" disabled>Select customer…</option>{res.data.customers.map((c) => <option key={c.id} value={c.id}>{c.companyName ? `${c.companyName} — ${c.buyerName}` : c.buyerName}</option>)}</Select>
-                </Field>
-                <Field label="Product">
-                  <Select name="productId" required defaultValue=""><option value="" disabled>Select product…</option>{res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}</Select>
-                </Field>
-                <Field label="Quantity (kg)"><TextInput name="qtyKg" type="number" step="0.001" min="0.001" required /></Field>
-                <Field label="Bags (optional)"><TextInput name="bagsCount" type="number" min="1" step="1" /></Field>
-                <Field label="Bag size (kg)"><TextInput name="bagSizeKg" type="number" step="0.001" min="0.001" placeholder="50" /></Field>
-                <Field label="Unit price" hint="Per kg in PO currency"><TextInput name="unitPrice" type="number" step="0.0001" min="0.0001" required /></Field>
-                <Field label="Currency">
-                  <Select name="currency" defaultValue="USD"><option value="USD">USD</option><option value="NGN">NGN</option></Select>
-                </Field>
-                <Field label="Incoterms">
-                  <Select name="incoterms" defaultValue="FOB"><option value="FOB">FOB</option><option value="CIF">CIF</option><option value="CFR">CFR</option><option value="EXW">EXW</option></Select>
-                </Field>
-                <Field label="Freight amount"><TextInput name="freightAmount" type="number" step="0.01" min="0" defaultValue="0" /></Field>
-                <Field label="Receiving bank (optional)">
-                  <Select name="receivingBankId" defaultValue=""><option value="">—</option>{res.data.banks.map((b) => <option key={b.id} value={b.id}>{b.bankName} ({b.currency}) · {b.accountNumber}</option>)}</Select>
-                </Field>
-                <Field label="Notes"><TextArea name="notes" /></Field>
-                <div className="flex items-end"><SubmitButton><BsPlusCircle size={13} aria-hidden /> Create PO</SubmitButton></div>
-              </FormShell>
-            </Section>
-          )}
+          <p className="px-1 text-[11px] leading-4 text-slate-500">
+            Physical % = Σ <b className="font-mono text-[10.5px]">dispatches.qty_kg</b> (CANCELLED waybills excluded) ÷{' '}
+            <b className="font-mono text-[10.5px]">purchase_orders.qty_kg</b>. Financial % = Σ{' '}
+            <b className="font-mono text-[10.5px]">customer_payments.amount</b> in PO currency ÷{' '}
+            <b className="font-mono text-[10.5px]">purchase_orders.total_amount</b>. A bar pair that is far apart is either stock
+            shipped but unpaid, or cash received ahead of shipment.
+          </p>
         </>
       )}
     </div>
