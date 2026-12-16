@@ -6,7 +6,7 @@ import { requireActionSession } from '@/lib/session';
 
 type ActionState = { error?: string; ok?: boolean; message?: string };
 
-const isEntity = (value: string): value is CrudEntity => value in CRUD_SPECS;
+const isEntity = (value: string): value is CrudEntity => Object.hasOwn(CRUD_SPECS, value);
 
 function describe(error: unknown): string {
   const message = error instanceof Error ? error.message : 'The change could not be saved.';

@@ -3,12 +3,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(), findUnique: vi.fn(), verifyPassword: vi.fn(), backupConfigured: vi.fn(), createDatabaseBackup: vi.fn(),
   writeAudit: vi.fn(), transaction: vi.fn(), queryRaw: vi.fn(), executeRaw: vi.fn(), failureCount: vi.fn(), directConnect: vi.fn(), directQuery: vi.fn(), directEnd: vi.fn(), directConfig: vi.fn(),
+  privileges: vi.fn(),
 }));
+vi.mock('@/lib/db-privilege-probe', () => ({ checkPublicPrivileges: mocks.privileges }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/auth', () => ({ getCurrentUser: mocks.getCurrentUser }));
 vi.mock('@/lib/password', () => ({ verifyPassword: mocks.verifyPassword }));
 vi.mock('@/lib/audit', () => ({ writeAudit: mocks.writeAudit }));
-vi.mock('@/lib/database-backup', () => ({ backupConfigured: mocks.backupConfigured, createDatabaseBackup: mocks.createDatabaseBackup }));
+vi.mock('@/lib/database-backup', () => ({ backupConfigured: mocks.backupConfigured, createDatabaseBackup: mocks.createDatabaseBackup, directDatabaseUrl: () => process.env.DIRECT_DATABASE_URL }));
 vi.mock('@/lib/db', () => ({ db: { user: { findUnique: mocks.findUnique }, $transaction: mocks.transaction, $queryRaw: mocks.queryRaw } }));
 vi.mock('pg', () => ({ Client: class { constructor(config: unknown) { mocks.directConfig(config); } connect = mocks.directConnect; query = mocks.directQuery; end = mocks.directEnd; } }));
 import { POST } from '@/app/api/director/database-backup/route';
@@ -21,6 +23,7 @@ describe('director database backup endpoint', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubEnv('DIRECT_DATABASE_URL', 'postgresql://example.test/postgres?sslmode=require');
+    mocks.privileges.mockResolvedValue({ anonLockedDown: true, viewsExposed: false, checkedAt: new Date().toISOString() });
     mocks.getCurrentUser.mockResolvedValue({ userId: 'u1', role: 'DIRECTOR', mustChangePassword: false });
     mocks.findUnique.mockResolvedValue({ passwordHash: 'stored-hash' });
     mocks.verifyPassword.mockResolvedValue(true);

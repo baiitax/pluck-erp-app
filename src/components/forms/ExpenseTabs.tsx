@@ -12,7 +12,7 @@ import { createExpenseAction } from '@/actions/treasury';
 import { createExpenseCategoryAction } from '@/actions/factory';
 
 type Cat = { id: string; name: string; costBucket: string };
-type PendingRow = { id: string; ref: string; description: string; amountNgn: string; date: string; vendor: string; bucket: string; by: string; category: string };
+type PendingRow = { id: string; ref: string; description: string; amountNgn: string; date: string; vendor: string; bucket: string; by: string; category: string; selfCaptured: boolean };
 type RowDraft = { categoryId: string; description: string; amountNgn: string; vendorName: string };
 
 const TABS = [
@@ -87,7 +87,7 @@ export default function ExpenseTabs({
                 </div>
                 {canApprove ? (
                   <div className="flex items-center gap-1.5">
-                    <ApproveButton action={decideAction} id={p.id} decision="APPROVED" />
+                    <ApproveButton action={decideAction} id={p.id} decision="APPROVED" selfCaptured={p.selfCaptured} />
                     <ApproveButton action={decideAction} id={p.id} decision="REJECTED" />
                   </div>
                 ) : <span className="text-[11px] text-cfo-muted">CFO/Director approval required</span>}
@@ -129,13 +129,22 @@ export default function ExpenseTabs({
   );
 }
 
-function ApproveButton({ action, id, decision }: { action: (fd: FormData) => Promise<void>; id: string; decision: 'APPROVED' | 'REJECTED' }) {
+function ApproveButton({ action, id, decision, selfCaptured }: { action: (fd: FormData) => Promise<void>; id: string; decision: 'APPROVED' | 'REJECTED'; selfCaptured?: boolean }) {
   const [pending, setPending] = useState(false);
   async function go() {
+    // Self-approval by a director requires a written justification; ask before
+    // posting so the refusal is never silent.
+    let justification: string | undefined;
+    if (selfCaptured && decision === 'APPROVED') {
+      const j = window.prompt('You captured this expense too. Say why no second approver is available (at least 12 characters). This is stored on the record.');
+      if (j === null) return;
+      justification = j.trim();
+    }
     setPending(true);
     const fd = new FormData();
     fd.set('id', id);
     fd.set('decision', decision);
+    if (justification) fd.set('selfApprovalReason', justification);
     await action(fd);
     setPending(false);
   }

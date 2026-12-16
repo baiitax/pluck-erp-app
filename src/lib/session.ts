@@ -73,7 +73,20 @@ export async function requirePermissionOrRedirect(permission: Permission): Promi
   return user;
 }
 
-/** For Server Actions: throws instead of redirecting. */
+/**
+ * For Server Actions: throws instead of redirecting.
+ *
+ * `must_change_password` accounts are confined to `/profile` by the proxy, the
+ * (dashboard) layout and every page guard — and this is the Server Action
+ * counterpart, which is the only one an attacker could call directly by
+ * POSTing an action id. It must therefore refuse while a rotation is due,
+ * especially for the permissioned business writes: an account on a temporary
+ * password may rotate it and nothing else.
+ *
+ * `permission === undefined` is the session-only form used by the actions that
+ * ARE the rotation flow (`changePasswordAction`, `updateProfileAction`,
+ * `logoutAction`) and by read-only drawers, so it stays callable.
+ */
 export async function requireActionSession(permission?: Permission): Promise<Session> {
   const user = await getCurrentUser();
   if (!user) throw new Error('UNAUTHENTICATED');

@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { writeAudit } from '@/lib/audit';
 import { requireActionSession } from '@/lib/session';
+import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { toMoneyString, toDecimal } from '@/lib/money';
 import { batchExpenseSchema, ticketSchema, userSchema } from '@/schemas';
 
@@ -57,11 +58,16 @@ export async function decideExpenseAction(formData: FormData): Promise<void> {
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'APPROVED');
   if (!id) return;
+  const justification = readJustification(formData);
   await db.$transaction(async (tx) => {
     const e = await tx.expense.findUniqueOrThrow({ where: { id } });
     if (e.status !== 'PENDING') return;
+    // DUAL CONTROL — the capturer may not also sign off an approval.
+    const dual = decision === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: e.expenseById, justification })
+      : { selfApproval: false, reason: null };
     await tx.expense.update({ where: { id }, data: { status: decision === 'APPROVED' ? 'APPROVED' : 'REJECTED', approvedById: session.userId, approvedAt: new Date() } });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: e.status }, after: { status: decision } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: e.status }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });
   revalidatePath('/finance/expenses');
 }
@@ -89,12 +95,26 @@ export async function decideTicketAction(formData: FormData): Promise<void> {
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? 'APPROVED');
   const note = String(formData.get('decisionNote') ?? '').trim();
+  const justification = readJustification(formData);
   if (!id) return;
   await db.$transaction(async (tx) => {
     const t = await tx.approvalTicket.findUniqueOrThrow({ where: { id } });
     if (t.status !== 'PENDING') return;
-    await tx.approvalTicket.update({ where: { id }, data: { status: decision === 'APPROVED' ? 'APPROVED' : 'REJECTED', decidedById: session.userId, decisionNote: note || null, decidedAt: new Date() } });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'APPROVAL_TICKET', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision, note } });
+    // DUAL CONTROL — the requester may not also approve the request.
+    const dual = decision === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: t.requestedById, justification })
+      : { selfApproval: false, reason: null };
+    const suffix = selfApprovalReasonSuffix(dual);
+    await tx.approvalTicket.update({
+      where: { id },
+      data: {
+        status: decision === 'APPROVED' ? 'APPROVED' : 'REJECTED',
+        decidedById: session.userId,
+        decisionNote: [note, suffix].filter(Boolean).join(' | ') || null,
+        decidedAt: new Date(),
+      },
+    });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'APPROVAL_TICKET', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision, note: note || null, ...dualControlAuditFields(dual) } });
   });
   revalidatePath('/governance/tickets');
 }

@@ -13,12 +13,12 @@ import { kgFormat, pct } from '@/lib/money';
 export const metadata: Metadata = { title: 'Approve Cleaning Logs' };
 
 export default async function ApproveCleaningPage() {
-  await requirePermissionOrRedirect('cleaning.approve');
+  const session = await requirePermissionOrRedirect('cleaning.approve');
   const res = await runQuery(
     () => db.dailyCleaningLog.findMany({
       orderBy: [{ productionDate: 'asc' }, { createdAt: 'asc' }],
       select: {
-        id: true, logRef: true, productionDate: true, rawUsedKg: true, cleanOutputKg: true, unseenLossKg: true, status: true,
+        id: true, logRef: true, productionDate: true, rawUsedKg: true, cleanOutputKg: true, unseenLossKg: true, status: true, recordedById: true,
         product: { select: { legacyCode: true, name: true } }, recordedBy: { select: { fullName: true } },
       },
     }),
@@ -57,7 +57,7 @@ export default async function ApproveCleaningPage() {
                     <td className="cfo-num">{pct(l.cleanOutputKg, l.rawUsedKg, 2)}</td>
                     <td className="cfo-num">{kgFormat(l.unseenLossKg)}</td>
                     <td>{l.recordedBy.fullName}</td>
-                    <td><DecisionForm action={approveCleaningLogAction} id={l.id} rejectValue="CANCELLED" rejectLabel="Cancel" /></td>
+                    <td><DecisionForm action={approveCleaningLogAction} id={l.id} rejectValue="CANCELLED" rejectLabel="Cancel" selfCaptured={l.recordedById === session.userId} /></td>
                   </tr>
                 ))}
               </tbody>

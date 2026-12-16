@@ -21,6 +21,8 @@ export interface PendingPurchase {
   avcoPerKg: string;
   /** AVCO × qty — what this delivery would add to raw inventory value at AVCO. */
   avcoValueNgn: string;
+  /** TRUE when the signed-in approver also recorded this delivery. */
+  selfCaptured: boolean;
 }
 
 const naira = (value: number, dp = 2) =>
@@ -71,6 +73,15 @@ export default function PurchaseDecisionCard({
     const formData = new FormData();
     formData.set('id', purchase.id);
     formData.set('decision', decision);
+    // DUAL CONTROL — a director approving their own delivery must write down
+    // why no second approver was available; the reason is stored on the record.
+    if (decision === 'APPROVED' && purchase.selfCaptured) {
+      const justification = window.prompt(
+        'You recorded this delivery too. Say why no second approver is available (at least 12 characters). This is stored on the record.',
+      );
+      if (justification === null) return;
+      formData.set('selfApprovalReason', justification.trim());
+    }
     startTransition(async () => {
       await action(formData);
       setConfirming(null);

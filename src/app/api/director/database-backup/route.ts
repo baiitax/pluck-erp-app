@@ -4,25 +4,21 @@ import { getCurrentUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { verifyPassword } from '@/lib/password';
 import { writeAudit } from '@/lib/audit';
-import { backupConfigured, createDatabaseBackup } from '@/lib/database-backup';
+import { backupConfigured, createDatabaseBackup, directDatabaseUrl } from '@/lib/database-backup';
 import { explicitPgTlsMode } from '@/lib/database-url';
+import { sameOrigin } from '@/lib/request-origin';
+import { checkPublicPrivileges } from '@/lib/db-privilege-probe';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-function sameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
-  if (!origin || !host || host.includes(',')) return false;
-  try { return new URL(origin).host === host; } catch { return false; }
-}
 
 /** Check basic runtime/direct identity before allowing a sensitive backup.
  * Matching names and user rows do not prove two databases are the same: the
  * deployment owner must separately configure the verified direct endpoint. */
 async function directMatchesRuntime(userId: string, hash: string): Promise<boolean> {
   const runtime = await db.$queryRaw<Array<{ name: string }>>`SELECT current_database() AS name`;
-  const directUrl = process.env.DIRECT_DATABASE_URL;
+  const directUrl = directDatabaseUrl();
   if (!directUrl) return false;
   const direct = new Client({ connectionString: explicitPgTlsMode(directUrl), connectionTimeoutMillis: 8_000 });
   try {
@@ -42,6 +38,11 @@ export async function POST(request: Request): Promise<Response> {
   const user = await getCurrentUser();
   if (!user) return new Response('Authentication required.', { status: 401 });
   if (user.role !== 'DIRECTOR' || user.mustChangePassword) return new Response('Access denied.', { status: 403 });
+  // FAIL CLOSED — no full-database dump while the anon lockdown is not in force.
+  const privileges = await checkPublicPrivileges();
+  if (!privileges.anonLockedDown || privileges.viewsExposed) {
+    return new Response('Database privileges are not locked down. Apply migration 0008 before backing up.', { status: 503 });
+  }
   if (!backupConfigured()) return new Response('Backup download is not configured. Ask your administrator to configure a verified direct connection and pg_dump.', { status: 503 });
   const form = await request.formData();
   const password = String(form.get('password') ?? '');

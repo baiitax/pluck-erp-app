@@ -9,6 +9,7 @@ import { db } from '@/lib/db';
 import { recordAuditLog } from '@/services/audit-service';
 import { requireActionSession } from '@/lib/session';
 import { money, toDecimal, toKgString, toMoneyString, toRateString } from '@/lib/money';
+import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import {
   purchaseOrderSchema, customerPaymentSchema, dispatchSchema, wasteSaleSchema, customerSchema,
 } from '@/schemas';
@@ -70,21 +71,28 @@ export async function decidePurchaseOrderAction(formData: FormData): Promise<voi
   const session = await requireActionSession('po.approve');
   const id = String(formData.get('id') ?? '');
   const decision = String(formData.get('decision') ?? '');
+  const justification = readJustification(formData);
   if (!id || !['APPROVED', 'CANCELLED'].includes(decision)) throw new Error('Invalid approval decision.');
 
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM public.purchase_orders WHERE id = ${id}::uuid FOR UPDATE`;
     const po = await tx.purchaseOrder.findUniqueOrThrow({ where: { id } });
     if (po.status !== 'PENDING') return;
+    // DUAL CONTROL — the officer who raised the contract may not also approve it.
+    const dual = decision === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: po.createdById, justification })
+      : { selfApproval: false, reason: null };
     if (decision === 'APPROVED' && !contractTotal(po.qtyKg.toString(), po.unitPrice.toString(), po.freightAmount.toString()).eq(po.totalAmount.toString())) throw new Error('CONTRACT_ARITHMETIC_MISMATCH');
+    const suffix = selfApprovalReasonSuffix(dual);
     await tx.purchaseOrder.update({
       where: { id },
       data: {
         status: decision === 'APPROVED' ? 'APPROVED' : 'CANCELLED',
         ...(decision === 'APPROVED' ? { approvedById: session.userId, approvedAt: new Date() } : {}),
+        ...(suffix ? { notes: [po.notes, suffix].filter(Boolean).join(' | ') } : {}),
       },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'PURCHASE_ORDER', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision } });
+    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'PURCHASE_ORDER', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: 'PENDING' }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });
   revalidatePath('/sales/approve-po');
   revalidatePath('/sales/purchase-orders');

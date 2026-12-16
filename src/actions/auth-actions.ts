@@ -23,8 +23,10 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 
 import { db } from '@/lib/db';
+import { clientAddress, hit, LOGIN_LIMITS, peek, reset } from '@/lib/rate-limit';
 import {
   authenticateUser,
   clearSessionCookie,
@@ -73,12 +75,37 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
 
   const { identifier, password } = parsed.data;
 
+  // RATE LIMIT — the login had no throttle at all: 12 wrong passwords in a row
+  // were accepted. Two windows per account (short burst + daily ceiling) and one
+  // per source address. The timeout message is deliberately the same shape as
+  // any other sign-in failure so it does not confirm the account exists.
+  const headersList = await headers();
+  const ip = clientAddress(headersList);
+  const accountKey = identifier.trim().toLowerCase();
+  const throttleMessage = 'Too many sign-in attempts. Wait a few minutes and try again.';
+
+  const ipLimit = await peek('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
+  if (!ipLimit.allowed) return { error: throttleMessage };
+  const accountRecent = await peek('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
+  if (!accountRecent.allowed) return { error: throttleMessage };
+  const accountDaily = await peek('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
+  if (!accountDaily.allowed) return { error: throttleMessage };
+
   // `authenticateUser` resolves email, full staff code or the bare numeric
   // suffix (`0001` → `PLK-EMP-0001`), rejects inactive users and placeholder
   // hashes, and transparently upgrades legacy bcrypt hashes to scrypt.
   const check = await authenticateUser(identifier, password);
-  if (!check) return { error: 'Invalid credentials or inactive account.' };
+  if (!check) {
+    // Count the FAILURE, not the attempt: a valid sign-in clears the account's
+    // counters so an office of shared terminals is never locked out by typos.
+    await hit('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
+    await hit('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
+    await hit('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
+    return { error: 'Invalid credentials or inactive account.' };
+  }
   const { user } = check;
+  await reset('login:account', accountKey);
+  await reset('login:account:daily', accountKey);
 
   const token = createSessionToken({
     userId: user.id,

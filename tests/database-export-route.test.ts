@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ getCurrentUser: vi.fn(), writeAudit: vi.fn(), findMany: vi.fn(), transaction: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getCurrentUser: vi.fn(), writeAudit: vi.fn(), findMany: vi.fn(), transaction: vi.fn(), privileges: vi.fn() }));
 vi.mock('@/lib/auth', () => ({ getCurrentUser: mocks.getCurrentUser }));
+vi.mock('@/lib/db-privilege-probe', () => ({ checkPublicPrivileges: mocks.privileges }));
 vi.mock('@/lib/audit', () => ({ writeAudit: mocks.writeAudit }));
 vi.mock('@/lib/db', () => ({ db: { $transaction: mocks.transaction } }));
 import { POST } from '@/app/api/director/database-export/route';
@@ -13,10 +14,16 @@ function request(body = 'dataset=products&format=json', origin = 'https://erp.ex
 describe('director database export', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.privileges.mockResolvedValue({ anonLockedDown: true, viewsExposed: false, checkedAt: new Date().toISOString() });
     mocks.getCurrentUser.mockResolvedValue({ userId: 'director-id', role: 'DIRECTOR', mustChangePassword: false });
     mocks.findMany.mockResolvedValue([{ id: '1', name: 'Example', price: '100.00' }]);
     mocks.writeAudit.mockResolvedValue(undefined);
     mocks.transaction.mockImplementation(async (fn) => fn({ product: { findMany: mocks.findMany } }));
+  });
+  it('fails closed while the anon privilege lockdown is not in force', async () => {
+    mocks.privileges.mockResolvedValueOnce({ anonLockedDown: false, viewsExposed: false, checkedAt: new Date().toISOString() });
+    expect((await POST(request())).status).toBe(503);
+    expect(mocks.transaction).not.toHaveBeenCalled();
   });
   it('blocks cross-origin requests before session access', async () => {
     expect((await POST(request(undefined, 'https://evil.example'))).status).toBe(403);

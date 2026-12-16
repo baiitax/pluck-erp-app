@@ -29,6 +29,8 @@ export interface DealPo {
   notes: string | null;
   bagsCount: number | null;
   bagSizeKg: string | null;
+  /** TRUE when the signed-in approver also raised this PO. */
+  selfCaptured?: boolean;
 }
 
 export interface DealCostBasis {
@@ -40,6 +42,7 @@ export interface DealCostBasis {
   fx: string | null;
   fxSource: string;
 }
+
 
 /**
  * Deal authorisation drawer for the PO approval queue.
@@ -102,6 +105,15 @@ export default function DealAuthorizationDrawer({
     const fd = new FormData();
     fd.set('id', po.id);
     fd.set('decision', decision);
+    // DUAL CONTROL — a director authorising a deal they raised must record why
+    // no second approver was available; server stores it on the PO and the audit.
+    if (decision === 'APPROVED' && po.selfCaptured) {
+      const justification = window.prompt(
+        'You raised this purchase order too. Say why no second approver is available (at least 12 characters). This is stored on the record.',
+      );
+      if (justification === null) return;
+      fd.set('selfApprovalReason', justification.trim());
+    }
     start(async () => {
       await action(fd);
       setConfirm(null);

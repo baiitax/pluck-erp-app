@@ -6,6 +6,8 @@ import { randomUUID } from 'node:crypto';
 import { db } from '@/lib/db';
 import { recordAuditLog } from '@/services/audit-service';
 import { requireActionSession } from '@/lib/session';
+import { assertDualControl, dualControlAuditFields, readJustification } from '@/lib/dual-control';
+import { checkInstructionTransition, type InstructionStatusValue } from '@/lib/instruction-state';
 import { money, toDecimal, toMoneyString, toRateString, usdToNgn } from '@/lib/money';
 import {
   fxRateSchema, bankClosingSchema, bankInstructionSchema, imprestSchema,
@@ -30,7 +32,19 @@ export async function createFxRateAction(_prev: ActionState, formData: FormData)
       // Serialise writers through a transaction-scoped advisory lock.
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(64006001)::text AS acquired`;
       if (await tx.fxRate.findFirst({ where: { effectiveDate } })) throw new Error(`A rate already exists for ${d.effectiveDate}.`);
-      const row = await tx.fxRate.create({ data: { rateNgnPerUsd: toRateString(d.rateNgnPerUsd), effectiveDate, source: d.source || null, createdById: session.userId, approvedById: session.userId, approvedAt: new Date() } });
+      // A rate is recorded as a proposal: approvedBy/approvedAt stay NULL until a
+      // second signature confirms it (the FX registry is an input every USD
+      // valuation reads, so it cannot be born approved by its own author).
+      const row = await tx.fxRate.create({
+        data: {
+          rateNgnPerUsd: toRateString(d.rateNgnPerUsd),
+          effectiveDate,
+          source: d.source || null,
+          createdById: session.userId,
+          approvedById: null,
+          approvedAt: null,
+        },
+      });
       await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'FX_RATE', entityId: row.id, action: 'CREATE', after: { rateNgnPerUsd: row.rateNgnPerUsd.toString(), effectiveDate: d.effectiveDate, source: row.source } });
     });
   } catch (err) { return { error: `FX rate rejected: ${(err as Error).message.slice(0, 200)}` }; }
@@ -91,16 +105,47 @@ export async function decideBankInstructionAction(formData: FormData): Promise<v
   const session = await requireActionSession('instructions.approve');
   const id = String(formData.get('id') ?? '');
   const action = String(formData.get('action') ?? 'APPROVE');
+  const justification = readJustification(formData);
   if (!id) return;
+
+  // The action verb maps to one target status; the state machine decides whether
+  // that target is legal from where the instruction stands.
+  const target: InstructionStatusValue | null =
+    action === 'APPROVE' ? 'APPROVED'
+      : action === 'REJECT' ? 'REJECTED'
+        : action === 'SEND' ? 'SENT'
+          : action === 'COMPLETE' ? 'COMPLETED'
+            : null;
+  if (!target) throw new Error(`Unknown instruction action: ${action}`);
+
   await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM public.bank_instructions WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.bankInstruction.findUniqueOrThrow({ where: { id } });
-    if (before.status !== 'PENDING') return;
-    const next = action === 'APPROVE' ? 'APPROVED' : action === 'SEND' ? 'SENT' : action === 'COMPLETE' ? 'COMPLETED' : 'REJECTED';
+    const step = checkInstructionTransition(before.status, target);
+    if (!step.ok) throw new Error(step.message);
+
+    // DUAL CONTROL — approval is a second signature; the creator cannot supply both.
+    const dual = target === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: before.createdById, justification })
+      : { selfApproval: false, reason: null };
+
     await tx.bankInstruction.update({
       where: { id },
-      data: { status: next as never, ...(action === 'APPROVE' ? { approvedById: session.userId } : {}), ...(action === 'COMPLETE' || action === 'SEND' ? { processedAt: new Date() } : {}) },
+      data: {
+        status: target,
+        ...(target === 'APPROVED' ? { approvedById: session.userId } : {}),
+        ...(target === 'SENT' || target === 'COMPLETED' ? { processedAt: new Date() } : {}),
+      },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'BANK_INSTRUCTION', entityId: id, action: action, before: { status: before.status }, after: { status: next } });
+    await recordAuditLog(tx, {
+      actorId: session.userId,
+      actorRole: session.role,
+      entityType: 'BANK_INSTRUCTION',
+      entityId: id,
+      action,
+      before: { status: before.status },
+      after: { status: target, ...dualControlAuditFields(dual) },
+    });
   });
   revalidatePath('/treasury/bank-instructions');
 }
@@ -109,11 +154,38 @@ export async function advanceBankInstructionAction(formData: FormData): Promise<
   const session = await requireActionSession('instructions.approve');
   const id = String(formData.get('id') ?? '');
   const next = String(formData.get('next') ?? '');
-  if (!id || !['APPROVED', 'SENT', 'COMPLETED', 'REJECTED', 'CANCELLED'].includes(next)) return;
+  const justification = readJustification(formData);
+  if (!id || !['APPROVED', 'SENT', 'PROCESSED', 'COMPLETED', 'REJECTED', 'CANCELLED'].includes(next)) return;
+
   await db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM public.bank_instructions WHERE id = ${id}::uuid FOR UPDATE`;
     const before = await tx.bankInstruction.findUniqueOrThrow({ where: { id } });
-    await tx.bankInstruction.update({ where: { id }, data: { status: next as never, ...(next === 'COMPLETED' || next === 'SENT' ? { processedAt: new Date() } : {}), ...(next === 'APPROVED' ? { approvedById: session.userId } : {}) } });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'BANK_INSTRUCTION', entityId: id, action: 'STATUS', before: { status: before.status }, after: { status: next } });
+    // No jumps: PENDING → APPROVED → SENT → PROCESSED → COMPLETED, with cancel
+    // allowed until the money has landed.
+    const step = checkInstructionTransition(before.status, next);
+    if (!step.ok) throw new Error(step.message);
+
+    const dual = next === 'APPROVED'
+      ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: before.createdById, justification })
+      : { selfApproval: false, reason: null };
+
+    await tx.bankInstruction.update({
+      where: { id },
+      data: {
+        status: next as InstructionStatusValue,
+        ...(next === 'SENT' || next === 'PROCESSED' || next === 'COMPLETED' ? { processedAt: new Date() } : {}),
+        ...(next === 'APPROVED' ? { approvedById: session.userId } : {}),
+      },
+    });
+    await recordAuditLog(tx, {
+      actorId: session.userId,
+      actorRole: session.role,
+      entityType: 'BANK_INSTRUCTION',
+      entityId: id,
+      action: 'STATUS',
+      before: { status: before.status },
+      after: { status: next, ...dualControlAuditFields(dual) },
+    });
   });
   revalidatePath('/treasury/bank-instructions');
 }
@@ -226,7 +298,20 @@ export async function createPayableAction(_prev: ActionState, formData: FormData
   const payableRef = await refOf('PAY', await db.corporatePayable.count());
   await db.$transaction(async (tx) => {
     const p = await tx.corporatePayable.create({
-      data: { payableRef, creditorName: d.creditorName, description: d.description || null, principalNgn: toMoneyString(d.principalNgn), markupNgn: toMoneyString(d.markupNgn || '0'), dueDate: d.dueDate ? new Date(d.dueDate) : null, status: 'OUTSTANDING', createdById: session.userId, approvedById: session.userId, approvedAt: new Date() },
+      data: {
+        payableRef,
+        creditorName: d.creditorName,
+        description: d.description || null,
+        principalNgn: toMoneyString(d.principalNgn),
+        markupNgn: toMoneyString(d.markupNgn || '0'),
+        dueDate: d.dueDate ? new Date(d.dueDate) : null,
+        status: 'OUTSTANDING',
+        createdById: session.userId,
+        // Not stamped as approved by its own author: approval is a separate
+        // signature recorded against the payable when a second officer signs.
+        approvedById: null,
+        approvedAt: null,
+      },
     });
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CORPORATE_PAYABLE', entityId: p.id, action: 'CREATE', after: { payableRef, principalNgn: toMoneyString(d.principalNgn) } });
   });

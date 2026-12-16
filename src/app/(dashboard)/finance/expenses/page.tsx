@@ -35,7 +35,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       db.expense.findMany({
         where: { status: 'PENDING' },
         orderBy: { expenseDate: 'asc' },
-        select: { id: true, expenseRef: true, description: true, amountNgn: true, expenseDate: true, vendorName: true, costBucket: true, category: { select: { name: true } }, expenseBy: { select: { fullName: true } } },
+        select: { id: true, expenseRef: true, description: true, amountNgn: true, expenseDate: true, vendorName: true, costBucket: true, expenseById: true, category: { select: { name: true } }, expenseBy: { select: { fullName: true } } },
       }),
       db.expenseCategory.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, select: { id: true, name: true, costBucket: true } }),
       db.$queryRawUnsafe<Array<{ cost_bucket: string; total: string }>>(
@@ -73,6 +73,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             pending={res.data.pending.map((e) => ({
               id: e.id, ref: e.expenseRef, description: e.description, amountNgn: e.amountNgn.toString(), date: e.expenseDate.toLocaleDateString('en-GB'),
               vendor: e.vendorName ?? '—', bucket: e.costBucket.replaceAll('_', ' '), by: e.expenseBy.fullName, category: e.category.name,
+              selfCaptured: e.expenseById === session.userId,
             }))}
             canApprove={canApprove}
             decideAction={decideExpenseAction}
