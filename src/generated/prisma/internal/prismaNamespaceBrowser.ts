@@ -520,6 +520,7 @@ export const BankAccountScalarFieldEnum = {
   swiftCode: 'swiftCode',
   sortCode: 'sortCode',
   intermediaryBank: 'intermediaryBank',
+  bankAddress: 'bankAddress',
   isActive: 'isActive',
   notes: 'notes',
   createdAt: 'createdAt',

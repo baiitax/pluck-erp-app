@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server.edge';
 
-import DocumentView from '@/components/documents/DocumentView';
-import { loadDocument, type DocType, type DocumentPayload } from '@/lib/documents/loaders';
+import DocumentViewDispatcher, { type DocumentBody } from '@/components/documents/DocumentViewDispatcher';
+import { bodyTitle, loadDocumentBody } from '@/lib/documents/body';
+import type { DocType } from '@/lib/documents/loaders';
 
 /**
  * Render a document to a complete, standalone HTML file.
@@ -69,23 +70,24 @@ export type RenderOutcome =
   | { ok: false; error: 'DOCUMENT_NOT_FOUND' | 'RENDER_FAILED' };
 
 export async function renderDocumentHtml(origin: string, type: DocType, id: string): Promise<RenderOutcome> {
-  let payload: DocumentPayload;
+  let body: DocumentBody;
   try {
-    payload = await loadDocument(type, id);
+    body = await loadDocumentBody(type, id);
   } catch (error) {
     const code = (error as { code?: string })?.code;
     return { ok: false, error: code === 'P2025' ? 'DOCUMENT_NOT_FOUND' : 'RENDER_FAILED' };
   }
 
-  let body: string;
+  let markup: string;
   try {
-    body = renderToStaticMarkup(<DocumentView payload={payload} />);
+    markup = renderToStaticMarkup(<DocumentViewDispatcher body={body} />);
   } catch {
     return { ok: false, error: 'RENDER_FAILED' };
   }
 
   const css = await fetchAppCss(origin);
-  const title = `${payload.title} · ${payload.reference}`;
+  const meta = bodyTitle(body);
+  const title = `${meta.title} · ${meta.reference}`;
 
   const html = `<!doctype html>
 <html lang="en">
@@ -97,7 +99,7 @@ export async function renderDocumentHtml(origin: string, type: DocType, id: stri
 <style>${BASE_CSS}</style>
 </head>
 <body class="snapshot">
-${body}
+${markup}
 </body>
 </html>`;
 

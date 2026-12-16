@@ -34,6 +34,7 @@ export type BankAccountMinAggregateOutputType = {
   swiftCode: string | null
   sortCode: string | null
   intermediaryBank: string | null
+  bankAddress: string | null
   isActive: boolean | null
   notes: string | null
   createdAt: Date | null
@@ -50,6 +51,7 @@ export type BankAccountMaxAggregateOutputType = {
   swiftCode: string | null
   sortCode: string | null
   intermediaryBank: string | null
+  bankAddress: string | null
   isActive: boolean | null
   notes: string | null
   createdAt: Date | null
@@ -66,6 +68,7 @@ export type BankAccountCountAggregateOutputType = {
   swiftCode: number
   sortCode: number
   intermediaryBank: number
+  bankAddress: number
   isActive: number
   notes: number
   createdAt: number
@@ -84,6 +87,7 @@ export type BankAccountMinAggregateInputType = {
   swiftCode?: true
   sortCode?: true
   intermediaryBank?: true
+  bankAddress?: true
   isActive?: true
   notes?: true
   createdAt?: true
@@ -100,6 +104,7 @@ export type BankAccountMaxAggregateInputType = {
   swiftCode?: true
   sortCode?: true
   intermediaryBank?: true
+  bankAddress?: true
   isActive?: true
   notes?: true
   createdAt?: true
@@ -116,6 +121,7 @@ export type BankAccountCountAggregateInputType = {
   swiftCode?: true
   sortCode?: true
   intermediaryBank?: true
+  bankAddress?: true
   isActive?: true
   notes?: true
   createdAt?: true
@@ -205,6 +211,7 @@ export type BankAccountGroupByOutputType = {
   swiftCode: string | null
   sortCode: string | null
   intermediaryBank: string | null
+  bankAddress: string | null
   isActive: boolean
   notes: string | null
   createdAt: Date
@@ -242,6 +249,7 @@ export type BankAccountWhereInput = {
   swiftCode?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   sortCode?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   intermediaryBank?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  bankAddress?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
@@ -265,6 +273,7 @@ export type BankAccountOrderByWithRelationInput = {
   swiftCode?: Prisma.SortOrderInput | Prisma.SortOrder
   sortCode?: Prisma.SortOrderInput | Prisma.SortOrder
   intermediaryBank?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -292,6 +301,7 @@ export type BankAccountWhereUniqueInput = Prisma.AtLeast<{
   swiftCode?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   sortCode?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   intermediaryBank?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  bankAddress?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
@@ -315,6 +325,7 @@ export type BankAccountOrderByWithAggregationInput = {
   swiftCode?: Prisma.SortOrderInput | Prisma.SortOrder
   sortCode?: Prisma.SortOrderInput | Prisma.SortOrder
   intermediaryBank?: Prisma.SortOrderInput | Prisma.SortOrder
+  bankAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -337,6 +348,7 @@ export type BankAccountScalarWhereWithAggregatesInput = {
   swiftCode?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   sortCode?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   intermediaryBank?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
+  bankAddress?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankAccount"> | Date | string
@@ -353,6 +365,7 @@ export type BankAccountCreateInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -376,6 +389,7 @@ export type BankAccountUncheckedCreateInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -399,6 +413,7 @@ export type BankAccountUpdateInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,6 +437,7 @@ export type BankAccountUncheckedUpdateInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -445,6 +461,7 @@ export type BankAccountCreateManyInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -461,6 +478,7 @@ export type BankAccountUpdateManyMutationInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +495,7 @@ export type BankAccountUncheckedUpdateManyInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -508,6 +527,7 @@ export type BankAccountCountOrderByAggregateInput = {
   swiftCode?: Prisma.SortOrder
   sortCode?: Prisma.SortOrder
   intermediaryBank?: Prisma.SortOrder
+  bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -524,6 +544,7 @@ export type BankAccountMaxOrderByAggregateInput = {
   swiftCode?: Prisma.SortOrder
   sortCode?: Prisma.SortOrder
   intermediaryBank?: Prisma.SortOrder
+  bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -540,6 +561,7 @@ export type BankAccountMinOrderByAggregateInput = {
   swiftCode?: Prisma.SortOrder
   sortCode?: Prisma.SortOrder
   intermediaryBank?: Prisma.SortOrder
+  bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -662,6 +684,7 @@ export type BankAccountCreateWithoutSupplierAdvancesInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -684,6 +707,7 @@ export type BankAccountUncheckedCreateWithoutSupplierAdvancesInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -722,6 +746,7 @@ export type BankAccountUpdateWithoutSupplierAdvancesInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -744,6 +769,7 @@ export type BankAccountUncheckedUpdateWithoutSupplierAdvancesInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -766,6 +792,7 @@ export type BankAccountCreateWithoutReceivablesPurchaseOrdersInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -788,6 +815,7 @@ export type BankAccountUncheckedCreateWithoutReceivablesPurchaseOrdersInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -826,6 +854,7 @@ export type BankAccountUpdateWithoutReceivablesPurchaseOrdersInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -848,6 +877,7 @@ export type BankAccountUncheckedUpdateWithoutReceivablesPurchaseOrdersInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -870,6 +900,7 @@ export type BankAccountCreateWithoutCustomerPaymentsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -892,6 +923,7 @@ export type BankAccountUncheckedCreateWithoutCustomerPaymentsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -930,6 +962,7 @@ export type BankAccountUpdateWithoutCustomerPaymentsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -952,6 +985,7 @@ export type BankAccountUncheckedUpdateWithoutCustomerPaymentsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -974,6 +1008,7 @@ export type BankAccountCreateWithoutClosingBalancesInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -996,6 +1031,7 @@ export type BankAccountUncheckedCreateWithoutClosingBalancesInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1034,6 +1070,7 @@ export type BankAccountUpdateWithoutClosingBalancesInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1056,6 +1093,7 @@ export type BankAccountUncheckedUpdateWithoutClosingBalancesInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1078,6 +1116,7 @@ export type BankAccountCreateWithoutInstructionsFromInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1100,6 +1139,7 @@ export type BankAccountUncheckedCreateWithoutInstructionsFromInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1138,6 +1178,7 @@ export type BankAccountUpdateWithoutInstructionsFromInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1160,6 +1201,7 @@ export type BankAccountUncheckedUpdateWithoutInstructionsFromInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1182,6 +1224,7 @@ export type BankAccountCreateWithoutImprestTransactionsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1204,6 +1247,7 @@ export type BankAccountUncheckedCreateWithoutImprestTransactionsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1242,6 +1286,7 @@ export type BankAccountUpdateWithoutImprestTransactionsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1264,6 +1309,7 @@ export type BankAccountUncheckedUpdateWithoutImprestTransactionsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1286,6 +1332,7 @@ export type BankAccountCreateWithoutPayableSettlementsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1308,6 +1355,7 @@ export type BankAccountUncheckedCreateWithoutPayableSettlementsInput = {
   swiftCode?: string | null
   sortCode?: string | null
   intermediaryBank?: string | null
+  bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
   createdAt?: Date | string
@@ -1346,6 +1394,7 @@ export type BankAccountUpdateWithoutPayableSettlementsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1368,6 +1417,7 @@ export type BankAccountUncheckedUpdateWithoutPayableSettlementsInput = {
   swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1475,6 +1525,7 @@ export type BankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   swiftCode?: boolean
   sortCode?: boolean
   intermediaryBank?: boolean
+  bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1499,6 +1550,7 @@ export type BankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   swiftCode?: boolean
   sortCode?: boolean
   intermediaryBank?: boolean
+  bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1515,6 +1567,7 @@ export type BankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   swiftCode?: boolean
   sortCode?: boolean
   intermediaryBank?: boolean
+  bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1531,13 +1584,14 @@ export type BankAccountSelectScalar = {
   swiftCode?: boolean
   sortCode?: boolean
   intermediaryBank?: boolean
+  bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "legacyBankCode" | "bankName" | "accountName" | "accountNumber" | "currency" | "swiftCode" | "sortCode" | "intermediaryBank" | "isActive" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
+export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "legacyBankCode" | "bankName" | "accountName" | "accountNumber" | "currency" | "swiftCode" | "sortCode" | "intermediaryBank" | "bankAddress" | "isActive" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
 export type BankAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   closingBalances?: boolean | Prisma.BankAccount$closingBalancesArgs<ExtArgs>
   customerPayments?: boolean | Prisma.BankAccount$customerPaymentsArgs<ExtArgs>
@@ -1572,6 +1626,10 @@ export type $BankAccountPayload<ExtArgs extends runtime.Types.Extensions.Interna
     swiftCode: string | null
     sortCode: string | null
     intermediaryBank: string | null
+    /**
+     * Branch address of the beneficiary bank, printed on wire instructions.
+     */
+    bankAddress: string | null
     isActive: boolean
     notes: string | null
     createdAt: Date
@@ -2015,6 +2073,7 @@ export interface BankAccountFieldRefs {
   readonly swiftCode: Prisma.FieldRef<"BankAccount", 'String'>
   readonly sortCode: Prisma.FieldRef<"BankAccount", 'String'>
   readonly intermediaryBank: Prisma.FieldRef<"BankAccount", 'String'>
+  readonly bankAddress: Prisma.FieldRef<"BankAccount", 'String'>
   readonly isActive: Prisma.FieldRef<"BankAccount", 'Boolean'>
   readonly notes: Prisma.FieldRef<"BankAccount", 'String'>
   readonly createdAt: Prisma.FieldRef<"BankAccount", 'DateTime'>
