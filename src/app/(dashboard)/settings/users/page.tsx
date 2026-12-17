@@ -124,6 +124,12 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                 </Select>
               </Field>
               <Field label="Initial password" hint="Minimum 8 characters"><TextInput name="password" type="password" minLength={8} required /></Field>
+              <Field label="Primary farm site" hint="Farm Manager only — ignored for other roles">
+                <Select name="primaryFarmSiteId" defaultValue="">
+                  <option value="">—</option>
+                  {res.data.sites.map((s) => <option key={s.id} value={s.id}>{s.siteCode} — {s.name}</option>)}
+                </Select>
+              </Field>
               <div className="flex items-end"><SubmitButton><BsPersonPlus size={13} aria-hidden /> Create User</SubmitButton></div>
             </FormShell>
           </Section>

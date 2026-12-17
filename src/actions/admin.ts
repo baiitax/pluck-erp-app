@@ -6,6 +6,7 @@ import { db } from '@/lib/db';
 import { recordAuditLog } from '@/services/audit-service';
 import { requireActionSession } from '@/lib/session';
 import { hashPassword } from '@/lib/password';
+import { resolvePrimaryFarmSite } from '@/lib/farm-manager-appointment';
 import { strongPasswordSchema, userSchema } from '@/schemas';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
@@ -26,11 +27,14 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
   // FARM_MANAGER requires a farm profile; validate before opening the transaction.
   let farmProfile: { primarySiteId: string; siteIds: string[]; specialization: string | null; license: string | null; limit: string; threshold: string } | null = null;
   if (d.role === 'FARM_MANAGER') {
-    const primary = d.primaryFarmSiteId && d.primaryFarmSiteId !== '' ? d.primaryFarmSiteId : '';
-    if (!primary) return { error: 'A Farm Manager needs a primary farm site.' };
-    const sites = await db.farmSite.findMany({ where: { isActive: true }, select: { id: true } });
+    const sites = await db.farmSite.findMany({ where: { isActive: true }, select: { id: true, siteCode: true } });
+    // One rule for both entry points — see lib/farm-manager-appointment.ts.
+    // With a single active site the primary is filled in; with several it must
+    // be chosen, because that site scopes everything the manager can see.
+    const resolved = resolvePrimaryFarmSite(d.primaryFarmSiteId, sites);
+    if (!resolved.ok) return { error: resolved.error };
+    const primary = resolved.siteId;
     const valid = new Set(sites.map(x => x.id));
-    if (!valid.has(primary)) return { error: 'Invalid primary farm site.' };
     let assigned: string[] = [];
     if (d.assignedSiteIds) { try { const p = JSON.parse(d.assignedSiteIds); if (Array.isArray(p)) assigned = p.filter((x): x is string => typeof x === 'string' && valid.has(x)); } catch { assigned = []; } }
     const merged = Array.from(new Set([primary, ...assigned]));
