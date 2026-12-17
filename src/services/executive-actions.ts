@@ -26,6 +26,16 @@ export async function getExecutiveActions(): Promise<ExecutiveAction[]> {
       return { count: r._count._all, exposureNgn: r._sum.amountNgn?.toString() ?? (r._count._all === 0 ? '0' : null) };
     } },
     { label: 'Pending approval tickets', href: '/governance/tickets', run: async () => ({ count: await db.approvalTicket.count({ where: { status: 'PENDING' } }) }) },
+    // Poultry farm urgent approvals — abnormal mortality write-offs and DOC
+    // capitalisations waiting on a CFO/Director signature. Surfaced in the
+    // Director bottleneck strip alongside the export queues.
+    { label: 'Urgent farm approvals (mortality / DOC)', href: '/finance/farm-house', run: async () => {
+      const [abnormal, flocks] = await Promise.all([
+        db.dailyFlockLog.count({ where: { isAbnormalMortality: true, status: 'PENDING' } }),
+        db.flockBatch.count({ where: { status: 'PENDING_APPROVAL' } }),
+      ]);
+      return { count: abnormal + flocks };
+    } },
   ];
   const settled = await Promise.allSettled(queries.map(q => q.run()));
   return queries.map((q, i) => {

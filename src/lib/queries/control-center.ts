@@ -111,6 +111,8 @@ const emptyValuationPayload = (
     investmentsNgn: new Decimal(0),
     corporatePayablesNgn: new Decimal(0),
     tradeCreditorsNgn: new Decimal(0),
+    biologicalAssetsNgn: new Decimal(0),
+    farmInventoriesNgn: new Decimal(0),
     totalAssetsNgn: new Decimal(0),
     totalLiabilitiesNgn: new Decimal(0),
     enterpriseValueNgn: new Decimal(0),
@@ -285,6 +287,16 @@ export interface PriorPeriodComparison {
 }
 
 export interface ControlCenterData {
+  /** Poultry division rollup for the division segmented control on `/`. */
+  farmDivision: {
+    revenueNgn: string;
+    feedVetCostNgn: string;
+    grossMarginNgn: string;
+    biologicalAssetsNgn: string;
+    farmInventoriesNgn: string;
+    liveBirds: number;
+    hasData: boolean;
+  };
   period: { season: Season; year: number; label: string; start: string; lastDay: string; reportingDate: string; /** Today's UTC day: the date the live settlement record is read at. */ today: string };
   fx: { closing: string; average: string; closingDate: string };
 
@@ -750,6 +762,7 @@ export async function getControlCenterData(
     payableTxnSettled,
     writtenOffSettled,
     investmentsSettled,
+    farmDivisionSettled,
   ] = await Promise.all([
     settle(() =>
       getValuationPayload(start, end, reportingDate, {
@@ -840,6 +853,11 @@ export async function getControlCenterData(
         orderBy: { assetName: 'asc' },
       }),
     ),
+    // Poultry division rollup for the division segmented control.
+    settle(async () => {
+      const { getFarmHousePack } = await import('@/lib/queries/farm-house');
+      return getFarmHousePack({ start, end, label: period.label }, null);
+    }),
   ]);
 
   // ---- Degradation ledger -----------------------------------------------------
@@ -1265,6 +1283,8 @@ export async function getControlCenterData(
     'Bank Balances': { label: 'Latest weekly bank statements at closing FX', ref: 'bank_closing_balances (latest weekly) @ closing FX' },
     'Trade Receivables': { label: 'Approved POs less customer payments', ref: 'purchase_orders − customer_payments (approved)' },
     'Investments': { label: 'Investment register at closing FX', ref: 'investments.current_value @ closing FX' },
+    'Biological Assets (IAS 41)': { label: 'Poultry flocks at carrying value, net of amortisation', ref: 'flock_batches.carrying_biological_value_ngn (IAS 41)' },
+    'Farm Inventories (IAS 2)': { label: 'Egg room, feed & vet store at moving-average cost', ref: 'egg_room_stocks + farm_input_items (IAS 2)' },
     'Corporate Payables': { label: 'Corporate payables outstanding only — settled obligations are not deducted again', ref: 'corporate_payables (principal_ngn + markup_ngn) − payable_settlements to the reporting date' },
     'Trade Creditors': { label: 'Supplier deliveries in excess of advances', ref: 'suppliers: deliveries in excess of advances' },
   };
@@ -1325,7 +1345,21 @@ export async function getControlCenterData(
         unavailableReason: gapDetail(priorSettled.error),
       };
 
+  const farmPack = farmDivisionSettled.ok ? farmDivisionSettled.value : null;
+  const farmDivision = farmPack
+    ? {
+        revenueNgn: s2(farmPack.incomeStatement.totalRevenueNgn),
+        feedVetCostNgn: s2(farmPack.incomeStatement.feedVetCogsNgn),
+        grossMarginNgn: s2(farmPack.incomeStatement.grossMarginNgn),
+        biologicalAssetsNgn: s2(farmPack.kpis.biologicalAssetNgn),
+        farmInventoriesNgn: s2(farmPack.kpis.eggInventoryNgn),
+        liveBirds: farmPack.kpis.liveBirds,
+        hasData: Number(farmPack.incomeStatement.totalRevenueNgn) !== 0 || farmPack.kpis.liveBirds > 0,
+      }
+    : { revenueNgn: '0.00', feedVetCostNgn: '0.00', grossMarginNgn: '0.00', biologicalAssetsNgn: '0.00', farmInventoriesNgn: '0.00', liveBirds: 0, hasData: false };
+
   return {
+    farmDivision,
     period: {
       season,
       year,

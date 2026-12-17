@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LuClipboardCheck, LuFactory, LuLayoutDashboard, LuMenu, LuPackagePlus, LuPlus, LuReceipt } from 'react-icons/lu';
+import { LuBird, LuClipboardCheck, LuEgg, LuFactory, LuLayoutDashboard, LuMenu, LuNotebookPen, LuPackagePlus, LuPlus, LuReceipt } from 'react-icons/lu';
 import { NAV_SECTIONS } from '@/lib/nav';
 import MobileQuickActionSheet, { type MobileSheetLink } from './MobileQuickActionSheet';
 
@@ -31,7 +31,27 @@ const triage: MobileSheetLink[] = [
   { label: 'Factory expenses', href: '/finance/expenses' },
   { label: 'Internal tickets', href: '/governance/tickets' },
 ];
-export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 'HOD' | 'OPERATIONS_STAFF'; allowedHrefs: string[]; counts: Record<string, number | null> }) {
+const farmQuick: MobileSheetLink[] = [
+  { label: 'Log daily pen round', href: '/farm/daily-logs' },
+  { label: 'Record egg collection', href: '/farm/eggs' },
+  { label: 'Book feed / vet issue', href: '/farm/feed-vet' },
+  { label: 'Record farm-gate sale', href: '/farm/sales' },
+  { label: 'Submit a farm expense', href: '/farm/expenses' },
+  { label: 'Flock health & vaccination', href: '/farm/health' },
+];
+const farmMore: MobileSheetLink[] = [
+  { label: 'Farm Hub', href: '/farm' },
+  { label: 'Flock Batches', href: '/farm/flocks' },
+  { label: 'Daily Pen Logs', href: '/farm/daily-logs' },
+  { label: 'Egg Collections', href: '/farm/eggs' },
+  { label: 'Feed & Vet Store', href: '/farm/feed-vet' },
+  { label: 'Health & Biosecurity', href: '/farm/health' },
+  { label: 'Farm Gate Sales', href: '/farm/sales' },
+  { label: 'Farm Expenses', href: '/farm/expenses' },
+  { label: 'Governance tickets', href: '/governance/tickets' },
+];
+export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER'; allowedHrefs: string[]; counts: Record<string, number | null> }) {
+  const isFarm = role === 'FARM_MANAGER';
   const [sheet, setSheet] = useState<Sheet>(null);
   const [editing, setEditing] = useState(false);
   const pathname = usePathname();
@@ -48,16 +68,26 @@ export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 
   const knownCounts = approvalLinks.map(item => item.count);
   const aggregate = knownCounts.some(value => value === null) ? null : knownCounts.reduce<number>((sum, value) => sum + (value ?? 0), 0);
   const menu = permitted(NAV_SECTIONS.flatMap(section => section.items.map(item => ({ label: `${section.title} · ${item.label}`, href: item.href }))));
-  const links = sheet === 'quick' ? permitted(role === 'HOD' ? hodQuick : opsQuick) : sheet === 'approvals' ? approvalLinks : menu;
+  const links = isFarm
+    ? sheet === 'quick' ? permitted(farmQuick) : permitted(farmMore)
+    : sheet === 'quick' ? permitted(role === 'HOD' ? hodQuick : opsQuick) : sheet === 'approvals' ? approvalLinks : menu;
   const itemClass = 'flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-600 transition-colors duration-150 active:scale-95 aria-[current=page]:text-[#0A6B2C]';
   return <>
     <nav aria-label="Mobile navigation" className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end border-t border-slate-200/90 bg-white/92 px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] backdrop-blur-lg lg:hidden print:hidden ${editing || sheet ? 'hidden' : ''}`}>
+      {isFarm ? <>
+        <Link href="/farm" className={itemClass} aria-current={pathname === '/farm' ? 'page' : undefined}><LuLayoutDashboard size={20} />Farm Hub</Link>
+        {allowedHrefs.includes('/farm/daily-logs') ? <Link href="/farm/daily-logs" className={itemClass} aria-current={pathname === '/farm/daily-logs' ? 'page' : undefined}><LuNotebookPen size={20} />Pen Log</Link> : <span />}
+        <button type="button" onClick={() => setSheet('quick')} className="mx-auto -mt-5 flex min-h-14 min-w-14 flex-col items-center justify-center rounded-2xl bg-[#111C09] p-2 text-[9px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(8,14,26,0.65)] ring-1 ring-inset ring-white/10 transition-transform duration-150 active:scale-95" aria-label="Log a farm action"><LuPlus size={23} />Farm Log</button>
+        {allowedHrefs.includes('/farm/eggs') ? <Link href="/farm/eggs" className={itemClass} aria-current={pathname === '/farm/eggs' ? 'page' : undefined}><LuEgg size={20} />Eggs</Link> : <span />}
+        <button type="button" className={itemClass} onClick={() => setSheet('menu')}><LuMenu size={20} />More</button>
+      </> : <>
       <Link href="/dashboard/stock" className={itemClass} aria-current={pathname === '/dashboard/stock' ? 'page' : undefined}><LuLayoutDashboard size={20} />{role === 'HOD' ? 'Ops Hub' : 'Floor Hub'}</Link>
       {role === 'HOD' ? <button type="button" className={itemClass} onClick={() => setSheet('approvals')}><span className="relative"><LuClipboardCheck size={20} /><span className="absolute -right-5 -top-2 rounded-full bg-amber-100 px-1 text-[10px] tabular-nums text-amber-900">{aggregate === null ? '!' : aggregate}</span></span>Approvals</button> : allowedHrefs.includes('/procurement/stock-purchases') ? <Link href="/procurement/stock-purchases" className={itemClass}><LuPackagePlus size={20} />Receive</Link> : <span />}
       <button type="button" onClick={() => setSheet('quick')} className="mx-auto -mt-5 flex min-h-14 min-w-14 flex-col items-center justify-center rounded-2xl bg-[#111C09] p-2 text-[9px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(8,14,26,0.65)] ring-1 ring-inset ring-white/10 transition-transform duration-150 active:scale-95" aria-label={role === 'HOD' ? 'Supervise' : 'Quick log'}><LuPlus size={23} />{role === 'HOD' ? 'Supervise' : 'Quick Log'}</button>
       {role === 'HOD' && allowedHrefs.includes('/finance/expenses') ? <Link href="/finance/expenses" className={itemClass}><LuReceipt size={20} />Factory Cash</Link> : role !== 'HOD' && allowedHrefs.includes('/inventory/daily-cleaning') ? <Link href="/inventory/daily-cleaning" className={itemClass}><LuFactory size={20} />Milling</Link> : <span />}
       <button type="button" className={itemClass} onClick={() => setSheet('menu')}><LuMenu size={20} />{role === 'HOD' ? 'Menu' : 'More'}</button>
+      </>}
     </nav>
-    <MobileQuickActionSheet title={sheet === 'quick' ? (role === 'HOD' ? 'Supervise' : 'Quick log') : sheet === 'approvals' ? 'Approvals triage' : 'Workspace menu'} links={links} open={sheet !== null} onClose={() => setSheet(null)} showAccount={sheet === 'menu'} />
+    <MobileQuickActionSheet title={isFarm ? (sheet === 'quick' ? 'Log a farm action' : 'Farm menu') : sheet === 'quick' ? (role === 'HOD' ? 'Supervise' : 'Quick log') : sheet === 'approvals' ? 'Approvals triage' : 'Workspace menu'} links={links} open={sheet !== null} onClose={() => setSheet(null)} showAccount={sheet === 'menu'} />
   </>;
 }

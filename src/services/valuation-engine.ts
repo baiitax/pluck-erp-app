@@ -32,6 +32,10 @@ export interface ValuationComponents {
   investmentsNgn: Decimal;
   corporatePayablesNgn: Decimal;
   tradeCreditorsNgn: Decimal;
+  /** Poultry biological assets at carrying value (IAS 41, net of amortization). */
+  biologicalAssetsNgn: Decimal;
+  /** Poultry farm inventories — egg room, feed & vet store (IAS 2, moving-average cost). */
+  farmInventoriesNgn: Decimal;
   totalAssetsNgn: Decimal;
   totalLiabilitiesNgn: Decimal;
   enterpriseValueNgn: Decimal;
@@ -46,6 +50,9 @@ export interface ValuationInput {
   investmentsNgn: string;
   corporatePayablesNgn: string;
   tradeCreditorsNgn: string;
+  /** Optional until the poultry division books; default 0 so existing callers are untouched. */
+  biologicalAssetsNgn?: string;
+  farmInventoriesNgn?: string;
 }
 
 export interface ValuationBridgeStep {
@@ -65,9 +72,11 @@ export function computeEnterpriseValuation(input: ValuationInput): ValuationComp
   const invst = money(input.investmentsNgn);
   const payables = money(input.corporatePayablesNgn);
   const tradeCred = money(input.tradeCreditorsNgn);
+  const bio = money(input.biologicalAssetsNgn ?? '0');
+  const farmInv = money(input.farmInventoriesNgn ?? '0');
 
   const totalAssets = money(
-    fixed.plus(inv).plus(supCredit).plus(bank).plus(ar).plus(invst),
+    fixed.plus(inv).plus(supCredit).plus(bank).plus(ar).plus(invst).plus(bio).plus(farmInv),
   );
   const totalLiabilities = money(payables.plus(tradeCred));
   const ev = money(totalAssets.minus(totalLiabilities));
@@ -81,6 +90,8 @@ export function computeEnterpriseValuation(input: ValuationInput): ValuationComp
     investmentsNgn: invst,
     corporatePayablesNgn: payables,
     tradeCreditorsNgn: tradeCred,
+    biologicalAssetsNgn: bio,
+    farmInventoriesNgn: farmInv,
     totalAssetsNgn: totalAssets,
     totalLiabilitiesNgn: totalLiabilities,
     enterpriseValueNgn: ev,
@@ -99,6 +110,8 @@ export function valuationBridge(v: ValuationComponents): ValuationBridgeStep[] {
     { label: 'Bank Balances', amount: v.bankBalancesNgn, kind: 'ADD' },
     { label: 'Trade Receivables', amount: v.receivablesNgn, kind: 'ADD' },
     { label: 'Investments', amount: v.investmentsNgn, kind: 'ADD' },
+    { label: 'Biological Assets (IAS 41)', amount: v.biologicalAssetsNgn, kind: 'ADD' },
+    { label: 'Farm Inventories (IAS 2)', amount: v.farmInventoriesNgn, kind: 'ADD' },
     { label: 'Corporate Payables', amount: v.corporatePayablesNgn, kind: 'SUBTRACT' },
     { label: 'Trade Creditors', amount: v.tradeCreditorsNgn, kind: 'SUBTRACT' },
   ];
@@ -344,6 +357,26 @@ export async function getValuationPayload(
     }, new Decimal(0)),
   );
 
+  // ---- Poultry division: IAS 41 biological assets + IAS 2 farm inventories ----
+  // Read in its own settled block: an environment (or a narrowed mock) without
+  // the farm tables must not take down the export valuation. Absent tables
+  // value at zero rather than failing the whole payload.
+  let biologicalAssetsNgn = money('0');
+  let farmInventoriesNgn = money('0');
+  try {
+    const [bioSum, eggSum, storeSum] = await Promise.all([
+      db.flockBatch.aggregate({ _sum: { carryingBiologicalValueNgn: true } }),
+      db.eggRoomStock.aggregate({ _sum: { carryingValueNgn: true } }),
+      db.farmInputItem.aggregate({ _sum: { carryingValueNgn: true } }),
+    ]);
+    biologicalAssetsNgn = money(bioSum?._sum?.carryingBiologicalValueNgn?.toString() ?? '0');
+    const eggRoomNgn = money(eggSum?._sum?.carryingValueNgn?.toString() ?? '0');
+    const farmStoreNgn = money(storeSum?._sum?.carryingValueNgn?.toString() ?? '0');
+    farmInventoriesNgn = money(eggRoomNgn.plus(farmStoreNgn));
+  } catch {
+    // farm valuation tables unavailable — leave both at zero
+  }
+
   // ---- Inventories from period costing (closing KG × IAS 2 values) ----
   const rawKg = costing.products.reduce((a, p) => a.plus(p.closingRawKg), new Decimal(0));
   const cleanKg = costing.products.reduce((a, p) => a.plus(p.closingCleanKg), new Decimal(0));
@@ -371,6 +404,8 @@ export async function getValuationPayload(
     investmentsNgn: investmentsNgn.toFixed(2),
     corporatePayablesNgn: corporatePayablesNgn.toFixed(2),
     tradeCreditorsNgn: tradeCreditorsNgn.toFixed(2),
+    biologicalAssetsNgn: biologicalAssetsNgn.toFixed(2),
+    farmInventoriesNgn: farmInventoriesNgn.toFixed(2),
   });
 
   const bridge = valuationBridge(valuation);

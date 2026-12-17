@@ -25,18 +25,20 @@ export default async function DocumentsPage() {
   const session = await requirePermissionOrRedirect('po.read');
 
   const res = await runQuery(async () => {
-    const [purchaseOrders, dispatches, stockPurchases, suppliers, productionDates] = await Promise.all([
+    const [purchaseOrders, dispatches, stockPurchases, suppliers, productionDates, flocks, farmSales] = await Promise.all([
       db.purchaseOrder.findMany({ orderBy: { poDate: 'desc' }, take: 12, select: { id: true, poNumber: true, poDate: true, status: true, customer: { select: { buyerName: true } } } }),
       db.dispatch.findMany({ orderBy: { dispatchDate: 'desc' }, take: 12, select: { id: true, trackingRef: true, waybillNo: true, dispatchDate: true, status: true } }),
       db.stockPurchase.findMany({ orderBy: { purchaseDate: 'desc' }, take: 12, select: { id: true, stockRef: true, purchaseDate: true, status: true } }),
       db.supplier.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, take: 12, select: { id: true, name: true } }),
       db.dailyCleaningLog.groupBy({ by: ['productionDate'], orderBy: { productionDate: 'desc' }, take: 10 }),
+      db.flockBatch.findMany({ orderBy: { intakeDate: 'desc' }, take: 12, select: { id: true, batchRef: true, flockType: true, status: true } }),
+      db.farmSaleOrder.findMany({ orderBy: { saleDate: 'desc' }, take: 12, select: { id: true, saleRef: true, saleDate: true, buyerName: true } }),
     ]);
-    return { purchaseOrders, dispatches, stockPurchases, suppliers, productionDates };
+    return { purchaseOrders, dispatches, stockPurchases, suppliers, productionDates, flocks, farmSales };
   }, 'DocumentsHub');
 
   const visible = DOC_DEFINITIONS.filter((definition) => sessionCan(session, definition.permission));
-  const groups = ['Purchase orders', 'Logistics', 'Production', 'Ledgers & reports'] as const;
+  const groups = ['Purchase orders', 'Logistics', 'Production', 'Ledgers & reports', 'Poultry farm'] as const;
 
   function optionsFor(definition: DocDefinition): Array<{ id: string; label: string; hint: string }> {
     if (!res.ok) return [];
@@ -53,6 +55,10 @@ export default async function DocumentsPage() {
           : [{ id: 'all', label: 'Generate for all records', hint: 'Portfolio / ledger wide extract' }];
       case 'date':
         return res.data.productionDates.map((row) => ({ id: row.productionDate.toISOString().slice(0, 10), label: row.productionDate.toISOString().slice(0, 10), hint: 'Daily mass balance' }));
+      case 'farm':
+        if (definition.type === 'flock-batch-lifecycle') return res.data.flocks.map((f) => ({ id: f.id, label: f.batchRef, hint: `${f.flockType} · ${f.status.replaceAll('_', ' ')}` }));
+        if (definition.type === 'farm-gate-invoice-waybill') return res.data.farmSales.map((s) => ({ id: s.id, label: s.saleRef, hint: `${s.buyerName} · ${s.saleDate.toLocaleDateString('en-GB')}` }));
+        return [{ id: new Date().toISOString().slice(0, 7), label: 'Current month', hint: 'Poultry division financial pack' }];
     }
   }
 

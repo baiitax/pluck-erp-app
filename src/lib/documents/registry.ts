@@ -1,12 +1,12 @@
 import type { DocType } from '@/lib/documents/loaders';
 import type { Permission } from '@/lib/rbac';
 
-export type DocIdKind = 'po' | 'dispatch' | 'stockPurchase' | 'supplier' | 'date';
+export type DocIdKind = 'po' | 'dispatch' | 'stockPurchase' | 'supplier' | 'date' | 'farm';
 
 export interface DocDefinition {
   type: DocType;
   label: string;
-  group: 'Purchase orders' | 'Logistics' | 'Production' | 'Ledgers & reports';
+  group: 'Purchase orders' | 'Logistics' | 'Production' | 'Ledgers & reports' | 'Poultry farm';
   blurb: string;
   idKind: DocIdKind;
   permission: Permission;
@@ -29,6 +29,9 @@ export const DOC_DEFINITIONS: DocDefinition[] = [
   { type: 'supplier-ledger', label: 'Supplier ledger', group: 'Ledgers & reports', blurb: 'Advances against deliveries, with the prepaid and creditor position.', idKind: 'supplier', permission: 'advances.read' },
   { type: 'payable-ledger', label: 'Payable ledger', group: 'Ledgers & reports', blurb: 'Every corporate payable with principal, settlements and outstanding.', idKind: 'supplier', permission: 'payables.read' },
   { type: 'investment-report', label: 'Investment report', group: 'Ledgers & reports', blurb: 'Portfolio cost, current value and unrealised P&L by position.', idKind: 'supplier', permission: 'assets.read' },
+  { type: 'farm-house-financial-pack', label: 'Farm house financial pack', group: 'Poultry farm', blurb: 'Poultry-division income statement, biological & egg inventory, and per-batch economics for a month.', idKind: 'farm', permission: 'farm.finance.view' },
+  { type: 'flock-batch-lifecycle', label: 'Flock batch lifecycle', group: 'Poultry farm', blurb: 'One flock batch from DOC intake through capitalisation, point of lay and amortisation.', idKind: 'farm', permission: 'farm.read' },
+  { type: 'farm-gate-invoice-waybill', label: 'Farm gate invoice & waybill', group: 'Poultry farm', blurb: 'A farm-gate sale as a combined invoice and waybill with settlement detail.', idKind: 'farm', permission: 'farm.read' },
 ];
 
 export function findDoc(type: string): DocDefinition | undefined {

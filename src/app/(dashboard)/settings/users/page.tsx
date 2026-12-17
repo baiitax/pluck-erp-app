@@ -9,6 +9,7 @@ import DecisionForm from '@/components/forms/DecisionForm';
 import { Field, Select, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
 import { createUserAction, toggleUserActiveAction } from '@/actions/admin';
+import FarmManagerStaffDrawer from '@/components/admin/FarmManagerStaffDrawer';
 import { requireFinanceOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
@@ -24,11 +25,13 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const PAGE = 25;
 
   const res = await runQuery(async () => {
-    const [users, audit, auditCount] = await Promise.all([
+    const [users, sites, managers, audit, auditCount] = await Promise.all([
       db.user.findMany({
         orderBy: [{ role: 'asc' }, { fullName: 'asc' }],
         select: { id: true, staffCode: true, fullName: true, email: true, phone: true, role: true, isActive: true, createdAt: true },
       }),
+      db.farmSite.findMany({ where: { isActive: true }, orderBy: { siteCode: 'asc' }, select: { id: true, siteCode: true, name: true } }),
+      db.farmManager.findMany({ where: { isActive: true }, include: { primarySite: { select: { siteCode: true, name: true } }, user: { select: { fullName: true } } }, orderBy: { managerCode: 'asc' } }),
       canViewAudit
         ? db.auditLog.findMany({
             orderBy: { createdAt: 'desc' },
@@ -39,7 +42,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
         : Promise.resolve([]),
       canViewAudit ? db.auditLog.count() : Promise.resolve(0),
     ]);
-    return { users, audit, auditCount };
+    return { users, audit, auditCount, sites, managers };
   }, 'Users');
 
   return (
@@ -47,7 +50,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <PageHeader
         eyebrow="Settings & Administration"
         title="Users, Roles & Audit Log"
-        description="Role-based access control across DIRECTOR, CFO, HOD and OPERATIONS_STAFF. Financial audit events are shown below; transaction coverage is still being verified."
+        description="Role-based access control across DIRECTOR, CFO, HOD, OPERATIONS_STAFF and FARM_MANAGER. Financial audit events are shown below; transaction coverage is still being verified."
       />
       {!res.ok ? (
         <DataUnavailable message="User administration could not be loaded." detail={res.error} />
@@ -73,6 +76,38 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
             </table>
           </section>
 
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-3">
+              <div>
+                <h3 className="text-[13px] font-bold text-cfo-ink">Farm Managers</h3>
+                <p className="text-[11px] text-cfo-muted">Poultry division operators — site-scoped unless all-site visibility is granted.</p>
+              </div>
+              <div className="flex items-center gap-2"><FarmManagerStaffDrawer sites={res.data.sites} /></div>
+            </header>
+            {res.data.managers.length === 0 ? (
+              <p className="px-4 py-6 text-[12px] text-cfo-muted">No farm managers appointed yet.</p>
+            ) : (
+              <div className="overflow-x-auto print:overflow-visible">
+              <table className="cfo-table">
+                <thead><tr><th>Code</th><th>Manager</th><th>Primary site</th><th>Additional sites</th><th>Scope</th><th className="text-right">Daily limit</th><th className="text-right">Mortality alert</th></tr></thead>
+                <tbody>
+                  {res.data.managers.map((m) => (
+                    <tr key={m.id}>
+                      <td className="font-mono text-[11px]">{m.managerCode}</td>
+                      <td className="font-semibold">{m.user.fullName}</td>
+                      <td><span className="font-mono text-[10.5px]">{m.primarySite.siteCode}</span> — {m.primarySite.name}</td>
+                      <td className="num">{Math.max(0, m.assignedSiteIds.length - 1)}</td>
+                      <td><span className={`cfo-pill ${m.canViewAllSites ? 'cfo-pill-blue' : 'cfo-pill-slate'}`}>{m.canViewAllSites ? 'All sites' : 'Assigned sites'}</span></td>
+                      <td className="cfo-num">{m.dailyExpenseRequestLimitNgn.toFixed(2)}</td>
+                      <td className="cfo-num">{m.mortalityAlertThresholdPct.toFixed(2)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              </div>
+            )}
+          </section>
+
           <Section title="Create User" description="New users must change their initial password at first sign-in.">
             <FormShell action={createUserAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Staff code"><TextInput name="staffCode" required placeholder="PLK-EMP-0005" /></Field>
@@ -85,6 +120,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <option value="CFO">{ROLE_LABEL.CFO}</option>
                   <option value="HOD">{ROLE_LABEL.HOD}</option>
                   <option value="OPERATIONS_STAFF">{ROLE_LABEL.OPERATIONS_STAFF}</option>
+                  <option value="FARM_MANAGER">{ROLE_LABEL.FARM_MANAGER}</option>
                 </Select>
               </Field>
               <Field label="Initial password" hint="Minimum 8 characters"><TextInput name="password" type="password" minLength={8} required /></Field>

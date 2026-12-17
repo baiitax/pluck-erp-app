@@ -5,6 +5,8 @@ import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
 import ExecutiveAccountingSchedules from '@/components/cfo/ExecutiveAccountingSchedules';
 import { hasIncompleteBankEvidence } from '@/lib/executive-accounting';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import DivisionSegmentedControl, { type DivisionView } from '@/components/cfo/DivisionSegmentedControl';
+import FarmDivisionBand from '@/components/cfo/FarmDivisionBand';
 import { runQuery } from '@/lib/data-result';
 import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
 import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
@@ -24,9 +26,10 @@ export const maxDuration = 30;
 const card = 'min-w-0 rounded-2xl border border-slate-200 bg-white shadow-[0_2px_14px_rgba(15,23,42,0.04)] print:break-inside-avoid print:rounded-none print:border-slate-400 print:shadow-none';
 const money = (value: string) => moneyNGN(value, { code: false });
 
-export default async function ExecutiveDashboard({ searchParams }: { searchParams: Promise<{ season?: string; year?: string }> }) {
+export default async function ExecutiveDashboard({ searchParams }: { searchParams: Promise<{ season?: string; year?: string; division?: string }> }) {
   await requireFinanceOrRedirect();
   const params = await searchParams;
+  const division: DivisionView = params.division === 'POULTRY_FARM' ? 'POULTRY_FARM' : params.division === 'AGRO_EXPORT' ? 'AGRO_EXPORT' : 'CONSOLIDATED';
   const season = parseSeason(params.season);
   const year = parseYear(params.year, defaultYearFor(season));
   const period = resolvePeriod(season, year);
@@ -42,7 +45,10 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 print:text-black">Financial position, operating performance and the decisions requiring attention — in one place.</p>
           <p className="num mt-4 text-[11px] font-medium tracking-[0.02em] text-[#00BC60] print:text-black">{period.label} <span className="mx-2 text-white/40">·</span> NGN reporting <span className="mx-2 text-white/40">·</span> Director / CFO</p>
         </div>
-        <div className="rounded-xl bg-white p-1.5 shadow-sm print:hidden"><PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} /></div>
+        <div className="flex flex-col items-end gap-2 print:hidden">
+          <DivisionSegmentedControl value={division} />
+          <div className="rounded-xl bg-white p-1.5 shadow-sm"><PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} /></div>
+        </div>
       </div>
       <div className="num flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 bg-white/[0.04] px-5 py-2.5 text-[11px] text-slate-300 sm:px-7 print:border-slate-300 print:text-black">
         <span>Period: {period.start.toISOString().slice(0, 10)} to {period.lastDay.toISOString().slice(0, 10)}</span>
@@ -51,6 +57,7 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
       </div>
     </header>
     <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950"><strong>Decision-use caution:</strong> Independent reconciliation is outstanding. Existing source engines use different date cutoffs for some balances and period movements; figures are not a certified statement. Confirm cash snapshots, FX dates and ledger completeness before acting.</div>
+    {division === 'POULTRY_FARM' && result.ok && <FarmDivisionBand data={result.data} season={season} year={year} href="/finance/farm-house" />}
     {!result.ok ? <FinancialFailSafe
       source="The Executive Dashboard"
       detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}

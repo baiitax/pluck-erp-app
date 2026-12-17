@@ -91,4 +91,7 @@ export const INTERNAL_DOC_TYPES: readonly DocType[] = [
   'supplier-ledger',
   'payable-ledger',
   'investment-report',
+  'farm-house-financial-pack',
+  'flock-batch-lifecycle',
+  'farm-gate-invoice-waybill',
 ] as const;

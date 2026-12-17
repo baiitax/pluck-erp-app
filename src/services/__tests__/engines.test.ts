@@ -237,6 +237,6 @@ describe('ValuationEngine — asset-backed EV', () => {
     expect(valuationTiesOut(v)).toBe(true);
     const bridge = valuationBridge(v);
     expect(bridge.at(-1)?.runningNgn.equals(v.enterpriseValueNgn)).toBe(true);
-    expect(bridge).toHaveLength(8);
+    expect(bridge).toHaveLength(10);
   });
 });

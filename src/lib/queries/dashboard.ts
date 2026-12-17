@@ -155,6 +155,14 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
   const fixedAssets = money(faSum._sum.netBookValueNgn?.toString() ?? '0');
 
   const invRows = await db.investment.findMany({ where: { status: 'ACTIVE' }, select: { currency: true, currentValue: true } });
+  // Poultry division: IAS 41 biological assets + IAS 2 farm inventories (egg room + feed/vet store).
+  const [bioSum, eggSum, storeSum] = await Promise.all([
+    db.flockBatch.aggregate({ _sum: { carryingBiologicalValueNgn: true } }),
+    db.eggRoomStock.aggregate({ _sum: { carryingValueNgn: true } }),
+    db.farmInputItem.aggregate({ _sum: { carryingValueNgn: true } }),
+  ]);
+  const biologicalAssetsNgn = money(bioSum._sum.carryingBiologicalValueNgn?.toString() ?? '0');
+  const farmInventoriesNgn = money(money(eggSum._sum.carryingValueNgn?.toString() ?? '0').plus(money(storeSum._sum.carryingValueNgn?.toString() ?? '0')));
   let investmentsNgn = new Decimal(0);
   for (const i of invRows) {
     investmentsNgn = investmentsNgn.plus(i.currency === 'USD' ? usdToNgn(i.currentValue.toString(), closingFx.gt(0) ? closingFx : toDecimal(1)) : toDecimal(i.currentValue.toString()));
@@ -170,6 +178,8 @@ export async function getDashboardData(periodStart: Date, periodEnd: Date, repor
     investmentsNgn: money(investmentsNgn).toString(),
     corporatePayablesNgn: money(corporateNgn).toString(),
     tradeCreditorsNgn: money(tradeCreditor).toString(),
+    biologicalAssetsNgn: biologicalAssetsNgn.toString(),
+    farmInventoriesNgn: farmInventoriesNgn.toString(),
   });
 
   // ---- P&L (period) ----

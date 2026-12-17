@@ -23,10 +23,43 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
   const dupe = await db.user.findFirst({ where: { OR: [{ email: d.email.toLowerCase() }, { staffCode: d.staffCode }] } });
   if (dupe) return { error: 'A user with that email or staff code already exists.' };
 
+  // FARM_MANAGER requires a farm profile; validate before opening the transaction.
+  let farmProfile: { primarySiteId: string; siteIds: string[]; specialization: string | null; license: string | null; limit: string; threshold: string } | null = null;
+  if (d.role === 'FARM_MANAGER') {
+    const primary = d.primaryFarmSiteId && d.primaryFarmSiteId !== '' ? d.primaryFarmSiteId : '';
+    if (!primary) return { error: 'A Farm Manager needs a primary farm site.' };
+    const sites = await db.farmSite.findMany({ where: { isActive: true }, select: { id: true } });
+    const valid = new Set(sites.map(x => x.id));
+    if (!valid.has(primary)) return { error: 'Invalid primary farm site.' };
+    let assigned: string[] = [];
+    if (d.assignedSiteIds) { try { const p = JSON.parse(d.assignedSiteIds); if (Array.isArray(p)) assigned = p.filter((x): x is string => typeof x === 'string' && valid.has(x)); } catch { assigned = []; } }
+    const merged = Array.from(new Set([primary, ...assigned]));
+    farmProfile = {
+      primarySiteId: primary,
+      siteIds: merged,
+      specialization: d.specialization ? d.specialization : null,
+      license: d.licenseOrVetRegNo ? d.licenseOrVetRegNo : null,
+      limit: d.dailyExpenseRequestLimitNgn && d.dailyExpenseRequestLimitNgn !== '' ? String(d.dailyExpenseRequestLimitNgn) : '250000.00',
+      threshold: d.mortalityAlertThresholdPct && d.mortalityAlertThresholdPct !== '' ? String(d.mortalityAlertThresholdPct) : '0.50',
+    };
+  }
+
   const passwordHash = await hashPassword(d.password);
   await db.$transaction(async tx => {
     const u = await tx.user.create({ data: { staffCode: d.staffCode, fullName: d.fullName, email: d.email.toLowerCase(), phone: d.phone || null, passwordHash, role: d.role, mustChangePassword: true } });
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'USER', entityId: u.id, action: 'CREATE', after: { email: u.email, role: u.role, isActive: u.isActive, mustChangePassword: u.mustChangePassword } });
+    if (farmProfile) {
+      const count = await tx.farmManager.count();
+      const managerCode = `FM-${new Date().getUTCFullYear()}-${String(count + 1).padStart(3, '0')}`;
+      await tx.farmManager.create({ data: {
+        managerCode, userId: u.id, primaryFarmSiteId: farmProfile.primarySiteId,
+        assignedSiteIds: farmProfile.siteIds, canViewAllSites: false,
+        specialization: farmProfile.specialization, licenseOrVetRegNo: farmProfile.license,
+        dailyExpenseRequestLimitNgn: farmProfile.limit, mortalityAlertThresholdPct: farmProfile.threshold,
+        appointedAt: new Date(), appointedById: session.userId, isActive: true,
+      } });
+      await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'FARM_MANAGER', entityId: u.id, action: 'APPOINT', after: { managerCode, role: 'FARM_MANAGER', primaryFarmSiteId: farmProfile.primarySiteId, siteCount: farmProfile.siteIds.length } });
+    }
   });
   revalidatePath('/settings/users'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
   revalidatePath('/dashboard/executive');
