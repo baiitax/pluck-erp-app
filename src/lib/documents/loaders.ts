@@ -754,15 +754,33 @@ export async function loadDocument(type: DocType, id: string): Promise<DocumentP
           poultryHouse: { select: { houseCode: true, name: true } },
         },
       });
+      // Every journal entry that names this batch — intake, point-of-lay
+      // transfer, daily run costs and monthly amortization. Previously only
+      // FLOCK_AMORTIZATION was read, so a flock that had not yet been
+      // amortised (the common case for a young or loss-making batch) printed an
+      // empty table and the document looked broken.
       const batchEntries = await db.journalEntry.findMany({
-        where: { sourceType: 'FLOCK_AMORTIZATION', sourceId: id },
-        select: { entryRef: true, entryDate: true, memo: true, lines: { select: { debitNgn: true, creditNgn: true, glAccount: { select: { accountCode: true } } } } },
+        where: {
+          division: 'POULTRY_FARM',
+          OR: [
+            { sourceType: 'FLOCK_AMORTIZATION', sourceId: id },
+            { sourceType: 'FLOCK_BATCH', sourceId: id },
+          ],
+        },
+        select: { entryRef: true, entryDate: true, memo: true, sourceType: true, lines: { select: { debitNgn: true, creditNgn: true, glAccount: { select: { accountCode: true } } } } },
         orderBy: { entryDate: 'asc' },
         take: 60,
       });
-      const amortRows = batchEntries.map((e) => {
-        const charge = e.lines.filter((l) => l.glAccount.accountCode === '5130').reduce((a, l) => a.plus(toDecimal(l.debitNgn.toString())), new Decimal(0));
-        return { period: e.entryDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), charge: moneyNGN(charge), memo: e.memo };
+      const lifecycleRows = batchEntries.map((e) => {
+        const debit = e.lines.reduce((a, l) => a.plus(toDecimal(l.debitNgn.toString())), new Decimal(0));
+        return {
+          period: `${dmy(e.entryDate)} · ${e.entryRef}`,
+          stage: e.sourceType === 'FLOCK_AMORTIZATION'
+            ? 'Amortization'
+            : /^point of lay/i.test(e.memo) ? 'Point-of-lay transfer' : 'DOC capitalisation',
+          charge: moneyNGN(debit),
+          memo: e.memo,
+        };
       });
       return {
         title: 'Flock batch lifecycle',
@@ -794,13 +812,14 @@ export async function loadDocument(type: DocType, id: string): Promise<DocumentP
         ],
         table: {
           columns: [
-            { key: 'period', header: 'Period' },
-            { key: 'charge', header: 'Amortization (Dr 5130)', num: true },
+            { key: 'period', header: 'Date · entry' },
+            { key: 'stage', header: 'Stage' },
+            { key: 'charge', header: 'Value posted', num: true },
             { key: 'memo', header: 'Memo' },
           ],
-          rows: amortRows,
+          rows: lifecycleRows,
         },
-        source: 'flock_batches · journal_entries (FLOCK_AMORTIZATION) · journal_lines (5130/1569)',
+        source: 'flock_batches · journal_entries (FLOCK_BATCH, FLOCK_AMORTIZATION) · journal_lines (1550/1560/1569/5130)',
         signatures: ['Farm Manager', 'CFO'],
       };
     }
