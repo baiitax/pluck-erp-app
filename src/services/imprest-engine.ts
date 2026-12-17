@@ -33,6 +33,12 @@ export interface ImprestMovementTotals {
   disbursedNgn: Decimal;
   /** WASTE_SALE_REPAYMENT + REPAYMENT_TO_OFFICE: cash handed back to the office. */
   repaidNgn: Decimal;
+  /**
+   * ADJUSTMENT entries, signed. An adjustment moves the float either way, so it
+   * is carried separately rather than folded into disbursed or repaid. Optional
+   * so existing callers that predate the adjustment column still compile.
+   */
+  adjustmentNgn?: Decimal;
   /** Approved general expenses paid out of the float. */
   expensesNgn: Decimal;
   /** How many expense rows make up `expensesNgn` (for the audit line). */
@@ -40,7 +46,9 @@ export interface ImprestMovementTotals {
 }
 
 export interface ImprestPosition extends ImprestMovementTotals {
-  /** disbursed − repaid − expenses. Negative means the float is overspent. */
+  /** Signed ADJUSTMENT entries, always present on a computed position. */
+  adjustmentNgn: Decimal;
+  /** disbursed + adjustment − repaid − expenses. Negative means the float is overspent. */
   availableNgn: Decimal;
   overspent: boolean;
   /** Share of the disbursed float that has left the purse, as a percentage. */
@@ -51,10 +59,12 @@ export interface ImprestPosition extends ImprestMovementTotals {
 export function computeImprestPosition(totals: ImprestMovementTotals): ImprestPosition {
   const disbursed = toDecimal(totals.disbursedNgn);
   const repaid = toDecimal(totals.repaidNgn);
+  const adjustment = toDecimal(totals.adjustmentNgn ?? 0);
   const expenses = toDecimal(totals.expensesNgn);
-  const available = disbursed.minus(repaid).minus(expenses);
+  // available = funding + signed adjustments − repaid − expenses paid
+  const available = disbursed.plus(adjustment).minus(repaid).minus(expenses);
 
-  const spent = repaid.plus(expenses);
+  const spent = repaid.plus(expenses).minus(adjustment);
   const utilisedPct = disbursed.isZero()
     ? '0.00'
     : spent.div(disbursed).times(100).toDecimalPlaces(2).toFixed(2);
@@ -62,6 +72,7 @@ export function computeImprestPosition(totals: ImprestMovementTotals): ImprestPo
   return {
     disbursedNgn: disbursed,
     repaidNgn: repaid,
+    adjustmentNgn: adjustment,
     expensesNgn: expenses,
     expenseCount: totals.expenseCount,
     availableNgn: available,
@@ -78,6 +89,7 @@ interface ImprestAccountRow {
   status: string;
   disbursed_ngn: string;
   repaid_ngn: string;
+  adjustment_ngn: string;
   entries: string;
   last_movement: Date | string | null;
 }
@@ -97,6 +109,7 @@ export interface ImprestAccountPosition {
   status: string;
   disbursedNgn: string;
   repaidNgn: string;
+  adjustmentNgn: string;
   /** Float cash still with the custodian, before charging expenses to it. */
   cashWithCustodianNgn: string;
   entries: number;
@@ -130,6 +143,7 @@ export async function getImprestBridge(asOf: Date): Promise<ImprestBridge> {
               ia.float_ceiling_ngn::text AS float_ceiling_ngn, ia.status::text AS status,
               COALESCE(SUM(CASE WHEN t.entry_type::text = 'FUNDING' THEN t.amount_ngn ELSE 0 END), 0)::text AS disbursed_ngn,
               COALESCE(SUM(CASE WHEN t.entry_type::text IN ('WASTE_SALE_REPAYMENT','REPAYMENT_TO_OFFICE') THEN t.amount_ngn ELSE 0 END), 0)::text AS repaid_ngn,
+              COALESCE(SUM(CASE WHEN t.entry_type::text = 'ADJUSTMENT' THEN t.amount_ngn ELSE 0 END), 0)::text AS adjustment_ngn,
               COUNT(t.id)::text AS entries,
               MAX(t.transaction_date) AS last_movement
          FROM public.imprest_accounts ia
@@ -153,6 +167,7 @@ export async function getImprestBridge(asOf: Date): Promise<ImprestBridge> {
   const accounts: ImprestAccountPosition[] = accountRows.map((r) => {
     const disbursed = toDecimal(r.disbursed_ngn);
     const repaid = toDecimal(r.repaid_ngn);
+    const adjustment = toDecimal(r.adjustment_ngn);
     return {
       code: r.account_code,
       custodian: r.custodian_name,
@@ -161,7 +176,8 @@ export async function getImprestBridge(asOf: Date): Promise<ImprestBridge> {
       status: r.status,
       disbursedNgn: disbursed.toFixed(2),
       repaidNgn: repaid.toFixed(2),
-      cashWithCustodianNgn: disbursed.minus(repaid).toFixed(2),
+      adjustmentNgn: adjustment.toFixed(2),
+      cashWithCustodianNgn: disbursed.plus(adjustment).minus(repaid).toFixed(2),
       entries: Number(r.entries),
       lastMovement: isoDay(r.last_movement),
     };
@@ -169,11 +185,13 @@ export async function getImprestBridge(asOf: Date): Promise<ImprestBridge> {
 
   const disbursed = accounts.reduce((acc, a) => acc.plus(toDecimal(a.disbursedNgn)), new Decimal(0));
   const repaid = accounts.reduce((acc, a) => acc.plus(toDecimal(a.repaidNgn)), new Decimal(0));
+  const adjustment = accounts.reduce((acc, a) => acc.plus(toDecimal(a.adjustmentNgn)), new Decimal(0));
   const expense = expenseRows[0];
 
   const position = computeImprestPosition({
     disbursedNgn: disbursed,
     repaidNgn: repaid,
+    adjustmentNgn: adjustment,
     expensesNgn: toDecimal(expense?.expenses_ngn ?? '0'),
     expenseCount: Number(expense?.expense_count ?? 0),
   });

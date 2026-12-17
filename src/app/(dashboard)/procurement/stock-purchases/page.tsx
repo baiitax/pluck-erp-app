@@ -17,7 +17,7 @@ import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { getRawAvcoByProduct } from '@/lib/queries/inventory';
-import { kgFormat, moneyCompact, toDecimal } from '@/lib/money';
+import { kgFormat, moneyCompact, sumDecimals, toDecimal } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Stock Purchases' };
 
@@ -50,9 +50,11 @@ export default async function StockPurchasesPage() {
 
   const avcoByProduct = new Map((res.ok ? res.data.avco : []).map((row) => [row.productId, row.avcoPerKg.toString()]));
   const pending = res.ok ? res.data.purchases.filter((p) => p.status === 'PENDING') : [];
+  // Decimal sum — a money total built from JS floats can drift a kobo from the
+  // per-row figures printed beside it.
   const approvedValue = res.ok
-    ? res.data.purchases.filter((p) => p.status === 'APPROVED').reduce((sum, p) => sum + Number(p.totalNgn), 0)
-    : 0;
+    ? sumDecimals(res.data.purchases.filter((p) => p.status === 'APPROVED').map((p) => p.totalNgn))
+    : toDecimal(0);
 
   return (
     <div className="space-y-5">

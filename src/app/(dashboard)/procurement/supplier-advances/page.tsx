@@ -13,12 +13,13 @@ import { createSupplierAdvanceAction } from '@/actions/procurement';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { moneyCompact } from '@/lib/money';
+import { moneyCompact, sumDecimals, toDecimal } from '@/lib/money';
+import { signedAdvance } from '@/services/supplier-ledger-engine';
 
 export const metadata: Metadata = { title: 'Supplier Advances' };
 
 async function getPageData() {
-  const [advances, suppliers, products, banks] = await Promise.all([
+  const [advances, suppliers, products, banks, ledger] = await Promise.all([
     db.supplierAdvance.findMany({
       orderBy: [{ transactionDate: 'desc' }, { createdAt: 'desc' }],
       take: 200,
@@ -32,13 +33,33 @@ async function getPageData() {
     db.supplier.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, select: { id: true, name: true } }),
     db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
     db.bankAccount.findMany({ where: { isActive: true, currency: 'NGN' }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountNumber: true } }),
+    // The KPI totals are LEDGER totals — they must come from an aggregate over
+    // every row, not from summing the 200 rows the table happens to show.
+    db.supplierAdvance.groupBy({ by: ['entryType'], _sum: { amountNgn: true }, _count: { _all: true } }),
   ]);
-  return { advances, suppliers, products, banks };
+  return { advances, suppliers, products, banks, ledger };
 }
 
 export default async function SupplierAdvancesPage() {
   await requirePermissionOrRedirect('advances.read');
   const res = await runQuery(getPageData, 'SupplierAdvances');
+  // Ledger totals come from the GROUP BY over every row, not from the 200 rows
+  // the table shows, and every type is signed by the SAME rule the supplier
+  // ledger page uses (`signedAdvance`): a REFUND is stored positive and moves
+  // cash back, so it must reduce the prepaid asset — adding it would inflate
+  // the asset by twice the refund.
+  const ledgerRows = res.ok ? res.data.ledger : [];
+  const signedByType = (type: 'DISBURSEMENT' | 'REFUND' | 'ADJUSTMENT') =>
+    sumDecimals(
+      ledgerRows
+        .filter((r) => r.entryType === type)
+        .map((r) => signedAdvance({ entryType: type, amountNgn: toDecimal(r._sum.amountNgn ?? 0).toFixed(2) })),
+    );
+  const disbursed = signedByType('DISBURSEMENT');
+  const refunds = signedByType('REFUND');
+  const adjustments = signedByType('ADJUSTMENT');
+  const netAdvance = disbursed.plus(refunds).plus(adjustments);
+  const totalEntries = ledgerRows.reduce((n, r) => n + (r._count?._all ?? 0), 0);
   const today = new Date().toISOString().slice(0, 10);
   const session = await requirePermissionOrRedirect('advances.read');
   const canCapture = sessionCan(session, 'advances.capture');
@@ -66,31 +87,34 @@ export default async function SupplierAdvancesPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <KpiStatCard
               label="Entries on file"
-              value={String(res.data.advances.length)}
-              sub="Most recent 200 records"
+              value={totalEntries.toLocaleString('en-GB')}
+              sub={`${res.data.advances.length} shown below · most recent first`}
               tone="info"
-              source="supplier_advances"
+              source="COUNT(supplier_advances)"
             />
             <KpiStatCard
               label="Prepaid asset (net)"
-              value={moneyCompact(res.data.advances.reduce((sum, a) => sum + Number(a.amountNgn), 0), 'NGN')}
-              sub="Signed sum of every entry on file"
-              tone={res.data.advances.reduce((sum, a) => sum + Number(a.amountNgn), 0) >= 0 ? 'positive' : 'negative'}
-              source="supplier_advances.amount_ngn"
+              value={moneyCompact(netAdvance, 'NGN')}
+              sub="Signed sum of every advance entry in the ledger"
+              tone={netAdvance.gte(0) ? 'positive' : 'negative'}
+              source="SUM(supplier_advances.amount_ngn)"
+              exact={netAdvance.toFixed(2)}
             />
             <KpiStatCard
               label="Disbursed cash"
-              value={moneyCompact(res.data.advances.filter((a) => a.entryType === 'DISBURSEMENT').reduce((sum, a) => sum + Number(a.amountNgn), 0), 'NGN')}
-              sub="Advances paid to agents"
+              value={moneyCompact(disbursed, 'NGN')}
+              sub="Advances paid to agents · entry_type = DISBURSEMENT"
               tone="warning"
-              source="entry_type = DISBURSEMENT"
+              source="SUM(amount_ngn) WHERE entry_type = DISBURSEMENT"
+              exact={disbursed.toFixed(2)}
             />
             <KpiStatCard
               label="Returned by agents"
-              value={moneyCompact(Math.abs(res.data.advances.filter((a) => a.entryType === 'REFUND').reduce((sum, a) => sum + Number(a.amountNgn), 0)), 'NGN')}
-              sub="Refunds and reversals"
+              value={moneyCompact(refunds.abs(), 'NGN')}
+              sub="Refunds and reversals · entry_type = REFUND"
               tone="positive"
-              source="entry_type = REFUND"
+              source="SUM(amount_ngn) WHERE entry_type = REFUND"
+              exact={refunds.abs().toFixed(2)}
             />
           </div>
 

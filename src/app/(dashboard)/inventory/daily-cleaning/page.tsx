@@ -43,7 +43,7 @@ export default async function DailyCleaningPage() {
       <PageHeader
         eyebrow="Milling & Warehouse"
         title="Daily Cleaning & Milling Log"
-        description="Each cleaning run records raw input, clean output and all nine by-product streams. The mass balance closes live in the browser before submission; approval posts the movement to stock."
+        description="Each cleaning run records raw input, clean output and the eight by-product grades; unseen loss is the balancing figure (raw − clean − Σ by-products) and is computed for you. The balance shows live before submission; approval posts the movement to stock."
         actions={<Link href="/inventory/daily-cleaning/approve" className="inline-flex h-9 items-center rounded-lg border border-cfo-line bg-white px-3 text-[12px] font-semibold text-cfo-ink">Approval Queue →</Link>}
       />
       {!res.ok ? (

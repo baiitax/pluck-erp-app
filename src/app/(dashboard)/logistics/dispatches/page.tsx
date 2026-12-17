@@ -58,7 +58,14 @@ export default async function DispatchesPage({
   const counts = res.ok ? res.data.counts : [];
   const countOf = (status: string) => counts.find((c) => c.status === status)?._count._all ?? 0;
   const kgOf = (status: string) => toDecimal(counts.find((c) => c.status === status)?._sum.qtyKg?.toString() ?? '0');
-  const totalKg = counts.reduce((a, c) => a.plus(toDecimal(c._sum.qtyKg?.toString() ?? '0')), new Decimal(0));
+  // A CANCELLED waybill never leaves the warehouse, so it is excluded from
+  // "Total dispatched" exactly as it is excluded from the inventory ledger
+  // (inventory-engine.ts: `WHERE d.status <> 'CANCELLED'`) and from every
+  // shipped percentage. Including it overstated the figure by 102,275 kg.
+  const cancelledKg = kgOf('CANCELLED');
+  const totalKg = counts
+    .filter((c) => c.status !== 'CANCELLED')
+    .reduce((a, c) => a.plus(toDecimal(c._sum.qtyKg?.toString() ?? '0')), new Decimal(0));
   const deliveredKg = kgOf('DELIVERED');
 
   return (
@@ -121,10 +128,10 @@ export default async function DispatchesPage({
             <KpiStatCard
               label="Total dispatched"
               value={kgFormat(totalKg)}
-              sub={`${counts.reduce((a, c) => a + c._count._all, 0).toLocaleString('en-GB')} waybills · ${countOf('CANCELLED')} cancelled`}
+              sub={`${counts.filter((c) => c.status !== 'CANCELLED').reduce((a, c) => a + c._count._all, 0).toLocaleString('en-GB')} waybills shipped${countOf('CANCELLED') > 0 ? ` · ${countOf('CANCELLED')} cancelled (${kgFormat(cancelledKg)}) excluded` : ''}`}
               icon={<BsClipboardCheck size={16} />}
               tone="neutral"
-              source="SUM(dispatches.qty_kg) · all statuses"
+              source="SUM(dispatches.qty_kg) WHERE status <> CANCELLED"
               exact={totalKg.toFixed(3)}
             />
           </div>

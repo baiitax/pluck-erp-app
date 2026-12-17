@@ -99,7 +99,10 @@ export default async function TransfersPage() {
           />
 
           {canCapture && (
-            <Section title="Record Powder Milling" description="Loss = input − output. Loss is posted to the Powder waste grade.">
+            <Section
+              title="Record Powder Milling"
+              description="Loss = input − output — mill loss, not a by-product. It leaves CLEAN stock (input out, output in) and is NOT posted to the Powder waste grade, which is only the powder separated by a cleaning run."
+            >
               <FormShell action={createPowderMillingAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 <Field label="From product (input)">
                   <Select name="fromProductId" required defaultValue=""><option value="" disabled>Select…</option>{res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}</Select>

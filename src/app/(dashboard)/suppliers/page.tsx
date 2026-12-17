@@ -17,7 +17,7 @@ import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { computeSupplierLedger } from '@/services/supplier-ledger-engine';
-import { moneyCompact, pct } from '@/lib/money';
+import { moneyCompact, pct, sumDecimals } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Suppliers' };
 
@@ -45,8 +45,10 @@ export default async function SuppliersPage() {
   await requirePermissionOrRedirect('stock.read');
   const res = await runQuery(getSuppliers, 'Suppliers');
 
-  const totalAdvance = res.ok ? res.data.reduce((a, s) => a + Number(s.ledger.prepaidAdvanceNgn.toString()), 0) : 0;
-  const totalCreditor = res.ok ? res.data.reduce((a, s) => a + Number(s.ledger.tradeCreditorNgn.toString()), 0) : 0;
+  // Summed as Decimal, never as JS floats: a ledger total that drifts a kobo
+  // from the per-supplier cards on the same page is a real defect.
+  const totalAdvance = res.ok ? sumDecimals(res.data.map((s) => s.ledger.prepaidAdvanceNgn)) : null;
+  const totalCreditor = res.ok ? sumDecimals(res.data.map((s) => s.ledger.tradeCreditorNgn)) : null;
 
   return (
     <div className="space-y-5">
