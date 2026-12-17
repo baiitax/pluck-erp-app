@@ -20,6 +20,7 @@
  * ============================================================================
  */
 
+import { amountInWords } from '@/lib/amount-in-words';
 import { Decimal, kgFormat, moneyUSD, toDecimal } from '@/lib/money';
 import { db } from '@/lib/db';
 import {
@@ -162,6 +163,8 @@ export async function buildInvoiceSheet(id: string): Promise<InvoiceSheet> {
       { label: 'Freight/Ins', value: moneyPlain(freight, currency) },
       { label: 'GRAND TOTAL', value: moneyPlain(total, currency), emphasis: 'grand' },
     ],
+    totalInWords: amountInWords(total, currency),
+    currency,
     terms: EXPORT_TERMS,
     signatory: signatoryFor(po.approvedBy),
     source: 'purchase_orders (qty_kg, unit_price, freight_amount, total_amount) · customers · products · dispatches (bags_count)',
@@ -251,7 +254,7 @@ export async function buildWireTransferSheet(id: string): Promise<WireTransferSh
     { label: 'ACCOUNT NUMBER', value: bank?.accountNumber ?? '—' },
     { label: 'SWIFT / BIC CODE', value: bank?.swiftCode ?? '—' },
     { label: 'IBAN / SORT CODE', value: bank?.sortCode ?? '—' },
-    { label: 'TOTAL INVOICE VAL', value: `${moneyPlain(total, currency)} ${currency}` },
+    { label: 'TOTAL INVOICE VALUE', value: `${moneyPlain(total, currency)} ${currency}` },
   ];
 
   return {

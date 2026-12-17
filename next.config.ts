@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     // Prisma reads its generated client from disk at runtime; keep it in the
     // traced output even though it lives under src/.
     '/**': ['./src/generated/prisma/**/*'],
+    // The PDF engine embeds Plus Jakarta Sans and JetBrains Mono from disk.
+    // Without these the server bundle would ship without the .ttf files and
+    // every PDF endpoint would throw at runtime in production only.
+    '/api/pdf/**': ['./src/lib/pdf/fonts/*.ttf'],
   },
   // Baseline browser hardening for every response. HSTS is already asserted by
   // the platform; these close the gaps the review found (no CSP, no frame

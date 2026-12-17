@@ -120,6 +120,10 @@ export interface InvoiceSheet extends SheetBase {
     amount: string;
   };
   totals: Array<{ label: string; value: string; emphasis?: 'strong' | 'grand' }>;
+  /** Grand total spelled out, e.g. "TWO HUNDRED ... US DOLLARS ONLY". */
+  totalInWords: string;
+  /** Currency ISO code, for the words line and the PDF header. */
+  currency: string;
   terms: readonly string[];
 }
 
