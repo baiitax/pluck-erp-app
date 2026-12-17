@@ -31,6 +31,7 @@ import { db } from '@/lib/db';
 import { Decimal, toDecimal } from '@/lib/money';
 import { getInventoryPosition, seasonStartFor, type InventoryPosition } from '@/services/inventory-engine';
 import { buildWasteMatrix, type WasteMatrixRow } from '@/lib/queries/control-center';
+import { warehouseCards, type WarehouseCards } from '@/lib/warehouse-flows';
 import {
   balanceCleanRow,
   summarizeMassBalance,
@@ -81,13 +82,17 @@ export interface MassBalanceIssue {
 }
 
 export interface StockDashboardData {
-  warehouses: {
-    raw: { openingKg: string; closingKg: string; closingMt: string; deficit: boolean };
-    clean: { openingKg: string; closingKg: string; closingMt: string; deficit: boolean };
-    waste: { openingKg: string; closingKg: string; closingMt: string; deficit: boolean };
-  };
+  /** Per-stage proof: opening + season flows = closing, with the residual shown. */
+  warehouses: WarehouseCards;
   /** The season the stock ledger belongs to (closing year) and its opening day. */
-  ledger: { seasonYear: number; opensOn: string };
+  ledger: {
+    seasonYear: number;
+    opensOn: string;
+    /** True when the selected period starts after the season opened. */
+    openingIsSeasonOpen: boolean;
+    startOn: string;
+    endOn: string;
+  };
   wasteMatrix: WasteMatrixRow[];
   wasteTotals: { generatedKg: string; soldKg: string; closingKg: string };
   milling: MillingRow[];
@@ -206,18 +211,8 @@ export async function getStockDashboardData(periodStart: Date, periodEnd: Date):
 
   const pos = position as InventoryPosition;
 
-  const rawTotal = pos.products.reduce(
-    (acc, p) => ({ opening: acc.opening.plus(p.rawOpeningKg), closing: acc.closing.plus(p.rawClosingKg) }),
-    { opening: new Decimal(0), closing: new Decimal(0) },
-  );
-  const cleanTotal = pos.products.reduce(
-    (acc, p) => ({ opening: acc.opening.plus(p.cleanOpeningKg), closing: acc.closing.plus(p.cleanClosingKg) }),
-    { opening: new Decimal(0), closing: new Decimal(0) },
-  );
-  const wasteTotal = pos.products.reduce(
-    (acc, p) => ({ opening: acc.opening.plus(p.wasteOpeningKg), closing: acc.closing.plus(p.wasteClosingKg) }),
-    { opening: new Decimal(0), closing: new Decimal(0) },
-  );
+  // Opening + season flows = closing, per stage, with the proof residual.
+  const warehouses = warehouseCards(pos.products);
 
   const wasteMatrix = buildWasteMatrix(pos);
   const wasteTotals = wasteMatrix.reduce(
@@ -317,14 +312,16 @@ export async function getStockDashboardData(periodStart: Date, periodEnd: Date):
   const totalResidual = unseen.minus(rawUsed.minus(cleanGen).minus(wasteGen));
 
   return {
-    warehouses: {
-      raw: { openingKg: s3(rawTotal.opening), closingKg: s3(rawTotal.closing), closingMt: s3(rawTotal.closing.div(1000)), deficit: rawTotal.closing.lt(0) },
-      clean: { openingKg: s3(cleanTotal.opening), closingKg: s3(cleanTotal.closing), closingMt: s3(cleanTotal.closing.div(1000)), deficit: cleanTotal.closing.lt(0) },
-      waste: { openingKg: s3(wasteTotal.opening), closingKg: s3(wasteTotal.closing), closingMt: s3(wasteTotal.closing.div(1000)), deficit: wasteTotal.closing.lt(0) },
-    },
+    warehouses,
     ledger: {
       seasonYear: seasonStartFor(start).getUTCFullYear() + 1,
       opensOn: seasonStartFor(start).toISOString().slice(0, 10),
+      // TRUE when the window does NOT begin at the ledger's own opening day —
+      // i.e. "opening" is the season opening, not the opening of this period.
+      // The page must say so, or a 1-day window reads as a whole season.
+      openingIsSeasonOpen: start.getTime() > seasonStartFor(start).getTime(),
+      startOn: start.toISOString().slice(0, 10),
+      endOn: end.toISOString().slice(0, 10),
     },
     wasteMatrix,
     wasteTotals: {
