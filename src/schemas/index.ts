@@ -151,8 +151,12 @@ export const stockCountSchema = z.object({
   countDate: dateStr,
   warehouseSection: z.enum(['KANO_MAIN', 'KANO_MILLING', 'LAGOS_PORT', 'TRANSIT', 'OTHER']),
   counterName: z.string().trim().min(2).max(160),
-  systemQtyKg: decString({ min: 0 }),
+  // The system quantity is read off the ledger by the action, not typed by the
+  // counter. Kept optional so older callers and tests still parse; whatever is
+  // posted here is ignored (see actions/stock-count-system.ts).
+  systemQtyKg: decString({ min: 0 }).optional().or(z.literal('')),
   countedQtyKg: decString({ min: 0 }),
+  wasteGrade: z.enum(['RED_GUM', 'DANGER', 'STONE_GUM', 'TSAKI', 'DUST', 'GRADE_3', 'POWDER', 'GRADE_2_SPECIAL']).optional().or(z.literal('')),
   notes: z.string().trim().max(1000).optional().or(z.literal('')),
 });
 export const reconciliationSchema = z.object({

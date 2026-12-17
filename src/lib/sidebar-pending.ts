@@ -12,6 +12,11 @@ export async function getSidebarPendingCounts(allowedHrefs: readonly string[]): 
     { href: '/sales/approve-po', run: () => db.purchaseOrder.count({ where: { status: 'PENDING' } }) },
     { href: '/inventory/stock-counts', run: () => db.stockCount.count({ where: { status: 'SUBMITTED' } }) },
     { href: '/finance/expenses', run: () => db.expense.count({ where: { status: 'PENDING' } }) },
+    // Tickets awaiting a decision. The HOD's mobile "Approvals" sheet offers the
+    // tickets page, and its badge is the sum of every href in the triage list —
+    // without this entry the badge counted only the pages above and quietly
+    // under-reported the HOD's outstanding approvals by every open ticket.
+    { href: '/governance/tickets', run: () => db.approvalTicket.count({ where: { status: 'PENDING' } }) },
   ];
   const allowed = queries.filter(query => allowedHrefs.includes(query.href));
   const results = await Promise.allSettled(allowed.map(query => query.run()));

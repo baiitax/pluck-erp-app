@@ -3,11 +3,13 @@
 import { revalidatePath } from 'next/cache';
 
 import { db } from '@/lib/db';
+import type { Decimal } from 'decimal.js';
 import { writeAudit } from '@/lib/audit';
 import { requireActionSession } from '@/lib/session';
 import { money, toDecimal, toKgString, toMoneyString } from '@/lib/money';
 import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { cleaningLogSchema, powderMillingSchema, reconciliationSchema, stockCountSchema, transferSchema, expenseCategorySchema } from '@/schemas';
+import { readSystemQuantity, countVariance, withGradeNote } from '@/actions/stock-count-system';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
 
@@ -160,21 +162,42 @@ export async function createStockCountAction(_prev: ActionState, formData: FormD
   const parsed = stockCountSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
-  const system = toDecimal(d.systemQtyKg); const counted = toDecimal(d.countedQtyKg);
+  const counted = toDecimal(d.countedQtyKg);
+  const wasteGrade = d.stage === 'WASTE' ? (String(formData.get('wasteGrade') ?? '').trim() || null) : null;
+  if (d.stage === 'WASTE' && !wasteGrade) {
+    return { error: 'Choose the by-product grade being counted — the system balance is held per grade.' };
+  }
+  // The system quantity is read off the LEDGER at the count date, never off the
+  // form: a variance the counter types the base of is not a control. See
+  // `actions/stock-count-system.ts`.
+  let system: Decimal;
+  let cellLabel: string;
+  try {
+    const read = await readSystemQuantity({ productId: d.productId, stage: d.stage, wasteGrade, countDate: new Date(d.countDate) });
+    system = read.systemKg;
+    cellLabel = read.cellLabel;
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+  const variance = countVariance(counted, system);
+  const notes = withGradeNote(d.notes, d.stage, wasteGrade);
   const countRef = await refOf('SC', await db.stockCount.count());
   await db.$transaction(async (tx) => {
     const c = await tx.stockCount.create({
       data: {
         countRef, productId: d.productId, stage: d.stage, countDate: new Date(d.countDate),
         warehouseSection: d.warehouseSection, counterName: d.counterName, fiscalYear: new Date(d.countDate).getUTCFullYear(),
-        systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(counted.minus(system)),
-        status: 'SUBMITTED', notes: d.notes || null, countedById: session.userId,
+        systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(variance),
+        status: 'SUBMITTED', notes, countedById: session.userId,
       },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: c.id, action: 'CREATE', after: { countRef } });
+    await writeAudit(tx, {
+      actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: c.id, action: 'CREATE',
+      after: { countRef, cellLabel, systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(variance), submittedSystemQtyIgnored: d.systemQtyKg !== toKgString(system) },
+    });
   });
   revalidatePath('/inventory/stock-counts');
-  return { ok: true, message: `Stock count ${countRef} submitted.` };
+  return { ok: true, message: `Stock count ${countRef} submitted — variance ${variance.toFixed(3)} kg against the ledger.` };
 }
 
 export async function verifyStockCountAction(formData: FormData): Promise<void> {
@@ -184,12 +207,23 @@ export async function verifyStockCountAction(formData: FormData): Promise<void> 
   if (!['DIRECTOR', 'CFO', 'HOD'].includes(session.role)) throw new Error('FORBIDDEN: stock count verification');
   const id = String(formData.get('id') ?? '');
   if (!id) return;
+  const justification = readJustification(formData);
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM public.stock_counts WHERE id = ${id}::uuid FOR UPDATE`;
     const c = await tx.stockCount.findUniqueOrThrow({ where: { id } });
     if (c.status === 'SUBMITTED' || c.status === 'COUNTED') {
-      await tx.stockCount.update({ where: { id }, data: { status: 'VERIFIED', verifiedById: session.userId, verifiedAt: new Date() } });
-      await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: id, action: 'VERIFY', before: { status: c.status }, after: { status: 'VERIFIED' } });
+      // DUAL CONTROL — the officer who recorded the count may not also verify
+      // it: the whole point of the step is that someone other than the counter
+      // agrees the variance is real.
+      const dual = assertDualControl({ role: session.role, actorId: session.userId, capturedById: c.countedById, justification });
+      await tx.stockCount.update({
+        where: { id },
+        data: {
+          status: 'VERIFIED', verifiedById: session.userId, verifiedAt: new Date(),
+          ...(selfApprovalReasonSuffix(dual) ? { notes: [c.notes, selfApprovalReasonSuffix(dual)].filter(Boolean).join(' | ') } : {}),
+        },
+      });
+      await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: id, action: 'VERIFY', before: { status: c.status }, after: { status: 'VERIFIED', ...dualControlAuditFields(dual) } });
     }
   });
   revalidatePath('/inventory/stock-counts');
