@@ -5,11 +5,12 @@ import { BsArrowLeft } from 'react-icons/bs';
 
 import DocumentViewDispatcher from '@/components/documents/DocumentViewDispatcher';
 import DocumentToolbar from '@/components/documents/DocumentToolbar';
+import DocumentPreviewDrawer from '@/components/documents/DocumentPreviewDrawer';
 import PdfLink from '@/components/ui/PdfLink';
 import ShareSnapshotButton from '@/components/documents/ShareSnapshotButton';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import { findDoc } from '@/lib/documents/registry';
-import { isExportSheetType, loadDocumentBody } from '@/lib/documents/body';
+import { bodyTitle, isExportSheetType, loadDocumentBody } from '@/lib/documents/body';
 import { INTERNAL_DOC_TYPES } from '@/lib/pdf/reports';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -32,6 +33,13 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
 
   const id = decodeURIComponent(rawId);
   const res = await runQuery(() => loadDocumentBody(definition.type, id), `Document:${definition.type}`);
+  // One place decides which endpoint streams this document's PDF, so the
+  // preview drawer and the Download link can never disagree.
+  const pdfHref = isExportSheetType(definition.type)
+    ? `/api/pdf/export-dossier/${encodeURIComponent(id)}?doc=${definition.type}`
+    : INTERNAL_DOC_TYPES.includes(definition.type)
+      ? `/api/pdf/report/${definition.type}/${encodeURIComponent(id)}`
+      : null;
   // A mistyped or retired reference is a 404, not a data fault: Prisma reports
   // P2025 for a record that no longer exists.
   if (!res.ok && res.code === 'P2025') notFound();
@@ -47,21 +55,23 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
         </Link>
         <div className="flex flex-wrap items-start gap-2">
           <DocumentToolbar />
-          {isExportSheetType(definition.type) && (
+          {pdfHref && (
             <PdfLink
-              href={`/api/pdf/export-dossier/${id}?doc=${definition.type}`}
-              label={`Download ${definition.label} as PDF`}
-              caption="Download PDF"
-            />
-          )}
-          {INTERNAL_DOC_TYPES.includes(definition.type) && (
-            <PdfLink
-              href={`/api/pdf/report/${definition.type}/${encodeURIComponent(id)}`}
+              href={pdfHref}
               label={`Download ${definition.label} as PDF`}
               caption="Download PDF"
             />
           )}
           <ShareSnapshotButton type={definition.type} id={id} />
+          {res.ok && pdfHref && (
+            <DocumentPreviewDrawer
+              title={definition.label}
+              reference={bodyTitle(res.data).reference}
+              pdfHref={pdfHref}
+              pageHref={`/documents/${definition.type}/${encodeURIComponent(id)}`}
+              preview={<DocumentViewDispatcher body={res.data} />}
+            />
+          )}
         </div>
       </div>
 
