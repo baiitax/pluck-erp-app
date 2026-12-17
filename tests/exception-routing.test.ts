@@ -13,6 +13,13 @@ describe('exceptionHrefForRole', () => {
     }
   });
 
+  it('keeps the reconciliation deep link for HOD and floor staff now that the blueprint opens the register to them', () => {
+    for (const role of ['HOD', 'OPERATIONS_STAFF'] as const) {
+      expect(exceptionHrefForRole('NEGATIVE_STOCK', role, 'prod-1')).toBe('/inventory/reconciliation');
+      expect(exceptionHrefForRole('BOOKS_RESET', role, 'REC-261031-CLOSE-02')).toBe('/inventory/reconciliation?ref=REC-261031-CLOSE-02');
+    }
+  });
+
   it('never sends an HOD or floor operator to a page the route policy denies', () => {
     for (const role of ['HOD', 'OPERATIONS_STAFF'] as const) {
       for (const code of ['NEGATIVE_STOCK', 'NEGATIVE_WASTE', 'MASS_BALANCE_GAP', 'OPENING_NEGATIVE', 'RECONCILIATION_VARIANCE', 'BOOKS_RESET', 'DISPATCH_EXCEEDS_CLEAN', 'WORKING_CAPITAL_SHORTFALL', 'PAYABLE_MATURITY']) {
@@ -24,9 +31,8 @@ describe('exceptionHrefForRole', () => {
   });
 
   it('re-routes a finance-only destination to the floor control register and drops the ignored record query', () => {
-    expect(exceptionHrefForRole('NEGATIVE_STOCK', 'HOD', 'prod-1')).toBe(FLOOR_CONTROL_HREF);
-    expect(exceptionHrefForRole('BOOKS_RESET', 'HOD', 'REC-261031-CLOSE-02')).toBe(FLOOR_CONTROL_HREF);
-    expect(exceptionHrefForRole('NEGATIVE_STOCK', 'HOD', 'prod-1')).not.toContain('?');
+    expect(exceptionHrefForRole('WORKING_CAPITAL_SHORTFALL', 'HOD', 'entity-1')).toBe(FLOOR_CONTROL_HREF);
+    expect(exceptionHrefForRole('WORKING_CAPITAL_SHORTFALL', 'HOD', 'entity-1')).not.toContain('?');
   });
 
   it('keeps a destination the floor role may open, with its deep link', () => {

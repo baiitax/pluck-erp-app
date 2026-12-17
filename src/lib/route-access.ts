@@ -40,16 +40,18 @@ const ALWAYS_ALLOWED_PREFIXES: readonly string[] = ['/profile'];
  *
  * Every entry here must match a page that actually calls
  * `requireFinanceOrRedirect()` — the proxy and the page guard must agree, or a
- * role is bounced off a route the policy said it could open (the HOD's
- * exception cards used to link to `/inventory/reconciliation`, which the policy
- * allowed and the page then refused).
+ * role is bounced off a route the policy said it could open.
+ *
+ * `/inventory/reconciliation` is deliberately NOT here: the blueprint grants
+ * `reconciliation.read` to all four roles, so the page opens read-only to HOD
+ * and floor staff (capture and approval stay gated on their own permissions,
+ * and the page withholds balances while a blind count is open).
  */
 const FINANCE_ONLY_PREFIXES: readonly string[] = [
   '/',
   '/dashboard/executive',
   '/dashboard/liquidity',
   '/reports',
-  '/inventory/reconciliation',
   '/sales/customer-payments',
   '/treasury/investments',
   '/settings/users',

@@ -23,8 +23,8 @@ const SECTIONS = ['KANO_MAIN', 'KANO_MILLING', 'LAGOS_PORT', 'TRANSIT', 'OTHER']
 
 export default async function StockCountsPage() {
   const session = await requirePermissionOrRedirect('reconciliation.read');
-  const canCapture = sessionCan(session, 'reconciliation.capture');
-  const canVerify = ['DIRECTOR', 'CFO', 'HOD'].includes(session.role);
+  const canCapture = sessionCan(session, 'stock.capture');
+  const canVerify = sessionCan(session, 'stock.approve');
   const isBlind = session.role === 'OPERATIONS_STAFF';
 
   const res = await runQuery(async () => {
