@@ -103,7 +103,11 @@ export interface FarmHouseApprovalQueues {
   inputProcurement: number;
   millingRuns: number;
   farmExpenses: number;
+  /** All pen logs awaiting a decision — the daily record, abnormal or not. */
+  penLogs: number;
+  /** The abnormal-mortality subset, which posts a 5140 write-off. */
   abnormalWriteOffs: number;
+  eggCollections: number;
   farmSales: number;
 }
 
@@ -234,31 +238,29 @@ export async function getFarmHousePack(period: FarmHousePeriod, siteFilter: stri
     : toDecimal(0);
 
   // ---- Monthly trend ----
+  // One grouped query for the whole period. The previous loop fired two raw
+  // queries per month (24 round trips on a season view) and each approval
+  // click re-rendered the pack, so the operator waited seconds for a chart.
   const monthBuckets = monthsBetween(start, end);
-  const monthly: MonthlyFarmRow[] = [];
-  for (const mb of monthBuckets) {
-    const [mRev, mCost] = await Promise.all([
-      db.$queryRawUnsafe<Array<{ total: string }>>(
-        `SELECT COALESCE(SUM(jl.credit_ngn - jl.debit_ngn),0)::text AS total
-           FROM public.journal_lines jl JOIN public.journal_entries je ON je.id = jl.journal_entry_id
-           JOIN public.gl_accounts ga ON ga.id = jl.gl_account_id
-          WHERE je.division='POULTRY_FARM' AND ga.account_code IN ('4130','4140')
-            AND je.entry_date >= $1::date AND je.entry_date < $2::date`,
-        mb.start, mb.end,
-      ),
-      db.$queryRawUnsafe<Array<{ total: string }>>(
-        `SELECT COALESCE(SUM(jl.debit_ngn - jl.credit_ngn),0)::text AS total
-           FROM public.journal_lines jl JOIN public.journal_entries je ON je.id = jl.journal_entry_id
-           JOIN public.gl_accounts ga ON ga.id = jl.gl_account_id
-          WHERE je.division='POULTRY_FARM' AND ga.account_code IN ('5130','5140')
-            AND je.entry_date >= $1::date AND je.entry_date < $2::date`,
-        mb.start, mb.end,
-      ),
-    ]);
-    const rev = money(mRev[0]?.total ?? 0);
-    const cost = money(mCost[0]?.total ?? 0);
-    monthly.push({ month: mb.key, label: mb.label, revenueNgn: rev.toFixed(2), feedVetCostNgn: cost.toFixed(2), marginNgn: money(rev.minus(cost)).toFixed(2) });
-  }
+  const monthlyTotals = await db.$queryRawUnsafe<Array<{ month: string; rev: string; cost: string }>>(
+    `SELECT to_char(date_trunc('month', je.entry_date), 'YYYY-MM') AS month,
+            COALESCE(SUM(CASE WHEN ga.account_code IN ('4130','4140') THEN jl.credit_ngn - jl.debit_ngn ELSE 0 END),0)::text AS rev,
+            COALESCE(SUM(CASE WHEN ga.account_code IN ('5130','5140') THEN jl.debit_ngn - jl.credit_ngn ELSE 0 END),0)::text AS cost
+       FROM public.journal_lines jl
+       JOIN public.journal_entries je ON je.id = jl.journal_entry_id
+       JOIN public.gl_accounts ga ON ga.id = jl.gl_account_id
+      WHERE je.division = 'POULTRY_FARM'
+        AND je.entry_date >= $1::date AND je.entry_date < $2::date
+      GROUP BY 1`,
+    start, end,
+  );
+  const byMonth = new Map(monthlyTotals.map((row) => [row.month, row]));
+  const monthly: MonthlyFarmRow[] = monthBuckets.map((mb) => {
+    const row = byMonth.get(mb.key);
+    const rev = money(row?.rev ?? 0);
+    const cost = money(row?.cost ?? 0);
+    return { month: mb.key, label: mb.label, revenueNgn: rev.toFixed(2), feedVetCostNgn: cost.toFixed(2), marginNgn: money(rev.minus(cost)).toFixed(2) };
+  });
 
   // ---- Per-batch unit economics & ROI ----
   const batchEconomics: BatchUnitEconomics[] = flocks.map((f) => {
@@ -316,12 +318,20 @@ export async function getFarmHousePack(period: FarmHousePeriod, siteFilter: stri
     });
 
   // ---- Approval queues ----
-  const [qFlock, qInput, qMilling, qExpense, qAbnormal, qSale] = await Promise.all([
+  // Counts come from the shared queue definition (`lib/farm-approval-queues.ts`)
+  // so the sidebar badge, the tab counter and the panel rows always agree.
+  const [qFlock, qInput, qMilling, qExpense, qLog, qAbnormal, qEgg, qSale] = await Promise.all([
     db.flockBatch.count({ where: { status: 'PENDING_APPROVAL' } }),
     db.farmInputTransaction.count({ where: { status: 'PENDING' } }),
     db.feedMillingRun.count({ where: { status: 'PENDING' } }),
     db.expense.count({ where: { division: 'POULTRY_FARM', status: 'PENDING' } }),
+    // Every pen log a Farm Manager submits waits for a CFO/Director decision.
+    // This used to count only `isAbnormalMortality: true`, so an ordinary
+    // morning pen log never reached the Approval Centre and the CFO was shown
+    // a clean queue while the farm's daily record sat unapproved.
+    db.dailyFlockLog.count({ where: { status: 'PENDING' } }),
     db.dailyFlockLog.count({ where: { isAbnormalMortality: true, status: 'PENDING' } }),
+    db.dailyEggCollection.count({ where: { status: 'PENDING' } }),
     db.farmSaleOrder.count({ where: { approvalStatus: 'PENDING' } }),
   ]);
 
@@ -400,7 +410,9 @@ export async function getFarmHousePack(period: FarmHousePeriod, siteFilter: stri
       inputProcurement: qInput,
       millingRuns: qMilling,
       farmExpenses: qExpense,
+      penLogs: qLog,
       abnormalWriteOffs: qAbnormal,
+      eggCollections: qEgg,
       farmSales: qSale,
     },
     trialBalance: trialBalance.map((t) => ({ accountCode: t.accountCode, name: t.name, accountType: t.accountType, balanceNgn: t.balanceNgn.toFixed(2) })),

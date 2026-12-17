@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BatchEconomicsChart, FarmMonthlyChart, type BatchEconPoint, type FarmMonthlyPoint } from '@/components/farm/FarmHouseCharts';
 import FormShell from '@/components/forms/FormShell';
 import SubmitButton from '@/components/forms/SubmitButton';
+import ActionButton from '@/components/ui/ActionButton';
 import { approveDailyLogAction, approveEggCollectionAction, approveFarmSaleAction, approveFlockIntakeAction, approveInputTxAction } from '@/actions/farm';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
@@ -95,29 +96,38 @@ export function FinancialsTab({ pack }: { pack: FarmHousePack }) {
 /** Tab 2 — the five approval queues with inline approve actions. */
 export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
   const q = pack.approvalQueues;
-  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs] = await Promise.all([
+  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs, pendingMilling, pendingExpenses] = await Promise.all([
     db.flockBatch.findMany({ where: { status: 'PENDING_APPROVAL' }, include: { farmSite: { select: { siteCode: true } } }, take: 50 }),
     db.farmInputTransaction.findMany({ where: { status: 'PENDING' }, include: { item: { select: { name: true } } }, take: 50 }),
     db.farmSaleOrder.findMany({ where: { approvalStatus: 'PENDING' }, take: 50 }),
-    db.dailyFlockLog.findMany({ where: { isAbnormalMortality: true, status: 'PENDING' }, include: { flockBatch: { select: { batchRef: true } } }, take: 50 }),
+    // ALL pending pen logs, abnormal or not — an ordinary daily log is the
+    // farm's core record and it waits for the same CFO/Director sign-off.
+    db.dailyFlockLog.findMany({
+      where: { status: 'PENDING' },
+      include: { flockBatch: { select: { batchRef: true } } },
+      orderBy: { logDate: 'desc' },
+      take: 50,
+    }),
     db.dailyEggCollection.findMany({ where: { status: 'PENDING' }, include: { flockBatch: { select: { batchRef: true } } }, take: 50 }),
+    db.feedMillingRun.count({ where: { status: 'PENDING' } }),
+    db.expense.count({ where: { division: 'POULTRY_FARM', status: 'PENDING' } }),
   ]);
 
   return (
     <div className="space-y-5">
-      <Queue title={`1 · Flock / DOC capitalisation (${q.flockCapitalisation})`} empty="No flocks awaiting capitalisation.">
+      <Queue title={`1 · Flock / DOC capitalisation (${q.flockCapitalisation})`} empty="No flocks awaiting capitalisation." columns={['Batch', 'Site', 'Birds', 'DOC cost', 'Decision']}>
         {pendingFlocks.map((f) => (
           <tr key={f.id}>
             <td className="font-mono text-[11px]">{f.batchRef}</td>
             <td>{f.farmSite.siteCode}</td>
             <td className="cfo-num">{f.initialBirdCount.toLocaleString()}</td>
             <td className="cfo-num">{moneyNGN(f.initialAcquisitionTotalNgn, { code: false })}</td>
-            <td><form action={approveFlockIntakeAction}><input type="hidden" name="id" value={f.id} /><button className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Capitalise (Dr 1550)</button></form></td>
+            <td><ActionButton action={approveFlockIntakeAction} id={f.id} label={`Capitalise ${f.batchRef}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60" pendingLabel="Capitalising…">Capitalise (Dr 1550)</ActionButton></td>
           </tr>
         ))}
       </Queue>
 
-      <Queue title={`2 · Feed / grain / vet procurement (${q.inputProcurement})`} empty="No input receipts awaiting approval.">
+      <Queue title={`2 · Feed / grain / vet procurement (${q.inputProcurement})`} empty="No input receipts awaiting approval." columns={['Receipt', 'Item', 'Type', 'Qty', 'Cost', 'Decision']}>
         {pendingInputs.map((t) => (
           <tr key={t.id}>
             <td className="font-mono text-[11px]">{t.txRef}</td>
@@ -125,25 +135,44 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
             <td>{String(t.txType).replaceAll('_', ' ')}</td>
             <td className="cfo-num">{toDecimal(t.qtyDelta).toFixed(3)}</td>
             <td className="cfo-num">{moneyNGN(t.totalCostNgn, { code: false })}</td>
-            <td><form action={approveInputTxAction}><input type="hidden" name="id" value={t.id} /><button className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Approve</button></form></td>
+            <td><ActionButton action={approveInputTxAction} id={t.id} label={`Approve input receipt ${t.txRef}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60" pendingLabel="Posting…">Approve</ActionButton></td>
           </tr>
         ))}
       </Queue>
 
-      <Queue title={`3 · Abnormal mortality & write-offs (${q.abnormalWriteOffs})`} empty="No abnormal mortality write-offs pending.">
+      <Queue
+        title={`3 · Daily pen logs awaiting approval (${q.penLogs})`}
+        empty="No pen logs awaiting approval."
+        columns={['Log', 'Batch', 'Date', 'Opening birds', 'Mortality / culled', 'Feed + vet cost', 'Write-off', 'Decision']}
+      >
         {pendingLogs.map((l) => (
           <tr key={l.id}>
             <td className="font-mono text-[11px]">{l.logRef}</td>
             <td className="font-mono text-[11px]">{l.flockBatch.batchRef}</td>
             <td>{l.logDate.toLocaleDateString('en-GB')}</td>
-            <td className="cfo-num">{l.mortalityCount}</td>
+            <td className="cfo-num">{l.openingBirds.toLocaleString()}</td>
+            <td className="cfo-num">{l.mortalityCount}{l.culledCount > 0 ? ` / ${l.culledCount}` : ''}</td>
+            <td className="cfo-num">{toDecimal(l.feedCostNgn).plus(toDecimal(l.medicationCostNgn)).toFixed(2)}</td>
             <td className="cfo-num">{moneyNGN(l.abnormalWriteOffNgn, { code: false })}</td>
-            <td><form action={approveDailyLogAction}><input type="hidden" name="id" value={l.id} /><button className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Write off (Dr 5140)</button></form></td>
+            <td>
+              {l.isAbnormalMortality && (
+                <span className="cfo-pill cfo-pill-red mr-1.5">Abnormal · Dr 5140</span>
+              )}
+              <ActionButton
+                action={approveDailyLogAction}
+                id={l.id}
+                label={`Approve pen log ${l.logRef}`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
+                pendingLabel="Posting…"
+              >
+                {l.isAbnormalMortality ? 'Write off (Dr 5140)' : 'Approve'}
+              </ActionButton>
+            </td>
           </tr>
         ))}
       </Queue>
 
-      <Queue title={`4 · Credit sales / bulk discounts (${q.farmSales})`} empty="No farm gate sales awaiting approval.">
+      <Queue title={`4 · Credit sales / bulk discounts (${q.farmSales})`} empty="No farm gate sales awaiting approval." columns={['Sale', 'Buyer', 'Method', 'Total', 'Discount', 'Decision']}>
         {pendingSales.map((s) => (
           <tr key={s.id}>
             <td className="font-mono text-[11px]">{s.saleRef}</td>
@@ -151,12 +180,12 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
             <td>{String(s.paymentMethod).replaceAll('_', ' ')}</td>
             <td className="cfo-num">{moneyNGN(s.totalAmountNgn, { code: false })}</td>
             <td className="cfo-num">{moneyNGN(s.discountNgn, { code: false })}</td>
-            <td><form action={approveFarmSaleAction}><input type="hidden" name="id" value={s.id} /><button className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Approve &amp; post</button></form></td>
+            <td><ActionButton action={approveFarmSaleAction} id={s.id} label={`Approve and post sale ${s.saleRef}`} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60" pendingLabel="Posting…">Approve &amp; post</ActionButton></td>
           </tr>
         ))}
       </Queue>
 
-      <Queue title={`5 · Egg collections awaiting cost transfer (${pendingEggs.length})`} empty="No egg collections awaiting approval.">
+      <Queue title={`5 · Egg collections awaiting cost transfer (${q.eggCollections})`} empty="No egg collections awaiting approval." columns={['Collection', 'Batch', 'Good eggs', 'HDP %', 'Transfer']}>
         {pendingEggs.map((e) => (
           <tr key={e.id}>
             <td className="font-mono text-[11px]">{e.collectionRef}</td>
@@ -174,17 +203,55 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
         ))}
       </Queue>
 
-      <p className="text-[11px] text-[#5F6B57]">Every approval runs inside a serializable transaction with a row lock and writes an immutable audit entry. The farm-house overhead queue mirrors the standard expense approval at <Link href="/finance/expenses" className="font-semibold text-[#0C8838] hover:underline">/finance/expenses</Link> (POULTRY_FARM division).</p>
+      <p className="text-[11px] leading-5 text-[#5F6B57]">
+        Every approval runs inside a serializable transaction with a row lock and writes an immutable audit entry.
+        {pendingMilling > 0 && (
+          <> {pendingMilling} feed milling run(s) also await approval. </>
+        )}
+        {pendingExpenses > 0 && (
+          <>
+            {' '}The farm house overhead queue ({pendingExpenses}) is approved at{' '}
+            <Link href="/finance/expenses" className="font-semibold text-[#0C8838] hover:underline">/finance/expenses</Link>{' '}
+            (POULTRY_FARM division).
+          </>
+        )}
+      </p>
     </div>
   );
 }
 
-function Queue({ title, empty, children }: { title: string; empty: string; children: React.ReactNode }) {
-  const hasRows = Array.isArray(children) ? children.length > 0 : Boolean(children);
+function Queue({
+  title,
+  empty,
+  columns,
+  children,
+}: {
+  title: string;
+  empty: string;
+  /** Column headers — a queue row without labels is unreadable for a CFO. */
+  columns: string[];
+  children: React.ReactNode;
+}) {
+  const rows = (Array.isArray(children) ? children : [children]).filter(Boolean);
   return (
     <section className="overflow-hidden rounded-xl border border-[#DDE3DA] bg-white">
       <header className="border-b border-[#DDE3DA] px-4 py-2.5"><h3 className="text-[13px] font-bold">{title}</h3></header>
-      {!hasRows ? <p className="px-4 py-5 text-[12.5px] text-[#5F6B57]">{empty}</p> : <div className="overflow-x-auto print:overflow-visible"><table className="cfo-table"><tbody>{children}</tbody></table></div>}
+      {rows.length === 0 ? (
+        <p className="px-4 py-5 text-[12.5px] text-[#5F6B57]">{empty}</p>
+      ) : (
+        <div className="overflow-x-auto print:overflow-visible">
+          <table className="cfo-table">
+            <thead>
+              <tr>
+                {columns.map((column) => (
+                  <th key={column} scope="col">{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>{children}</tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }
