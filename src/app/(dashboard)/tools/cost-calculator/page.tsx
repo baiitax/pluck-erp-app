@@ -22,7 +22,7 @@ export default async function CostCalculatorPage() {
   const day = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
 
   const res = await runQuery(async () => {
-    const [products, fx, purchaseRows, saleRows, cleaningRows, wasteRows, costRows] = await Promise.all([
+    const [products, fx, purchaseRows, saleRows, cleaningRows, wasteRows, wasteGenRows, costRows] = await Promise.all([
       db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
       db.fxRate.findFirst({ where: { effectiveDate: { lte: day } }, orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } }),
       // Latest approved purchase per product drives the buying-price default.
@@ -53,11 +53,22 @@ export default async function CostCalculatorPage() {
           WHERE status = 'APPROVED' AND production_date <= $1::date`,
         day,
       ),
-      // Realised waste value per kg.
+      // Realised waste value per kg: what a kg of by-product actually fetched.
       db.$queryRawUnsafe<Array<{ amount: string; qty: string }>>(
         `SELECT COALESCE(SUM(total_amount_ngn), 0)::text AS amount, COALESCE(SUM(qty_kg), 0)::text AS qty
            FROM public.waste_sales
           WHERE sale_date <= $1::date`,
+        day,
+      ),
+      // By-product GENERATED as a share of raw — the same measure the milling
+      // dashboard calls "waste %" (sum of the eight by-product columns over raw
+      // used). It is NOT the same thing as the kg SOLD above: selling 4,547 kg
+      // of a 26,711 kg crop is a 2% sales rate, not a 2% recovery rate.
+      db.$queryRawUnsafe<Array<{ waste: string }>>(
+        `SELECT COALESCE(SUM(red_gum_kg + danger_kg + stone_gum_kg + tsaki_kg
+                          + dust_kg + grade_3_kg + powder_kg + grade_2_special_kg), 0)::text AS waste
+           FROM public.daily_cleaning_logs
+          WHERE status = 'APPROVED' AND production_date <= $1::date`,
         day,
       ),
       // What the business actually pays per ton of raw gum, trailing 12 months.
@@ -73,7 +84,7 @@ export default async function CostCalculatorPage() {
         day,
       ),
     ]);
-    return { products, fx, purchaseRows, saleRows, cleaningRows, wasteRows, costRows };
+    return { products, fx, purchaseRows, saleRows, cleaningRows, wasteRows, wasteGenRows, costRows };
   }, 'CostCalculator');
 
   if (!res.ok) {
@@ -105,6 +116,8 @@ export default async function CostCalculatorPage() {
   const raw = Number(cleaning?.raw ?? '0');
   const wasteAmount = Number(res.data.wasteRows[0]?.amount ?? '0');
   const wasteQty = Number(res.data.wasteRows[0]?.qty ?? '0');
+  // By-products generated, not sold — see the query comment.
+  const wasteGenerated = Number(res.data.wasteGenRows[0]?.waste ?? '0');
 
   // Weighted cost of every approved purchase in the trailing year: the one
   // figure that says what a ton of raw gum actually costs this business.
@@ -127,7 +140,7 @@ export default async function CostCalculatorPage() {
     },
     assumptions: {
       yieldPct: raw > 0 ? (Math.round((clean / raw) * 10000) / 100).toFixed(2) : '80.55',
-      wastePct: raw > 0 ? (Math.round((wasteQty / raw) * 10000) / 100).toFixed(2) : '0',
+      wastePct: raw > 0 ? (Math.round((wasteGenerated / raw) * 10000) / 100).toFixed(2) : '0',
       wasteNrvNgnPerKg: wasteQty > 0 ? (Math.round((wasteAmount / wasteQty) * 100) / 100).toFixed(2) : '432.87',
       bagsPerContainer: LEGACY_BAGS_PER_CONTAINER,
       bagKg: LEGACY_BAG_KG,

@@ -13,7 +13,7 @@ import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { getRawAvcoByProduct } from '@/lib/queries/inventory';
-import { kgFormat, moneyCompact, toDecimal } from '@/lib/money';
+import { kgFormat, moneyCompact, sumDecimals, toDecimal } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Approve Stock Purchases' };
 
@@ -73,7 +73,7 @@ export default async function ApproveStockPage() {
     const unit = Number(p.unitCostNgn);
     return avco > 0 && unit > avco * 1.15;
   });
-  const pendingValue = pending.reduce((sum, p) => sum + Number(p.totalNgn), 0);
+  const pendingValue = sumDecimals(pending.map((p) => p.totalNgn));
 
   return (
     <div className="space-y-5">

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BsPlusCircle } from 'react-icons/bs';
+import { BsExclamationTriangle } from 'react-icons/bs';
 
 import DataTable from '@/components/ui/DataTable';
 import RecordActions from '@/components/ui/RecordActions';
@@ -8,10 +8,6 @@ import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Section from '@/components/ui/Section';
 import Money from '@/components/ui/Money';
-import FormShell from '@/components/forms/FormShell';
-import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
-import SubmitButton from '@/components/forms/SubmitButton';
-import { createWasteSaleAction } from '@/actions/sales';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
@@ -19,31 +15,27 @@ import { Decimal, kgFormat, moneyCompact } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Waste / By-Product Sales' };
 
-const GRADES = ['RED_GUM', 'DANGER', 'STONE_GUM', 'TSAKI', 'DUST', 'GRADE_3', 'POWDER', 'GRADE_2_SPECIAL'] as const;
-
 export default async function WasteSalesPage() {
   const session = await requirePermissionOrRedirect('waste.read');
   const canCapture = sessionCan(session, 'waste.capture');
 
+  // Only the sales list is read now that posting is closed — the product
+  // lookup existed solely to populate the capture form's dropdown.
   const res = await runQuery(async () => {
-    const [sales, products] = await Promise.all([
-      db.wasteSale.findMany({
-        orderBy: [{ saleDate: 'desc' }, { createdAt: 'desc' }],
-        take: 150,
-        select: {
-          id: true, salesRef: true, saleDate: true, wasteGrade: true, qtyKg: true, unitPriceNgn: true, totalAmountNgn: true, customerName: true, notes: true,
-          product: { select: { legacyCode: true, name: true } },
-          recordedBy: { select: { fullName: true } },
-        },
-      }),
-      db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true, defaultWasteNrvPerKg: true } }),
-    ]);
-    return { sales, products };
+    const sales = await db.wasteSale.findMany({
+      orderBy: [{ saleDate: 'desc' }, { createdAt: 'desc' }],
+      take: 150,
+      select: {
+        id: true, salesRef: true, saleDate: true, wasteGrade: true, qtyKg: true, unitPriceNgn: true, totalAmountNgn: true, customerName: true, notes: true,
+        product: { select: { legacyCode: true, name: true } },
+        recordedBy: { select: { fullName: true } },
+      },
+    });
+    return { sales };
   }, 'WasteSales');
 
   const totalNgn = res.ok ? res.data.sales.reduce((a, s) => a.plus(s.totalAmountNgn.toString()), new Decimal(0)) : new Decimal(0);
   const totalKg = res.ok ? res.data.sales.reduce((a, s) => a.plus(s.qtyKg.toString()), new Decimal(0)) : new Decimal(0);
-  const today = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="space-y-5">
@@ -89,21 +81,17 @@ export default async function WasteSalesPage() {
           />
 
           {canCapture && (
-            <Section title="Record Waste Sale" description="Reduces WASTE stock for the selected product and waste grade.">
-              <FormShell action={createWasteSaleAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <Field label="Sale date"><TextInput name="saleDate" type="date" defaultValue={today} required /></Field>
-                <Field label="Product">
-                  <Select name="productId" required defaultValue=""><option value="" disabled>Select…</option>{res.data.products.map((p) => <option key={p.id} value={p.id}>{p.legacyCode} — {p.name}</option>)}</Select>
-                </Field>
-                <Field label="Waste grade">
-                  <Select name="wasteGrade" defaultValue="RED_GUM">{GRADES.map((g) => <option key={g} value={g}>{g.replaceAll('_', ' ')}</option>)}</Select>
-                </Field>
-                <Field label="Quantity (kg)"><TextInput name="qtyKg" type="number" step="0.001" min="0.001" required /></Field>
-                <Field label="Unit price (NGN/kg)"><TextInput name="unitPriceNgn" type="number" step="0.01" min="0" required /></Field>
-                <Field label="Buyer name"><TextInput name="customerName" required placeholder="e.g. Lagos Feed Mill" /></Field>
-                <Field label="Notes"><TextArea name="notes" /></Field>
-                <div className="flex items-end"><SubmitButton disabled><BsPlusCircle size={13} aria-hidden /> Posting unavailable</SubmitButton></div>
-              </FormShell>
+            <Section title="Record Waste Sale">
+              <div className="flex items-start gap-2 rounded-xl border border-cfo-orange/40 bg-cfo-orange-soft px-4 py-3">
+                <BsExclamationTriangle size={13} className="mt-0.5 shrink-0 text-cfo-orange" aria-hidden />
+                <p className="text-[12px] leading-relaxed text-cfo-ink">
+                  <strong>Posting is closed.</strong> A waste sale books revenue, so it needs a traceable
+                  proceeds destination — a bank account or the petty-cash float the cash landed in — recorded on
+                  the same transaction. The schema has no such column yet, so no capture form is offered: it
+                  would only fail on submit. The legacy sales above remain fully readable, and the by-product
+                  stock they consumed is already reflected in the waste ledger.
+                </p>
+              </div>
             </Section>
           )}
         </>

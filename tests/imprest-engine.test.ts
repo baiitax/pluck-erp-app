@@ -57,3 +57,32 @@ describe('computeImprestPosition', () => {
     expect(p.expenseCount).toBe(2297);
   });
 });
+
+describe('computeImprestPosition — ADJUSTMENT entries', () => {
+  it('adds a positive adjustment to the float and a negative one reduces it', () => {
+    const up = computeImprestPosition({
+      disbursedNgn: d(1_000_000), repaidNgn: d(0), adjustmentNgn: d(250_000), expensesNgn: d(0), expenseCount: 0,
+    });
+    expect(up.availableNgn.toFixed(2)).toBe('1250000.00');
+
+    const down = computeImprestPosition({
+      disbursedNgn: d(1_000_000), repaidNgn: d(0), adjustmentNgn: d(-250_000), expensesNgn: d(0), expenseCount: 0,
+    });
+    expect(down.availableNgn.toFixed(2)).toBe('750000.00');
+  });
+
+  it('treats a missing adjustment as zero, so old callers are unchanged', () => {
+    const p = computeImprestPosition({ disbursedNgn: d(500), repaidNgn: d(100), expensesNgn: d(50), expenseCount: 3 });
+    expect(p.availableNgn.toFixed(2)).toBe('350.00');
+    expect(p.adjustmentNgn.toFixed(2)).toBe('0.00');
+  });
+
+  it('keeps utilisedPct consistent with the adjustment', () => {
+    // 1,000 disbursed + 0 adjustment − 200 repaid − 300 expenses = 500 left → 50% used
+    const p = computeImprestPosition({
+      disbursedNgn: d(1000), repaidNgn: d(200), adjustmentNgn: d(0), expensesNgn: d(300), expenseCount: 1,
+    });
+    expect(p.availableNgn.toFixed(2)).toBe('500.00');
+    expect(p.utilisedPct).toBe('50.00');
+  });
+});

@@ -12,8 +12,8 @@ const opsQuick: MobileSheetLink[] = [
   { label: 'Log daily cleaning run', href: '/inventory/daily-cleaning' },
   { label: 'Receive raw stock delivery', href: '/procurement/stock-purchases' },
   { label: 'Create gate dispatch / waybill', href: '/logistics/dispatches' },
-  { label: 'Record blind stock count', href: '/inventory/stock-counts' },
-  { label: 'Record local waste sale', href: '/sales/waste-sales' },
+  { label: 'Record stock count', href: '/inventory/stock-counts' },
+  { label: 'By-product sales (read-only)', href: '/sales/waste-sales' },
   { label: 'Submit internal ticket', href: '/governance/tickets' },
 ];
 const hodQuick: MobileSheetLink[] = [

@@ -87,13 +87,14 @@ export default async function ImprestPage() {
               <p className={`text-[10.5px] ${b.overspent ? 'font-semibold text-cfo-red' : 'text-cfo-muted'}`}>
                 {b.overspent
                   ? `Float overspent — expenses exceed cash by ${moneyNGN(b.availableNgn.abs(), { code: false })}`
-                  : `Disbursed − repaid − expenses · ${b.utilisedPct}% of the float used`}
+                  : `Disbursed${b.adjustmentNgn && !b.adjustmentNgn.isZero() ? ' + adjustment' : ''} − repaid − expenses · ${b.utilisedPct}% of the float used`}
               </p>
             </article>
           </div>
 
           <p className="text-[11px] leading-relaxed text-cfo-muted">
             <strong className="text-cfo-ink">Balance available</strong> = {moneyNGN(b.disbursedNgn, { code: false })} disbursed
+            {b.adjustmentNgn && !b.adjustmentNgn.isZero() ? <> {b.adjustmentNgn.gt(0) ? '+' : '−'} {moneyNGN(b.adjustmentNgn.abs(), { code: false })} adjustment</> : null}
             − {moneyNGN(b.repaidNgn, { code: false })} repaid − {moneyNGN(b.expensesNgn, { code: false })} general expenses =
             <strong className={b.overspent ? ' cfo-variance-neg' : ''}>
               {' '}{b.overspent ? '−' : ''}{moneyNGN(b.availableNgn.abs(), { code: false })}
