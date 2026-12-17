@@ -20,6 +20,8 @@ import FinancialCharts from '@/components/cfo/FinancialCharts';
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
 import PhysicalMovementChain from '@/components/cfo/PhysicalMovementChain';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import DivisionSegmentedControl, { type DivisionView } from '@/components/cfo/DivisionSegmentedControl';
+import FarmDivisionBand from '@/components/cfo/FarmDivisionBand';
 import ValuationBridgeCard from '@/components/cfo/ValuationBridgeCard';
 import { InventoryCompositionChart, ProfitTrendChart } from '@/components/cfo/FinancialCharts';
 import { requireFinanceOrRedirect } from '@/lib/session';
@@ -44,10 +46,11 @@ export const maxDuration = 30;
 export default async function ControlCenterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ season?: string; year?: string; denied?: string }>;
+  searchParams: Promise<{ season?: string; year?: string; denied?: string; division?: string }>;
 }) {
   await requireFinanceOrRedirect();
   const sp = await searchParams;
+  const division: DivisionView = sp.division === 'POULTRY_FARM' ? 'POULTRY_FARM' : sp.division === 'AGRO_EXPORT' ? 'AGRO_EXPORT' : 'CONSOLIDATED';
   const year = parseYear(sp.year, defaultYearFor(parseSeason(sp.season)));
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
@@ -93,8 +96,21 @@ export default async function ControlCenterPage({
             Enterprise value is the asset-backed accounting identity.
           </p>
         </div>
-        <PeriodFilterBar year={year} season={season} years={years} />
+        <div className="flex flex-col items-end gap-2 print:hidden">
+          <DivisionSegmentedControl value={division} />
+          <PeriodFilterBar year={year} season={season} years={years} />
+        </div>
       </div>
+
+      {division === 'POULTRY_FARM' && result.ok && (
+        <FarmDivisionBand data={result.data} season={season} year={year} href="/finance/farm-house" />
+      )}
+
+      {division === 'POULTRY_FARM' && (
+        <p className="rounded-xl border border-[#DDE3DA] bg-[#EFF3ED] px-4 py-2.5 text-[11.5px] leading-5 text-[#5F6B57] print:hidden">
+          Showing the poultry division. The export-division statements below are shown for context and are unchanged; the division band above is the poultry-only view.
+        </p>
+      )}
 
       {!result.ok ? (
         <FinancialFailSafe

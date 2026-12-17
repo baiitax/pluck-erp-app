@@ -65,9 +65,9 @@ function samplePayload(overrides: Partial<DocumentPayload> = {}): DocumentPayloa
 }
 
 describe('internal report catalogue', () => {
-  it('lists exactly the seven internal document types', () => {
+  it('lists exactly the ten internal document types', () => {
     expect([...INTERNAL_DOC_TYPES].sort()).toEqual(
-      ['daily-log', 'exit-permit', 'grn', 'investment-report', 'payable-ledger', 'supplier-ledger', 'waybill'],
+      ['daily-log', 'exit-permit', 'farm-gate-invoice-waybill', 'farm-house-financial-pack', 'flock-batch-lifecycle', 'grn', 'investment-report', 'payable-ledger', 'supplier-ledger', 'waybill'],
     );
   });
 

@@ -114,7 +114,7 @@ export default function ValuationBridgeCard({
           className="cfo-actions inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-cfo-line bg-white px-3 text-[11.5px] font-semibold text-cfo-ink hover:bg-cfo-surface-2 print:hidden"
         >
           {open ? <BsChevronDown size={12} aria-hidden /> : <BsChevronRight size={12} aria-hidden />}
-          {open ? 'Hide the 8 components' : 'Show the 8 components'}
+          {open ? 'Hide the components' : 'Show the components'}
         </button>
       </div>
 

@@ -27,7 +27,10 @@ export type DocType =
   | 'daily-log'
   | 'supplier-ledger'
   | 'payable-ledger'
-  | 'investment-report';
+  | 'investment-report'
+  | 'farm-house-financial-pack'
+  | 'flock-batch-lifecycle'
+  | 'farm-gate-invoice-waybill';
 
 export interface DocRow { label: string; value: string; strong?: boolean }
 export interface DocSection { title: string; rows: DocRow[] }
@@ -650,6 +653,220 @@ export async function loadDocument(type: DocType, id: string): Promise<DocumentP
         },
         source: 'investments (quantity, purchase_cost, current_value, current_unit_price)',
         signatures: ['Treasury', 'Director'],
+      };
+    }
+
+    /* ------------------------------------------------------------------ */
+    case 'farm-house-financial-pack': {
+      // The poultry division's financial pack for a calendar month, drawn from
+      // the same query layer as `/finance/farm-house` so the PDF and the screen
+      // never disagree. Parameter = "YYYY-MM" (optional; defaults to this month).
+      const { getFarmHousePack } = await import('@/lib/queries/farm-house');
+      const monthMatch = id.match(/^(\d{4})-(\d{2})$/);
+      const now = new Date();
+      const year = monthMatch ? Number(monthMatch[1]) : now.getUTCFullYear();
+      const month = monthMatch ? Number(monthMatch[2]) - 1 : now.getUTCMonth();
+      const start = new Date(Date.UTC(year, month, 1));
+      const end = new Date(Date.UTC(year, month + 1, 1));
+      const label = start.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const pack = await getFarmHousePack({ start, end, label }, null);
+      const k = pack.kpis;
+      const is = pack.incomeStatement;
+      return {
+        title: 'Farm house financial pack',
+        reference: `POULTRY-${year}-${String(month + 1).padStart(2, '0')}`,
+        subtitle: `Poultry division · ${label}`,
+        meta: [
+          { label: 'Period', value: label },
+          { label: 'Live birds', value: k.liveBirds.toLocaleString() },
+          { label: 'Revenue', value: moneyNGN(k.revenueNgn) },
+          { label: 'Gross margin', value: moneyNGN(k.grossMarginNgn) },
+        ],
+        sections: [
+          {
+            title: 'Income statement (poultry division)',
+            rows: [
+              { label: 'Egg sales revenue (4130)', value: moneyNGN(is.eggRevenueNgn) },
+              { label: 'Bird & manure revenue (4140)', value: moneyNGN(is.birdManureRevenueNgn) },
+              { label: 'Total revenue', value: moneyNGN(is.totalRevenueNgn), strong: true },
+              { label: 'Feed / vet COGS (5130)', value: moneyNGN(is.feedVetCogsNgn) },
+              { label: 'Abnormal mortality loss (5140)', value: moneyNGN(is.abnormalMortalityLossNgn) },
+              { label: 'Gross margin', value: moneyNGN(is.grossMarginNgn), strong: true },
+              { label: 'Farm overhead (6120)', value: moneyNGN(is.farmOverheadNgn) },
+              { label: 'Operating margin', value: moneyNGN(is.operatingMarginNgn), strong: true },
+              { label: 'Amortization posted to 1569', value: moneyNGN(is.amortizationNgn) },
+            ],
+          },
+          {
+            title: 'Biological & inventory assets',
+            rows: [
+              { label: 'Biological asset (IAS 41, net of amortization)', value: moneyNGN(k.biologicalAssetNgn) },
+              { label: 'Egg-room inventory (IAS 2)', value: moneyNGN(k.eggInventoryNgn) },
+              { label: 'Hen-day production', value: `${k.henDayProductionPct}%` },
+            ],
+          },
+        ],
+        table: {
+          columns: [
+            { key: 'batch', header: 'Batch' },
+            { key: 'status', header: 'Status' },
+            { key: 'live', header: 'Live birds', num: true },
+            { key: 'mortality', header: 'Mortality %', num: true },
+            { key: 'revenue', header: 'Revenue', num: true },
+            { key: 'cost', header: 'Cost', num: true },
+            { key: 'margin', header: 'Margin', num: true },
+            { key: 'roi', header: 'ROI %', num: true },
+          ],
+          rows: pack.batchEconomics.map((b) => ({
+            batch: b.batchRef,
+            status: b.status.replaceAll('_', ' '),
+            live: b.liveBirds.toLocaleString(),
+            mortality: `${b.mortalityPct}%`,
+            revenue: moneyNGN(b.revenueNgn),
+            cost: moneyNGN(b.costNgn),
+            margin: moneyNGN(b.marginNgn),
+            roi: `${b.roiPct}%`,
+          })),
+        },
+        source: 'farm_house query layer · journal_lines (4130/4140/5130/5140/6120) · flock_batches',
+        signatures: ['Farm Manager', 'CFO', 'Director'],
+      };
+    }
+
+    /* ------------------------------------------------------------------ */
+    case 'flock-batch-lifecycle': {
+      // The whole life of one flock batch: DOC intake, capitalisation,
+      // point-of-lay transfer, amortization and the carrying value. Parameter =
+      // flock batch id. Amortization history is read from the poultry journal
+      // (sourceType = FLOCK_AMORTIZATION) — there is no separate amortization
+      // table; the journal IS the record.
+      const batch = await db.flockBatch.findUniqueOrThrow({
+        where: { id },
+        select: {
+          batchRef: true, flockType: true, status: true, intakeDate: true, breedName: true,
+          initialBirdCount: true, currentLiveBirds: true, cumulativeMortality: true, cumulativeCulled: true,
+          unitAcquisitionCostNgn: true, initialAcquisitionTotalNgn: true,
+          capitalizedFeedCostNgn: true, capitalizedVetDirectCostNgn: true,
+          capitalizedPointOfLayTotalNgn: true, accumulatedAmortizationNgn: true, carryingBiologicalValueNgn: true,
+          residualValuePerBirdNgn: true, expectedLayingMonths: true, pointOfLayDate: true,
+          abnormalMortalityWriteOffNgn: true, withdrawalUntilDate: true,
+          farmSite: { select: { siteCode: true, name: true } },
+          poultryHouse: { select: { houseCode: true, name: true } },
+        },
+      });
+      const batchEntries = await db.journalEntry.findMany({
+        where: { sourceType: 'FLOCK_AMORTIZATION', sourceId: id },
+        select: { entryRef: true, entryDate: true, memo: true, lines: { select: { debitNgn: true, creditNgn: true, glAccount: { select: { accountCode: true } } } } },
+        orderBy: { entryDate: 'asc' },
+        take: 60,
+      });
+      const amortRows = batchEntries.map((e) => {
+        const charge = e.lines.filter((l) => l.glAccount.accountCode === '5130').reduce((a, l) => a.plus(toDecimal(l.debitNgn.toString())), new Decimal(0));
+        return { period: e.entryDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), charge: moneyNGN(charge), memo: e.memo };
+      });
+      return {
+        title: 'Flock batch lifecycle',
+        reference: batch.batchRef,
+        subtitle: `${batch.farmSite.siteCode} · ${batch.flockType} · ${batch.breedName}`,
+        meta: [
+          { label: 'Status', value: batch.status.replaceAll('_', ' ') },
+          { label: 'Intake date', value: dmy(batch.intakeDate) },
+          { label: 'Initial birds', value: batch.initialBirdCount.toLocaleString() },
+          { label: 'Live birds', value: batch.currentLiveBirds.toLocaleString() },
+        ],
+        sections: [
+          {
+            title: 'Capitalisation',
+            rows: [
+              { label: 'House', value: `${batch.poultryHouse.houseCode} — ${batch.poultryHouse.name}` },
+              { label: 'DOC unit cost', value: moneyNGN(batch.unitAcquisitionCostNgn) },
+              { label: 'Initial acquisition total', value: moneyNGN(batch.initialAcquisitionTotalNgn) },
+              { label: 'Growing feed capitalised (1550)', value: moneyNGN(batch.capitalizedFeedCostNgn) },
+              { label: 'Growing vet capitalised (1550)', value: moneyNGN(batch.capitalizedVetDirectCostNgn) },
+              { label: 'Point-of-lay frozen total (1550 → 1560)', value: moneyNGN(batch.capitalizedPointOfLayTotalNgn) },
+              { label: 'Accumulated amortization (1569)', value: moneyNGN(batch.accumulatedAmortizationNgn) },
+              { label: 'Carrying biological value (IAS 41)', value: moneyNGN(batch.carryingBiologicalValueNgn), strong: true },
+              { label: 'Abnormal mortality written off (5140)', value: moneyNGN(batch.abnormalMortalityWriteOffNgn) },
+              { label: 'Cumulative mortality / culled', value: `${batch.cumulativeMortality.toLocaleString()} / ${batch.cumulativeCulled.toLocaleString()}` },
+              { label: 'Withdrawal lock until', value: batch.withdrawalUntilDate ? dmy(batch.withdrawalUntilDate) : 'None' },
+            ],
+          },
+        ],
+        table: {
+          columns: [
+            { key: 'period', header: 'Period' },
+            { key: 'charge', header: 'Amortization (Dr 5130)', num: true },
+            { key: 'memo', header: 'Memo' },
+          ],
+          rows: amortRows,
+        },
+        source: 'flock_batches · journal_entries (FLOCK_AMORTIZATION) · journal_lines (5130/1569)',
+        signatures: ['Farm Manager', 'CFO'],
+      };
+    }
+
+    case 'farm-gate-invoice-waybill': {
+      // A farm-gate sale as a combined invoice + waybill. Parameter = sale id.
+      const sale = await db.farmSaleOrder.findUniqueOrThrow({
+        where: { id },
+        select: {
+          saleRef: true, saleDate: true, buyerName: true, buyerPhone: true, paymentMethod: true,
+          subtotalNgn: true, discountNgn: true, totalAmountNgn: true, amountPaidNgn: true,
+          approvalStatus: true, paymentStatus: true,
+          farmSite: { select: { siteCode: true, name: true } },
+          lines: { select: { lineType: true, eggGrade: true, cratesCount: true, looseEggsCount: true, totalEggsSold: true, birdsHeadcount: true, liveOrDressedWeightKg: true, bagsOrUnitsCount: true, unitPriceNgn: true, lineTotalNgn: true } },
+        },
+      });
+      return {
+        title: 'Farm gate invoice & waybill',
+        reference: sale.saleRef,
+        subtitle: `${sale.farmSite.siteCode} · ${sale.buyerName} · ${sale.paymentMethod.replaceAll('_', ' ')}`,
+        meta: [
+          { label: 'Sale date', value: dmy(sale.saleDate) },
+          { label: 'Buyer', value: sale.buyerName },
+          { label: 'Buyer phone', value: sale.buyerPhone ?? '—' },
+          { label: 'Total', value: moneyNGN(sale.totalAmountNgn) },
+        ],
+        sections: [
+          {
+            title: 'Settlement',
+            rows: [
+              { label: 'Subtotal', value: moneyNGN(sale.subtotalNgn) },
+              { label: 'Discount', value: moneyNGN(sale.discountNgn) },
+              { label: 'Total', value: moneyNGN(sale.totalAmountNgn), strong: true },
+              { label: 'Paid', value: moneyNGN(sale.amountPaidNgn) },
+              { label: 'Outstanding', value: moneyNGN(toDecimal(sale.totalAmountNgn.toString()).minus(toDecimal(sale.amountPaidNgn.toString()))) },
+              { label: 'Approval', value: sale.approvalStatus },
+              { label: 'Payment status', value: sale.paymentStatus },
+            ],
+          },
+        ],
+        table: {
+          columns: [
+            { key: 'line', header: 'Line' },
+            { key: 'desc', header: 'Description' },
+            { key: 'qty', header: 'Quantity', num: true },
+            { key: 'unit', header: 'Unit ₦', num: true },
+            { key: 'total', header: 'Total ₦', num: true },
+          ],
+          rows: sale.lines.map((l) => ({
+            line: l.lineType.replaceAll('_', ' '),
+            desc: l.lineType === 'EGG_CRATES'
+              ? `${l.eggGrade ? l.eggGrade.replaceAll('_', ' ') + ' grade' : 'Eggs'} · ${l.totalEggsSold.toLocaleString()} eggs`
+              : l.birdsHeadcount > 0
+              ? `${l.birdsHeadcount.toLocaleString()} birds${Number(l.liveOrDressedWeightKg) > 0 ? ` · ${toDecimal(l.liveOrDressedWeightKg.toString()).toFixed(3)} kg` : ''}`
+              : l.bagsOrUnitsCount > 0 ? `${l.bagsOrUnitsCount.toLocaleString()} unit(s)` : '—',
+            qty: l.lineType === 'EGG_CRATES'
+              ? `${l.cratesCount} crates + ${l.looseEggsCount} loose`
+              : l.birdsHeadcount > 0 ? `${l.birdsHeadcount} birds`
+              : l.bagsOrUnitsCount > 0 ? `${l.bagsOrUnitsCount} units`
+              : '—',
+            unit: moneyNGN(l.unitPriceNgn),
+            total: moneyNGN(l.lineTotalNgn),
+          })),
+        },
+        source: 'farm_sale_orders · farm_sale_lines',
+        signatures: ['Farm Manager', 'Buyer / receiver'],
       };
     }
   }

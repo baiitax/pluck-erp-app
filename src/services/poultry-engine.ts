@@ -151,7 +151,7 @@ export function cratesToEggs(crates: number, loose = 0): number {
 }
 
 /** Line total for eggs: `crates × 30 × pricePerEgg`, money-rounded. */
-export function eggLineTotal(crates: number, loose: number, pricePerEggNgn: Decimal | string): Decimal {
+export function eggLineTotal(crates: number, loose: number, pricePerEggNgn: Decimal | string | number): Decimal {
   return round2(d(pricePerEggNgn).times(cratesToEggs(crates, loose)));
 }
 
@@ -222,7 +222,7 @@ export function assessMortality(input: {
 export function abnormalMortalityWriteOff(input: {
   openingBirds: number;
   excessDeadBirds: number;
-  carryingBiologicalValueNgn: Decimal | string;
+  carryingBiologicalValueNgn: Decimal | string | number;
 }): Decimal {
   const opening = Math.max(0, Math.trunc(input.openingBirds));
   const excess = Math.max(0, Math.trunc(input.excessDeadBirds));
@@ -234,7 +234,7 @@ export function abnormalMortalityWriteOff(input: {
  * The carrying value per bird after a day's normal mortality has been absorbed
  * by the survivors — the same total value, spread over fewer heads.
  */
-export function carryingValuePerBird(carryingBiologicalValueNgn: Decimal | string, liveBirds: number): Decimal {
+export function carryingValuePerBird(carryingBiologicalValueNgn: Decimal | string | number, liveBirds: number): Decimal {
   const live = Math.max(0, Math.trunc(liveBirds));
   if (live === 0) return round2(0);
   return round2(d(carryingBiologicalValueNgn).div(d(live)));
@@ -258,8 +258,8 @@ export interface CapitalisationResult {
  * feed credits 1440, vet credits 1450, and both debit 1550.
  */
 export function capitaliseGrowingCosts(input: {
-  feedCostNgn: Decimal | string;
-  vetCostNgn: Decimal | string;
+  feedCostNgn: Decimal | string | number;
+  vetCostNgn: Decimal | string | number;
   memo?: string;
 }): CapitalisationResult {
   const feedCost = round2(d(input.feedCostNgn));
@@ -295,9 +295,9 @@ export interface PointOfLayResult {
  * `capitalizedPointOfLayTotalNgn` as the base for monthly amortization.
  */
 export function transferToPointOfLay(input: {
-  acquisitionTotalNgn: Decimal | string;
-  capitalizedFeedCostNgn: Decimal | string;
-  capitalizedVetDirectCostNgn: Decimal | string;
+  acquisitionTotalNgn: Decimal | string | number;
+  capitalizedFeedCostNgn: Decimal | string | number;
+  capitalizedVetDirectCostNgn: Decimal | string | number;
   memo?: string;
 }): PointOfLayResult {
   const total = round2(
@@ -356,10 +356,10 @@ export interface AmortizationPlan {
  * below the floor returns a zero charge (`fullyAmortized = true`).
  */
 export function planLayerAmortization(input: {
-  capitalizedPointOfLayTotalNgn: Decimal | string;
-  accumulatedAmortizationNgn: Decimal | string;
+  capitalizedPointOfLayTotalNgn: Decimal | string | number;
+  accumulatedAmortizationNgn: Decimal | string | number;
   currentLiveBirds: number;
-  residualValuePerBirdNgn: Decimal | string;
+  residualValuePerBirdNgn: Decimal | string | number;
   expectedLayingMonths: number;
   elapsedMonths?: number;
   memo?: string;
@@ -448,7 +448,7 @@ export interface EggCostTransfer {
  * `chargedToPnl` is flagged.
  */
 export function transferEggProductionCost(input: {
-  dailyLayingCostNgn: Decimal | string;
+  dailyLayingCostNgn: Decimal | string | number;
   goodSalableEggs: number;
   memo?: string;
 }): EggCostTransfer {
@@ -605,7 +605,7 @@ export function checkWithdrawalLock(input: {
 // ---------------------------------------------------------------------------
 
 /** Broiler feed conversion ratio: kg of feed consumed per kg of liveweight gained. */
-export function broilerFeedConversionRatio(feedConsumedKg: Decimal | string, liveweightGainedKg: Decimal | string): Decimal {
+export function broilerFeedConversionRatio(feedConsumedKg: Decimal | string | number, liveweightGainedKg: Decimal | string | number): Decimal {
   const gained = d(liveweightGainedKg);
   if (gained.lte(0)) return rate(0);
   return roundTo(d(feedConsumedKg).div(gained), 2);
@@ -615,14 +615,14 @@ export function broilerFeedConversionRatio(feedConsumedKg: Decimal | string, liv
  * Layer feed efficiency: kilograms of feed per 30-egg crate produced.
  * A day that produced no eggs returns 0 rather than an infinite number.
  */
-export function layerFeedPerCrate(feedConsumedKg: Decimal | string, cratesProduced: Decimal | string | number): Decimal {
+export function layerFeedPerCrate(feedConsumedKg: Decimal | string | number, cratesProduced: Decimal | string | number): Decimal {
   const crates = d(cratesProduced);
   if (crates.lte(0)) return roundTo(0, 2);
   return roundTo(d(feedConsumedKg).div(crates), 2);
 }
 
 /** Feed cost per crate: feed cost NGN ÷ crates produced. */
-export function feedCostPerCrate(feedCostNgn: Decimal | string, cratesProduced: Decimal | string | number): Decimal {
+export function feedCostPerCrate(feedCostNgn: Decimal | string | number, cratesProduced: Decimal | string | number): Decimal {
   const crates = d(cratesProduced);
   if (crates.lte(0)) return round2(0);
   return round2(d(feedCostNgn).div(crates));
@@ -643,7 +643,7 @@ export function henDayProductionPct(totalEggsCollected: number, openingLiveHens:
  * daily burn rate. Returns null when nothing is being consumed (undefined
  * runway, not infinite).
  */
-export function feedRunwayDays(feedOnHandKg: Decimal | string, avgDailyConsumptionKg: Decimal | string): number | null {
+export function feedRunwayDays(feedOnHandKg: Decimal | string | number, avgDailyConsumptionKg: Decimal | string | number): number | null {
   const consumption = d(avgDailyConsumptionKg);
   if (consumption.lte(0)) return null;
   return floorInt(Decimal.max(ZERO, d(feedOnHandKg)).div(consumption));
