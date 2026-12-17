@@ -5,10 +5,11 @@ import { BsArrowLeft } from 'react-icons/bs';
 
 import DocumentViewDispatcher from '@/components/documents/DocumentViewDispatcher';
 import DocumentToolbar from '@/components/documents/DocumentToolbar';
+import PdfLink from '@/components/ui/PdfLink';
 import ShareSnapshotButton from '@/components/documents/ShareSnapshotButton';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import { findDoc } from '@/lib/documents/registry';
-import { loadDocumentBody } from '@/lib/documents/body';
+import { isExportSheetType, loadDocumentBody } from '@/lib/documents/body';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 
@@ -45,6 +46,13 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
         </Link>
         <div className="flex flex-wrap items-start gap-2">
           <DocumentToolbar />
+          {isExportSheetType(definition.type) && (
+            <PdfLink
+              href={`/api/pdf/export-dossier/${id}?doc=${definition.type}`}
+              label={`Download ${definition.label} as PDF`}
+              caption="Download PDF"
+            />
+          )}
           <ShareSnapshotButton type={definition.type} id={id} />
         </div>
       </div>

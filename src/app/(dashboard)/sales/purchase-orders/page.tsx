@@ -12,6 +12,7 @@ import PoProgressBars from '@/components/sales/PoProgressBars';
 import CreatePoDrawer from '@/components/sales/CreatePoDrawer';
 import RecordActions from '@/components/ui/RecordActions';
 import DocLink from '@/components/ui/DocLink';
+import PdfLink from '@/components/ui/PdfLink';
 import { toFormValues } from '@/lib/crud/spec';
 import { createPurchaseOrderAction } from '@/actions/sales';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
@@ -190,6 +191,7 @@ export default async function PurchaseOrdersPage({
                 render: (p) => (
                   <div className="flex items-center justify-end gap-0.5">
                   <DocLink href={`/documents/po-invoice/${p.id}`} label="Open commercial invoice" />
+                  <PdfLink href={`/api/pdf/export-dossier/${p.id}?doc=all`} label="Download complete export dossier (4 documents, PDF)" />
                   <RecordActions
                     entity="purchaseOrder"
                     id={p.id}
