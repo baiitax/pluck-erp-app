@@ -10,6 +10,7 @@ import ShareSnapshotButton from '@/components/documents/ShareSnapshotButton';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import { findDoc } from '@/lib/documents/registry';
 import { isExportSheetType, loadDocumentBody } from '@/lib/documents/body';
+import { INTERNAL_DOC_TYPES } from '@/lib/pdf/reports';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 
@@ -49,6 +50,13 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
           {isExportSheetType(definition.type) && (
             <PdfLink
               href={`/api/pdf/export-dossier/${id}?doc=${definition.type}`}
+              label={`Download ${definition.label} as PDF`}
+              caption="Download PDF"
+            />
+          )}
+          {INTERNAL_DOC_TYPES.includes(definition.type) && (
+            <PdfLink
+              href={`/api/pdf/report/${definition.type}/${encodeURIComponent(id)}`}
               label={`Download ${definition.label} as PDF`}
               caption="Download PDF"
             />
