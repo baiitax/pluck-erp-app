@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { FarmHero, FarmStat, FarmSubnav } from '@/components/farm/FarmNav';
 import { NewFlockDrawer } from '@/components/farm/FarmActionDrawers';
+import FarmDocPreview from '@/components/farm/FarmDocPreview';
 import DataTable, { type Column } from '@/components/ui/DataTable';
 import Pill from '@/components/ui/Pill';
 import { db } from '@/lib/db';
@@ -74,7 +75,18 @@ export default async function FlocksPage() {
       <FarmHero
         title="Flock Batches"
         subtitle="Every flock is an IAS 41 biological asset. Day-old chicks capitalise into 1550; a pullet flock is reclassified to 1560 at point of lay and amortized on its laying life."
-        actions={canCapture ? <NewFlockDrawer sites={sites} houses={houses} /> : undefined}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {flocks[0] && (
+              <FarmDocPreview
+                type="flock-batch-lifecycle"
+                id={flocks[0].id}
+                can={sessionCan(session, 'farm.read')}
+              />
+            )}
+            {canCapture && <NewFlockDrawer sites={sites} houses={houses} />}
+          </div>
+        }
       >
         <div className="border-t border-white/10 px-5 py-3 sm:px-6"><FarmSubnav current="/farm/flocks" /></div>
       </FarmHero>
