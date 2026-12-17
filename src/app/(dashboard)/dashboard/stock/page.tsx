@@ -134,10 +134,13 @@ const STAGE_CARDS: Array<{
   caption: string;
   tone: 'blue' | 'green' | 'orange';
   icon: typeof BsBoxSeam;
+  /** Ledger labels for the three flow columns, in the stage's own language. */
+  inflowLabel: string;
+  outflowLabel: string;
 }> = [
-  { key: 'raw', title: 'Raw Warehouse Stock', caption: 'Unprocessed Gum Arabic in store · stock_purchases − cleaning consumption', tone: 'blue', icon: BsBoxSeam },
-  { key: 'clean', title: 'Clean Finished Stock', caption: 'Graded export stock · GR-I · GR-II · GR-II Special · PP', tone: 'green', icon: BsDroplet },
-  { key: 'waste', title: 'By-Product Waste Stock', caption: 'All eight recoverable grades in store awaiting sale', tone: 'orange', icon: BsRecycle },
+  { key: 'raw', title: 'Raw Warehouse Stock', caption: 'Unprocessed Gum Arabic in store', tone: 'blue', icon: BsBoxSeam, inflowLabel: 'Purchased', outflowLabel: 'Milled' },
+  { key: 'clean', title: 'Clean Finished Stock', caption: 'Graded export stock · GR-I · GR-II · GR-II Special · PP', tone: 'green', icon: BsDroplet, inflowLabel: 'Produced', outflowLabel: 'Dispatched' },
+  { key: 'waste', title: 'By-Product Waste Stock', caption: 'All eight recoverable grades in store awaiting sale', tone: 'orange', icon: BsRecycle, inflowLabel: 'Generated', outflowLabel: 'Sold' },
 ];
 
 const CARD_TONE: Record<string, { border: string; badge: string }> = {
@@ -174,6 +177,7 @@ function StockBody({
   }));
 
   const mb = data.massBalance;
+  const ledger = data.ledger;
 
   return (
     <>
@@ -247,11 +251,37 @@ function StockBody({
                   <p className="mt-0.5 text-[12px] font-semibold tabular text-cfo-muted">{mt(w.closingKg)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-cfo-muted">Opening</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-cfo-muted">
+                    {ledger.openingIsSeasonOpen ? 'Opening at period start' : `Opening ${ledger.opensOn.slice(0, 4)}`}
+                  </p>
                   <p className="text-[12.5px] font-semibold tabular text-cfo-ink">{kgDisp(w.openingKg)}</p>
                   <p className="mt-0.5 text-[11px] tabular text-cfo-muted">{mt(w.openingKg)}</p>
                 </div>
               </div>
+
+              {/* The proof: opening + flows = closing, in the order a ledger reads. */}
+              <dl className="mt-3 space-y-1 border-t border-cfo-line pt-2.5 text-[11px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-cfo-muted">{card.inflowLabel}</dt>
+                  <dd className="cfo-num font-semibold text-cfo-green">+{kgDisp(w.inflowKg)}</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-cfo-muted">{card.outflowLabel}</dt>
+                  <dd className="cfo-num font-semibold text-cfo-blue">−{kgDisp(w.outflowKg)}</dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-cfo-muted">Reconciliation adjustment</dt>
+                  <dd className={`cfo-num font-semibold ${toDecimal(w.adjustmentKg).lt(0) ? 'text-cfo-red' : 'text-cfo-ink'}`}>
+                    {signedKg(w.adjustmentKg)}
+                  </dd>
+                </div>
+                {toDecimal(w.residualKg).abs().gt(0) && (
+                  <div className="flex items-baseline justify-between gap-2 rounded bg-cfo-red-soft px-1.5 py-1">
+                    <dt className="font-semibold text-cfo-red">Does not tie to the engine</dt>
+                    <dd className="cfo-num font-bold text-cfo-red">{signedKg(w.residualKg)}</dd>
+                  </div>
+                )}
+              </dl>
 
               {w.deficit && (
                 <p className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-cfo-red px-2.5 py-1.5 text-[11px] font-bold text-white">
@@ -263,6 +293,13 @@ function StockBody({
           );
         })}
       </section>
+
+      <p className="-mt-1 text-[11px] leading-relaxed text-cfo-muted print:hidden">
+        {ledger.openingIsSeasonOpen
+          ? `Warehouse cards are the season ${ledger.seasonYear} ledger — it opens at 0 kg on ${ledger.opensOn} and ignores everything earlier — so "opening" is the season opening, not the opening of this period.`
+          : `Warehouse cards are the season ${ledger.seasonYear} ledger, which opened at 0 kg on ${ledger.opensOn}; these are its balances as at ${ledger.endOn}.`}{' '}
+        Milling efficiency below is the runs dated inside the selected period only.
+      </p>
 
       {/* ---------------- Milling efficiency ---------------- */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
