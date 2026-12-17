@@ -35,8 +35,25 @@ const PUBLIC_PREFIXES: readonly string[] = ['/login', '/forgot-password', '/rese
 /** Prefixes that are always reachable for an authenticated user. */
 const ALWAYS_ALLOWED_PREFIXES: readonly string[] = ['/profile'];
 
-/** Financial control routes restricted to FINANCE_ROLES. */
-const FINANCE_ONLY_PREFIXES: readonly string[] = ['/', '/dashboard/executive', '/dashboard/liquidity', '/reports'];
+/**
+ * Financial control routes restricted to FINANCE_ROLES.
+ *
+ * Every entry here must match a page that actually calls
+ * `requireFinanceOrRedirect()` — the proxy and the page guard must agree, or a
+ * role is bounced off a route the policy said it could open (the HOD's
+ * exception cards used to link to `/inventory/reconciliation`, which the policy
+ * allowed and the page then refused).
+ */
+const FINANCE_ONLY_PREFIXES: readonly string[] = [
+  '/',
+  '/dashboard/executive',
+  '/dashboard/liquidity',
+  '/reports',
+  '/inventory/reconciliation',
+  '/sales/customer-payments',
+  '/treasury/investments',
+  '/settings/users',
+];
 
 /** Fetch/Action/asset paths the proxy must never intercept. */
 const BYPASS_PREFIXES: readonly string[] = ['/_next', '/api', '/favicon', '/robots.txt', '/sitemap.xml'];

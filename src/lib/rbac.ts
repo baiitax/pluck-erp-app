@@ -232,8 +232,10 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'waste.capture',
     'banks.read',
     'fx.read',
+    // instructions.read ONLY. The blueprint grants the HOD a view of treasury
+    // instructions, not the ability to raise one: `instructions.create` was
+    // granted here in error and let a factory HOD originate a bank payment.
     'instructions.read',
-    'instructions.create',
     'imprest.read',
     'imprest.capture',
     'payables.read',

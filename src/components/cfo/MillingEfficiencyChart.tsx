@@ -5,6 +5,7 @@ import {
   BarChart,
   CartesianGrid,
   Legend,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -22,9 +23,16 @@ export interface MillingPoint {
 }
 
 /**
- * Stacked bar comparing Clean Yield %, Recoverable Waste % and Unseen /
- * Moisture Loss % per product category. The three series should sum to 100%
- * for a mass-balanced period — the stacked bar makes any gap visible.
+ * Stacked bar: Clean Yield %, Recoverable Waste % and Unseen / Moisture Loss %
+ * per grade. The three are shares of the same raw input, so they sum to exactly
+ * 100 % on a mass-balanced set — the reference line makes any gap visible.
+ *
+ * UNSEEN CAN BE NEGATIVE. `unseen_loss_kg` is the balancing figure: on a run
+ * where clean + by-products exceed the raw used (nine legacy rows), unseen is
+ * stored negative and this series is a negative bar. The axis therefore has to
+ * admit below zero — the old fixed `domain={[0, 100]}` clipped that bar out of
+ * existence, so the chart drew a stack that looked complete while a whole
+ * grade's over-output was invisible.
  */
 export default function MillingEfficiencyChart({ data }: { data: MillingPoint[] }) {
   if (data.length === 0) {
@@ -42,19 +50,21 @@ export default function MillingEfficiencyChart({ data }: { data: MillingPoint[] 
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
           <XAxis dataKey="product" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
           <YAxis
-            domain={[0, 100]}
+            domain={[(dataMin: number) => Math.min(0, Math.floor((dataMin - 2) / 5) * 5), 100]}
             tickFormatter={(v: number) => `${v}%`}
             tick={{ fontSize: 11, fill: '#64748b' }}
             axisLine={false}
             tickLine={false}
-            width={42}
+            width={44}
           />
+          <ReferenceLine y={0} stroke="#94a3b8" strokeWidth={1} />
+          <ReferenceLine y={100} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1} />
           <Tooltip
             formatter={(value, name) => [`${Number(value ?? 0).toFixed(2)}%`, String(name)]}
             contentStyle={{ borderRadius: 10, border: '1px solid #e5e7eb', fontSize: 12 }}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} />
-          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#168643" radius={[0, 0, 0, 0]} maxBarSize={54} />
+          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#168643" maxBarSize={54} />
           <Bar dataKey="recoverableWastePct" name="Recoverable Waste %" stackId="a" fill="#d97706" maxBarSize={54} />
           <Bar dataKey="unseenLossPct" name="Unseen / Moisture Loss %" stackId="a" fill="#dc2626" radius={[4, 4, 0, 0]} maxBarSize={54} />
         </BarChart>
