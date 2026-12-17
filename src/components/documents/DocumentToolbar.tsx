@@ -26,7 +26,7 @@ export default function DocumentToolbar() {
       <button
         type="button"
         onClick={() => window.print()}
-        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-3.5 text-[12.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#16233B]"
+        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#111C09] px-3.5 text-[12.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#1E3110]"
       >
         <BsPrinter size={13} aria-hidden /> Print / save PDF
       </button>

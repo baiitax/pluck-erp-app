@@ -190,7 +190,7 @@ export default function ShipmentAnalyser({ defaults }: { defaults: AnalyserDefau
           </div>
           <div className="flex items-end">
             <button type="button" onClick={analyse}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-bold text-white transition hover:bg-blue-700 xl:w-auto">
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0C8838] px-5 text-sm font-bold text-white transition hover:bg-[#0A6B2C] xl:w-auto">
               <BsLightningCharge aria-hidden /> Analyse profitability
             </button>
           </div>
@@ -251,7 +251,7 @@ export default function ShipmentAnalyser({ defaults }: { defaults: AnalyserDefau
       {r && (
         <>
           {/* ---------------- Hero ---------------- */}
-          <section ref={resultsRef} className={`overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-600 to-sky-500 text-white shadow-lg transition ${pulse ? 'ring-4 ring-sky-300' : ''}`}>
+          <section ref={resultsRef} className={`overflow-hidden rounded-2xl bg-gradient-to-br from-[#2C4418] via-[#0C8838] to-[#00BC60] text-white shadow-lg transition ${pulse ? 'ring-4 ring-sky-300' : ''}`}>
             <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[1.3fr_0.9fr] lg:items-center">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-100">

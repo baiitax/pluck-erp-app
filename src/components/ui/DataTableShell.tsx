@@ -132,7 +132,7 @@ export default function DataTableShell({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`Search ${rows.length} record${rows.length === 1 ? '' : 's'}…`}
             aria-label="Search this table"
-            className="h-8 w-full rounded-lg border border-slate-200 bg-white pl-7 pr-7 text-[12px] text-slate-800 outline-none transition focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+            className="h-8 w-full rounded-lg border border-slate-200 bg-white pl-7 pr-7 text-[12px] text-slate-800 outline-none transition focus-visible:border-[#0C8838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
           />
           {query !== '' && (
             <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
@@ -145,7 +145,7 @@ export default function DataTableShell({
           value={size}
           onChange={(e) => setSize(Number(e.target.value))}
           aria-label="Rows per page"
-          className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[11.5px] font-semibold text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+          className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[11.5px] font-semibold text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
         >
           {PAGE_SIZES.map((s) => <option key={s} value={s}>{s === 0 ? 'All rows' : `${s} / page`}</option>)}
         </select>

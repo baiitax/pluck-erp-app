@@ -8,7 +8,7 @@ import SlideOverDrawer, { DrawerFooter, DrawerSection } from '@/components/ui/Sl
 import { FieldShell, SearchableSelect } from '@/components/ui/FormPrimitives';
 import { createExportContainerAction } from '@/actions/crud';
 
-const input = 'h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30';
+const input = 'h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30';
 const num = `${input} num text-right`;
 
 const usd = (n: number) => `$${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -44,7 +44,7 @@ export default function CreateExportContainerDrawer({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B]"
+        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#111C09] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110]"
       >
         <BsBox size={13} aria-hidden /> Register container
       </button>
@@ -113,7 +113,7 @@ export default function CreateExportContainerDrawer({
               <input id="container-bl" name="billOfLadingNo" className={`${input} num`} />
             </FieldShell>
             <FieldShell label="Notes" htmlFor="container-notes">
-              <textarea id="container-notes" name="notes" rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30" />
+              <textarea id="container-notes" name="notes" rows={2} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30" />
             </FieldShell>
           </DrawerSection>
         </FormShell>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { kgFormat } from '@/lib/money';
+import { FONT_STACK } from '@/lib/typography';
 
 /**
  * A4 document shell — the single layout every shareable PDF is built on.
@@ -33,12 +34,12 @@ export default function DocumentShell({
   return (
     <article className="doc-sheet mx-auto w-full max-w-[820px] bg-white text-slate-900">
       <style>{`
-        .doc-sheet { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11.5px; line-height: 1.45; }
+        .doc-sheet { font-family: ${FONT_STACK.sans}; font-size: 11.5px; line-height: 1.45; }
         .doc-rule { border-top: 1px solid #0f172a; }
         .doc-table { width: 100%; border-collapse: collapse; }
         .doc-table th { text-align: left; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #cbd5e1; padding: 4px 6px; }
         .doc-table td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-        .doc-table td.num, .doc-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .doc-table td.num, .doc-table th.num { text-align: right; font-family: ${FONT_STACK.mono}; font-variant-numeric: tabular-nums lining-nums; }
         .doc-sign { flex: 1; border-top: 1px solid #94a3b8; padding-top: 4px; font-size: 9.5px; color: #64748b; }
         @media print {
           @page { size: A4; margin: 12mm; }

@@ -29,7 +29,7 @@ export default function PoProgressBars({
   const gap = physical.pct - financial.pct;
 
   const physicalTone =
-    physical.pct >= 100 ? 'bg-emerald-500' : physical.pct > 0 ? 'bg-blue-600' : 'bg-slate-300';
+    physical.pct >= 100 ? 'bg-emerald-500' : physical.pct > 0 ? 'bg-[#0C8838]' : 'bg-slate-300';
   const financialTone =
     financial.pct >= 100 ? 'bg-emerald-500' : financial.pct > 0 ? 'bg-teal-500' : 'bg-slate-300';
 

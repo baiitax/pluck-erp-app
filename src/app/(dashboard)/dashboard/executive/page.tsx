@@ -37,10 +37,10 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
   return <div className="space-y-5 text-slate-900">
     <header className="obsidian overflow-hidden rounded-2xl print:rounded-none print:border print:border-slate-400 print:bg-white print:text-black">
       <div className="grid gap-5 p-5 sm:p-7 xl:grid-cols-[1fr_auto] xl:items-end">
-        <div><div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-300 print:text-black"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.18)] print:hidden" />Pluck Agro Allied Limited <span className="text-white/40 print:text-black">/</span> Executive intelligence</div>
+        <div><div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00BC60] print:text-black"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.18)] print:hidden" />Pluck Agro Allied Limited <span className="text-white/40 print:text-black">/</span> Executive intelligence</div>
           <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]">Decision overview</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 print:text-black">Financial position, operating performance and the decisions requiring attention — in one place.</p>
-          <p className="num mt-4 text-[11px] font-medium tracking-[0.02em] text-blue-200 print:text-black">{period.label} <span className="mx-2 text-white/40">·</span> NGN reporting <span className="mx-2 text-white/40">·</span> Director / CFO</p>
+          <p className="num mt-4 text-[11px] font-medium tracking-[0.02em] text-[#00BC60] print:text-black">{period.label} <span className="mx-2 text-white/40">·</span> NGN reporting <span className="mx-2 text-white/40">·</span> Director / CFO</p>
         </div>
         <div className="rounded-xl bg-white p-1.5 shadow-sm print:hidden"><PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} /></div>
       </div>

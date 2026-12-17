@@ -15,7 +15,7 @@ let cached: Promise<string> | null = null;
 
 export function contactQrDataUrl(): Promise<string> {
   if (!cached) {
-    cached = QRCode.toDataURL(EXPORT_CONTACT_EMAIL, { margin: 0, width: 232, errorCorrectionLevel: 'M', color: { dark: '#2E451B', light: '#FFFFFF' } }).catch(() => '');
+    cached = QRCode.toDataURL(EXPORT_CONTACT_EMAIL, { margin: 0, width: 232, errorCorrectionLevel: 'M', color: { dark: '#2C4418', light: '#FFFFFF' } }).catch(() => '');
   }
   return cached;
 }

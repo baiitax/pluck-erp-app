@@ -89,13 +89,13 @@ export default async function DocumentsPage() {
                         <li key={options_1.id}>
                           <Link
                             href={`/documents/${definition.type}/${options_1.id}`}
-                            className="group flex items-center justify-between gap-3 py-1.5 text-[11.5px] transition-colors duration-150 hover:text-blue-700"
+                            className="group flex items-center justify-between gap-3 py-1.5 text-[11.5px] transition-colors duration-150 hover:text-[#0A6B2C]"
                           >
                             <span className="min-w-0">
-                              <span className="num block truncate font-medium text-slate-800 group-hover:text-blue-700">{options_1.label}</span>
+                              <span className="num block truncate font-medium text-slate-800 group-hover:text-[#0A6B2C]">{options_1.label}</span>
                               <span className="block truncate text-[10.5px] text-slate-400">{options_1.hint}</span>
                             </span>
-                            <BsChevronRight size={11} className="shrink-0 text-slate-300 group-hover:text-blue-600" aria-hidden />
+                            <BsChevronRight size={11} className="shrink-0 text-slate-300 group-hover:text-[#0C8838]" aria-hidden />
                           </Link>
                         </li>
                       ))}

@@ -67,19 +67,19 @@ export interface ProfitTrendChartProps {
  */
 const OBSIDIAN_TOOLTIP = {
   contentStyle: {
-    background: '#0B1220',
+    background: '#111C09',
     border: '1px solid rgba(255,255,255,0.10)',
     borderRadius: 12,
     padding: '10px 14px',
     boxShadow: '0 12px 32px -12px rgba(15,23,42,0.55)',
     fontSize: 12,
   },
-  itemStyle: { color: '#F8FAFC', fontVariantNumeric: 'tabular-nums' as const },
-  labelStyle: { color: '#94A3B8', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 },
-  cursor: { stroke: '#CBD5E1', strokeDasharray: '3 3' },
+  itemStyle: { color: '#F0F8F4', fontVariantNumeric: 'tabular-nums' as const },
+  labelStyle: { color: '#8B948B', fontSize: 10, textTransform: 'uppercase' as const, letterSpacing: '0.06em', marginBottom: 4 },
+  cursor: { stroke: '#C8D4C3', strokeDasharray: '3 3' },
 } as const;
 
-const GRID_STROKE = { stroke: '#E2E8F0', strokeDasharray: '3 3', strokeOpacity: 0.9 } as const;
+const GRID_STROKE = { stroke: '#DDE3DA', strokeDasharray: '3 3', strokeOpacity: 0.9 } as const;
 
 export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) {
   const [showTable, setShowTable] = useState(false);
@@ -113,7 +113,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             <CartesianGrid {...GRID_STROKE} vertical={false} />
             <XAxis
               dataKey="month"
-              tick={{ fontSize: 11, fill: '#64748b' }}
+              tick={{ fontSize: 11, fill: '#5F6B57' }}
               axisLine={false}
               tickLine={false}
               minTickGap={12}
@@ -121,7 +121,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             <YAxis
               domain={yDomain}
               tickFormatter={(v: number) => compactNgnTick(v)}
-              tick={{ fontSize: 11, fill: '#64748b' }}
+              tick={{ fontSize: 11, fill: '#5F6B57' }}
               axisLine={false}
               tickLine={false}
               width={64}
@@ -135,7 +135,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             type="monotone"
             dataKey="revenue"
             name="Net Export Revenue"
-            stroke="#2563EB"
+            stroke="#0C8838"
             strokeWidth={2.5}
             dot={{ r: 2.5 }}
             activeDot={{ r: 4 }}
@@ -144,7 +144,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             type="monotone"
             dataKey="cogs"
             name="COGS"
-            stroke="#94a3b8"
+            stroke="#8B948B"
             strokeWidth={2}
             strokeDasharray="4 3"
             dot={false}
@@ -153,7 +153,7 @@ export function ProfitTrendChart({ data, height = 280 }: ProfitTrendChartProps) 
             type="monotone"
             dataKey="grossProfit"
             name="Gross Profit"
-            stroke="#168643"
+            stroke="#0C8838"
             strokeWidth={2.5}
             dot={false}
           />
@@ -228,7 +228,7 @@ function ChartTableToggle({
 //  InventoryCompositionChart — doughnut by product category / stage
 // ---------------------------------------------------------------------------
 
-const DONUT_COLORS = ['#1d3218', '#306646', '#168643', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#64748b'];
+const DONUT_COLORS = ['#2C4418', '#0C8838', '#0C8838', '#C68A12', '#7c3aed', '#dc2626', '#0284C7', '#5F6B57'];
 
 export interface InventoryCompositionChartProps {
   data: DonutSlice[];

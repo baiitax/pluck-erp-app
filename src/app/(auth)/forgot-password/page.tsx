@@ -10,6 +10,6 @@ export default function ForgotPasswordPage() {
     <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-950">Password recovery</h1>
     <p className="mt-2 text-sm leading-6 text-slate-600">We protect access to your staff account and company information.</p>
     <div role="status" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><div className="flex items-center gap-2 font-semibold"><LuShieldAlert size={18} aria-hidden/>Self-service recovery unavailable</div><p className="mt-2">Contact your administrator through an established company channel to regain access. Do not share your password or a reset token in chat.</p></div>
-    <Link href="/login" className="mt-6 inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-blue-800 hover:underline"><LuArrowLeft size={16} aria-hidden/>Back to sign in</Link>
+    <Link href="/login" className="mt-6 inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-[#0A6B2C] hover:underline"><LuArrowLeft size={16} aria-hidden/>Back to sign in</Link>
   </section>;
 }

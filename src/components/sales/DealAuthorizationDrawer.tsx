@@ -129,7 +129,7 @@ export default function DealAuthorizationDrawer({
         className={
           tone === 'ghost'
             ? 'inline-flex h-8 items-center rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50'
-            : 'inline-flex h-8 items-center rounded-lg bg-[#0B1220] px-3 text-[12px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B]'
+            : 'inline-flex h-8 items-center rounded-lg bg-[#111C09] px-3 text-[12px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110]'
         }
       >
         {triggerLabel}
@@ -165,7 +165,7 @@ export default function DealAuthorizationDrawer({
               <button
                 type="button"
                 onClick={() => setConfirm('APPROVED')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0B1220] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#111C09] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110]"
               >
                 <BsCheckLg size={13} aria-hidden /> Authorise
               </button>
