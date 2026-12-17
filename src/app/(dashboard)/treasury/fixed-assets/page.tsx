@@ -185,7 +185,7 @@ export default async function FixedAssetsPage() {
             {depreciations.length === 0 ? (
               <p className="text-[12px] text-cfo-muted">No depreciation has been posted yet.</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto print:overflow-visible">
                 <table className="cfo-table">
                   <thead>
                     <tr>

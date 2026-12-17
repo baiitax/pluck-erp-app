@@ -57,7 +57,7 @@ export default async function BankInstructionsPage() {
         <DataUnavailable message="Bank instructions could not be loaded." detail={res.error} />
       ) : (
         <>
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr><th>Ref</th><th>Date</th><th>Type</th><th>Beneficiary</th><th>Source bank</th><th className="text-right">Amount</th><th>Status</th><th>Actions</th></tr>

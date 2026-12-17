@@ -337,6 +337,7 @@ function ClosingBody({ data }: { data: ClosingYearData }) {
             Period COGS build-up (dispatched {ngn(inv.cogsBuild.dispatchedKg)} kg · avg ₦
             {ngn(inv.cogsBuild.avgUnitCostPerKg)}/kg)
           </h4>
+          <div className="overflow-x-auto print:overflow-visible">
           <table className="cfo-table w-full text-[11px] print:text-[9px]">
             <tbody>
               <tr>
@@ -357,6 +358,7 @@ function ClosingBody({ data }: { data: ClosingYearData }) {
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       </section>
 

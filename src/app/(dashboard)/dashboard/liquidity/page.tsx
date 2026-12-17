@@ -204,7 +204,7 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
 
         <section className="cfo-card cfo-card-pad xl:col-span-2 print-avoid-break print:rounded-none print:border print:border-gray-900 print:shadow-none">
           <h3 className="mb-3 text-[13px] font-bold tracking-tight text-cfo-ink">Working Capital Composition</h3>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <tbody>
                 <WcRow label="Cash & equivalents (NGN + USD @ closing FX)" value={wc.cashNgn} />
@@ -290,7 +290,7 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
             <h3 className="text-[13px] font-bold tracking-tight text-cfo-ink">Corporate Payable Maturity Schedule</h3>
             <p className="mt-0.5 text-[11px] text-cfo-muted">Investor / Sukuk obligations with contractual due dates.</p>
           </header>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -340,7 +340,7 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
               Unpaid approved / completed POs, aged from the PO date to {data.asOf}.
             </p>
           </header>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -405,7 +405,7 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
             </span>
           </div>
         </header>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto print:overflow-visible">
           <table className="cfo-table">
             <thead>
               <tr>

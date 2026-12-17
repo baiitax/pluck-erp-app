@@ -38,7 +38,7 @@ export default async function ApproveCleaningPage() {
         <DataUnavailable message="Cleaning approval queue could not be loaded." detail={res.error} />
       ) : (
         <>
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="flex items-center justify-between border-b border-cfo-line px-4 py-3">
               <h3 className="text-[13px] font-bold text-cfo-ink">Submitted — Awaiting Sign-Off</h3>
               <span className="cfo-pill cfo-pill-orange">{pending.length} awaiting</span>
@@ -64,7 +64,7 @@ export default async function ApproveCleaningPage() {
             </table>
           </section>
 
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Recent Decisions</h3></header>
             <table className="cfo-table">
               <thead><tr><th>Ref</th><th>Date</th><th>Product</th><th className="text-right">Raw</th><th className="text-right">Clean</th><th>Status</th></tr></thead>

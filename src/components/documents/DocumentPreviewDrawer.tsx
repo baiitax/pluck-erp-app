@@ -216,10 +216,10 @@ export default function DocumentPreviewDrawer({
               aria-labelledby="preview-tab-paper"
               className="cfo-scrollbar h-full overflow-y-auto px-3 py-4 sm:px-6 sm:py-6"
             >
-              {/* The sheet is laid out at its natural width and scaled down to
-                  fit on a phone, so the proportions stay A4 rather than the
-                  text reflowing into a different document. */}
-              <div className="mx-auto w-full max-w-[820px] origin-top scale-[0.94] sm:scale-100">
+              {/* The sheet keeps its own max-width and its own print CSS; the
+                  drawer only provides the dark surround and the shadow, so the
+                  preview is literally the page you are looking at. */}
+              <div className="mx-auto w-full max-w-[820px]">
                 <div className="overflow-hidden rounded-md bg-white shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
                   {preview}
                 </div>

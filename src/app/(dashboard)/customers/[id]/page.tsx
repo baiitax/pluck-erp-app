@@ -106,7 +106,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
 
       {/* Open invoice detail */}
       {aging.rows.length > 0 && (
-        <section className="cfo-card overflow-x-auto">
+        <section className="cfo-card overflow-x-auto print:overflow-visible">
           <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Outstanding Invoices</h3></header>
           <table className="cfo-table">
             <thead><tr><th>PO</th><th>Date</th><th className="text-right">Total</th><th className="text-right">Received</th><th className="text-right">Outstanding</th><th className="text-right">Days</th><th>Bucket</th></tr></thead>
@@ -128,7 +128,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
       )}
 
       {/* All POs */}
-      <section className="cfo-card overflow-x-auto">
+      <section className="cfo-card overflow-x-auto print:overflow-visible">
         <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Purchase Orders & Receipts</h3></header>
         <table className="cfo-table">
           <thead><tr><th>PO</th><th>Date</th><th className="text-right">Total</th><th>Payment</th><th>Fulfilment</th><th>Status</th><th>Receipts</th></tr></thead>

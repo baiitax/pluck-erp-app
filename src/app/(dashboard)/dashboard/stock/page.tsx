@@ -325,7 +325,7 @@ function StockBody({
               Approved cleaning logs only · {data.millingTotals.runs} run{data.millingTotals.runs === 1 ? '' : 's'} · yield + recoverable waste + unseen loss = 100% of raw processed.
             </p>
           </header>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -408,7 +408,7 @@ function StockBody({
             by-products plus the recorded unseen loss.
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -474,7 +474,7 @@ function StockBody({
           </div>
         </header>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto print:overflow-visible">
           <table className="cfo-table">
             <thead>
               <tr>

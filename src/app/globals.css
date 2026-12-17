@@ -527,6 +527,15 @@
   }
 
   /* ---- 5. Tables: repeat headers, keep rows intact, avoid overflow ---- */
+  /* The dashboard wraps every wide table in `overflow-x-auto` so a phone can
+     scroll it. In print there is no scrollbar, so the wrapper would clip the
+     right-hand columns; the pages that need it also carry
+     `print:overflow-visible`, and this rule is the belt to that braces. */
+  [class*="overflow-x-auto"],
+  [class*="overflow-auto"] {
+    overflow: visible !important;
+  }
+
   table {
     width: 100% !important;
     border-collapse: collapse !important;
