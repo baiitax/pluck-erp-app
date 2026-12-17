@@ -120,7 +120,7 @@ describe('FARM_MANAGER role isolation', () => {
     }
   });
 
-  it('draws exactly the eight farm pages in the FARM_MANAGER sidebar and nothing else', () => {
+  it('draws exactly the nine farm pages in the FARM_MANAGER sidebar and nothing else', () => {
     const sections = visibleNavigation('FARM_MANAGER');
     expect(sections).toHaveLength(1);
     expect(sections[0]!.id).toBe('farm');
@@ -128,6 +128,7 @@ describe('FARM_MANAGER role isolation', () => {
     expect(hrefs).toEqual([
       '/farm', '/farm/flocks', '/farm/daily-logs', '/farm/eggs',
       '/farm/feed-vet', '/farm/health', '/farm/sales', '/farm/expenses',
+      '/farm/daily-report',
     ]);
   });
 

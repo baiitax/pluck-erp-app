@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { BsArrowRight } from 'react-icons/bs';
 
 import { FarmHero, FarmStat, FarmStatus, FarmSubnav } from '@/components/farm/FarmNav';
+import { NewFlockDrawer } from '@/components/farm/FarmActionDrawers';
+import { sessionCan } from '@/lib/session';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import { requireFarmOrRedirect } from '@/lib/session';
@@ -20,7 +22,8 @@ export default async function FarmHubPage() {
   const scope = await resolveFarmScope(session);
   const siteWhere = siteScopeWhere(scope);
 
-  const [flocks, logs, eggRows, eggStocks, sales, pendingSales, houses, stores] = await Promise.all([
+  const canCapture = sessionCan(session, 'farm.capture');
+  const [flocks, logs, eggRows, eggStocks, sales, pendingSales, houses, stores, drawerSites, drawerHouses] = await Promise.all([
     db.flockBatch.findMany({ where: siteWhere, include: { poultryHouse: { select: { name: true } }, farmSite: { select: { siteCode: true } } }, orderBy: { intakeDate: 'desc' } }),
     db.dailyFlockLog.findMany({ where: { logDate: { gte: daysAgo(7) } }, orderBy: { logDate: 'desc' }, take: 10, include: { flockBatch: { select: { batchRef: true } } } }),
     db.dailyEggCollection.findMany({ where: { ...siteWhere, collectionDate: { gte: daysAgo(7) } }, orderBy: { collectionDate: 'desc' }, take: 100 }),
@@ -29,6 +32,8 @@ export default async function FarmHubPage() {
     db.farmSaleOrder.count({ where: { ...siteWhere, approvalStatus: 'PENDING' } }),
     db.poultryHouse.findMany({ where: siteWhere ? { farmSiteId: siteWhere.farmSiteId } : {}, select: { id: true, currentBirdCount: true, birdCapacity: true } }),
     db.farmInputItem.findMany({ where: siteWhere ? { farmSiteId: siteWhere.farmSiteId } : {}, select: { category: true, currentQty: true } }),
+    db.farmSite.findMany({ where: scope.allSites ? { isActive: true } : { id: { in: scope.siteIds } }, select: { id: true, siteCode: true, name: true }, orderBy: { siteCode: 'asc' } }),
+    db.poultryHouse.findMany({ where: scope.allSites ? { isActive: true } : { farmSiteId: { in: scope.siteIds }, isActive: true }, select: { id: true, name: true, houseCode: true, farmSiteId: true } }),
   ]);
 
   const liveBirds = flocks.filter((f) => f.status !== 'DEPLETED' && f.status !== 'REJECTED').reduce((a, f) => a + f.currentLiveBirds, 0);
@@ -48,6 +53,7 @@ export default async function FarmHubPage() {
         title="Farm Hub"
         subtitle="Daily view of the poultry division — live birds, egg production and the store. Everything below is scoped to the site(s) you are appointed to."
         badge={<span className="rounded-full bg-[#00BC60]/20 px-2.5 py-1 text-[11px] font-bold text-[#00BC60] ring-1 ring-inset ring-[#00BC60]/30">{scope.allSites ? 'All sites' : `${scope.siteIds.length} site${scope.siteIds.length === 1 ? '' : 's'}`}</span>}
+        actions={canCapture ? <NewFlockDrawer sites={drawerSites} houses={drawerHouses} /> : undefined}
       >
         <div className="border-t border-white/10 px-5 py-3 sm:px-6">
           <FarmSubnav current="/farm" />
@@ -63,7 +69,20 @@ export default async function FarmHubPage() {
         <FarmStat label="Farm gate sales · 30 days" value={moneyNGN(sales30, { code: false })} sub={`${sales.filter((s) => s.approvalStatus === 'APPROVED').length} approved orders`} />
         <FarmStat label="Sales awaiting approval" value={String(pendingSales)} sub="CFO/Director sign-off" tone={pendingSales > 0 ? 'warn' : 'neutral'} />
         <FarmStat label="Pen logs this week" value={String(daysWithLogs)} sub="Days with a recorded log" />
+        <FarmStat
+          label="Intake headcount · 7 days"
+          value={flocks.filter((f) => f.intakeDate >= daysAgo(7)).reduce((a, f) => a + f.initialBirdCount, 0).toLocaleString()}
+          sub="Day-old chicks received (New Flock Batch)"
+        />
       </section>
+
+      <p className="rounded-xl border border-[#DDE3DA] bg-[#EFF3ED] px-4 py-2.5 text-[11.5px] leading-5 text-[#5F6B57]">
+        <strong className="font-semibold text-[#14200D]">Where intake is captured:</strong> a new batch of day-old chicks is recorded with
+        {' '}<span className="font-semibold">New Flock Batch</span> — the form asks for the intake headcount (heads received),
+        the intake date and the DOC cost per bird, then sends the flock for the CFO to capitalise into 1550.
+        {' '}
+        <Link href="/farm/flocks" className="font-semibold text-[#0C8838] hover:underline">Open Flock Batches →</Link>
+      </p>
 
       {/* Eight portal cards */}
       <section aria-label="Farm sections" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -156,6 +175,7 @@ const PORTALS = [
   { href: '/farm/health', label: 'Health & Biosecurity', blurb: 'Vaccination schedule, withdrawal locks and house biosecurity.' },
   { href: '/farm/sales', label: 'Farm Gate Sales', blurb: 'Egg, bird, spent-layer and by-product sales with COGS relief.' },
   { href: '/farm/expenses', label: 'Farm Expenses', blurb: 'Daily farm costs against the manager’s request limit.' },
+  { href: '/farm/daily-report', label: 'Daily Report', blurb: 'The day on one page — generate, archive and share it as a PDF.' },
   { href: '/farm', label: 'Farm Hub', blurb: 'This overview — the day at a glance.' },
 ] as const;
 

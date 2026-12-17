@@ -6,7 +6,9 @@ const ENTITIES = Object.keys(CRUD_SPECS) as CrudEntity[];
 
 describe('CRUD specs: what a screen may change', () => {
   it('describes every entity with at least one field and a retirement rule', () => {
-    expect(ENTITIES.length).toBe(12);
+    // 12 export-ledger entities + 7 poultry farm entities (3 master data, 4 farm
+    // transactions) that the Director dashboard's CRUD console edits.
+    expect(ENTITIES.length).toBe(19);
     for (const entity of ENTITIES) {
       const spec = CRUD_SPECS[entity];
       expect(spec.fields.length).toBeGreaterThan(0);

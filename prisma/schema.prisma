@@ -358,6 +358,7 @@ model User {
 
   // ---- Poultry farm suite (J) ----
   farmManagerProfile          FarmManager?             @relation("FarmManagerUser")
+  generatedFarmDailyReports   FarmDailyReport[]        @relation("FarmDailyReportGeneratedBy")
   appointedFarmManagers       FarmManager[]            @relation("FarmManagerAppointedBy")
   createdFlockBatches         FlockBatch[]             @relation("FlockBatchCreatedBy")
   approvedFlockBatches        FlockBatch[]             @relation("FlockBatchApprovedBy")
@@ -2092,4 +2093,59 @@ model JournalLine {
   @@index([journalEntryId])
   @@index([glAccountId])
   @@map("journal_lines")
+}
+
+// ----------------------------------------------------------------------------
+//  J.8  FARM DAILY REPORTS — the signed, archived daily record
+// ----------------------------------------------------------------------------
+//  One immutable snapshot per farm day: the numbers the Farm Manager recorded,
+//  the eggs collected, the cash taken at the gate and the alerts raised. The
+//  report is GENERATED from the operational tables and then frozen — a later
+//  correction to a pen log never silently rewrites a report that was already
+//  sent to management. Re-generating the same day creates a new version and
+//  supersedes the old one; nothing is deleted.
+
+/// Lifecycle of a generated farm daily report.
+enum FarmReportStatus {
+  GENERATED
+  SUPERSEDED
+}
+
+/// A generated, frozen farm daily report for one calendar day (one farm day).
+model FarmDailyReport {
+  id                String           @id @default(uuid()) @db.Uuid
+  reportRef         String           @unique @map("report_ref") @db.VarChar(40)
+  reportDate        DateTime         @map("report_date") @db.Date
+  version           Int              @default(1)
+  status            FarmReportStatus @default(GENERATED)
+  farmSiteId        String?          @map("farm_site_id") @db.Uuid
+  siteLabel         String           @map("site_label") @db.VarChar(200)
+  totalIntakeHeads  Int              @default(0) @map("total_intake_heads")
+  closingBirds      Int              @default(0) @map("closing_birds")
+  totalMortality    Int              @default(0) @map("total_mortality")
+  totalCulled       Int              @default(0) @map("total_culled")
+  feedConsumedKg    Decimal          @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
+  eggsCollected     Int              @default(0) @map("eggs_collected")
+  goodSalableEggs   Int              @default(0) @map("good_salable_eggs")
+  henDayPct         Decimal          @default(0) @map("hen_day_pct") @db.Decimal(6, 2)
+  gateSalesNgn      Decimal          @default(0) @map("gate_sales_ngn") @db.Decimal(20, 2)
+  farmExpensesNgn   Decimal          @default(0) @map("farm_expenses_ngn") @db.Decimal(20, 2)
+  biologicalValueNgn Decimal         @default(0) @map("biological_value_ngn") @db.Decimal(20, 2)
+  eggRoomValueNgn   Decimal          @default(0) @map("egg_room_value_ngn") @db.Decimal(20, 2)
+  alertCount        Int              @default(0) @map("alert_count")
+  /** The frozen, complete report body — sections, tables, alerts and sources. */
+  payload           Json             @map("payload")
+  preparedByName    String?          @map("prepared_by_name") @db.VarChar(160)
+  generatedById     String           @map("generated_by_id") @db.Uuid
+  supersededById    String?          @map("superseded_by_id") @db.Uuid
+  notes             String?          @db.Text
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  generatedBy  User              @relation("FarmDailyReportGeneratedBy", fields: [generatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@unique([reportDate, version])
+  @@index([reportDate, status])
+  @@index([status, reportDate])
+  @@map("farm_daily_reports")
 }

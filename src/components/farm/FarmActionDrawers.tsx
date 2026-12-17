@@ -74,7 +74,7 @@ export function NewFlockDrawer({
           <Field label="Intake date">
             <TextInput name="intakeDate" type="date" required defaultValue={today()} />
           </Field>
-          <Field label="Initial bird count (heads)">
+          <Field label="Intake headcount — day-old chicks received (heads)" hint="The number of birds that actually arrived and went into the house. This is the flock's opening population.">
             <TextInput name="initialBirdCount" type="number" min={1} step={1} required defaultValue="10000" />
           </Field>
           <Field label="Unit acquisition cost (₦ per bird)">

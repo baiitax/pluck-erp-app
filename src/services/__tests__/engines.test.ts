@@ -237,6 +237,10 @@ describe('ValuationEngine — asset-backed EV', () => {
     expect(valuationTiesOut(v)).toBe(true);
     const bridge = valuationBridge(v);
     expect(bridge.at(-1)?.runningNgn.equals(v.enterpriseValueNgn)).toBe(true);
-    expect(bridge).toHaveLength(10);
+    // 9 steps: the two poultry lines (IAS 41 biological assets + IAS 2 farm
+    // inventories) are now one "Farm Valuation (Poultry)" step, so a Director
+    // reads what the farm adds to EV without adding two lines mentally.
+    expect(bridge).toHaveLength(9);
+    expect(bridge.map((s) => s.label)).toContain('Farm Valuation (Poultry)');
   });
 });

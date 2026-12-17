@@ -84,7 +84,19 @@ export default async function FlocksPage() {
                 can={sessionCan(session, 'farm.read')}
               />
             )}
-            {canCapture && <NewFlockDrawer sites={sites} houses={houses} />}
+            {canCapture && (
+              <>
+                {/* The day-old-chick intake headcount is captured HERE, on the
+                    "New Flock Batch" form. The chip says so where the operator
+                    lands, because "I missed where the numbers of intake chickens
+                    are captured" is the question this page has to answer before
+                    it is asked. */}
+                <span className="rounded-full bg-[#00BC60]/15 px-2.5 py-1 text-[10.5px] font-bold text-white ring-1 ring-inset ring-[#00BC60]/40">
+                  Intake birds + DOC cost → New Flock Batch
+                </span>
+                <NewFlockDrawer sites={sites} houses={houses} />
+              </>
+            )}
           </div>
         }
       >

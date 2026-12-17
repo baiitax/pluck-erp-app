@@ -355,3 +355,8 @@ export type JournalEntry = Prisma.JournalEntryModel
  * balanced entry has SUM(debit) = SUM(credit).
  */
 export type JournalLine = Prisma.JournalLineModel
+/**
+ * Model FarmDailyReport
+ * A generated, frozen farm daily report for one calendar day (one farm day).
+ */
+export type FarmDailyReport = Prisma.FarmDailyReportModel

@@ -77,6 +77,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Health & Biosecurity', href: '/farm/health', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'health', permission: 'farm.read' },
       { label: 'Farm Gate Sales', href: '/farm/sales', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmsale', permission: 'farm.read' },
       { label: 'Farm Expenses', href: '/farm/expenses', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmexpense', permission: 'farm.read' },
+      { label: 'Daily Report', href: '/farm/daily-report', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'report', permission: 'farm.read' },
     ],
   },
   {

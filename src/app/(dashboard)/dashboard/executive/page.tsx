@@ -7,6 +7,7 @@ import { hasIncompleteBankEvidence } from '@/lib/executive-accounting';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import DivisionSegmentedControl, { type DivisionView } from '@/components/cfo/DivisionSegmentedControl';
 import FarmDivisionBand from '@/components/cfo/FarmDivisionBand';
+import FarmValuationCard from '@/components/cfo/FarmValuationCard';
 import { runQuery } from '@/lib/data-result';
 import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
 import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
@@ -58,6 +59,15 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
     </header>
     <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950"><strong>Decision-use caution:</strong> Independent reconciliation is outstanding. Existing source engines use different date cutoffs for some balances and period movements; figures are not a certified statement. Confirm cash snapshots, FX dates and ledger completeness before acting.</div>
     {division === 'POULTRY_FARM' && result.ok && <FarmDivisionBand data={result.data} season={season} year={year} href="/finance/farm-house" />}
+    {result.ok && <FarmValuationCard data={result.data} season={season} year={year} href="/finance/farm-house" />}
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE3DA] bg-white px-4 py-2.5 print:hidden">
+      <p className="text-[11.5px] text-[#5F6B57]">
+        Poultry division master data and farm records — create, edit and retire from the Director dashboard.
+      </p>
+      <Link href="/dashboard/executive/farm-records" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#0C8838] px-3 text-[11.5px] font-bold text-white hover:bg-[#0A6B2C]">
+        Open Farm Records (CRUD) <LuArrowRight aria-hidden />
+      </Link>
+    </div>
     {!result.ok ? <FinancialFailSafe
       source="The Executive Dashboard"
       detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}
