@@ -62,11 +62,12 @@ export default function FarmManagerStaffDrawer({ sites }: { sites: Array<{ id: s
           </Field>
           <Field label="Initial password" hint="Minimum 8 characters"><TextInput name="password" type="password" minLength={8} required /></Field>
 
-          {isFarm && (
-            <>
-              <div className="col-span-full mt-1 border-t border-cfo-line pt-3"><h4 className="text-[11px] font-bold uppercase tracking-wide text-[#5F6B57]">Farm Manager profile</h4></div>
-              <Field label="Primary farm site">
-                <Select name="primaryFarmSiteId" required defaultValue="">
+          <div className={isFarm ? 'col-span-full mt-1 border-t border-cfo-line pt-3' : 'hidden'}>
+            <h4 className="text-[11px] font-bold uppercase tracking-wide text-[#5F6B57]">Farm Manager profile</h4>
+          </div>
+          <div className={isFarm ? 'contents' : 'hidden'}>
+              <Field label="Primary farm site" hint={sites.length === 0 ? 'No active farm site exists yet.' : undefined}>
+                <Select name="primaryFarmSiteId" required={isFarm} defaultValue="" disabled={sites.length === 0}>
                   <option value="" disabled>Select site…</option>
                   {sites.map((s) => <option key={s.id} value={s.id}>{s.siteCode} — {s.name}</option>)}
                 </Select>
@@ -87,8 +88,7 @@ export default function FarmManagerStaffDrawer({ sites }: { sites: Array<{ id: s
                 </div>
               </div>
               <input type="hidden" name="assignedSiteIds" value={JSON.stringify(assigned)} />
-            </>
-          )}
+          </div>
         </form>
       </SlideOverDrawer>
     </>
