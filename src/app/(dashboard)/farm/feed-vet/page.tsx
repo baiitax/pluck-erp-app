@@ -5,6 +5,7 @@ import { NewInputTxDrawer } from '@/components/farm/FarmActionDrawers';
 import { approveInputTxAction } from '@/actions/farm';
 import DataTable, { type Column } from '@/components/ui/DataTable';
 import Pill from '@/components/ui/Pill';
+import ActionButton from '@/components/ui/ActionButton';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import { requireFarmOrRedirect, sessionCan } from '@/lib/session';
@@ -131,10 +132,15 @@ export default async function FeedVetPage() {
                     <td className="cfo-num">{toDecimal(t.qtyDelta).toFixed(3)}</td>
                     <td className="cfo-num">{moneyNGN(t.totalCostNgn, { code: false })}</td>
                     <td>
-                      <form action={approveInputTxAction}>
-                        <input type="hidden" name="id" value={t.id} />
-                        <button type="submit" className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Approve</button>
-                      </form>
+                      <ActionButton
+                        action={approveInputTxAction}
+                        id={t.id}
+                        label={`Approve input receipt ${t.txRef}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
+                        pendingLabel="Posting…"
+                      >
+                        Approve
+                      </ActionButton>
                     </td>
                   </tr>
                 ))}

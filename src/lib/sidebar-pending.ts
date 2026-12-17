@@ -1,20 +1,33 @@
 import 'server-only';
 import { db } from '@/lib/db';
+import { FARM_APPROVAL_QUEUES, totalPending } from '@/lib/farm-approval-queues';
 
 export type SidebarPendingCounts = Record<string, number | null>;
 
-/** Every farm-house decision awaiting CFO/Director sign-off, across the five
- *  document families of the poultry division. */
+/**
+ * Every farm-house decision awaiting CFO/Director sign-off.
+ *
+ * Counted from `FARM_APPROVAL_QUEUES` so the badge and the Approval Centre
+ * panel cannot drift apart: the badge previously counted every pending pen log
+ * while the panel listed only abnormal-mortality ones, so an ordinary daily log
+ * raised a badge that opened onto an empty queue.
+ */
 async function farmHousePendingCount(): Promise<number> {
-  const [flocks, inputs, millings, logs, eggs, sales] = await Promise.all([
-    db.flockBatch.count({ where: { status: 'PENDING_APPROVAL' } }),
-    db.farmInputTransaction.count({ where: { status: 'PENDING' } }),
-    db.feedMillingRun.count({ where: { status: 'PENDING' } }),
-    db.dailyFlockLog.count({ where: { status: 'PENDING' } }),
-    db.dailyEggCollection.count({ where: { status: 'PENDING' } }),
-    db.farmSaleOrder.count({ where: { approvalStatus: 'PENDING' } }),
-  ]);
-  return flocks + inputs + millings + logs + eggs + sales;
+  const counts = await Promise.all(
+    FARM_APPROVAL_QUEUES.map((queue) => {
+      const where = queue.where as never;
+      switch (queue.table) {
+        case 'flockBatch': return db.flockBatch.count({ where });
+        case 'farmInputTransaction': return db.farmInputTransaction.count({ where });
+        case 'feedMillingRun': return db.feedMillingRun.count({ where });
+        case 'expense': return db.expense.count({ where });
+        case 'dailyFlockLog': return db.dailyFlockLog.count({ where });
+        case 'dailyEggCollection': return db.dailyEggCollection.count({ where });
+        case 'farmSaleOrder': return db.farmSaleOrder.count({ where });
+      }
+    }),
+  );
+  return totalPending(Object.fromEntries(FARM_APPROVAL_QUEUES.map((queue, index) => [queue.key, counts[index] ?? 0])));
 }
 
 /** Counts are requested only for links already authorized for this user.

@@ -7,6 +7,7 @@ import FarmDocPreview from '@/components/farm/FarmDocPreview';
 import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
+import ActionButton from '@/components/ui/ActionButton';
 import { approveFlockIntakeAction, transferToPointOfLayAction } from '@/actions/farm';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
@@ -98,11 +99,18 @@ export default async function FlockDetailPage({ params }: { params: Promise<{ id
           ) : (
             <div className="mt-3 space-y-4">
               {String(flock.status) === 'PENDING_APPROVAL' && (
-                <form action={approveFlockIntakeAction}>
-                  <input type="hidden" name="id" value={flock.id} />
-                  <p className="mb-2 text-[12px] text-[#5F6B57]">Capitalise the DOC cost into 1550 (Dr 1550 / Cr 1440) and start brooding.</p>
-                  <SubmitButton>Approve intake &amp; capitalise</SubmitButton>
-                </form>
+                <div>
+                  <p className="mb-2 text-[12px] text-[#5F6B57]">Capitalise the DOC cost into 1550 (Dr 1550 / Cr 2110) and start brooding.</p>
+                  <ActionButton
+                    action={approveFlockIntakeAction}
+                    id={flock.id}
+                    label={`Approve intake and capitalise ${flock.batchRef}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-3.5 py-2 text-[12px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
+                    pendingLabel="Capitalising…"
+                  >
+                    Approve intake &amp; capitalise
+                  </ActionButton>
+                </div>
               )}
               {(String(flock.status) === 'BROODING' || String(flock.status) === 'GROWING') && (
                 <FormShell action={transferToPointOfLayAction} className="space-y-3">

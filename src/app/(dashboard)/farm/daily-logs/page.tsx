@@ -5,6 +5,7 @@ import { NewPenLogDrawer } from '@/components/farm/FarmActionDrawers';
 import { approveDailyLogAction } from '@/actions/farm';
 import DataTable, { type Column } from '@/components/ui/DataTable';
 import Pill from '@/components/ui/Pill';
+import ActionButton from '@/components/ui/ActionButton';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import { requireFarmOrRedirect, sessionCan } from '@/lib/session';
@@ -113,10 +114,15 @@ export default async function DailyLogsPage() {
                     <td className="font-mono text-[11px]">{l.flockBatch.batchRef}</td>
                     <td className="cfo-num">{l.closingBirds.toLocaleString()}</td>
                     <td>
-                      <form action={approveDailyLogAction}>
-                        <input type="hidden" name="id" value={l.id} />
-                        <button type="submit" className="rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C]">Approve</button>
-                      </form>
+                      <ActionButton
+                        action={approveDailyLogAction}
+                        id={l.id}
+                        label={`Approve pen log ${l.logRef}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
+                        pendingLabel="Posting…"
+                      >
+                        Approve
+                      </ActionButton>
                     </td>
                   </tr>
                 ))}

@@ -77,14 +77,19 @@ export async function createFlockBatchAction(_prev: FarmActionState, formData: F
   return { ok: true, message: 'Flock batch created and sent for CFO capitalisation.' };
 }
 
-export async function approveFlockIntakeAction(formData: FormData): Promise<void> {
+export async function approveFlockIntakeAction(formData: FormData): Promise<FarmActionState> {
   const actor = await guard('farm.approve', ['/farm/flocks']);
-  if (isState(actor)) return;
+  if (isState(actor)) return actor;
   const id = String(formData.get('id') ?? '');
-  if (!id) return;
-  await approveFlockIntake({ flockBatchId: id }, actor);
+  if (!id) return { error: 'Missing flock batch.' };
+  try {
+    await approveFlockIntake({ flockBatchId: id }, actor);
+  } catch (e) {
+    return { error: (e as Error).message.slice(0, 300) };
+  }
   revalidatePath('/farm/flocks');
   revalidatePath('/finance/farm-house');
+  return { ok: true, message: 'Flock capitalised (Dr 1550 / Cr 2110).' };
 }
 
 export async function transferToPointOfLayAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
@@ -150,14 +155,19 @@ export async function createDailyLogAction(_prev: FarmActionState, formData: For
   }
 }
 
-export async function approveDailyLogAction(formData: FormData): Promise<void> {
+export async function approveDailyLogAction(formData: FormData): Promise<FarmActionState> {
   const actor = await guard('farm.approve', ['/farm/daily-logs']);
-  if (isState(actor)) return;
+  if (isState(actor)) return actor;
   const id = String(formData.get('id') ?? '');
-  if (!id) return;
-  await approveDailyFlockLog({ logId: id }, actor);
+  if (!id) return { error: 'Missing pen log.' };
+  try {
+    await approveDailyFlockLog({ logId: id }, actor);
+  } catch (e) {
+    return { error: (e as Error).message.slice(0, 300) };
+  }
   revalidatePath('/farm/daily-logs');
   revalidatePath('/finance/farm-house');
+  return { ok: true, message: 'Pen log approved and posted.' };
 }
 
 // ---------------------------------------------------------------------------
@@ -258,13 +268,19 @@ export async function createInputTxAction(_prev: FarmActionState, formData: Form
   return { ok: true, message: 'Input transaction recorded for approval.' };
 }
 
-export async function approveInputTxAction(formData: FormData): Promise<void> {
+export async function approveInputTxAction(formData: FormData): Promise<FarmActionState> {
   const actor = await guard('farm.approve', ['/farm/feed-vet']);
-  if (isState(actor)) return;
+  if (isState(actor)) return actor;
   const id = String(formData.get('id') ?? '');
-  if (!id) return;
-  await approveFarmInputTransaction({ txId: id }, actor);
+  if (!id) return { error: 'Missing input transaction.' };
+  try {
+    await approveFarmInputTransaction({ txId: id }, actor);
+  } catch (e) {
+    return { error: (e as Error).message.slice(0, 300) };
+  }
   revalidatePath('/farm/feed-vet');
+  revalidatePath('/finance/farm-house');
+  return { ok: true, message: 'Input receipt approved and posted.' };
 }
 
 export async function createFarmSaleAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
@@ -302,13 +318,19 @@ export async function createFarmSaleAction(_prev: FarmActionState, formData: For
   return { ok: true, message: 'Farm gate sale raised for approval.' };
 }
 
-export async function approveFarmSaleAction(formData: FormData): Promise<void> {
+export async function approveFarmSaleAction(formData: FormData): Promise<FarmActionState> {
   const actor = await guard('farm.approve', ['/farm/sales']);
-  if (isState(actor)) return;
+  if (isState(actor)) return actor;
   const id = String(formData.get('id') ?? '');
-  if (!id) return;
-  await approveFarmSaleOrder({ saleOrderId: id }, actor);
+  if (!id) return { error: 'Missing sale order.' };
+  try {
+    await approveFarmSaleOrder({ saleOrderId: id }, actor);
+  } catch (e) {
+    return { error: (e as Error).message.slice(0, 300) };
+  }
   revalidatePath('/farm/sales');
+  revalidatePath('/finance/farm-house');
+  return { ok: true, message: 'Farm gate sale approved and posted.' };
 }
 
 export async function completeVaccinationAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {

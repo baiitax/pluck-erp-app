@@ -44,6 +44,12 @@ describe('role-based navigation', () => {
     expect(decideAuthenticatedRoute({ role: 'HOD', mustChangePassword: true }, '/profile').action).toBe('ALLOW');
     expect(decideAuthenticatedRoute({ role: 'HOD', mustChangePassword: true }, '/dashboard/stock')).toEqual({ action: 'REDIRECT', to: '/profile?forcePasswordReset=1' });
   });
+  it('lists the Poultry Farm section directly below Procurement & Suppliers', () => {
+    const ids = NAV_SECTIONS.map((section) => section.id);
+    expect(ids.indexOf('farm')).toBe(ids.indexOf('procurement') + 1);
+    // the farm block is still the Farm Manager's whole workspace
+    expect(visibleNavigation('FARM_MANAGER').map((section) => section.id)).toEqual(['farm']);
+  });
   it('rejects external or malformed callbacks', () => {
     for (const path of ['//evil.example', '/\\evil.example', 'https://evil.example', '/\nevil']) expect(safeCallbackUrl(path, '/dashboard/stock')).toBe('/dashboard/stock');
     expect(safeCallbackUrl('/suppliers?x=1')).toBe('/suppliers?x=1');

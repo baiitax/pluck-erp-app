@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BsExclamationTriangle, BsPersonBadge, BsShieldLock } from 'react-icons/bs';
 
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
@@ -10,6 +11,7 @@ import { requireProfileSessionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { ROLE_LABEL } from '@/lib/rbac';
+import { ROLE_LANDING } from '@/lib/route-access';
 
 export const metadata: Metadata = { title: 'My Profile' };
 
@@ -56,6 +58,9 @@ export default async function ProfilePage({
   );
 
   const showForcedAlert = forced || (res.ok && res.data ? res.data.mustChangePassword : false);
+  // Role landing — where to go once the password is rotated. A forced-reset
+  // account has an empty sidebar, so without this link the page is a dead end.
+  const landingHref = ROLE_LANDING[session.role];
 
   return (
     <div className="space-y-5">
@@ -89,6 +94,14 @@ export default async function ProfilePage({
               Your account was migrated from the legacy system and is still using a temporary credential. Set a new
               password below (minimum 8 characters with upper case, lower case and a number or symbol), then return
               to the workspace.
+            </p>
+            <p className="mt-1.5 font-medium">
+              The navigation stays empty until this is done — every other page bounces you straight back here. Once
+              your new password is saved,{' '}
+              <Link href={landingHref} className="font-bold underline decoration-cfo-orange/50 underline-offset-2 hover:decoration-cfo-orange">
+                continue to your workspace
+              </Link>
+              .
             </p>
           </div>
         </div>

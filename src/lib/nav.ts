@@ -33,25 +33,6 @@ export interface NavSection {
 }
 
 export const NAV_SECTIONS: readonly NavSection[] = [
-  // ---------------------------------------------------------------------------
-  //  POULTRY FARM — the eight farm operational pages, in the order a
-  //  farm manager actually works a day: the hub first, then the flock, the pen
-  //  log, the eggs, the store, the health book, the gate and the cash.
-  //  This is the Farm Manager's entire workspace (see visibleNavigation).
-  // ---------------------------------------------------------------------------
-  {
-    id: 'farm', title: 'Poultry Farm', icon: 'farm',
-    items: [
-      { label: 'Farm Hub', href: '/farm', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farm', permission: 'farm.read' },
-      { label: 'Flock Batches', href: '/farm/flocks', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'flock', permission: 'farm.read' },
-      { label: 'Daily Pen Logs', href: '/farm/daily-logs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'penlog', permission: 'farm.read' },
-      { label: 'Egg Collections', href: '/farm/eggs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'eggs', permission: 'farm.read' },
-      { label: 'Feed & Vet Store', href: '/farm/feed-vet', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'feed', permission: 'farm.read' },
-      { label: 'Health & Biosecurity', href: '/farm/health', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'health', permission: 'farm.read' },
-      { label: 'Farm Gate Sales', href: '/farm/sales', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmsale', permission: 'farm.read' },
-      { label: 'Farm Expenses', href: '/farm/expenses', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmexpense', permission: 'farm.read' },
-    ],
-  },
   {
     id: 'control-center', title: 'Executive Analytics', icon: 'dashboard',
     items: [
@@ -70,6 +51,32 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Stock Purchases', href: '/procurement/stock-purchases', icon: 'purchase', permission: 'stock.read' },
       { label: 'Approve Stock', href: '/procurement/stock-purchases/approve', icon: 'approve', permission: 'stock.approve', badge: 'pending' },
       { label: 'Supplier Advances', href: '/procurement/supplier-advances', icon: 'advance', permission: 'advances.read' },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  //  POULTRY FARM — the eight farm operational pages, in the order a
+  //  farm manager actually works a day: the hub first, then the flock, the pen
+  //  log, the eggs, the store, the health book, the gate and the cash.
+  //  This is the Farm Manager's entire workspace (see visibleNavigation).
+  //
+  //  Placed AFTER Procurement & Suppliers: the farm buys feed and vet drugs
+  //  through the same supplier book as the export mill, so the procurement
+  //  section the operator already knows comes first and the poultry division
+  //  sits directly beneath it. (FARM_MANAGER never sees the intervening
+  //  sections, so this position changes nothing for that role — its sidebar is
+  //  still the farm block alone, see visibleNavigation.)
+  // ---------------------------------------------------------------------------
+  {
+    id: 'farm', title: 'Poultry Farm', icon: 'farm',
+    items: [
+      { label: 'Farm Hub', href: '/farm', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farm', permission: 'farm.read' },
+      { label: 'Flock Batches', href: '/farm/flocks', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'flock', permission: 'farm.read' },
+      { label: 'Daily Pen Logs', href: '/farm/daily-logs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'penlog', permission: 'farm.read' },
+      { label: 'Egg Collections', href: '/farm/eggs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'eggs', permission: 'farm.read' },
+      { label: 'Feed & Vet Store', href: '/farm/feed-vet', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'feed', permission: 'farm.read' },
+      { label: 'Health & Biosecurity', href: '/farm/health', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'health', permission: 'farm.read' },
+      { label: 'Farm Gate Sales', href: '/farm/sales', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmsale', permission: 'farm.read' },
+      { label: 'Farm Expenses', href: '/farm/expenses', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmexpense', permission: 'farm.read' },
     ],
   },
   {
