@@ -10,7 +10,7 @@ import type {
 } from '@/lib/documents/export-sheet';
 import AuthorizedSignatoryBlock from '@/lib/pdf/AuthorizedSignatoryBlock';
 import PluckLetterheadPage, { pdfTable, pdfType } from '@/lib/pdf/PluckLetterheadPage';
-import { PDF_FONT_MONO, PDF_FONT_SANS } from '@/lib/pdf/fonts';
+import { PDF_FONT_MONO_STACK, PDF_FONT_SANS } from '@/lib/pdf/fonts';
 
 /**
  * ============================================================================
@@ -35,13 +35,13 @@ const S = StyleSheet.create({
   lines: { fontFamily: PDF_FONT_SANS, fontSize: 7.4, color: '#374151', lineHeight: 1.45 },
   kvLabel: { fontFamily: PDF_FONT_SANS, fontSize: 6.2, fontWeight: 600, letterSpacing: 0.4, color: '#6B7280', textTransform: 'uppercase' },
   kvValue: { fontFamily: PDF_FONT_SANS, fontSize: 7.8, color: '#111827', marginTop: 1 },
-  kvValueMono: { fontFamily: PDF_FONT_MONO, fontSize: 7.8, color: '#111827', marginTop: 1 },
+  kvValueMono: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 7.8, color: '#111827', marginTop: 1 },
   heading: { fontFamily: PDF_FONT_SANS, fontSize: 13, fontWeight: 700, letterSpacing: 0.4, color: C.forest800, marginBottom: 2 },
   subject: { fontFamily: PDF_FONT_SANS, fontSize: 8.6, fontWeight: 700, color: '#111827', marginBottom: 8 },
   para: { fontFamily: PDF_FONT_SANS, fontSize: 8.4, lineHeight: 1.55, color: '#1F2937', marginBottom: 6 },
   totalRow: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', paddingVertical: 3 },
   totalLabel: { fontFamily: PDF_FONT_SANS, fontSize: 7.6, color: '#4B5563', marginRight: 10 },
-  totalValue: { fontFamily: PDF_FONT_MONO, fontSize: 8, color: '#111827', width: 90, textAlign: 'right' },
+  totalValue: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 8, color: '#111827', width: 90, textAlign: 'right' },
   grandBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -53,7 +53,7 @@ const S = StyleSheet.create({
     marginTop: 4,
   },
   grandLabel: { fontFamily: PDF_FONT_SANS, fontSize: 8, fontWeight: 700, letterSpacing: 0.6, color: '#FFFFFF' },
-  grandValue: { fontFamily: PDF_FONT_MONO, fontSize: 11, fontWeight: 700, color: '#FFFFFF' },
+  grandValue: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 11, fontWeight: 700, color: '#FFFFFF' },
   wordsLine: { fontFamily: PDF_FONT_SANS, fontSize: 7.2, color: '#374151', marginTop: 5, letterSpacing: 0.2 },
   termsBox: { borderWidth: 0.5, borderColor: '#DDE3DA', borderRadius: 3, padding: 8, marginTop: 12, backgroundColor: '#FCFDFB' },
   termsTitle: { fontFamily: PDF_FONT_SANS, fontSize: 7, fontWeight: 700, letterSpacing: 0.6, color: C.forest800, marginBottom: 4, textTransform: 'uppercase' },

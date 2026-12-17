@@ -46,3 +46,14 @@ export function registerPdfFonts(): void {
 
 export const PDF_FONT_SANS = 'Jakarta';
 export const PDF_FONT_MONO = 'Mono';
+
+/**
+ * Mono first, sans as glyph fallback.
+ *
+ * JetBrains Mono ships without U+20A6 (₦), so a Naira figure set in the mono
+ * face renders as a missing-glyph box. @react-pdf resolves an array of family
+ * names per glyph, so pairing Mono with Jakarta keeps the tabular figures and
+ * lets Plus Jakarta Sans supply the currency sign. Every style that can hold a
+ * currency amount uses this stack.
+ */
+export const PDF_FONT_MONO_STACK: string[] = [PDF_FONT_MONO, PDF_FONT_SANS];

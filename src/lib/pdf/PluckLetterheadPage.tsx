@@ -14,7 +14,7 @@ import {
   PLUCK_MARK_PATH_GREY,
   PLUCK_MARK_VIEWBOX,
 } from '@/lib/brand';
-import { PDF_FONT_MONO, PDF_FONT_SANS } from '@/lib/pdf/fonts';
+import { PDF_FONT_MONO, PDF_FONT_MONO_STACK, PDF_FONT_SANS } from '@/lib/pdf/fonts';
 
 /**
  * ============================================================================
@@ -214,10 +214,10 @@ export const pdfTable = StyleSheet.create({
   bodyRow: { flexDirection: 'row', borderBottomWidth: 0.4, borderBottomColor: '#DDE3DA' },
   bodyRowAlt: { flexDirection: 'row', borderBottomWidth: 0.4, borderBottomColor: '#DDE3DA', backgroundColor: C.surfaceSubtle },
   bodyCell: { fontFamily: PDF_FONT_SANS, fontSize: 7.4, paddingVertical: 4, paddingHorizontal: 5, color: '#111827' },
-  bodyCellNum: { fontFamily: PDF_FONT_MONO, fontSize: 7.4, paddingVertical: 4, paddingHorizontal: 5, color: '#111827', textAlign: 'right' },
+  bodyCellNum: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 7.4, paddingVertical: 4, paddingHorizontal: 5, color: '#111827', textAlign: 'right' },
   totalRow: { flexDirection: 'row', backgroundColor: C.surfaceSubtle, borderTopWidth: 0.6, borderTopColor: C.forest800 },
   totalCell: { fontFamily: PDF_FONT_SANS, fontSize: 7.4, fontWeight: 700, paddingVertical: 5, paddingHorizontal: 5, color: C.forest800 },
-  totalCellNum: { fontFamily: PDF_FONT_MONO, fontSize: 7.4, fontWeight: 700, paddingVertical: 5, paddingHorizontal: 5, color: C.forest800, textAlign: 'right' },
+  totalCellNum: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 7.4, fontWeight: 700, paddingVertical: 5, paddingHorizontal: 5, color: C.forest800, textAlign: 'right' },
 });
 
 /** Section heading used above blocks of tables and fields on PDF pages. */
@@ -234,7 +234,7 @@ export const pdfType = StyleSheet.create({
   eyebrow: { fontFamily: PDF_FONT_SANS, fontSize: 6.2, fontWeight: 700, letterSpacing: 0.7, color: C.emerald600, textTransform: 'uppercase' },
   label: { fontFamily: PDF_FONT_SANS, fontSize: 6.4, fontWeight: 600, letterSpacing: 0.5, color: '#6B7280', textTransform: 'uppercase' },
   value: { fontFamily: PDF_FONT_SANS, fontSize: 8, color: '#111827', marginTop: 1 },
-  valueMono: { fontFamily: PDF_FONT_MONO, fontSize: 8, color: '#111827', marginTop: 1 },
+  valueMono: { fontFamily: PDF_FONT_MONO_STACK, fontSize: 8, color: '#111827', marginTop: 1 },
   paragraph: { fontFamily: PDF_FONT_SANS, fontSize: 8.4, lineHeight: 1.5, color: '#1F2937' },
   muted: { fontFamily: PDF_FONT_SANS, fontSize: 7, color: '#6B7280' },
 });
