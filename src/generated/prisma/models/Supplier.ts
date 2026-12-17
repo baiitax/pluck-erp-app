@@ -296,6 +296,8 @@ export type SupplierWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   stockPurchases?: Prisma.StockPurchaseListRelationFilter
   supplierAdvances?: Prisma.SupplierAdvanceListRelationFilter
+  flockBatches?: Prisma.FlockBatchListRelationFilter
+  farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
 }
 
 export type SupplierOrderByWithRelationInput = {
@@ -320,6 +322,8 @@ export type SupplierOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   stockPurchases?: Prisma.StockPurchaseOrderByRelationAggregateInput
   supplierAdvances?: Prisma.SupplierAdvanceOrderByRelationAggregateInput
+  flockBatches?: Prisma.FlockBatchOrderByRelationAggregateInput
+  farmInputTxs?: Prisma.FarmInputTransactionOrderByRelationAggregateInput
 }
 
 export type SupplierWhereUniqueInput = Prisma.AtLeast<{
@@ -347,6 +351,8 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   stockPurchases?: Prisma.StockPurchaseListRelationFilter
   supplierAdvances?: Prisma.SupplierAdvanceListRelationFilter
+  flockBatches?: Prisma.FlockBatchListRelationFilter
+  farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
 }, "id" | "legacySupplierCode">
 
 export type SupplierOrderByWithAggregationInput = {
@@ -421,6 +427,8 @@ export type SupplierCreateInput = {
   updatedAt?: Date | string
   stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutSupplierInput
   supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateInput = {
@@ -445,6 +453,8 @@ export type SupplierUncheckedCreateInput = {
   updatedAt?: Date | string
   stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutSupplierInput
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUpdateInput = {
@@ -469,6 +479,8 @@ export type SupplierUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutSupplierNestedInput
   supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateInput = {
@@ -493,6 +505,8 @@ export type SupplierUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutSupplierNestedInput
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateManyInput = {
@@ -667,6 +681,38 @@ export type SupplierUpdateOneRequiredWithoutSupplierAdvancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutSupplierAdvancesInput, Prisma.SupplierUpdateWithoutSupplierAdvancesInput>, Prisma.SupplierUncheckedUpdateWithoutSupplierAdvancesInput>
 }
 
+export type SupplierCreateNestedOneWithoutFlockBatchesInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutFlockBatchesInput, Prisma.SupplierUncheckedCreateWithoutFlockBatchesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutFlockBatchesInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneWithoutFlockBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutFlockBatchesInput, Prisma.SupplierUncheckedCreateWithoutFlockBatchesInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutFlockBatchesInput
+  upsert?: Prisma.SupplierUpsertWithoutFlockBatchesInput
+  disconnect?: Prisma.SupplierWhereInput | boolean
+  delete?: Prisma.SupplierWhereInput | boolean
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutFlockBatchesInput, Prisma.SupplierUpdateWithoutFlockBatchesInput>, Prisma.SupplierUncheckedUpdateWithoutFlockBatchesInput>
+}
+
+export type SupplierCreateNestedOneWithoutFarmInputTxsInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedCreateWithoutFarmInputTxsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutFarmInputTxsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneWithoutFarmInputTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedCreateWithoutFarmInputTxsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutFarmInputTxsInput
+  upsert?: Prisma.SupplierUpsertWithoutFarmInputTxsInput
+  disconnect?: Prisma.SupplierWhereInput | boolean
+  delete?: Prisma.SupplierWhereInput | boolean
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutFarmInputTxsInput, Prisma.SupplierUpdateWithoutFarmInputTxsInput>, Prisma.SupplierUncheckedUpdateWithoutFarmInputTxsInput>
+}
+
 export type SupplierCreateWithoutStockPurchasesInput = {
   id?: string
   legacySupplierCode?: string | null
@@ -688,6 +734,8 @@ export type SupplierCreateWithoutStockPurchasesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutStockPurchasesInput = {
@@ -711,6 +759,8 @@ export type SupplierUncheckedCreateWithoutStockPurchasesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutStockPurchasesInput = {
@@ -750,6 +800,8 @@ export type SupplierUpdateWithoutStockPurchasesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutStockPurchasesInput = {
@@ -773,6 +825,8 @@ export type SupplierUncheckedUpdateWithoutStockPurchasesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierCreateWithoutSupplierAdvancesInput = {
@@ -796,6 +850,8 @@ export type SupplierCreateWithoutSupplierAdvancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierUncheckedCreateWithoutSupplierAdvancesInput = {
@@ -819,6 +875,8 @@ export type SupplierUncheckedCreateWithoutSupplierAdvancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type SupplierCreateOrConnectWithoutSupplierAdvancesInput = {
@@ -858,6 +916,8 @@ export type SupplierUpdateWithoutSupplierAdvancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
 }
 
 export type SupplierUncheckedUpdateWithoutSupplierAdvancesInput = {
@@ -881,6 +941,240 @@ export type SupplierUncheckedUpdateWithoutSupplierAdvancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutFlockBatchesInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutFlockBatchesInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutFlockBatchesInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutFlockBatchesInput, Prisma.SupplierUncheckedCreateWithoutFlockBatchesInput>
+}
+
+export type SupplierUpsertWithoutFlockBatchesInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutFlockBatchesInput, Prisma.SupplierUncheckedUpdateWithoutFlockBatchesInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutFlockBatchesInput, Prisma.SupplierUncheckedCreateWithoutFlockBatchesInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutFlockBatchesInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutFlockBatchesInput, Prisma.SupplierUncheckedUpdateWithoutFlockBatchesInput>
+}
+
+export type SupplierUpdateWithoutFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutFarmInputTxsInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutFarmInputTxsInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutFarmInputTxsInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedCreateWithoutFarmInputTxsInput>
+}
+
+export type SupplierUpsertWithoutFarmInputTxsInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedUpdateWithoutFarmInputTxsInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedCreateWithoutFarmInputTxsInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutFarmInputTxsInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutFarmInputTxsInput, Prisma.SupplierUncheckedUpdateWithoutFarmInputTxsInput>
+}
+
+export type SupplierUpdateWithoutFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 
@@ -891,11 +1185,15 @@ export type SupplierUncheckedUpdateWithoutSupplierAdvancesInput = {
 export type SupplierCountOutputType = {
   stockPurchases: number
   supplierAdvances: number
+  flockBatches: number
+  farmInputTxs: number
 }
 
 export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockPurchases?: boolean | SupplierCountOutputTypeCountStockPurchasesArgs
   supplierAdvances?: boolean | SupplierCountOutputTypeCountSupplierAdvancesArgs
+  flockBatches?: boolean | SupplierCountOutputTypeCountFlockBatchesArgs
+  farmInputTxs?: boolean | SupplierCountOutputTypeCountFarmInputTxsArgs
 }
 
 /**
@@ -922,6 +1220,20 @@ export type SupplierCountOutputTypeCountSupplierAdvancesArgs<ExtArgs extends run
   where?: Prisma.SupplierAdvanceWhereInput
 }
 
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountFlockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FlockBatchWhereInput
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmInputTransactionWhereInput
+}
+
 
 export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -945,6 +1257,8 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   stockPurchases?: boolean | Prisma.Supplier$stockPurchasesArgs<ExtArgs>
   supplierAdvances?: boolean | Prisma.Supplier$supplierAdvancesArgs<ExtArgs>
+  flockBatches?: boolean | Prisma.Supplier$flockBatchesArgs<ExtArgs>
+  farmInputTxs?: boolean | Prisma.Supplier$farmInputTxsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
@@ -1018,6 +1332,8 @@ export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockPurchases?: boolean | Prisma.Supplier$stockPurchasesArgs<ExtArgs>
   supplierAdvances?: boolean | Prisma.Supplier$supplierAdvancesArgs<ExtArgs>
+  flockBatches?: boolean | Prisma.Supplier$flockBatchesArgs<ExtArgs>
+  farmInputTxs?: boolean | Prisma.Supplier$farmInputTxsArgs<ExtArgs>
   _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1028,6 +1344,8 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     stockPurchases: Prisma.$StockPurchasePayload<ExtArgs>[]
     supplierAdvances: Prisma.$SupplierAdvancePayload<ExtArgs>[]
+    flockBatches: Prisma.$FlockBatchPayload<ExtArgs>[]
+    farmInputTxs: Prisma.$FarmInputTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1445,6 +1763,8 @@ export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   stockPurchases<T extends Prisma.Supplier$stockPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$stockPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   supplierAdvances<T extends Prisma.Supplier$supplierAdvancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$supplierAdvancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierAdvancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  flockBatches<T extends Prisma.Supplier$flockBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$flockBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  farmInputTxs<T extends Prisma.Supplier$farmInputTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$farmInputTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmInputTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1931,6 +2251,54 @@ export type Supplier$supplierAdvancesArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.SupplierAdvanceScalarFieldEnum | Prisma.SupplierAdvanceScalarFieldEnum[]
+}
+
+/**
+ * Supplier.flockBatches
+ */
+export type Supplier$flockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlockBatch
+   */
+  select?: Prisma.FlockBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FlockBatch
+   */
+  omit?: Prisma.FlockBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FlockBatchInclude<ExtArgs> | null
+  where?: Prisma.FlockBatchWhereInput
+  orderBy?: Prisma.FlockBatchOrderByWithRelationInput | Prisma.FlockBatchOrderByWithRelationInput[]
+  cursor?: Prisma.FlockBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FlockBatchScalarFieldEnum | Prisma.FlockBatchScalarFieldEnum[]
+}
+
+/**
+ * Supplier.farmInputTxs
+ */
+export type Supplier$farmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmInputTransaction
+   */
+  select?: Prisma.FarmInputTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmInputTransaction
+   */
+  omit?: Prisma.FarmInputTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmInputTransactionInclude<ExtArgs> | null
+  where?: Prisma.FarmInputTransactionWhereInput
+  orderBy?: Prisma.FarmInputTransactionOrderByWithRelationInput | Prisma.FarmInputTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FarmInputTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmInputTransactionScalarFieldEnum | Prisma.FarmInputTransactionScalarFieldEnum[]
 }
 
 /**

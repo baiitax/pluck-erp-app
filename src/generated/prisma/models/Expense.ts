@@ -48,6 +48,7 @@ export type ExpenseMinAggregateOutputType = {
   truckNo: string | null
   bankAccountId: string | null
   status: $Enums.ExpenseStatus | null
+  division: $Enums.BusinessDivision | null
   receiptUrl: string | null
   notes: string | null
   expenseById: string | null
@@ -69,6 +70,7 @@ export type ExpenseMaxAggregateOutputType = {
   truckNo: string | null
   bankAccountId: string | null
   status: $Enums.ExpenseStatus | null
+  division: $Enums.BusinessDivision | null
   receiptUrl: string | null
   notes: string | null
   expenseById: string | null
@@ -90,6 +92,7 @@ export type ExpenseCountAggregateOutputType = {
   truckNo: number
   bankAccountId: number
   status: number
+  division: number
   receiptUrl: number
   notes: number
   expenseById: number
@@ -121,6 +124,7 @@ export type ExpenseMinAggregateInputType = {
   truckNo?: true
   bankAccountId?: true
   status?: true
+  division?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -142,6 +146,7 @@ export type ExpenseMaxAggregateInputType = {
   truckNo?: true
   bankAccountId?: true
   status?: true
+  division?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -163,6 +168,7 @@ export type ExpenseCountAggregateInputType = {
   truckNo?: true
   bankAccountId?: true
   status?: true
+  division?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -271,6 +277,7 @@ export type ExpenseGroupByOutputType = {
   truckNo: string | null
   bankAccountId: string | null
   status: $Enums.ExpenseStatus
+  division: $Enums.BusinessDivision
   receiptUrl: string | null
   notes: string | null
   expenseById: string
@@ -315,6 +322,7 @@ export type ExpenseWhereInput = {
   truckNo?: Prisma.StringNullableFilter<"Expense"> | string | null
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -339,6 +347,7 @@ export type ExpenseOrderByWithRelationInput = {
   truckNo?: Prisma.SortOrderInput | Prisma.SortOrder
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -366,6 +375,7 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   truckNo?: Prisma.StringNullableFilter<"Expense"> | string | null
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -390,6 +400,7 @@ export type ExpenseOrderByWithAggregationInput = {
   truckNo?: Prisma.SortOrderInput | Prisma.SortOrder
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -419,6 +430,7 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   truckNo?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   bankAccountId?: Prisma.UuidNullableWithAggregatesFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusWithAggregatesFilter<"Expense"> | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"Expense"> | $Enums.BusinessDivision
   receiptUrl?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidWithAggregatesFilter<"Expense"> | string
@@ -439,6 +451,7 @@ export type ExpenseCreateInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedAt?: Date | string | null
@@ -461,6 +474,7 @@ export type ExpenseUncheckedCreateInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -481,6 +495,7 @@ export type ExpenseUpdateInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -503,6 +518,7 @@ export type ExpenseUncheckedUpdateInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -524,6 +540,7 @@ export type ExpenseCreateManyInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -544,6 +561,7 @@ export type ExpenseUpdateManyMutationInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -563,6 +581,7 @@ export type ExpenseUncheckedUpdateManyInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -594,6 +613,7 @@ export type ExpenseCountOrderByAggregateInput = {
   truckNo?: Prisma.SortOrder
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -619,6 +639,7 @@ export type ExpenseMaxOrderByAggregateInput = {
   truckNo?: Prisma.SortOrder
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -640,6 +661,7 @@ export type ExpenseMinOrderByAggregateInput = {
   truckNo?: Prisma.SortOrder
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -794,6 +816,7 @@ export type ExpenseCreateWithoutExpenseByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedAt?: Date | string | null
@@ -815,6 +838,7 @@ export type ExpenseUncheckedCreateWithoutExpenseByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedById?: string | null
@@ -844,6 +868,7 @@ export type ExpenseCreateWithoutApprovedByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedAt?: Date | string | null
@@ -865,6 +890,7 @@ export type ExpenseUncheckedCreateWithoutApprovedByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -914,6 +940,7 @@ export type ExpenseScalarWhereInput = {
   truckNo?: Prisma.StringNullableFilter<"Expense"> | string | null
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -950,6 +977,7 @@ export type ExpenseCreateWithoutCategoryInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedAt?: Date | string | null
@@ -970,6 +998,7 @@ export type ExpenseUncheckedCreateWithoutCategoryInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1017,6 +1046,7 @@ export type ExpenseCreateManyExpenseByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   approvedById?: string | null
@@ -1037,6 +1067,7 @@ export type ExpenseCreateManyApprovedByInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1056,6 +1087,7 @@ export type ExpenseUpdateWithoutExpenseByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1077,6 +1109,7 @@ export type ExpenseUncheckedUpdateWithoutExpenseByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1097,6 +1130,7 @@ export type ExpenseUncheckedUpdateManyWithoutExpenseByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1116,6 +1150,7 @@ export type ExpenseUpdateWithoutApprovedByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1137,6 +1172,7 @@ export type ExpenseUncheckedUpdateWithoutApprovedByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1157,6 +1193,7 @@ export type ExpenseUncheckedUpdateManyWithoutApprovedByInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1176,6 +1213,7 @@ export type ExpenseCreateManyCategoryInput = {
   truckNo?: string | null
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1196,6 +1234,7 @@ export type ExpenseUpdateWithoutCategoryInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1216,6 +1255,7 @@ export type ExpenseUncheckedUpdateWithoutCategoryInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1236,6 +1276,7 @@ export type ExpenseUncheckedUpdateManyWithoutCategoryInput = {
   truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1259,6 +1300,7 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   truckNo?: boolean
   bankAccountId?: boolean
   status?: boolean
+  division?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1283,6 +1325,7 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   truckNo?: boolean
   bankAccountId?: boolean
   status?: boolean
+  division?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1307,6 +1350,7 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   truckNo?: boolean
   bankAccountId?: boolean
   status?: boolean
+  division?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1331,6 +1375,7 @@ export type ExpenseSelectScalar = {
   truckNo?: boolean
   bankAccountId?: boolean
   status?: boolean
+  division?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1340,7 +1385,7 @@ export type ExpenseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "expenseRef" | "categoryId" | "costBucket" | "description" | "amountNgn" | "expenseDate" | "vendorName" | "truckNo" | "bankAccountId" | "status" | "receiptUrl" | "notes" | "expenseById" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "expenseRef" | "categoryId" | "costBucket" | "description" | "amountNgn" | "expenseDate" | "vendorName" | "truckNo" | "bankAccountId" | "status" | "division" | "receiptUrl" | "notes" | "expenseById" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
 export type ExpenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1376,6 +1421,11 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     truckNo: string | null
     bankAccountId: string | null
     status: $Enums.ExpenseStatus
+    /**
+     * Operating division this cost belongs to. Existing rows default to the
+     * gum-arabic export business; farm-house costs are POULTRY_FARM.
+     */
+    division: $Enums.BusinessDivision
     receiptUrl: string | null
     notes: string | null
     expenseById: string
@@ -1820,6 +1870,7 @@ export interface ExpenseFieldRefs {
   readonly truckNo: Prisma.FieldRef<"Expense", 'String'>
   readonly bankAccountId: Prisma.FieldRef<"Expense", 'String'>
   readonly status: Prisma.FieldRef<"Expense", 'ExpenseStatus'>
+  readonly division: Prisma.FieldRef<"Expense", 'BusinessDivision'>
   readonly receiptUrl: Prisma.FieldRef<"Expense", 'String'>
   readonly notes: Prisma.FieldRef<"Expense", 'String'>
   readonly expenseById: Prisma.FieldRef<"Expense", 'String'>

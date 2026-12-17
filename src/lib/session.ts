@@ -16,7 +16,7 @@ import { redirect } from 'next/navigation';
 
 import { getCurrentUser, type CurrentUser } from '@/lib/auth';
 import { can, type Permission, type Role } from '@/lib/rbac';
-import { ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
+import { FARM_ROLES, ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
 
 export type Session = CurrentUser;
 
@@ -64,6 +64,39 @@ export async function requireRoleOrRedirect(allowedRoles: readonly Role[]): Prom
 /** Financial control pages: DIRECTOR and CFO only. */
 export async function requireFinanceOrRedirect(): Promise<Session> {
   return requireRoleOrRedirect(['DIRECTOR', 'CFO']);
+}
+
+/**
+ * Poultry farm pages: DIRECTOR, CFO and FARM_MANAGER.
+ *
+ * Deliberately a role guard on top of the `farm.read` permission: the export
+ * HOD holds no farm permission today, but a future grant of `farm.read` to a
+ * production role must not silently open the farm suite, because the farm is a
+ * separate division with its own site-scoped data.
+ */
+export async function requireFarmOrRedirect(): Promise<Session> {
+  return requireRoleOrRedirect(FARM_ROLES);
+}
+
+/**
+ * The consolidated farm-house financial pack: DIRECTOR and CFO only.
+ * The Farm Manager runs the farm; the group's farm-division P&L, the approval
+ * centre and the IAS 41 roll-forward are the board's view of it, not the
+ * operator's.
+ */
+export async function requireFarmFinanceOrRedirect(): Promise<Session> {
+  return requireRoleOrRedirect(['DIRECTOR', 'CFO']);
+}
+
+/**
+ * Farm MANAGER appointment / editing: DIRECTOR and CFO only, and gated on the
+ * `farm.manage` permission in the page and every Server Action that writes a
+ * `FarmManager` row.
+ */
+export async function requireFarmManageOrRedirect(): Promise<Session> {
+  const user = await requireUserOrRedirect();
+  if (!can(user.role, 'farm.manage')) redirect(ROLE_LANDING[user.role]);
+  return user;
 }
 
 /** For (dashboard) pages: redirect to the role's landing page when denied. */

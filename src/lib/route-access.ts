@@ -27,6 +27,7 @@ export const ROLE_LANDING: Record<Role, string> = {
   CFO: '/',
   HOD: '/dashboard/stock',
   OPERATIONS_STAFF: '/dashboard/stock',
+  FARM_MANAGER: '/farm',
 };
 
 /** Paths that never require authentication. */
@@ -55,7 +56,30 @@ const FINANCE_ONLY_PREFIXES: readonly string[] = [
   '/sales/customer-payments',
   '/treasury/investments',
   '/settings/users',
+  '/finance/farm-house',
 ];
+
+/**
+ * Farm operations surface. `/farm` and everything under it belongs to the
+ * poultry division: the FARM_MANAGER runs it day to day, and DIRECTOR/CFO
+ * open it to review and approve. The export-side roles (HOD, OPERATIONS_STAFF)
+ * have no farm visibility at all, in the sidebar or on the wire.
+ */
+const FARM_PREFIXES: readonly string[] = ['/farm'];
+
+/** Roles permitted anywhere under `/farm`. */
+export const FARM_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'FARM_MANAGER'];
+
+/**
+ * The Farm Manager's own allow-list. A FARM_MANAGER is confined to the farm
+ * suite plus the account page and the internal ticket desk — it is refused
+ * `/`, `/dashboard/*`, `/finance/*`, `/treasury/*`, `/sales/*`, `/procurement/*`,
+ * `/inventory/*`, `/logistics/*`, `/reports/*`, `/settings/*`, `/documents` and
+ * every export-facing page. This is an allow-list on purpose: a new export
+ * page added tomorrow is closed to the farm role by default rather than open
+ * until somebody remembers to close it.
+ */
+const FARM_MANAGER_PREFIXES: readonly string[] = ['/farm', '/governance/tickets'];
 
 /** Fetch/Action/asset paths the proxy must never intercept. */
 const BYPASS_PREFIXES: readonly string[] = ['/_next', '/api', '/favicon', '/robots.txt', '/sitemap.xml'];
@@ -76,10 +100,31 @@ export function isAlwaysAllowedPath(pathname: string): boolean {
   return ALWAYS_ALLOWED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+/** TRUE when the path is inside the poultry farm operations surface. */
+export function isFarmPath(pathname: string): boolean {
+  return FARM_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+/** TRUE when the path is inside the Farm Manager's own allow-list. */
+function isFarmManagerAllowedPath(pathname: string): boolean {
+  return FARM_MANAGER_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 /** TRUE when `role` may open `pathname` (ignoring the password-rotation flag). */
 export function canRoleAccessPath(role: Role, pathname: string): boolean {
   if (isAlwaysAllowedPath(pathname)) return true;
+
+  // The Farm Manager is an allow-listed role: the farm suite, the account
+  // page (above) and the internal ticket desk — nothing else. Every
+  // export-side surface (`/`, `/dashboard/*`, `/finance/*`, `/treasury/*`,
+  // `/sales/*`, `/procurement/*`, `/inventory/*`, `/logistics/*`, `/reports/*`,
+  // `/settings/*`, `/documents`) is refused here, in the same policy that
+  // backs the sidebar and the proxy.
+  if (role === 'FARM_MANAGER') return isFarmManagerAllowedPath(pathname);
+
   if (isFinanceOnlyPath(pathname) && !FINANCE_ROLES.includes(role)) return false;
+  // The farm suite is closed to the export-side roles.
+  if (isFarmPath(pathname) && !FARM_ROLES.includes(role)) return false;
   return true;
 }
 

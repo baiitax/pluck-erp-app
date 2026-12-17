@@ -44,6 +44,7 @@ export type ImprestTransactionMinAggregateOutputType = {
   bankAccountId: string | null
   imprestAccountId: string | null
   wasteSaleId: string | null
+  division: $Enums.BusinessDivision | null
   description: string | null
   recordedById: string | null
   createdAt: Date | null
@@ -59,6 +60,7 @@ export type ImprestTransactionMaxAggregateOutputType = {
   bankAccountId: string | null
   imprestAccountId: string | null
   wasteSaleId: string | null
+  division: $Enums.BusinessDivision | null
   description: string | null
   recordedById: string | null
   createdAt: Date | null
@@ -74,6 +76,7 @@ export type ImprestTransactionCountAggregateOutputType = {
   bankAccountId: number
   imprestAccountId: number
   wasteSaleId: number
+  division: number
   description: number
   recordedById: number
   createdAt: number
@@ -99,6 +102,7 @@ export type ImprestTransactionMinAggregateInputType = {
   bankAccountId?: true
   imprestAccountId?: true
   wasteSaleId?: true
+  division?: true
   description?: true
   recordedById?: true
   createdAt?: true
@@ -114,6 +118,7 @@ export type ImprestTransactionMaxAggregateInputType = {
   bankAccountId?: true
   imprestAccountId?: true
   wasteSaleId?: true
+  division?: true
   description?: true
   recordedById?: true
   createdAt?: true
@@ -129,6 +134,7 @@ export type ImprestTransactionCountAggregateInputType = {
   bankAccountId?: true
   imprestAccountId?: true
   wasteSaleId?: true
+  division?: true
   description?: true
   recordedById?: true
   createdAt?: true
@@ -231,6 +237,7 @@ export type ImprestTransactionGroupByOutputType = {
   bankAccountId: string | null
   imprestAccountId: string | null
   wasteSaleId: string | null
+  division: $Enums.BusinessDivision
   description: string | null
   recordedById: string
   createdAt: Date
@@ -269,6 +276,7 @@ export type ImprestTransactionWhereInput = {
   bankAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   imprestAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   wasteSaleId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
+  division?: Prisma.EnumBusinessDivisionFilter<"ImprestTransaction"> | $Enums.BusinessDivision
   description?: Prisma.StringNullableFilter<"ImprestTransaction"> | string | null
   recordedById?: Prisma.UuidFilter<"ImprestTransaction"> | string
   createdAt?: Prisma.DateTimeFilter<"ImprestTransaction"> | Date | string
@@ -288,6 +296,7 @@ export type ImprestTransactionOrderByWithRelationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   imprestAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   wasteSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  division?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -310,6 +319,7 @@ export type ImprestTransactionWhereUniqueInput = Prisma.AtLeast<{
   bankAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   imprestAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   wasteSaleId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
+  division?: Prisma.EnumBusinessDivisionFilter<"ImprestTransaction"> | $Enums.BusinessDivision
   description?: Prisma.StringNullableFilter<"ImprestTransaction"> | string | null
   recordedById?: Prisma.UuidFilter<"ImprestTransaction"> | string
   createdAt?: Prisma.DateTimeFilter<"ImprestTransaction"> | Date | string
@@ -329,6 +339,7 @@ export type ImprestTransactionOrderByWithAggregationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   imprestAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   wasteSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  division?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -352,6 +363,7 @@ export type ImprestTransactionScalarWhereWithAggregatesInput = {
   bankAccountId?: Prisma.UuidNullableWithAggregatesFilter<"ImprestTransaction"> | string | null
   imprestAccountId?: Prisma.UuidNullableWithAggregatesFilter<"ImprestTransaction"> | string | null
   wasteSaleId?: Prisma.UuidNullableWithAggregatesFilter<"ImprestTransaction"> | string | null
+  division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"ImprestTransaction"> | $Enums.BusinessDivision
   description?: Prisma.StringNullableWithAggregatesFilter<"ImprestTransaction"> | string | null
   recordedById?: Prisma.UuidWithAggregatesFilter<"ImprestTransaction"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ImprestTransaction"> | Date | string
@@ -364,6 +376,7 @@ export type ImprestTransactionCreateInput = {
   entryType: $Enums.ImprestEntryType
   amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate: Date | string
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -382,6 +395,7 @@ export type ImprestTransactionUncheckedCreateInput = {
   bankAccountId?: string | null
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -394,6 +408,7 @@ export type ImprestTransactionUpdateInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -412,6 +427,7 @@ export type ImprestTransactionUncheckedUpdateInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,6 +443,7 @@ export type ImprestTransactionCreateManyInput = {
   bankAccountId?: string | null
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -439,6 +456,7 @@ export type ImprestTransactionUpdateManyMutationInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,6 +471,7 @@ export type ImprestTransactionUncheckedUpdateManyInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -478,6 +497,7 @@ export type ImprestTransactionCountOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   imprestAccountId?: Prisma.SortOrder
   wasteSaleId?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   description?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -497,6 +517,7 @@ export type ImprestTransactionMaxOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   imprestAccountId?: Prisma.SortOrder
   wasteSaleId?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   description?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -512,6 +533,7 @@ export type ImprestTransactionMinOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   imprestAccountId?: Prisma.SortOrder
   wasteSaleId?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   description?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -700,6 +722,7 @@ export type ImprestTransactionCreateWithoutRecordedByInput = {
   entryType: $Enums.ImprestEntryType
   amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate: Date | string
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -717,6 +740,7 @@ export type ImprestTransactionUncheckedCreateWithoutRecordedByInput = {
   bankAccountId?: string | null
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -760,6 +784,7 @@ export type ImprestTransactionScalarWhereInput = {
   bankAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   imprestAccountId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
   wasteSaleId?: Prisma.UuidNullableFilter<"ImprestTransaction"> | string | null
+  division?: Prisma.EnumBusinessDivisionFilter<"ImprestTransaction"> | $Enums.BusinessDivision
   description?: Prisma.StringNullableFilter<"ImprestTransaction"> | string | null
   recordedById?: Prisma.UuidFilter<"ImprestTransaction"> | string
   createdAt?: Prisma.DateTimeFilter<"ImprestTransaction"> | Date | string
@@ -772,6 +797,7 @@ export type ImprestTransactionCreateWithoutWasteSaleInput = {
   entryType: $Enums.ImprestEntryType
   amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate: Date | string
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -788,6 +814,7 @@ export type ImprestTransactionUncheckedCreateWithoutWasteSaleInput = {
   transactionDate: Date | string
   bankAccountId?: string | null
   imprestAccountId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -826,6 +853,7 @@ export type ImprestTransactionCreateWithoutBankAccountInput = {
   entryType: $Enums.ImprestEntryType
   amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate: Date | string
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -842,6 +870,7 @@ export type ImprestTransactionUncheckedCreateWithoutBankAccountInput = {
   transactionDate: Date | string
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -880,6 +909,7 @@ export type ImprestTransactionCreateWithoutImprestAccountInput = {
   entryType: $Enums.ImprestEntryType
   amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate: Date | string
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -896,6 +926,7 @@ export type ImprestTransactionUncheckedCreateWithoutImprestAccountInput = {
   transactionDate: Date | string
   bankAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -937,6 +968,7 @@ export type ImprestTransactionCreateManyRecordedByInput = {
   bankAccountId?: string | null
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -948,6 +980,7 @@ export type ImprestTransactionUpdateWithoutRecordedByInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -965,6 +998,7 @@ export type ImprestTransactionUncheckedUpdateWithoutRecordedByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -979,6 +1013,7 @@ export type ImprestTransactionUncheckedUpdateManyWithoutRecordedByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -992,6 +1027,7 @@ export type ImprestTransactionCreateManyWasteSaleInput = {
   transactionDate: Date | string
   bankAccountId?: string | null
   imprestAccountId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -1004,6 +1040,7 @@ export type ImprestTransactionUpdateWithoutWasteSaleInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1020,6 +1057,7 @@ export type ImprestTransactionUncheckedUpdateWithoutWasteSaleInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1034,6 +1072,7 @@ export type ImprestTransactionUncheckedUpdateManyWithoutWasteSaleInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1048,6 +1087,7 @@ export type ImprestTransactionCreateManyBankAccountInput = {
   transactionDate: Date | string
   imprestAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -1060,6 +1100,7 @@ export type ImprestTransactionUpdateWithoutBankAccountInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1076,6 +1117,7 @@ export type ImprestTransactionUncheckedUpdateWithoutBankAccountInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1090,6 +1132,7 @@ export type ImprestTransactionUncheckedUpdateManyWithoutBankAccountInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imprestAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1104,6 +1147,7 @@ export type ImprestTransactionCreateManyImprestAccountInput = {
   transactionDate: Date | string
   bankAccountId?: string | null
   wasteSaleId?: string | null
+  division?: $Enums.BusinessDivision
   description?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -1116,6 +1160,7 @@ export type ImprestTransactionUpdateWithoutImprestAccountInput = {
   entryType?: Prisma.EnumImprestEntryTypeFieldUpdateOperationsInput | $Enums.ImprestEntryType
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1132,6 +1177,7 @@ export type ImprestTransactionUncheckedUpdateWithoutImprestAccountInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1146,6 +1192,7 @@ export type ImprestTransactionUncheckedUpdateManyWithoutImprestAccountInput = {
   transactionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   wasteSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1163,6 +1210,7 @@ export type ImprestTransactionSelect<ExtArgs extends runtime.Types.Extensions.In
   bankAccountId?: boolean
   imprestAccountId?: boolean
   wasteSaleId?: boolean
+  division?: boolean
   description?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -1182,6 +1230,7 @@ export type ImprestTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.
   bankAccountId?: boolean
   imprestAccountId?: boolean
   wasteSaleId?: boolean
+  division?: boolean
   description?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -1201,6 +1250,7 @@ export type ImprestTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.
   bankAccountId?: boolean
   imprestAccountId?: boolean
   wasteSaleId?: boolean
+  division?: boolean
   description?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -1220,13 +1270,14 @@ export type ImprestTransactionSelectScalar = {
   bankAccountId?: boolean
   imprestAccountId?: boolean
   wasteSaleId?: boolean
+  division?: boolean
   description?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ImprestTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "transactionRef" | "entryType" | "amountNgn" | "transactionDate" | "bankAccountId" | "imprestAccountId" | "wasteSaleId" | "description" | "recordedById" | "createdAt" | "updatedAt", ExtArgs["result"]["imprestTransaction"]>
+export type ImprestTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "transactionRef" | "entryType" | "amountNgn" | "transactionDate" | "bankAccountId" | "imprestAccountId" | "wasteSaleId" | "division" | "description" | "recordedById" | "createdAt" | "updatedAt", ExtArgs["result"]["imprestTransaction"]>
 export type ImprestTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bankAccount?: boolean | Prisma.ImprestTransaction$bankAccountArgs<ExtArgs>
   imprestAccount?: boolean | Prisma.ImprestTransaction$imprestAccountArgs<ExtArgs>
@@ -1263,6 +1314,7 @@ export type $ImprestTransactionPayload<ExtArgs extends runtime.Types.Extensions.
     bankAccountId: string | null
     imprestAccountId: string | null
     wasteSaleId: string | null
+    division: $Enums.BusinessDivision
     description: string | null
     recordedById: string
     createdAt: Date
@@ -1702,6 +1754,7 @@ export interface ImprestTransactionFieldRefs {
   readonly bankAccountId: Prisma.FieldRef<"ImprestTransaction", 'String'>
   readonly imprestAccountId: Prisma.FieldRef<"ImprestTransaction", 'String'>
   readonly wasteSaleId: Prisma.FieldRef<"ImprestTransaction", 'String'>
+  readonly division: Prisma.FieldRef<"ImprestTransaction", 'BusinessDivision'>
   readonly description: Prisma.FieldRef<"ImprestTransaction", 'String'>
   readonly recordedById: Prisma.FieldRef<"ImprestTransaction", 'String'>
   readonly createdAt: Prisma.FieldRef<"ImprestTransaction", 'DateTime'>

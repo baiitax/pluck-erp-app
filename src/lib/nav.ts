@@ -5,6 +5,7 @@
  */
 
 import { can, type Permission, type Role } from '@/lib/rbac';
+import { canRoleAccessPath } from '@/lib/route-access';
 
 export type NavIconName =
   | 'dashboard' | 'stock' | 'milling' | 'liquidity' | 'report' | 'closing'
@@ -12,7 +13,8 @@ export type NavIconName =
   | 'transfer' | 'count' | 'reconcile' | 'calculator' | 'customer' | 'po'
   | 'payment' | 'dispatch' | 'waybill' | 'export' | 'waste' | 'bank' | 'fx'
   | 'instruction' | 'imprest' | 'investment' | 'asset' | 'expense' | 'payable'
-  | 'ticket' | 'users' | 'profile' | 'documents';
+  | 'ticket' | 'users' | 'profile' | 'documents'
+  | 'farm' | 'flock' | 'penlog' | 'eggs' | 'feed' | 'health' | 'farmsale' | 'farmexpense';
 
 export interface NavItem {
   label: string;
@@ -31,6 +33,25 @@ export interface NavSection {
 }
 
 export const NAV_SECTIONS: readonly NavSection[] = [
+  // ---------------------------------------------------------------------------
+  //  POULTRY FARM — the eight farm operational pages, in the order a
+  //  farm manager actually works a day: the hub first, then the flock, the pen
+  //  log, the eggs, the store, the health book, the gate and the cash.
+  //  This is the Farm Manager's entire workspace (see visibleNavigation).
+  // ---------------------------------------------------------------------------
+  {
+    id: 'farm', title: 'Poultry Farm', icon: 'farm',
+    items: [
+      { label: 'Farm Hub', href: '/farm', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farm', permission: 'farm.read' },
+      { label: 'Flock Batches', href: '/farm/flocks', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'flock', permission: 'farm.read' },
+      { label: 'Daily Pen Logs', href: '/farm/daily-logs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'penlog', permission: 'farm.read' },
+      { label: 'Egg Collections', href: '/farm/eggs', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'eggs', permission: 'farm.read' },
+      { label: 'Feed & Vet Store', href: '/farm/feed-vet', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'feed', permission: 'farm.read' },
+      { label: 'Health & Biosecurity', href: '/farm/health', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'health', permission: 'farm.read' },
+      { label: 'Farm Gate Sales', href: '/farm/sales', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmsale', permission: 'farm.read' },
+      { label: 'Farm Expenses', href: '/farm/expenses', roles: ['DIRECTOR', 'CFO', 'FARM_MANAGER'], icon: 'farmexpense', permission: 'farm.read' },
+    ],
+  },
   {
     id: 'control-center', title: 'Executive Analytics', icon: 'dashboard',
     items: [
@@ -99,6 +120,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'finance', title: 'Finance & Governance', icon: 'expense',
     items: [
+      { label: 'Farm House Finance', href: '/finance/farm-house', roles: ['DIRECTOR', 'CFO'], icon: 'farm', permission: 'farm.finance.view', badge: 'pending' },
       { label: 'Expenses', href: '/finance/expenses', icon: 'expense', permission: 'expenses.read' },
       { label: 'Payables & Sukuk', href: '/finance/payables', icon: 'payable', permission: 'payables.read' },
       { label: 'Approval Tickets', href: '/governance/tickets', icon: 'ticket', permission: 'tickets.create' },
@@ -108,12 +130,28 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   },
 ] as const;
 
-/** Navigation mirrors both the page permission guard and its role guard. */
+/**
+ * Navigation mirrors both the page permission guard and its role guard.
+ *
+ * The third filter is the one that keeps the manifest honest: an item is only
+ * drawn if the route policy would actually let the role open it. Without it a
+ * permission the role happens to hold (a FARM_MANAGER holds `expenses.read`)
+ * would put an export-side page in the sidebar that the proxy then bounces.
+ *
+ * The Farm Manager's workspace is the farm section and nothing else — the
+ * eight operational pages. Everything else belongs to the export business.
+ */
 export function visibleNavigation(role: Role): NavSection[] {
-  return NAV_SECTIONS.map((section) => ({
-    ...section,
-    items: section.items.filter((item) =>
-      (!item.permission || can(role, item.permission)) && (!item.roles || item.roles.includes(role)),
-    ),
-  })).filter((section) => section.items.length > 0);
+  return NAV_SECTIONS
+    .filter((section) => role !== 'FARM_MANAGER' || section.id === 'farm')
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) =>
+          (!item.permission || can(role, item.permission)) &&
+          (!item.roles || item.roles.includes(role)) &&
+          canRoleAccessPath(role, item.href.split('#')[0]!),
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
 }

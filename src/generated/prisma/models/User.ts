@@ -269,6 +269,22 @@ export type UserWhereInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentListRelationFilter
   createdExportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
+  farmManagerProfile?: Prisma.XOR<Prisma.FarmManagerNullableScalarRelationFilter, Prisma.FarmManagerWhereInput> | null
+  appointedFarmManagers?: Prisma.FarmManagerListRelationFilter
+  createdFlockBatches?: Prisma.FlockBatchListRelationFilter
+  approvedFlockBatches?: Prisma.FlockBatchListRelationFilter
+  createdFarmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  createdFeedMillingRuns?: Prisma.FeedMillingRunListRelationFilter
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunListRelationFilter
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogListRelationFilter
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogListRelationFilter
+  recordedEggCollections?: Prisma.DailyEggCollectionListRelationFilter
+  approvedEggCollections?: Prisma.DailyEggCollectionListRelationFilter
+  administeredVaccinations?: Prisma.VaccinationScheduleListRelationFilter
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  postedJournalEntries?: Prisma.JournalEntryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -322,6 +338,22 @@ export type UserOrderByWithRelationInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentOrderByRelationAggregateInput
   createdExportLedgerEntries?: Prisma.ExportLedgerOrderByRelationAggregateInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateOrderByRelationAggregateInput
+  farmManagerProfile?: Prisma.FarmManagerOrderByWithRelationInput
+  appointedFarmManagers?: Prisma.FarmManagerOrderByRelationAggregateInput
+  createdFlockBatches?: Prisma.FlockBatchOrderByRelationAggregateInput
+  approvedFlockBatches?: Prisma.FlockBatchOrderByRelationAggregateInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionOrderByRelationAggregateInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionOrderByRelationAggregateInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunOrderByRelationAggregateInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunOrderByRelationAggregateInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogOrderByRelationAggregateInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogOrderByRelationAggregateInput
+  recordedEggCollections?: Prisma.DailyEggCollectionOrderByRelationAggregateInput
+  approvedEggCollections?: Prisma.DailyEggCollectionOrderByRelationAggregateInput
+  administeredVaccinations?: Prisma.VaccinationScheduleOrderByRelationAggregateInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
+  postedJournalEntries?: Prisma.JournalEntryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -378,6 +410,22 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   uploadedExportDocuments?: Prisma.ExportDocumentListRelationFilter
   createdExportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateListRelationFilter
+  farmManagerProfile?: Prisma.XOR<Prisma.FarmManagerNullableScalarRelationFilter, Prisma.FarmManagerWhereInput> | null
+  appointedFarmManagers?: Prisma.FarmManagerListRelationFilter
+  createdFlockBatches?: Prisma.FlockBatchListRelationFilter
+  approvedFlockBatches?: Prisma.FlockBatchListRelationFilter
+  createdFarmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  createdFeedMillingRuns?: Prisma.FeedMillingRunListRelationFilter
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunListRelationFilter
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogListRelationFilter
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogListRelationFilter
+  recordedEggCollections?: Prisma.DailyEggCollectionListRelationFilter
+  approvedEggCollections?: Prisma.DailyEggCollectionListRelationFilter
+  administeredVaccinations?: Prisma.VaccinationScheduleListRelationFilter
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  postedJournalEntries?: Prisma.JournalEntryListRelationFilter
 }, "id" | "staffCode" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -465,6 +513,22 @@ export type UserCreateInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -518,6 +582,22 @@ export type UserUncheckedCreateInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUpdateInput = {
@@ -571,6 +651,22 @@ export type UserUpdateInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -624,6 +720,22 @@ export type UserUncheckedUpdateInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1322,6 +1434,248 @@ export type UserUpdateOneWithoutImprestAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImprestAccountsInput, Prisma.UserUpdateWithoutImprestAccountsInput>, Prisma.UserUncheckedUpdateWithoutImprestAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutFarmManagerProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFarmManagerProfileInput, Prisma.UserUncheckedCreateWithoutFarmManagerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFarmManagerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAppointedFarmManagersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedCreateWithoutAppointedFarmManagersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppointedFarmManagersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFarmManagerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFarmManagerProfileInput, Prisma.UserUncheckedCreateWithoutFarmManagerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFarmManagerProfileInput
+  upsert?: Prisma.UserUpsertWithoutFarmManagerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFarmManagerProfileInput, Prisma.UserUpdateWithoutFarmManagerProfileInput>, Prisma.UserUncheckedUpdateWithoutFarmManagerProfileInput>
+}
+
+export type UserUpdateOneWithoutAppointedFarmManagersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedCreateWithoutAppointedFarmManagersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAppointedFarmManagersInput
+  upsert?: Prisma.UserUpsertWithoutAppointedFarmManagersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAppointedFarmManagersInput, Prisma.UserUpdateWithoutAppointedFarmManagersInput>, Prisma.UserUncheckedUpdateWithoutAppointedFarmManagersInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedFlockBatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutCreatedFlockBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFlockBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedFlockBatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutApprovedFlockBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFlockBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedFlockBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutCreatedFlockBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFlockBatchesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedFlockBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedFlockBatchesInput, Prisma.UserUpdateWithoutCreatedFlockBatchesInput>, Prisma.UserUncheckedUpdateWithoutCreatedFlockBatchesInput>
+}
+
+export type UserUpdateOneWithoutApprovedFlockBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutApprovedFlockBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFlockBatchesInput
+  upsert?: Prisma.UserUpsertWithoutApprovedFlockBatchesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedFlockBatchesInput, Prisma.UserUpdateWithoutApprovedFlockBatchesInput>, Prisma.UserUncheckedUpdateWithoutApprovedFlockBatchesInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedFarmInputTxsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutCreatedFarmInputTxsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFarmInputTxsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedFarmInputTxsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutApprovedFarmInputTxsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFarmInputTxsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedFarmInputTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutCreatedFarmInputTxsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFarmInputTxsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedFarmInputTxsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedFarmInputTxsInput, Prisma.UserUpdateWithoutCreatedFarmInputTxsInput>, Prisma.UserUncheckedUpdateWithoutCreatedFarmInputTxsInput>
+}
+
+export type UserUpdateOneWithoutApprovedFarmInputTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutApprovedFarmInputTxsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFarmInputTxsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedFarmInputTxsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedFarmInputTxsInput, Prisma.UserUpdateWithoutApprovedFarmInputTxsInput>, Prisma.UserUncheckedUpdateWithoutApprovedFarmInputTxsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedFeedMillingRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutCreatedFeedMillingRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFeedMillingRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedFeedMillingRunsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutApprovedFeedMillingRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFeedMillingRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedFeedMillingRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutCreatedFeedMillingRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFeedMillingRunsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedFeedMillingRunsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedFeedMillingRunsInput, Prisma.UserUpdateWithoutCreatedFeedMillingRunsInput>, Prisma.UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput>
+}
+
+export type UserUpdateOneWithoutApprovedFeedMillingRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutApprovedFeedMillingRunsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFeedMillingRunsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedFeedMillingRunsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedFeedMillingRunsInput, Prisma.UserUpdateWithoutApprovedFeedMillingRunsInput>, Prisma.UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedDailyFlockLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutRecordedDailyFlockLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedDailyFlockLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedDailyFlockLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyFlockLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedDailyFlockLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedDailyFlockLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutRecordedDailyFlockLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedDailyFlockLogsInput
+  upsert?: Prisma.UserUpsertWithoutRecordedDailyFlockLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedDailyFlockLogsInput, Prisma.UserUpdateWithoutRecordedDailyFlockLogsInput>, Prisma.UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput>
+}
+
+export type UserUpdateOneWithoutApprovedDailyFlockLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyFlockLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedDailyFlockLogsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedDailyFlockLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedDailyFlockLogsInput, Prisma.UserUpdateWithoutApprovedDailyFlockLogsInput>, Prisma.UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedEggCollectionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutRecordedEggCollectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedEggCollectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedEggCollectionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutApprovedEggCollectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedEggCollectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedEggCollectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutRecordedEggCollectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedEggCollectionsInput
+  upsert?: Prisma.UserUpsertWithoutRecordedEggCollectionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedEggCollectionsInput, Prisma.UserUpdateWithoutRecordedEggCollectionsInput>, Prisma.UserUncheckedUpdateWithoutRecordedEggCollectionsInput>
+}
+
+export type UserUpdateOneWithoutApprovedEggCollectionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutApprovedEggCollectionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedEggCollectionsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedEggCollectionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedEggCollectionsInput, Prisma.UserUpdateWithoutApprovedEggCollectionsInput>, Prisma.UserUncheckedUpdateWithoutApprovedEggCollectionsInput>
+}
+
+export type UserCreateNestedOneWithoutAdministeredVaccinationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedCreateWithoutAdministeredVaccinationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdministeredVaccinationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAdministeredVaccinationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedCreateWithoutAdministeredVaccinationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdministeredVaccinationsInput
+  upsert?: Prisma.UserUpsertWithoutAdministeredVaccinationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdministeredVaccinationsInput, Prisma.UserUpdateWithoutAdministeredVaccinationsInput>, Prisma.UserUncheckedUpdateWithoutAdministeredVaccinationsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedFarmSaleOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFarmSaleOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedFarmSaleOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFarmSaleOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedFarmSaleOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedFarmSaleOrdersInput
+  upsert?: Prisma.UserUpsertWithoutCreatedFarmSaleOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedFarmSaleOrdersInput, Prisma.UserUpdateWithoutCreatedFarmSaleOrdersInput>, Prisma.UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput>
+}
+
+export type UserUpdateOneWithoutApprovedFarmSaleOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedFarmSaleOrdersInput
+  upsert?: Prisma.UserUpsertWithoutApprovedFarmSaleOrdersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedFarmSaleOrdersInput, Prisma.UserUpdateWithoutApprovedFarmSaleOrdersInput>, Prisma.UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput>
+}
+
+export type UserCreateNestedOneWithoutPostedJournalEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedCreateWithoutPostedJournalEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPostedJournalEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPostedJournalEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedCreateWithoutPostedJournalEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPostedJournalEntriesInput
+  upsert?: Prisma.UserUpsertWithoutPostedJournalEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPostedJournalEntriesInput, Prisma.UserUpdateWithoutPostedJournalEntriesInput>, Prisma.UserUncheckedUpdateWithoutPostedJournalEntriesInput>
+}
+
 export type UserCreateWithoutRequestedTicketsInput = {
   id?: string
   staffCode: string
@@ -1372,6 +1726,22 @@ export type UserCreateWithoutRequestedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedTicketsInput = {
@@ -1424,6 +1794,22 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedTicketsInput = {
@@ -1481,6 +1867,22 @@ export type UserCreateWithoutDecidedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutDecidedTicketsInput = {
@@ -1533,6 +1935,22 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutDecidedTicketsInput = {
@@ -1601,6 +2019,22 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
@@ -1653,6 +2087,22 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutDecidedTicketsInput = {
@@ -1716,6 +2166,22 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
@@ -1768,6 +2234,22 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedStockPurchasesInput = {
@@ -1820,6 +2302,22 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
@@ -1872,6 +2370,22 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockPurchasesInput = {
@@ -1929,6 +2443,22 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
@@ -1981,6 +2511,22 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockPurchasesInput = {
@@ -2049,6 +2595,22 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
@@ -2101,6 +2663,22 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockPurchasesInput = {
@@ -2164,6 +2742,22 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
@@ -2216,6 +2810,22 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedSupplierAdvancesInput = {
@@ -2268,6 +2878,22 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
@@ -2320,6 +2946,22 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedSupplierAdvancesInput = {
@@ -2388,6 +3030,22 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
@@ -2440,6 +3098,22 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCleaningLogsInput = {
@@ -2492,6 +3166,22 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
@@ -2544,6 +3234,22 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCleaningLogsInput = {
@@ -2601,6 +3307,22 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
@@ -2653,6 +3375,22 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCleaningLogsInput = {
@@ -2721,6 +3459,22 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
@@ -2773,6 +3527,22 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCleaningLogsInput = {
@@ -2836,6 +3606,22 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
@@ -2888,6 +3674,22 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTransfersInput = {
@@ -2940,6 +3742,22 @@ export type UserCreateWithoutCreatedTransfersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTransfersInput = {
@@ -2992,6 +3810,22 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTransfersInput = {
@@ -3060,6 +3894,22 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
@@ -3112,6 +3962,22 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCountedStockCountsInput = {
@@ -3164,6 +4030,22 @@ export type UserCreateWithoutCountedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCountedStockCountsInput = {
@@ -3216,6 +4098,22 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCountedStockCountsInput = {
@@ -3273,6 +4171,22 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
@@ -3325,6 +4239,22 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedStockCountsInput = {
@@ -3382,6 +4312,22 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
@@ -3434,6 +4380,22 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
@@ -3502,6 +4464,22 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
@@ -3554,6 +4532,22 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedStockCountsInput = {
@@ -3617,6 +4611,22 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
@@ -3669,6 +4679,22 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockCountsInput = {
@@ -3732,6 +4758,22 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
@@ -3784,6 +4826,22 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedReconciliationsInput = {
@@ -3836,6 +4894,22 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
@@ -3888,6 +4962,22 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedReconciliationsInput = {
@@ -3945,6 +5035,22 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
@@ -3997,6 +5103,22 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedReconciliationsInput = {
@@ -4065,6 +5187,22 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
@@ -4117,6 +5255,22 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedReconciliationsInput = {
@@ -4180,6 +5334,22 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
@@ -4232,6 +5402,22 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutApprovedPurchaseOrdersInput = {
@@ -4284,6 +5470,22 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
@@ -4336,6 +5538,22 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedPurchaseOrdersInput = {
@@ -4393,6 +5611,22 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
@@ -4445,6 +5679,22 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPurchaseOrdersInput = {
@@ -4513,6 +5763,22 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
@@ -4565,6 +5831,22 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedPurchaseOrdersInput = {
@@ -4628,6 +5910,22 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
@@ -4680,6 +5978,22 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCustomerPaymentsInput = {
@@ -4732,6 +6046,22 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
@@ -4784,6 +6114,22 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCustomerPaymentsInput = {
@@ -4852,6 +6198,22 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
@@ -4904,6 +6266,22 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedDispatchesInput = {
@@ -4956,6 +6334,22 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -5008,6 +6402,22 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -5076,6 +6486,22 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -5128,6 +6554,22 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteSalesInput = {
@@ -5180,6 +6622,22 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
@@ -5232,6 +6690,22 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteSalesInput = {
@@ -5300,6 +6774,22 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
@@ -5352,6 +6842,22 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteNrvRatesInput = {
@@ -5404,6 +6910,22 @@ export type UserCreateWithoutRecordedWasteNrvRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
@@ -5456,6 +6978,22 @@ export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteNrvRatesInput = {
@@ -5524,6 +7062,22 @@ export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
@@ -5576,6 +7130,22 @@ export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFxRatesInput = {
@@ -5628,6 +7198,22 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
@@ -5680,6 +7266,22 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFxRatesInput = {
@@ -5737,6 +7339,22 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
@@ -5789,6 +7407,22 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFxRatesInput = {
@@ -5857,6 +7491,22 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
@@ -5909,6 +7559,22 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFxRatesInput = {
@@ -5972,6 +7638,22 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
@@ -6024,6 +7706,22 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedClosingBalancesInput = {
@@ -6076,6 +7774,22 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
@@ -6128,6 +7842,22 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedClosingBalancesInput = {
@@ -6196,6 +7926,22 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
@@ -6248,6 +7994,22 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBankInstructionsInput = {
@@ -6300,6 +8062,22 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
@@ -6352,6 +8130,22 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBankInstructionsInput = {
@@ -6409,6 +8203,22 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
@@ -6461,6 +8271,22 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBankInstructionsInput = {
@@ -6529,6 +8355,22 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
@@ -6581,6 +8423,22 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBankInstructionsInput = {
@@ -6644,6 +8502,22 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
@@ -6696,6 +8570,22 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedImprestTransactionsInput = {
@@ -6748,6 +8638,22 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
@@ -6800,6 +8706,22 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedImprestTransactionsInput = {
@@ -6868,6 +8790,22 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
@@ -6920,6 +8858,22 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedExpensesInput = {
@@ -6972,6 +8926,22 @@ export type UserCreateWithoutRecordedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedExpensesInput = {
@@ -7024,6 +8994,22 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedExpensesInput = {
@@ -7081,6 +9067,22 @@ export type UserCreateWithoutApprovedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedExpensesInput = {
@@ -7133,6 +9135,22 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedExpensesInput = {
@@ -7201,6 +9219,22 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
@@ -7253,6 +9287,22 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedExpensesInput = {
@@ -7316,6 +9366,22 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
@@ -7368,6 +9434,22 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCorporatePayablesInput = {
@@ -7420,6 +9502,22 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
@@ -7472,6 +9570,22 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCorporatePayablesInput = {
@@ -7529,6 +9643,22 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
@@ -7581,6 +9711,22 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCorporatePayablesInput = {
@@ -7649,6 +9795,22 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
@@ -7701,6 +9863,22 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCorporatePayablesInput = {
@@ -7764,6 +9942,22 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
@@ -7816,6 +10010,22 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRecordedPayableSettlementsInput = {
@@ -7868,6 +10078,22 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
@@ -7920,6 +10146,22 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPayableSettlementsInput = {
@@ -7988,6 +10230,22 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
@@ -8040,6 +10298,22 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutRegisteredFixedAssetsInput = {
@@ -8092,6 +10366,22 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
@@ -8144,6 +10434,22 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutRegisteredFixedAssetsInput = {
@@ -8212,6 +10518,22 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
@@ -8264,6 +10586,22 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutPostedDepreciationsInput = {
@@ -8316,6 +10654,22 @@ export type UserCreateWithoutPostedDepreciationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
@@ -8368,6 +10722,22 @@ export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutPostedDepreciationsInput = {
@@ -8436,6 +10806,22 @@ export type UserUpdateWithoutPostedDepreciationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
@@ -8488,6 +10874,22 @@ export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutManagedInvestmentsInput = {
@@ -8540,6 +10942,22 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
@@ -8592,6 +11010,22 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutManagedInvestmentsInput = {
@@ -8660,6 +11094,22 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
@@ -8712,6 +11162,22 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -8764,6 +11230,22 @@ export type UserCreateWithoutAuditLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -8816,6 +11298,22 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -8884,6 +11382,22 @@ export type UserUpdateWithoutAuditLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -8936,6 +11450,22 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -8988,6 +11518,22 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -9040,6 +11586,22 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -9108,6 +11670,22 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -9160,6 +11738,22 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutPowderMillingLogsInput = {
@@ -9212,6 +11806,22 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
@@ -9264,6 +11874,22 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutPowderMillingLogsInput = {
@@ -9332,6 +11958,22 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
@@ -9384,6 +12026,22 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -9436,6 +12094,22 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -9488,6 +12162,22 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExportLedgerEntriesInput = {
@@ -9556,6 +12246,22 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
@@ -9608,6 +12314,22 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutUploadedExportDocumentsInput = {
@@ -9660,6 +12382,22 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
@@ -9712,6 +12450,22 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedExportDocumentsInput = {
@@ -9780,6 +12534,22 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
@@ -9832,6 +12602,22 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserCreateWithoutImprestAccountsInput = {
@@ -9884,6 +12670,22 @@ export type UserCreateWithoutImprestAccountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
 }
 
 export type UserUncheckedCreateWithoutImprestAccountsInput = {
@@ -9936,6 +12738,22 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
 }
 
 export type UserCreateOrConnectWithoutImprestAccountsInput = {
@@ -10004,6 +12822,22 @@ export type UserUpdateWithoutImprestAccountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImprestAccountsInput = {
@@ -10056,6 +12890,4630 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
   recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutFarmManagerProfileInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutFarmManagerProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFarmManagerProfileInput, Prisma.UserUncheckedCreateWithoutFarmManagerProfileInput>
+}
+
+export type UserCreateWithoutAppointedFarmManagersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutAppointedFarmManagersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedCreateWithoutAppointedFarmManagersInput>
+}
+
+export type UserUpsertWithoutFarmManagerProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFarmManagerProfileInput, Prisma.UserUncheckedUpdateWithoutFarmManagerProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFarmManagerProfileInput, Prisma.UserUncheckedCreateWithoutFarmManagerProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFarmManagerProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFarmManagerProfileInput, Prisma.UserUncheckedUpdateWithoutFarmManagerProfileInput>
+}
+
+export type UserUpdateWithoutFarmManagerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutAppointedFarmManagersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedUpdateWithoutAppointedFarmManagersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedCreateWithoutAppointedFarmManagersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAppointedFarmManagersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAppointedFarmManagersInput, Prisma.UserUncheckedUpdateWithoutAppointedFarmManagersInput>
+}
+
+export type UserUpdateWithoutAppointedFarmManagersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutCreatedFlockBatchesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedFlockBatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutCreatedFlockBatchesInput>
+}
+
+export type UserCreateWithoutApprovedFlockBatchesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedFlockBatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutApprovedFlockBatchesInput>
+}
+
+export type UserUpsertWithoutCreatedFlockBatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedUpdateWithoutCreatedFlockBatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutCreatedFlockBatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedFlockBatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFlockBatchesInput, Prisma.UserUncheckedUpdateWithoutCreatedFlockBatchesInput>
+}
+
+export type UserUpdateWithoutCreatedFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedFlockBatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedUpdateWithoutApprovedFlockBatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedCreateWithoutApprovedFlockBatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedFlockBatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFlockBatchesInput, Prisma.UserUncheckedUpdateWithoutApprovedFlockBatchesInput>
+}
+
+export type UserUpdateWithoutApprovedFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutCreatedFarmInputTxsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedFarmInputTxsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutCreatedFarmInputTxsInput>
+}
+
+export type UserCreateWithoutApprovedFarmInputTxsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedFarmInputTxsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutApprovedFarmInputTxsInput>
+}
+
+export type UserUpsertWithoutCreatedFarmInputTxsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedUpdateWithoutCreatedFarmInputTxsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutCreatedFarmInputTxsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedFarmInputTxsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFarmInputTxsInput, Prisma.UserUncheckedUpdateWithoutCreatedFarmInputTxsInput>
+}
+
+export type UserUpdateWithoutCreatedFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedFarmInputTxsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedUpdateWithoutApprovedFarmInputTxsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedCreateWithoutApprovedFarmInputTxsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedFarmInputTxsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFarmInputTxsInput, Prisma.UserUncheckedUpdateWithoutApprovedFarmInputTxsInput>
+}
+
+export type UserUpdateWithoutApprovedFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutCreatedFeedMillingRunsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedFeedMillingRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutCreatedFeedMillingRunsInput>
+}
+
+export type UserCreateWithoutApprovedFeedMillingRunsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedFeedMillingRunsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutApprovedFeedMillingRunsInput>
+}
+
+export type UserUpsertWithoutCreatedFeedMillingRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutCreatedFeedMillingRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedFeedMillingRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFeedMillingRunsInput, Prisma.UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput>
+}
+
+export type UserUpdateWithoutCreatedFeedMillingRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedFeedMillingRunsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedCreateWithoutApprovedFeedMillingRunsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedFeedMillingRunsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFeedMillingRunsInput, Prisma.UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput>
+}
+
+export type UserUpdateWithoutApprovedFeedMillingRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutRecordedDailyFlockLogsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedDailyFlockLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutRecordedDailyFlockLogsInput>
+}
+
+export type UserCreateWithoutApprovedDailyFlockLogsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedDailyFlockLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyFlockLogsInput>
+}
+
+export type UserUpsertWithoutRecordedDailyFlockLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutRecordedDailyFlockLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedDailyFlockLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedDailyFlockLogsInput, Prisma.UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput>
+}
+
+export type UserUpdateWithoutRecordedDailyFlockLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedDailyFlockLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedCreateWithoutApprovedDailyFlockLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedDailyFlockLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedDailyFlockLogsInput, Prisma.UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput>
+}
+
+export type UserUpdateWithoutApprovedDailyFlockLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutRecordedEggCollectionsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedEggCollectionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutRecordedEggCollectionsInput>
+}
+
+export type UserCreateWithoutApprovedEggCollectionsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedEggCollectionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutApprovedEggCollectionsInput>
+}
+
+export type UserUpsertWithoutRecordedEggCollectionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedUpdateWithoutRecordedEggCollectionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutRecordedEggCollectionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedEggCollectionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedEggCollectionsInput, Prisma.UserUncheckedUpdateWithoutRecordedEggCollectionsInput>
+}
+
+export type UserUpdateWithoutRecordedEggCollectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedEggCollectionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedUpdateWithoutApprovedEggCollectionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedCreateWithoutApprovedEggCollectionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedEggCollectionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedEggCollectionsInput, Prisma.UserUncheckedUpdateWithoutApprovedEggCollectionsInput>
+}
+
+export type UserUpdateWithoutApprovedEggCollectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutAdministeredVaccinationsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutAdministeredVaccinationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedCreateWithoutAdministeredVaccinationsInput>
+}
+
+export type UserUpsertWithoutAdministeredVaccinationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedUpdateWithoutAdministeredVaccinationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedCreateWithoutAdministeredVaccinationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAdministeredVaccinationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAdministeredVaccinationsInput, Prisma.UserUncheckedUpdateWithoutAdministeredVaccinationsInput>
+}
+
+export type UserUpdateWithoutAdministeredVaccinationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedFarmSaleOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput>
+}
+
+export type UserCreateWithoutApprovedFarmSaleOrdersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+}
+
+export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+}
+
+export type UserCreateOrConnectWithoutApprovedFarmSaleOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput>
+}
+
+export type UserUpsertWithoutCreatedFarmSaleOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedFarmSaleOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedFarmSaleOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput>
+}
+
+export type UserUpdateWithoutCreatedFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUpsertWithoutApprovedFarmSaleOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedFarmSaleOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedFarmSaleOrdersInput, Prisma.UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput>
+}
+
+export type UserUpdateWithoutApprovedFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+}
+
+export type UserCreateWithoutPostedJournalEntriesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserCreateOrConnectWithoutPostedJournalEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedCreateWithoutPostedJournalEntriesInput>
+}
+
+export type UserUpsertWithoutPostedJournalEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedUpdateWithoutPostedJournalEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedCreateWithoutPostedJournalEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPostedJournalEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPostedJournalEntriesInput, Prisma.UserUncheckedUpdateWithoutPostedJournalEntriesInput>
+}
+
+export type UserUpdateWithoutPostedJournalEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
 
@@ -10103,6 +17561,21 @@ export type UserCountOutputType = {
   uploadedExportDocuments: number
   createdExportLedgerEntries: number
   recordedWasteNrvRates: number
+  appointedFarmManagers: number
+  createdFlockBatches: number
+  approvedFlockBatches: number
+  createdFarmInputTxs: number
+  approvedFarmInputTxs: number
+  createdFeedMillingRuns: number
+  approvedFeedMillingRuns: number
+  recordedDailyFlockLogs: number
+  approvedDailyFlockLogs: number
+  recordedEggCollections: number
+  approvedEggCollections: number
+  administeredVaccinations: number
+  createdFarmSaleOrders: number
+  approvedFarmSaleOrders: number
+  postedJournalEntries: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -10145,6 +17618,21 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   uploadedExportDocuments?: boolean | UserCountOutputTypeCountUploadedExportDocumentsArgs
   createdExportLedgerEntries?: boolean | UserCountOutputTypeCountCreatedExportLedgerEntriesArgs
   recordedWasteNrvRates?: boolean | UserCountOutputTypeCountRecordedWasteNrvRatesArgs
+  appointedFarmManagers?: boolean | UserCountOutputTypeCountAppointedFarmManagersArgs
+  createdFlockBatches?: boolean | UserCountOutputTypeCountCreatedFlockBatchesArgs
+  approvedFlockBatches?: boolean | UserCountOutputTypeCountApprovedFlockBatchesArgs
+  createdFarmInputTxs?: boolean | UserCountOutputTypeCountCreatedFarmInputTxsArgs
+  approvedFarmInputTxs?: boolean | UserCountOutputTypeCountApprovedFarmInputTxsArgs
+  createdFeedMillingRuns?: boolean | UserCountOutputTypeCountCreatedFeedMillingRunsArgs
+  approvedFeedMillingRuns?: boolean | UserCountOutputTypeCountApprovedFeedMillingRunsArgs
+  recordedDailyFlockLogs?: boolean | UserCountOutputTypeCountRecordedDailyFlockLogsArgs
+  approvedDailyFlockLogs?: boolean | UserCountOutputTypeCountApprovedDailyFlockLogsArgs
+  recordedEggCollections?: boolean | UserCountOutputTypeCountRecordedEggCollectionsArgs
+  approvedEggCollections?: boolean | UserCountOutputTypeCountApprovedEggCollectionsArgs
+  administeredVaccinations?: boolean | UserCountOutputTypeCountAdministeredVaccinationsArgs
+  createdFarmSaleOrders?: boolean | UserCountOutputTypeCountCreatedFarmSaleOrdersArgs
+  approvedFarmSaleOrders?: boolean | UserCountOutputTypeCountApprovedFarmSaleOrdersArgs
+  postedJournalEntries?: boolean | UserCountOutputTypeCountPostedJournalEntriesArgs
 }
 
 /**
@@ -10430,6 +17918,111 @@ export type UserCountOutputTypeCountRecordedWasteNrvRatesArgs<ExtArgs extends ru
   where?: Prisma.ProductWasteNrvRateWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAppointedFarmManagersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmManagerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedFlockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FlockBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedFlockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FlockBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmInputTransactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmInputTransactionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedFeedMillingRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeedMillingRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedFeedMillingRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeedMillingRunWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedDailyFlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyFlockLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedDailyFlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyFlockLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedEggCollectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyEggCollectionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedEggCollectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DailyEggCollectionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAdministeredVaccinationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VaccinationScheduleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedFarmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmSaleOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedFarmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmSaleOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPostedJournalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JournalEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -10482,6 +18075,22 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   uploadedExportDocuments?: boolean | Prisma.User$uploadedExportDocumentsArgs<ExtArgs>
   createdExportLedgerEntries?: boolean | Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>
   recordedWasteNrvRates?: boolean | Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>
+  farmManagerProfile?: boolean | Prisma.User$farmManagerProfileArgs<ExtArgs>
+  appointedFarmManagers?: boolean | Prisma.User$appointedFarmManagersArgs<ExtArgs>
+  createdFlockBatches?: boolean | Prisma.User$createdFlockBatchesArgs<ExtArgs>
+  approvedFlockBatches?: boolean | Prisma.User$approvedFlockBatchesArgs<ExtArgs>
+  createdFarmInputTxs?: boolean | Prisma.User$createdFarmInputTxsArgs<ExtArgs>
+  approvedFarmInputTxs?: boolean | Prisma.User$approvedFarmInputTxsArgs<ExtArgs>
+  createdFeedMillingRuns?: boolean | Prisma.User$createdFeedMillingRunsArgs<ExtArgs>
+  approvedFeedMillingRuns?: boolean | Prisma.User$approvedFeedMillingRunsArgs<ExtArgs>
+  recordedDailyFlockLogs?: boolean | Prisma.User$recordedDailyFlockLogsArgs<ExtArgs>
+  approvedDailyFlockLogs?: boolean | Prisma.User$approvedDailyFlockLogsArgs<ExtArgs>
+  recordedEggCollections?: boolean | Prisma.User$recordedEggCollectionsArgs<ExtArgs>
+  approvedEggCollections?: boolean | Prisma.User$approvedEggCollectionsArgs<ExtArgs>
+  administeredVaccinations?: boolean | Prisma.User$administeredVaccinationsArgs<ExtArgs>
+  createdFarmSaleOrders?: boolean | Prisma.User$createdFarmSaleOrdersArgs<ExtArgs>
+  approvedFarmSaleOrders?: boolean | Prisma.User$approvedFarmSaleOrdersArgs<ExtArgs>
+  postedJournalEntries?: boolean | Prisma.User$postedJournalEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -10568,6 +18177,22 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   uploadedExportDocuments?: boolean | Prisma.User$uploadedExportDocumentsArgs<ExtArgs>
   createdExportLedgerEntries?: boolean | Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>
   recordedWasteNrvRates?: boolean | Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>
+  farmManagerProfile?: boolean | Prisma.User$farmManagerProfileArgs<ExtArgs>
+  appointedFarmManagers?: boolean | Prisma.User$appointedFarmManagersArgs<ExtArgs>
+  createdFlockBatches?: boolean | Prisma.User$createdFlockBatchesArgs<ExtArgs>
+  approvedFlockBatches?: boolean | Prisma.User$approvedFlockBatchesArgs<ExtArgs>
+  createdFarmInputTxs?: boolean | Prisma.User$createdFarmInputTxsArgs<ExtArgs>
+  approvedFarmInputTxs?: boolean | Prisma.User$approvedFarmInputTxsArgs<ExtArgs>
+  createdFeedMillingRuns?: boolean | Prisma.User$createdFeedMillingRunsArgs<ExtArgs>
+  approvedFeedMillingRuns?: boolean | Prisma.User$approvedFeedMillingRunsArgs<ExtArgs>
+  recordedDailyFlockLogs?: boolean | Prisma.User$recordedDailyFlockLogsArgs<ExtArgs>
+  approvedDailyFlockLogs?: boolean | Prisma.User$approvedDailyFlockLogsArgs<ExtArgs>
+  recordedEggCollections?: boolean | Prisma.User$recordedEggCollectionsArgs<ExtArgs>
+  approvedEggCollections?: boolean | Prisma.User$approvedEggCollectionsArgs<ExtArgs>
+  administeredVaccinations?: boolean | Prisma.User$administeredVaccinationsArgs<ExtArgs>
+  createdFarmSaleOrders?: boolean | Prisma.User$createdFarmSaleOrdersArgs<ExtArgs>
+  approvedFarmSaleOrders?: boolean | Prisma.User$approvedFarmSaleOrdersArgs<ExtArgs>
+  postedJournalEntries?: boolean | Prisma.User$postedJournalEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -10615,6 +18240,22 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     uploadedExportDocuments: Prisma.$ExportDocumentPayload<ExtArgs>[]
     createdExportLedgerEntries: Prisma.$ExportLedgerPayload<ExtArgs>[]
     recordedWasteNrvRates: Prisma.$ProductWasteNrvRatePayload<ExtArgs>[]
+    farmManagerProfile: Prisma.$FarmManagerPayload<ExtArgs> | null
+    appointedFarmManagers: Prisma.$FarmManagerPayload<ExtArgs>[]
+    createdFlockBatches: Prisma.$FlockBatchPayload<ExtArgs>[]
+    approvedFlockBatches: Prisma.$FlockBatchPayload<ExtArgs>[]
+    createdFarmInputTxs: Prisma.$FarmInputTransactionPayload<ExtArgs>[]
+    approvedFarmInputTxs: Prisma.$FarmInputTransactionPayload<ExtArgs>[]
+    createdFeedMillingRuns: Prisma.$FeedMillingRunPayload<ExtArgs>[]
+    approvedFeedMillingRuns: Prisma.$FeedMillingRunPayload<ExtArgs>[]
+    recordedDailyFlockLogs: Prisma.$DailyFlockLogPayload<ExtArgs>[]
+    approvedDailyFlockLogs: Prisma.$DailyFlockLogPayload<ExtArgs>[]
+    recordedEggCollections: Prisma.$DailyEggCollectionPayload<ExtArgs>[]
+    approvedEggCollections: Prisma.$DailyEggCollectionPayload<ExtArgs>[]
+    administeredVaccinations: Prisma.$VaccinationSchedulePayload<ExtArgs>[]
+    createdFarmSaleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
+    approvedFarmSaleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
+    postedJournalEntries: Prisma.$JournalEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -11065,6 +18706,22 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   uploadedExportDocuments<T extends Prisma.User$uploadedExportDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedExportDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdExportLedgerEntries<T extends Prisma.User$createdExportLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdExportLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedWasteNrvRates<T extends Prisma.User$recordedWasteNrvRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedWasteNrvRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductWasteNrvRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  farmManagerProfile<T extends Prisma.User$farmManagerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$farmManagerProfileArgs<ExtArgs>>): Prisma.Prisma__FarmManagerClient<runtime.Types.Result.GetResult<Prisma.$FarmManagerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  appointedFarmManagers<T extends Prisma.User$appointedFarmManagersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$appointedFarmManagersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmManagerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdFlockBatches<T extends Prisma.User$createdFlockBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFlockBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedFlockBatches<T extends Prisma.User$approvedFlockBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedFlockBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdFarmInputTxs<T extends Prisma.User$createdFarmInputTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFarmInputTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmInputTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedFarmInputTxs<T extends Prisma.User$approvedFarmInputTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedFarmInputTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmInputTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdFeedMillingRuns<T extends Prisma.User$createdFeedMillingRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFeedMillingRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedMillingRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedFeedMillingRuns<T extends Prisma.User$approvedFeedMillingRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedFeedMillingRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedMillingRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedDailyFlockLogs<T extends Prisma.User$recordedDailyFlockLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedDailyFlockLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyFlockLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedDailyFlockLogs<T extends Prisma.User$approvedDailyFlockLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedDailyFlockLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyFlockLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedEggCollections<T extends Prisma.User$recordedEggCollectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedEggCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyEggCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedEggCollections<T extends Prisma.User$approvedEggCollectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedEggCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyEggCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  administeredVaccinations<T extends Prisma.User$administeredVaccinationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$administeredVaccinationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VaccinationSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdFarmSaleOrders<T extends Prisma.User$createdFarmSaleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFarmSaleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedFarmSaleOrders<T extends Prisma.User$approvedFarmSaleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedFarmSaleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  postedJournalEntries<T extends Prisma.User$postedJournalEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postedJournalEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12431,6 +20088,385 @@ export type User$recordedWasteNrvRatesArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.ProductWasteNrvRateScalarFieldEnum | Prisma.ProductWasteNrvRateScalarFieldEnum[]
+}
+
+/**
+ * User.farmManagerProfile
+ */
+export type User$farmManagerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmManager
+   */
+  select?: Prisma.FarmManagerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmManager
+   */
+  omit?: Prisma.FarmManagerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmManagerInclude<ExtArgs> | null
+  where?: Prisma.FarmManagerWhereInput
+}
+
+/**
+ * User.appointedFarmManagers
+ */
+export type User$appointedFarmManagersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmManager
+   */
+  select?: Prisma.FarmManagerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmManager
+   */
+  omit?: Prisma.FarmManagerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmManagerInclude<ExtArgs> | null
+  where?: Prisma.FarmManagerWhereInput
+  orderBy?: Prisma.FarmManagerOrderByWithRelationInput | Prisma.FarmManagerOrderByWithRelationInput[]
+  cursor?: Prisma.FarmManagerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmManagerScalarFieldEnum | Prisma.FarmManagerScalarFieldEnum[]
+}
+
+/**
+ * User.createdFlockBatches
+ */
+export type User$createdFlockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlockBatch
+   */
+  select?: Prisma.FlockBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FlockBatch
+   */
+  omit?: Prisma.FlockBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FlockBatchInclude<ExtArgs> | null
+  where?: Prisma.FlockBatchWhereInput
+  orderBy?: Prisma.FlockBatchOrderByWithRelationInput | Prisma.FlockBatchOrderByWithRelationInput[]
+  cursor?: Prisma.FlockBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FlockBatchScalarFieldEnum | Prisma.FlockBatchScalarFieldEnum[]
+}
+
+/**
+ * User.approvedFlockBatches
+ */
+export type User$approvedFlockBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlockBatch
+   */
+  select?: Prisma.FlockBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FlockBatch
+   */
+  omit?: Prisma.FlockBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FlockBatchInclude<ExtArgs> | null
+  where?: Prisma.FlockBatchWhereInput
+  orderBy?: Prisma.FlockBatchOrderByWithRelationInput | Prisma.FlockBatchOrderByWithRelationInput[]
+  cursor?: Prisma.FlockBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FlockBatchScalarFieldEnum | Prisma.FlockBatchScalarFieldEnum[]
+}
+
+/**
+ * User.createdFarmInputTxs
+ */
+export type User$createdFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmInputTransaction
+   */
+  select?: Prisma.FarmInputTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmInputTransaction
+   */
+  omit?: Prisma.FarmInputTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmInputTransactionInclude<ExtArgs> | null
+  where?: Prisma.FarmInputTransactionWhereInput
+  orderBy?: Prisma.FarmInputTransactionOrderByWithRelationInput | Prisma.FarmInputTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FarmInputTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmInputTransactionScalarFieldEnum | Prisma.FarmInputTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.approvedFarmInputTxs
+ */
+export type User$approvedFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmInputTransaction
+   */
+  select?: Prisma.FarmInputTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmInputTransaction
+   */
+  omit?: Prisma.FarmInputTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmInputTransactionInclude<ExtArgs> | null
+  where?: Prisma.FarmInputTransactionWhereInput
+  orderBy?: Prisma.FarmInputTransactionOrderByWithRelationInput | Prisma.FarmInputTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FarmInputTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmInputTransactionScalarFieldEnum | Prisma.FarmInputTransactionScalarFieldEnum[]
+}
+
+/**
+ * User.createdFeedMillingRuns
+ */
+export type User$createdFeedMillingRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeedMillingRun
+   */
+  select?: Prisma.FeedMillingRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeedMillingRun
+   */
+  omit?: Prisma.FeedMillingRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeedMillingRunInclude<ExtArgs> | null
+  where?: Prisma.FeedMillingRunWhereInput
+  orderBy?: Prisma.FeedMillingRunOrderByWithRelationInput | Prisma.FeedMillingRunOrderByWithRelationInput[]
+  cursor?: Prisma.FeedMillingRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeedMillingRunScalarFieldEnum | Prisma.FeedMillingRunScalarFieldEnum[]
+}
+
+/**
+ * User.approvedFeedMillingRuns
+ */
+export type User$approvedFeedMillingRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FeedMillingRun
+   */
+  select?: Prisma.FeedMillingRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FeedMillingRun
+   */
+  omit?: Prisma.FeedMillingRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeedMillingRunInclude<ExtArgs> | null
+  where?: Prisma.FeedMillingRunWhereInput
+  orderBy?: Prisma.FeedMillingRunOrderByWithRelationInput | Prisma.FeedMillingRunOrderByWithRelationInput[]
+  cursor?: Prisma.FeedMillingRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeedMillingRunScalarFieldEnum | Prisma.FeedMillingRunScalarFieldEnum[]
+}
+
+/**
+ * User.recordedDailyFlockLogs
+ */
+export type User$recordedDailyFlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyFlockLog
+   */
+  select?: Prisma.DailyFlockLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyFlockLog
+   */
+  omit?: Prisma.DailyFlockLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyFlockLogInclude<ExtArgs> | null
+  where?: Prisma.DailyFlockLogWhereInput
+  orderBy?: Prisma.DailyFlockLogOrderByWithRelationInput | Prisma.DailyFlockLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyFlockLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyFlockLogScalarFieldEnum | Prisma.DailyFlockLogScalarFieldEnum[]
+}
+
+/**
+ * User.approvedDailyFlockLogs
+ */
+export type User$approvedDailyFlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyFlockLog
+   */
+  select?: Prisma.DailyFlockLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyFlockLog
+   */
+  omit?: Prisma.DailyFlockLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyFlockLogInclude<ExtArgs> | null
+  where?: Prisma.DailyFlockLogWhereInput
+  orderBy?: Prisma.DailyFlockLogOrderByWithRelationInput | Prisma.DailyFlockLogOrderByWithRelationInput[]
+  cursor?: Prisma.DailyFlockLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyFlockLogScalarFieldEnum | Prisma.DailyFlockLogScalarFieldEnum[]
+}
+
+/**
+ * User.recordedEggCollections
+ */
+export type User$recordedEggCollectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyEggCollection
+   */
+  select?: Prisma.DailyEggCollectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyEggCollection
+   */
+  omit?: Prisma.DailyEggCollectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyEggCollectionInclude<ExtArgs> | null
+  where?: Prisma.DailyEggCollectionWhereInput
+  orderBy?: Prisma.DailyEggCollectionOrderByWithRelationInput | Prisma.DailyEggCollectionOrderByWithRelationInput[]
+  cursor?: Prisma.DailyEggCollectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyEggCollectionScalarFieldEnum | Prisma.DailyEggCollectionScalarFieldEnum[]
+}
+
+/**
+ * User.approvedEggCollections
+ */
+export type User$approvedEggCollectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DailyEggCollection
+   */
+  select?: Prisma.DailyEggCollectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DailyEggCollection
+   */
+  omit?: Prisma.DailyEggCollectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DailyEggCollectionInclude<ExtArgs> | null
+  where?: Prisma.DailyEggCollectionWhereInput
+  orderBy?: Prisma.DailyEggCollectionOrderByWithRelationInput | Prisma.DailyEggCollectionOrderByWithRelationInput[]
+  cursor?: Prisma.DailyEggCollectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DailyEggCollectionScalarFieldEnum | Prisma.DailyEggCollectionScalarFieldEnum[]
+}
+
+/**
+ * User.administeredVaccinations
+ */
+export type User$administeredVaccinationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VaccinationSchedule
+   */
+  select?: Prisma.VaccinationScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VaccinationSchedule
+   */
+  omit?: Prisma.VaccinationScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VaccinationScheduleInclude<ExtArgs> | null
+  where?: Prisma.VaccinationScheduleWhereInput
+  orderBy?: Prisma.VaccinationScheduleOrderByWithRelationInput | Prisma.VaccinationScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.VaccinationScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VaccinationScheduleScalarFieldEnum | Prisma.VaccinationScheduleScalarFieldEnum[]
+}
+
+/**
+ * User.createdFarmSaleOrders
+ */
+export type User$createdFarmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmSaleOrder
+   */
+  select?: Prisma.FarmSaleOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmSaleOrder
+   */
+  omit?: Prisma.FarmSaleOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmSaleOrderInclude<ExtArgs> | null
+  where?: Prisma.FarmSaleOrderWhereInput
+  orderBy?: Prisma.FarmSaleOrderOrderByWithRelationInput | Prisma.FarmSaleOrderOrderByWithRelationInput[]
+  cursor?: Prisma.FarmSaleOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmSaleOrderScalarFieldEnum | Prisma.FarmSaleOrderScalarFieldEnum[]
+}
+
+/**
+ * User.approvedFarmSaleOrders
+ */
+export type User$approvedFarmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmSaleOrder
+   */
+  select?: Prisma.FarmSaleOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmSaleOrder
+   */
+  omit?: Prisma.FarmSaleOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmSaleOrderInclude<ExtArgs> | null
+  where?: Prisma.FarmSaleOrderWhereInput
+  orderBy?: Prisma.FarmSaleOrderOrderByWithRelationInput | Prisma.FarmSaleOrderOrderByWithRelationInput[]
+  cursor?: Prisma.FarmSaleOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmSaleOrderScalarFieldEnum | Prisma.FarmSaleOrderScalarFieldEnum[]
+}
+
+/**
+ * User.postedJournalEntries
+ */
+export type User$postedJournalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JournalEntry
+   */
+  select?: Prisma.JournalEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JournalEntry
+   */
+  omit?: Prisma.JournalEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalEntryInclude<ExtArgs> | null
+  where?: Prisma.JournalEntryWhereInput
+  orderBy?: Prisma.JournalEntryOrderByWithRelationInput | Prisma.JournalEntryOrderByWithRelationInput[]
+  cursor?: Prisma.JournalEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JournalEntryScalarFieldEnum | Prisma.JournalEntryScalarFieldEnum[]
 }
 
 /**

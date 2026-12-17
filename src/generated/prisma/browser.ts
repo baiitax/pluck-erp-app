@@ -237,3 +237,97 @@ export type ExportDocument = Prisma.ExportDocumentModel
  * and the float ceiling.
  */
 export type ImprestAccount = Prisma.ImprestAccountModel
+/**
+ * Model FarmSite
+ * A physical poultry farm. `linkedFixedAssetId` connects the farm to the
+ * land asset already on the fixed-asset register (Kano / Abuja farm land), so
+ * the biology and the property sit on one balance sheet.
+ */
+export type FarmSite = Prisma.FarmSiteModel
+/**
+ * Model FarmManager
+ * Dedicated Farm Manager profile, 1:1 with a `User` whose role is
+ * FARM_MANAGER. Scope is the assigned farm sites; `canViewAllSites` lifts the
+ * site restriction for a group-level manager.
+ */
+export type FarmManager = Prisma.FarmManagerModel
+/**
+ * Model PoultryHouse
+ * A poultry house / pen on a farm site.
+ */
+export type PoultryHouse = Prisma.PoultryHouseModel
+/**
+ * Model FlockBatch
+ * A flock batch: the IAS 41 biological asset. Cost accumulates in
+ * `carryingBiologicalValueNgn` (brooding/growing capitalises feed + vet) and
+ * is amortised over the laying life once the birds reach point of lay.
+ */
+export type FlockBatch = Prisma.FlockBatchModel
+/**
+ * Model FarmInputItem
+ * Master item for the farm's feed / grain / vet / packaging store.
+ */
+export type FarmInputItem = Prisma.FarmInputItemModel
+/**
+ * Model FarmInputTransaction
+ * Every movement in the farm store. qtyDelta is signed: receipts are positive,
+ * issues (milling, flock consumption) negative. AVCO is maintained on the item.
+ */
+export type FarmInputTransaction = Prisma.FarmInputTransactionModel
+/**
+ * Model FeedMillingRun
+ * An on-farm feed milling run: raw ingredients issued into a finished mash.
+ */
+export type FeedMillingRun = Prisma.FeedMillingRunModel
+/**
+ * Model DailyFlockLog
+ * One day on one flock: headcount, feed, water, medication and mortality.
+ * closing_birds = opening_birds - mortality - culled is enforced in PostgreSQL.
+ */
+export type DailyFlockLog = Prisma.DailyFlockLogModel
+/**
+ * Model DailyEggCollection
+ * One day's egg collection for a flock, stored in INDIVIDUAL EGGS (Int) so a
+ * crate count can never drift fractionally. Grades must sum to the shift total
+ * (enforced in PostgreSQL).
+ */
+export type DailyEggCollection = Prisma.DailyEggCollectionModel
+/**
+ * Model EggRoomStock
+ * Running egg-room inventory per site and grade (IAS 2: cost = transferred
+ * production cost, carried at moving average per egg).
+ */
+export type EggRoomStock = Prisma.EggRoomStockModel
+/**
+ * Model VaccinationSchedule
+ * A scheduled or completed vaccination for a flock. When completed with a
+ * withdrawal window, the flock's `withdrawalUntilDate` is pushed forward and
+ * commercial bird/egg sales are blocked until it passes.
+ */
+export type VaccinationSchedule = Prisma.VaccinationScheduleModel
+/**
+ * Model FarmSaleOrder
+ * A farm gate sale: eggs, live/dressed birds, spent layers, manure or sacks.
+ */
+export type FarmSaleOrder = Prisma.FarmSaleOrderModel
+/**
+ * Model FarmSaleLine
+ * One line of a farm gate sale.
+ */
+export type FarmSaleLine = Prisma.FarmSaleLineModel
+/**
+ * Model GlAccount
+ * Chart-of-accounts entry for the poultry division.
+ */
+export type GlAccount = Prisma.GlAccountModel
+/**
+ * Model JournalEntry
+ * A balanced double-entry journal document for the poultry division.
+ */
+export type JournalEntry = Prisma.JournalEntryModel
+/**
+ * Model JournalLine
+ * One side of a journal entry. debit and credit are both non-negative; a
+ * balanced entry has SUM(debit) = SUM(credit).
+ */
+export type JournalLine = Prisma.JournalLineModel

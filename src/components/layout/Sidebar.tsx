@@ -11,7 +11,7 @@ import {
   BsShop, BsSpeedometer2, BsTruck, BsWallet2, BsX, BsListCheck, BsWater, BsClipboard2Check,
   BsBoxes, BsJournalText, BsFileEarmarkRichtext, BsPeople, BsCheck2Circle, BsTicketPerforated,
   BsCashStack, BsBuilding, BsChevronLeft, BsChevronRight, BsBoxArrowLeft,
-  BsFileEarmarkPdf,
+  BsFileEarmarkPdf, BsEggFried, BsShieldCheck, BsHouseDoor, BsCartCheck, BsPen,
 } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
 import { logoutAction } from '@/actions/auth-actions';
@@ -30,6 +30,10 @@ const ICONS: Record<NavIconName, IconType> = {
   bank: BsBank, fx: BsCurrencyDollar, instruction: BsListCheck, imprest: BsWallet2,
   investment: BsGraphUpArrow, asset: BsBriefcase, expense: BsReceipt, payable: BsPiggyBank,
   ticket: BsTicketPerforated, users: BsPersonBadge, profile: BsPersonBadge, documents: BsFileEarmarkPdf,
+  // Poultry farm division — one glyph per farm page so the farm rail reads at
+  // a glance: hub, flock, pen log, eggs, feed store, health, gate sales, cash.
+  farm: BsHouseDoor, flock: BsEggFried, penlog: BsPen, eggs: BsEggFried,
+  feed: BsBoxSeam, health: BsShieldCheck, farmsale: BsCartCheck, farmexpense: BsCashStack,
 };
 
 interface SidebarProps {

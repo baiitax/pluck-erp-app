@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { ROLES, can } from '@/lib/rbac';
+import { can, type Role } from '@/lib/rbac';
 import { canRoleAccessPath, decideAuthenticatedRoute } from '@/lib/route-access';
 import { visibleNavigation } from '@/lib/nav';
+
+/**
+ * The four export-side roles the blueprint's matrix was written for. The
+ * poultry Farm Manager (added later) is deliberately NOT one of them: it is an
+ * allow-listed role confined to `/farm/*`, so the blueprint's reconciliation
+ * row does not describe it. It is asserted separately below.
+ */
+const BLUEPRINT_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'HOD', 'OPERATIONS_STAFF'];
 
 /**
  * The blueprint's reconciliation row is `read / capture / approve`:
@@ -17,11 +25,21 @@ import { visibleNavigation } from '@/lib/nav';
  * (stock.approve).
  */
 describe('reconciliation register access (blueprint §5.1)', () => {
-  it.each(ROLES)('%s holds reconciliation.read and can reach the register route', (role) => {
+  it.each(BLUEPRINT_ROLES)('%s holds reconciliation.read and can reach the register route', (role) => {
     expect(can(role, 'reconciliation.read')).toBe(true);
     expect(canRoleAccessPath(role, '/inventory/reconciliation')).toBe(true);
     expect(decideAuthenticatedRoute({ role }, '/inventory/reconciliation').action).toBe('ALLOW');
     expect(visibleNavigation(role).flatMap((s) => s.items.map((i) => i.href))).toContain('/inventory/reconciliation');
+  });
+
+  it('the poultry Farm Manager is outside this matrix and cannot reach the register', () => {
+    expect(can('FARM_MANAGER', 'reconciliation.read')).toBe(false);
+    expect(canRoleAccessPath('FARM_MANAGER', '/inventory/reconciliation')).toBe(false);
+    expect(decideAuthenticatedRoute({ role: 'FARM_MANAGER' }, '/inventory/reconciliation')).toEqual({
+      action: 'REDIRECT',
+      to: '/farm',
+    });
+    expect(visibleNavigation('FARM_MANAGER').flatMap((s) => s.items.map((i) => i.href))).not.toContain('/inventory/reconciliation');
   });
 
   it.each(['HOD', 'OPERATIONS_STAFF'] as const)('%s cannot capture or approve a reconciliation adjustment', (role) => {

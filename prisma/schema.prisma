@@ -35,6 +35,7 @@ enum Role {
   CFO
   HOD
   OPERATIONS_STAFF
+  FARM_MANAGER
 }
 
 /// Legacy `product_category` grades sold by Pluck Agro.
@@ -355,6 +356,24 @@ model User {
   createdExportLedgerEntries  ExportLedger[]         @relation("ExportLedgerCreatedBy")
   recordedWasteNrvRates       ProductWasteNrvRate[]  @relation("WasteNrvRecordedBy")
 
+  // ---- Poultry farm suite (J) ----
+  farmManagerProfile          FarmManager?             @relation("FarmManagerUser")
+  appointedFarmManagers       FarmManager[]            @relation("FarmManagerAppointedBy")
+  createdFlockBatches         FlockBatch[]             @relation("FlockBatchCreatedBy")
+  approvedFlockBatches        FlockBatch[]             @relation("FlockBatchApprovedBy")
+  createdFarmInputTxs         FarmInputTransaction[]   @relation("FarmInputTxCreatedBy")
+  approvedFarmInputTxs        FarmInputTransaction[]   @relation("FarmInputTxApprovedBy")
+  createdFeedMillingRuns      FeedMillingRun[]         @relation("FeedMillingRunCreatedBy")
+  approvedFeedMillingRuns     FeedMillingRun[]         @relation("FeedMillingRunApprovedBy")
+  recordedDailyFlockLogs      DailyFlockLog[]          @relation("DailyFlockLogRecordedBy")
+  approvedDailyFlockLogs      DailyFlockLog[]          @relation("DailyFlockLogApprovedBy")
+  recordedEggCollections      DailyEggCollection[]     @relation("DailyEggCollectionRecordedBy")
+  approvedEggCollections      DailyEggCollection[]     @relation("DailyEggCollectionApprovedBy")
+  administeredVaccinations    VaccinationSchedule[]    @relation("VaccinationAdministeredBy")
+  createdFarmSaleOrders       FarmSaleOrder[]          @relation("FarmSaleOrderCreatedBy")
+  approvedFarmSaleOrders      FarmSaleOrder[]          @relation("FarmSaleOrderApprovedBy")
+  postedJournalEntries        JournalEntry[]           @relation("JournalEntryPostedBy")
+
   @@index([role, isActive])
   @@map("users")
 }
@@ -371,6 +390,7 @@ model ApprovalTicket {
   requestedById String       @map("requested_by_id") @db.Uuid
   decidedById   String?      @map("decided_by_id") @db.Uuid
   status        TicketStatus @default(PENDING)
+  division      BusinessDivision @default(AGRO_EXPORT)
   decisionNote  String?      @map("decision_note") @db.Text
   requestedAt   DateTime     @default(now()) @map("requested_at") @db.Timestamptz(6)
   decidedAt     DateTime?    @map("decided_at") @db.Timestamptz(6)
@@ -502,6 +522,8 @@ model Supplier {
 
   stockPurchases   StockPurchase[]
   supplierAdvances SupplierAdvance[]
+  flockBatches     FlockBatch[]          @relation("FlockBatchSupplier")
+  farmInputTxs     FarmInputTransaction[] @relation("FarmInputTxSupplier")
 
   @@index([name])
   @@index([isActive])
@@ -529,6 +551,7 @@ model Customer {
   purchaseOrders      PurchaseOrder[]
   dispatches          Dispatch[]
   exportLedgerEntries ExportLedger[]
+  farmSaleOrders      FarmSaleOrder[] @relation("FarmSaleCustomer")
 
   @@index([buyerName])
   @@index([companyName])
@@ -683,6 +706,7 @@ model StockCount {
   countedQtyKg     Decimal          @map("counted_qty_kg") @db.Decimal(15, 3)
   varianceKg       Decimal          @map("variance_kg") @db.Decimal(15, 3)
   status           StockCountStatus @default(DRAFT)
+  division         BusinessDivision  @default(AGRO_EXPORT)
   notes            String?          @db.Text
   countedById      String           @map("counted_by_id") @db.Uuid
   verifiedById     String?          @map("verified_by_id") @db.Uuid
@@ -974,6 +998,8 @@ model BankAccount {
   imprestTransactions       ImprestTransaction[]
   instructionsFrom          BankInstruction[]    @relation("InstructionSourceBank")
   receivablesPurchaseOrders PurchaseOrder[]      @relation("PurchaseOrderReceivingBank")
+  farmInputTxs              FarmInputTransaction[] @relation("FarmInputTxBank")
+  farmSaleOrders            FarmSaleOrder[]      @relation("FarmSaleBank")
 
   @@unique([accountNumber, bankName])
   @@index([currency, isActive])
@@ -1043,6 +1069,7 @@ model ImprestTransaction {
   bankAccountId    String?          @map("bank_account_id") @db.Uuid
   imprestAccountId String?          @map("imprest_account_id") @db.Uuid
   wasteSaleId      String?          @map("waste_sale_id") @db.Uuid
+  division         BusinessDivision @default(AGRO_EXPORT)
   description      String?          @db.Text
   recordedById     String           @map("recorded_by_id") @db.Uuid
   createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -1093,6 +1120,9 @@ model Expense {
   truckNo       String?       @map("truck_no") @db.VarChar(40)
   bankAccountId String?       @map("bank_account_id") @db.Uuid
   status        ExpenseStatus @default(PENDING)
+  /// Operating division this cost belongs to. Existing rows default to the
+  /// gum-arabic export business; farm-house costs are POULTRY_FARM.
+  division      BusinessDivision @default(AGRO_EXPORT)
   receiptUrl    String?       @map("receipt_url") @db.VarChar(500)
   notes         String?       @db.Text
   expenseById   String        @map("expense_by_id") @db.Uuid
@@ -1187,6 +1217,7 @@ model FixedAsset {
 
   registeredBy User? @relation("FixedAssetRegisteredBy", fields: [registeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   depreciations FixedAssetDepreciation[]
+  farmSites    FarmSite[] @relation("FarmSiteFixedAsset")
 
   @@index([status, purchaseDate])
   @@index([category])
@@ -1404,4 +1435,661 @@ model ImprestAccount {
 
   @@index([status])
   @@map("imprest_accounts")
+}
+
+
+// ============================================================================
+//  J. BUSINESS DIVISION SEGMENTATION (POULTRY FARM SUITE)
+//  ---------------------------------------------------------------------------
+//  Pluck Agro runs two operating divisions on one ledger. Every existing row
+//  belongs to AGRO_EXPORT (the gum-arabic business); the poultry farm suite is
+//  POULTRY_FARM; shared head-office items are CORPORATE_HQ.
+//
+//  Additive and non-destructive: the column carries a DEFAULT so the whole
+//  existing ledger classifies itself without a backfill.
+// ============================================================================
+
+/// Which operating division a document belongs to.
+enum BusinessDivision {
+  AGRO_EXPORT
+  POULTRY_FARM
+  CORPORATE_HQ
+}
+
+/// Shared approval lifecycle for poultry operational documents. Mirrors the
+/// existing `PurchaseStatus` shape so the approval queues read alike.
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+/// Physical housing type of a poultry pen / house.
+enum PoultryHouseType {
+  BROODER
+  LAYER_PEN
+  BROILER_PEN
+  BREEDER_PEN
+  ISOLATION
+}
+
+/// Biosecurity state of a poultry house. A house may only receive a new flock
+/// from EMPTY_CLEAN or SANITIZING; a QUARANTINE house may not.
+enum HouseBiosecurityStatus {
+  EMPTY_CLEAN
+  ACTIVE_FLOCK
+  SANITIZING
+  QUARANTINE
+  MAINTENANCE
+}
+
+/// Biological class of a flock batch.
+enum FlockType {
+  LAYER
+  PULLET
+  BROILER
+  COCKEREL
+  BREEDER
+}
+
+/// IAS 41 lifecycle of a flock batch. PENDING_APPROVAL is the intake gate (the
+/// CFO/Director capitalises the DOC cost); DEPLETION_IN_PROGRESS is a batch
+/// being wound down before DEPLETED.
+enum FlockLifecycleStatus {
+  PENDING_APPROVAL
+  BROODING
+  GROWING
+  LAYING
+  DEPLETION_IN_PROGRESS
+  DEPLETED
+  REJECTED
+}
+
+/// Farm input / pharmacy / feed store categories.
+enum FarmInputCategory {
+  FINISHED_FEED
+  RAW_FEED_INGREDIENT
+  VACCINE
+  MEDICATION
+  DISINFECTANT
+  PACKAGING_CRATES
+  BEDDING_LITTER
+}
+
+/// Direction and purpose of a farm input stock movement.
+enum FarmInputTxType {
+  PURCHASE_RECEIPT
+  MILLING_INGREDIENT_ISSUE
+  MILLING_FEED_OUTPUT
+  FLOCK_CONSUMPTION
+  RECONCILIATION_ADJUSTMENT
+  SPOILAGE_WRITEOFF
+}
+
+/// Grading of collected eggs. Stored canonically as individual eggs (Int);
+/// crates are a presentation of 30.
+enum EggGrade {
+  JUMBO_LARGE
+  MEDIUM
+  SMALL_PULLET
+  CRACKED
+  BROKEN_SPOILED
+}
+
+/// What a farm gate sale line is selling.
+enum FarmSaleLineType {
+  EGG_CRATES
+  LIVE_BIRDS
+  DRESSED_BIRDS
+  SPENT_LAYERS
+  POULTRY_MANURE
+  EMPTY_FEED_SACKS
+}
+
+/// How the buyer paid for a farm gate sale.
+enum FarmPaymentMethod {
+  CASH_IMPREST
+  BANK_TRANSFER
+  CREDIT_INVOICE
+}
+
+/// Vaccination schedule item status.
+enum VaccinationStatus {
+  UPCOMING
+  COMPLETED
+  OVERDUE
+  SKIPPED
+}
+
+// ----------------------------------------------------------------------------
+//  J.1  FARM SITES & FARM MANAGERS
+// ----------------------------------------------------------------------------
+
+/// A physical poultry farm. `linkedFixedAssetId` connects the farm to the
+/// land asset already on the fixed-asset register (Kano / Abuja farm land), so
+/// the biology and the property sit on one balance sheet.
+model FarmSite {
+  id                   String     @id @default(uuid()) @db.Uuid
+  siteCode             String     @unique @map("site_code") @db.VarChar(40)
+  name                 String     @db.VarChar(160)
+  location             String     @db.VarChar(200)
+  linkedFixedAssetId   String?    @map("linked_fixed_asset_id") @db.Uuid
+  imprestFloatLimitNgn Decimal    @default(0) @map("imprest_float_limit_ngn") @db.Decimal(20, 2)
+  isActive             Boolean    @default(true) @map("is_active")
+  createdAt            DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  linkedFixedAsset FixedAsset? @relation("FarmSiteFixedAsset", fields: [linkedFixedAssetId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  managers        FarmManager[]
+  houses          PoultryHouse[]
+  flocks          FlockBatch[]
+  inputItems      FarmInputItem[]
+  millingRuns     FeedMillingRun[]
+  eggCollections  DailyEggCollection[]
+  eggRoomStocks   EggRoomStock[]
+  saleOrders      FarmSaleOrder[]
+
+  @@index([isActive])
+  @@map("farm_sites")
+}
+
+/// Dedicated Farm Manager profile, 1:1 with a `User` whose role is
+/// FARM_MANAGER. Scope is the assigned farm sites; `canViewAllSites` lifts the
+/// site restriction for a group-level manager.
+model FarmManager {
+  id                        String   @id @default(uuid()) @db.Uuid
+  managerCode               String   @unique @map("manager_code") @db.VarChar(40)
+  userId                    String   @unique @map("user_id") @db.Uuid
+  primaryFarmSiteId         String   @map("primary_farm_site_id") @db.Uuid
+  assignedSiteIds           String[] @map("assigned_site_ids") @db.Uuid
+  canViewAllSites           Boolean  @default(false) @map("can_view_all_sites")
+  specialization            String?  @db.VarChar(200)
+  licenseOrVetRegNo         String?  @map("license_or_vet_reg_no") @db.VarChar(80)
+  dailyExpenseRequestLimitNgn Decimal @default(250000) @map("daily_expense_request_limit_ngn") @db.Decimal(20, 2)
+  mortalityAlertThresholdPct Decimal @default(0.50) @map("mortality_alert_threshold_pct") @db.Decimal(5, 2)
+  appointedAt               DateTime @map("appointed_at") @db.Date
+  appointedById             String?  @map("appointed_by_id") @db.Uuid
+  isActive                  Boolean  @default(true) @map("is_active")
+  notes                     String?  @db.Text
+  createdAt                 DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user          User      @relation("FarmManagerUser", fields: [userId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  primarySite   FarmSite  @relation(fields: [primaryFarmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  appointedBy   User?     @relation("FarmManagerAppointedBy", fields: [appointedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([primaryFarmSiteId, isActive])
+  @@index([isActive])
+  @@map("farm_managers")
+}
+
+/// A poultry house / pen on a farm site.
+model PoultryHouse {
+  id                 String                @id @default(uuid()) @db.Uuid
+  farmSiteId         String                @map("farm_site_id") @db.Uuid
+  houseCode          String                @map("house_code") @db.VarChar(40)
+  name               String                @db.VarChar(160)
+  houseType          PoultryHouseType      @map("house_type")
+  birdCapacity       Int                   @map("bird_capacity")
+  currentBirdCount   Int                   @default(0) @map("current_bird_count")
+  biosecurityStatus  HouseBiosecurityStatus @default(EMPTY_CLEAN) @map("biosecurity_status")
+  lastSanitizedDate  DateTime?             @map("last_sanitized_date") @db.Date
+  isActive           Boolean               @default(true) @map("is_active")
+  notes              String?               @db.Text
+  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite   FarmSite     @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  flocks     FlockBatch[]
+  dailyLogs  DailyFlockLog[]
+
+  @@unique([farmSiteId, houseCode])
+  @@index([farmSiteId, biosecurityStatus])
+  @@map("poultry_houses")
+}
+
+// ----------------------------------------------------------------------------
+//  J.2  FLOCKS — IAS 41 BIOLOGICAL ASSET LEDGER
+// ----------------------------------------------------------------------------
+
+/// A flock batch: the IAS 41 biological asset. Cost accumulates in
+/// `carryingBiologicalValueNgn` (brooding/growing capitalises feed + vet) and
+/// is amortised over the laying life once the birds reach point of lay.
+model FlockBatch {
+  id                          String               @id @default(uuid()) @db.Uuid
+  batchRef                    String               @unique @map("batch_ref") @db.VarChar(40)
+  farmSiteId                  String               @map("farm_site_id") @db.Uuid
+  poultryHouseId              String               @map("poultry_house_id") @db.Uuid
+  supplierId                  String?              @map("supplier_id") @db.Uuid
+  flockType                   FlockType
+  breedName                   String               @map("breed_name") @db.VarChar(120)
+  intakeDate                  DateTime             @map("intake_date") @db.Date
+  hatchDate                   DateTime?            @map("hatch_date") @db.Date
+  initialBirdCount            Int                  @map("initial_bird_count")
+  currentLiveBirds            Int                  @map("current_live_birds")
+  cumulativeMortality         Int                  @default(0) @map("cumulative_mortality")
+  cumulativeCulled            Int                  @default(0) @map("cumulative_culled")
+  cumulativeSoldBirds         Int                  @default(0) @map("cumulative_sold_birds")
+  unitAcquisitionCostNgn      Decimal              @map("unit_acquisition_cost_ngn") @db.Decimal(18, 4)
+  initialAcquisitionTotalNgn  Decimal              @map("initial_acquisition_total_ngn") @db.Decimal(20, 2)
+  capitalizedFeedCostNgn      Decimal              @default(0) @map("capitalized_feed_cost_ngn") @db.Decimal(20, 2)
+  capitalizedVetDirectCostNgn Decimal              @default(0) @map("capitalized_vet_direct_cost_ngn") @db.Decimal(20, 2)
+  capitalizedPointOfLayTotalNgn Decimal            @default(0) @map("capitalized_point_of_lay_total_ngn") @db.Decimal(20, 2)
+  residualValuePerBirdNgn     Decimal              @default(1500) @map("residual_value_per_bird_ngn") @db.Decimal(18, 4)
+  expectedLayingMonths        Int?                 @map("expected_laying_months")
+  pointOfLayDate              DateTime?            @map("point_of_lay_date") @db.Date
+  accumulatedAmortizationNgn  Decimal              @default(0) @map("accumulated_amortization_ngn") @db.Decimal(20, 2)
+  abnormalMortalityWriteOffNgn Decimal             @default(0) @map("abnormal_mortality_write_off_ngn") @db.Decimal(20, 2)
+  carryingBiologicalValueNgn  Decimal              @map("carrying_biological_value_ngn") @db.Decimal(20, 2)
+  dailyNormalMortalityCapPct  Decimal              @default(0.50) @map("daily_normal_mortality_cap_pct") @db.Decimal(5, 2)
+  withdrawalUntilDate         DateTime?            @map("withdrawal_until_date") @db.Date
+  status                      FlockLifecycleStatus @default(PENDING_APPROVAL)
+  version                     Int                  @default(1)
+  createdById                 String               @map("created_by_id") @db.Uuid
+  approvedById                String?              @map("approved_by_id") @db.Uuid
+  approvedAt                  DateTime?            @map("approved_at") @db.Timestamptz(6)
+  notes                       String?              @db.Text
+  createdAt                   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite        FarmSite            @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  poultryHouse    PoultryHouse        @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  supplier        Supplier?           @relation("FlockBatchSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy       User                @relation("FlockBatchCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy      User?               @relation("FlockBatchApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  dailyLogs       DailyFlockLog[]
+  eggCollections  DailyEggCollection[]
+  vaccinations    VaccinationSchedule[]
+  inputTxs        FarmInputTransaction[]
+  saleLines       FarmSaleLine[]
+
+  @@index([farmSiteId, status])
+  @@index([poultryHouseId, status])
+  @@index([status, intakeDate])
+  @@map("flock_batches")
+}
+
+// ----------------------------------------------------------------------------
+//  J.3  FARM INPUT STORE, FEED MILL & PHARMACY
+// ----------------------------------------------------------------------------
+
+/// Master item for the farm's feed / grain / vet / packaging store.
+model FarmInputItem {
+  id                  String            @id @default(uuid()) @db.Uuid
+  itemCode            String            @unique @map("item_code") @db.VarChar(40)
+  farmSiteId          String            @map("farm_site_id") @db.Uuid
+  name                String            @db.VarChar(160)
+  category            FarmInputCategory
+  unitOfMeasure       String            @map("unit_of_measure") @db.VarChar(20)
+  bagSizeKg           Decimal?          @map("bag_size_kg") @db.Decimal(18, 3)
+  reorderLevel        Decimal?          @map("reorder_level") @db.Decimal(18, 3)
+  currentQty          Decimal           @default(0) @map("current_qty") @db.Decimal(18, 3)
+  movingAvgUnitCostNgn Decimal          @default(0) @map("moving_avg_unit_cost_ngn") @db.Decimal(18, 4)
+  carryingValueNgn    Decimal           @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
+  defaultWithdrawalDays Int             @default(0) @map("default_withdrawal_days")
+  isActive            Boolean           @default(true) @map("is_active")
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite       FarmSite               @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  transactions   FarmInputTransaction[]
+  millingOutputs FeedMillingRun[]
+  dailyFeedLogs  DailyFlockLog[]        @relation("DailyFeedItem")
+  dailyMedLogs   DailyFlockLog[]        @relation("DailyMedItem")
+  vaccinations   VaccinationSchedule[]
+
+  @@index([farmSiteId, category])
+  @@index([isActive])
+  @@map("farm_input_items")
+}
+
+/// Every movement in the farm store. qtyDelta is signed: receipts are positive,
+/// issues (milling, flock consumption) negative. AVCO is maintained on the item.
+model FarmInputTransaction {
+  id            String           @id @default(uuid()) @db.Uuid
+  txRef         String           @unique @map("tx_ref") @db.VarChar(40)
+  itemId        String           @map("item_id") @db.Uuid
+  txType        FarmInputTxType  @map("tx_type")
+  txDate        DateTime         @map("tx_date") @db.Date
+  supplierId    String?          @map("supplier_id") @db.Uuid
+  flockBatchId  String?          @map("flock_batch_id") @db.Uuid
+  millingRunId  String?          @map("milling_run_id") @db.Uuid
+  qtyDelta      Decimal          @map("qty_delta") @db.Decimal(18, 3)
+  unitCostNgn   Decimal          @map("unit_cost_ngn") @db.Decimal(18, 4)
+  totalCostNgn  Decimal          @map("total_cost_ngn") @db.Decimal(20, 2)
+  batchLotNo    String?          @map("batch_lot_no") @db.VarChar(80)
+  expiryDate    DateTime?        @map("expiry_date") @db.Date
+  paymentSource String?          @map("payment_source") @db.VarChar(60)
+  bankAccountId String?          @map("bank_account_id") @db.Uuid
+  status        ApprovalStatus   @default(PENDING)
+  notes         String?          @db.Text
+  createdById   String           @map("created_by_id") @db.Uuid
+  approvedById  String?          @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime?        @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  item        FarmInputItem  @relation(fields: [itemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  supplier    Supplier?      @relation("FarmInputTxSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  flockBatch  FlockBatch?    @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  millingRun  FeedMillingRun? @relation(fields: [millingRunId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  bankAccount BankAccount?   @relation("FarmInputTxBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy   User           @relation("FarmInputTxCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy  User?          @relation("FarmInputTxApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([itemId, txDate])
+  @@index([txType, txDate])
+  @@index([status, txDate])
+  @@map("farm_input_transactions")
+}
+
+/// An on-farm feed milling run: raw ingredients issued into a finished mash.
+model FeedMillingRun {
+  id                       String         @id @default(uuid()) @db.Uuid
+  runRef                   String         @unique @map("run_ref") @db.VarChar(40)
+  farmSiteId               String         @map("farm_site_id") @db.Uuid
+  millingDate              DateTime       @map("milling_date") @db.Date
+  outputFeedItemId         String         @map("output_feed_item_id") @db.Uuid
+  totalInputIngredientsKg  Decimal        @map("total_input_ingredients_kg") @db.Decimal(18, 3)
+  outputFinishedFeedKg     Decimal        @map("output_finished_feed_kg") @db.Decimal(18, 3)
+  millingLossKg            Decimal        @default(0) @map("milling_loss_kg") @db.Decimal(18, 3)
+  directMillingCostNgn     Decimal        @default(0) @map("direct_milling_cost_ngn") @db.Decimal(20, 2)
+  totalBatchCostNgn        Decimal        @map("total_batch_cost_ngn") @db.Decimal(20, 2)
+  computedOutputUnitCostNgn Decimal       @map("computed_output_unit_cost_ngn") @db.Decimal(18, 4)
+  status                   ApprovalStatus @default(PENDING)
+  notes                    String?        @db.Text
+  createdById              String         @map("created_by_id") @db.Uuid
+  approvedById             String?        @map("approved_by_id") @db.Uuid
+  approvedAt               DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt                DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite    FarmSite              @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  outputItem  FarmInputItem         @relation(fields: [outputFeedItemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy   User                  @relation("FeedMillingRunCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy  User?                 @relation("FeedMillingRunApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  inputTxs    FarmInputTransaction[]
+
+  @@index([farmSiteId, millingDate])
+  @@index([status, millingDate])
+  @@map("feed_milling_runs")
+}
+
+// ----------------------------------------------------------------------------
+//  J.4  DAILY PEN LOGS & EGG COLLECTION
+// ----------------------------------------------------------------------------
+
+/// One day on one flock: headcount, feed, water, medication and mortality.
+/// closing_birds = opening_birds - mortality - culled is enforced in PostgreSQL.
+model DailyFlockLog {
+  id                    String         @id @default(uuid()) @db.Uuid
+  logRef                String         @unique @map("log_ref") @db.VarChar(40)
+  flockBatchId          String         @map("flock_batch_id") @db.Uuid
+  poultryHouseId        String         @map("poultry_house_id") @db.Uuid
+  logDate               DateTime       @map("log_date") @db.Date
+  ageInWeeks            Int            @default(0) @map("age_in_weeks")
+  openingBirds          Int            @map("opening_birds")
+  mortalityCount        Int            @default(0) @map("mortality_count")
+  culledCount           Int            @default(0) @map("culled_count")
+  closingBirds          Int            @map("closing_birds")
+  mortalityCause        String?        @map("mortality_cause") @db.VarChar(200)
+  isAbnormalMortality   Boolean        @default(false) @map("is_abnormal_mortality")
+  abnormalWriteOffNgn   Decimal        @default(0) @map("abnormal_write_off_ngn") @db.Decimal(20, 2)
+  feedItemId            String?        @map("feed_item_id") @db.Uuid
+  feedConsumedKg        Decimal        @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
+  feedCostNgn           Decimal        @default(0) @map("feed_cost_ngn") @db.Decimal(20, 2)
+  waterConsumedLiters   Decimal        @default(0) @map("water_consumed_liters") @db.Decimal(12, 2)
+  avgSampleWeightGrams  Decimal?       @map("avg_sample_weight_grams") @db.Decimal(10, 2)
+  houseTempCelsius      Decimal?       @map("house_temp_celsius") @db.Decimal(5, 2)
+  medicationItemId      String?        @map("medication_item_id") @db.Uuid
+  medicationQtyUsed     Decimal        @default(0) @map("medication_qty_used") @db.Decimal(12, 3)
+  medicationCostNgn     Decimal        @default(0) @map("medication_cost_ngn") @db.Decimal(20, 2)
+  status                ApprovalStatus @default(PENDING)
+  notes                 String?        @db.Text
+  recordedById          String         @map("recorded_by_id") @db.Uuid
+  approvedById          String?        @map("approved_by_id") @db.Uuid
+  approvedAt            DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  flockBatch    FlockBatch    @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  poultryHouse  PoultryHouse  @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  feedItem      FarmInputItem? @relation("DailyFeedItem", fields: [feedItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  medicationItem FarmInputItem? @relation("DailyMedItem", fields: [medicationItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  recordedBy    User          @relation("DailyFlockLogRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy    User?         @relation("DailyFlockLogApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([flockBatchId, logDate])
+  @@index([logDate, status])
+  @@index([poultryHouseId, logDate])
+  @@map("daily_flock_logs")
+}
+
+/// One day's egg collection for a flock, stored in INDIVIDUAL EGGS (Int) so a
+/// crate count can never drift fractionally. Grades must sum to the shift total
+/// (enforced in PostgreSQL).
+model DailyEggCollection {
+  id                    String         @id @default(uuid()) @db.Uuid
+  collectionRef         String         @unique @map("collection_ref") @db.VarChar(40)
+  flockBatchId          String         @map("flock_batch_id") @db.Uuid
+  farmSiteId            String         @map("farm_site_id") @db.Uuid
+  collectionDate        DateTime       @map("collection_date") @db.Date
+  openingLiveHens       Int            @map("opening_live_hens")
+  morningEggs           Int            @default(0) @map("morning_eggs")
+  middayEggs            Int            @default(0) @map("midday_eggs")
+  eveningEggs           Int            @default(0) @map("evening_eggs")
+  totalEggsCollected    Int            @map("total_eggs_collected")
+  jumboLargeEggs        Int            @default(0) @map("jumbo_large_eggs")
+  mediumEggs            Int            @default(0) @map("medium_eggs")
+  smallPulletEggs       Int            @default(0) @map("small_pullet_eggs")
+  crackedEggs           Int            @default(0) @map("cracked_eggs")
+  brokenSpoiledEggs     Int            @default(0) @map("broken_spoiled_eggs")
+  goodSalableEggs       Int            @map("good_salable_eggs")
+  henDayProductionPct   Decimal        @default(0) @map("hen_day_production_pct") @db.Decimal(6, 2)
+  unitCostPerEggNgn     Decimal        @default(0) @map("unit_cost_per_egg_ngn") @db.Decimal(18, 4)
+  totalTransferredCostNgn Decimal      @default(0) @map("total_transferred_cost_ngn") @db.Decimal(20, 2)
+  status                ApprovalStatus @default(PENDING)
+  notes                 String?        @db.Text
+  recordedById          String         @map("recorded_by_id") @db.Uuid
+  approvedById          String?        @map("approved_by_id") @db.Uuid
+  approvedAt            DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  flockBatch  FlockBatch @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite    FarmSite   @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy  User       @relation("DailyEggCollectionRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy  User?      @relation("DailyEggCollectionApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([flockBatchId, collectionDate])
+  @@index([farmSiteId, collectionDate])
+  @@index([status, collectionDate])
+  @@map("daily_egg_collections")
+}
+
+/// Running egg-room inventory per site and grade (IAS 2: cost = transferred
+/// production cost, carried at moving average per egg).
+model EggRoomStock {
+  id                   String   @id @default(uuid()) @db.Uuid
+  farmSiteId           String   @map("farm_site_id") @db.Uuid
+  eggGrade             EggGrade @map("egg_grade")
+  availableEggs        Int      @default(0) @map("available_eggs")
+  movingAvgCostPerEggNgn Decimal @default(0) @map("moving_avg_cost_per_egg_ngn") @db.Decimal(18, 4)
+  carryingValueNgn     Decimal  @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  farmSite FarmSite @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@unique([farmSiteId, eggGrade])
+  @@map("egg_room_stocks")
+}
+
+// ----------------------------------------------------------------------------
+//  J.5  VACCINATION & BIO-SECURITY
+// ----------------------------------------------------------------------------
+
+/// A scheduled or completed vaccination for a flock. When completed with a
+/// withdrawal window, the flock's `withdrawalUntilDate` is pushed forward and
+/// commercial bird/egg sales are blocked until it passes.
+model VaccinationSchedule {
+  id                  String             @id @default(uuid()) @db.Uuid
+  flockBatchId        String             @map("flock_batch_id") @db.Uuid
+  vaccineName         String             @map("vaccine_name") @db.VarChar(120)
+  targetAgeDays       Int                @map("target_age_days")
+  scheduledDate       DateTime           @map("scheduled_date") @db.Date
+  completedDate       DateTime?          @map("completed_date") @db.Date
+  vaccineItemId       String?            @map("vaccine_item_id") @db.Uuid
+  dosesAdministered   Int?               @map("doses_administered")
+  withdrawalDaysApplied Int              @default(0) @map("withdrawal_days_applied")
+  administeredById    String?            @map("administered_by_id") @db.Uuid
+  status              VaccinationStatus  @default(UPCOMING)
+  notes               String?            @db.Text
+  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  flockBatch     FlockBatch     @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  vaccineItem    FarmInputItem? @relation(fields: [vaccineItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  administeredBy User?          @relation("VaccinationAdministeredBy", fields: [administeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([flockBatchId, scheduledDate])
+  @@index([status, scheduledDate])
+  @@map("vaccination_schedules")
+}
+
+// ----------------------------------------------------------------------------
+//  J.6  FARM GATE SALES
+// ----------------------------------------------------------------------------
+
+/// A farm gate sale: eggs, live/dressed birds, spent layers, manure or sacks.
+model FarmSaleOrder {
+  id                       String            @id @default(uuid()) @db.Uuid
+  saleRef                  String            @unique @map("sale_ref") @db.VarChar(40)
+  farmSiteId               String            @map("farm_site_id") @db.Uuid
+  saleDate                 DateTime          @map("sale_date") @db.Date
+  customerId               String?           @map("customer_id") @db.Uuid
+  buyerName                String            @map("buyer_name") @db.VarChar(160)
+  buyerPhone               String?           @map("buyer_phone") @db.VarChar(40)
+  paymentMethod            FarmPaymentMethod @map("payment_method")
+  receivingBankId          String?           @map("receiving_bank_id") @db.Uuid
+  subtotalNgn              Decimal           @map("subtotal_ngn") @db.Decimal(20, 2)
+  discountNgn              Decimal           @default(0) @map("discount_ngn") @db.Decimal(20, 2)
+  totalAmountNgn           Decimal           @map("total_amount_ngn") @db.Decimal(20, 2)
+  amountPaidNgn            Decimal           @default(0) @map("amount_paid_ngn") @db.Decimal(20, 2)
+  paymentStatus            PaymentStatus     @default(UNPAID) @map("payment_status")
+  approvalStatus           ApprovalStatus    @default(PENDING) @map("approval_status")
+  gatePassWaybillNo        String?           @map("gate_pass_waybill_no") @db.VarChar(60)
+  requiresExecutiveApproval Boolean          @default(false) @map("requires_executive_approval")
+  notes                    String?           @db.Text
+  createdById              String            @map("created_by_id") @db.Uuid
+  approvedById             String?           @map("approved_by_id") @db.Uuid
+  approvedAt               DateTime?         @map("approved_at") @db.Timestamptz(6)
+  version                  Int               @default(1)
+  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite      FarmSite       @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customer      Customer?      @relation("FarmSaleCustomer", fields: [customerId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  receivingBank BankAccount?   @relation("FarmSaleBank", fields: [receivingBankId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy     User           @relation("FarmSaleOrderCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy    User?          @relation("FarmSaleOrderApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines         FarmSaleLine[]
+
+  @@index([farmSiteId, saleDate])
+  @@index([approvalStatus, saleDate])
+  @@index([paymentStatus])
+  @@map("farm_sale_orders")
+}
+
+/// One line of a farm gate sale.
+model FarmSaleLine {
+  id                    String           @id @default(uuid()) @db.Uuid
+  saleOrderId           String           @map("sale_order_id") @db.Uuid
+  lineType              FarmSaleLineType @map("line_type")
+  flockBatchId          String?          @map("flock_batch_id") @db.Uuid
+  eggGrade              EggGrade?        @map("egg_grade")
+  cratesCount           Int              @default(0) @map("crates_count")
+  looseEggsCount        Int              @default(0) @map("loose_eggs_count")
+  totalEggsSold         Int              @default(0) @map("total_eggs_sold")
+  birdsHeadcount        Int              @default(0) @map("birds_headcount")
+  liveOrDressedWeightKg Decimal          @default(0) @map("live_or_dressed_weight_kg") @db.Decimal(18, 3)
+  bagsOrUnitsCount      Int              @default(0) @map("bags_or_units_count")
+  unitPriceNgn          Decimal          @map("unit_price_ngn") @db.Decimal(18, 4)
+  lineTotalNgn          Decimal          @map("line_total_ngn") @db.Decimal(20, 2)
+  cogsReliefNgn         Decimal          @default(0) @map("cogs_relief_ngn") @db.Decimal(20, 2)
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  saleOrder  FarmSaleOrder @relation(fields: [saleOrderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  flockBatch FlockBatch?   @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([saleOrderId])
+  @@index([flockBatchId])
+  @@map("farm_sale_lines")
+}
+
+// ----------------------------------------------------------------------------
+//  J.7  DOUBLE-ENTRY JOURNAL (POULTRY GL POSTINGS)
+// ----------------------------------------------------------------------------
+//  The poultry suite posts real double-entry journals so the farm P&L and the
+//  balance sheet cannot be a second, hand-maintained set of numbers. One
+//  `JournalEntry` is a balanced document; its lines must net to zero (checked
+//  in PostgreSQL).
+
+/// Chart-of-accounts entry for the poultry division.
+model GlAccount {
+  id           String   @id @default(uuid()) @db.Uuid
+  accountCode  String   @unique @map("account_code") @db.VarChar(20)
+  name         String   @db.VarChar(200)
+  accountType  String   @map("account_type") @db.VarChar(20)
+  division     BusinessDivision @default(POULTRY_FARM)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  lines JournalLine[]
+
+  @@index([division, accountType])
+  @@map("gl_accounts")
+}
+
+/// A balanced double-entry journal document for the poultry division.
+model JournalEntry {
+  id            String           @id @default(uuid()) @db.Uuid
+  entryRef      String           @unique @map("entry_ref") @db.VarChar(40)
+  entryDate     DateTime         @map("entry_date") @db.Date
+  division      BusinessDivision @default(AGRO_EXPORT)
+  sourceType    String           @map("source_type") @db.VarChar(60)
+  sourceId      String?          @map("source_id") @db.VarChar(80)
+  memo          String           @db.VarChar(300)
+  postedById    String?          @map("posted_by_id") @db.Uuid
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  postedBy User?         @relation("JournalEntryPostedBy", fields: [postedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines    JournalLine[]
+
+  @@index([entryDate, division])
+  @@index([sourceType, sourceId])
+  @@map("journal_entries")
+}
+
+/// One side of a journal entry. debit and credit are both non-negative; a
+/// balanced entry has SUM(debit) = SUM(credit).
+model JournalLine {
+  id             String   @id @default(uuid()) @db.Uuid
+  journalEntryId String   @map("journal_entry_id") @db.Uuid
+  glAccountId    String   @map("gl_account_id") @db.Uuid
+  debitNgn       Decimal  @default(0) @map("debit_ngn") @db.Decimal(20, 2)
+  creditNgn      Decimal  @default(0) @map("credit_ngn") @db.Decimal(20, 2)
+  memo           String?  @db.VarChar(300)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  glAccount    GlAccount    @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([journalEntryId])
+  @@index([glAccountId])
+  @@map("journal_lines")
 }
