@@ -7,6 +7,8 @@ import SubmitButton from '@/components/forms/SubmitButton';
 import FarmHouseTabs from '@/components/farm/FarmHouseTabs';
 import { ApprovalsTab, FinancialsTab, Ias41Tab, ScorecardTab } from '@/components/farm/FarmHouseBody';
 import PageHeader from '@/components/ui/PageHeader';
+import PdfLink from '@/components/ui/PdfLink';
+import FarmDocPreview from '@/components/farm/FarmDocPreview';
 import PeriodFilter from '@/components/ui/PeriodFilter';
 import { postAmortizationAction } from '@/actions/farm';
 import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
@@ -41,6 +43,12 @@ export default async function FarmHousePage({ searchParams }: { searchParams: Pr
         description="Consolidated poultry-division statements, the approval centre, the IAS 41 biological-asset roll-forward and the farm-manager scorecard. Every figure is posted from the double-entry poultry journal."
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <FarmDocPreview type="farm-house-financial-pack" id={monthValue} can />
+            <PdfLink
+              href={`/api/pdf/report/farm-house-financial-pack/${monthValue}`}
+              label="Download the farm house financial pack as PDF"
+              caption="Financial pack PDF"
+            />
             <PeriodFilter season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} />
           </div>
         }

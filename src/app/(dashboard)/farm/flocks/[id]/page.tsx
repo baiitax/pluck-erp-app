@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { FarmHero, FarmStat, FarmSubnav } from '@/components/farm/FarmNav';
+import FarmDocPreview from '@/components/farm/FarmDocPreview';
 import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
@@ -51,7 +52,10 @@ export default async function FlockDetailPage({ params }: { params: Promise<{ id
         subtitle={`${flock.breedName} · ${flock.flockType} · ${flock.poultryHouse.name} (${flock.farmSite.name}) · intake ${flock.intakeDate.toLocaleDateString('en-GB')}`}
         badge={<span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-inset ring-white/20">{String(flock.status).replaceAll('_', ' ')}</span>}
       >
-        <div className="border-t border-white/10 px-5 py-3 sm:px-6"><FarmSubnav current="/farm/flocks" /></div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-3 sm:px-6">
+          <FarmSubnav current="/farm/flocks" />
+          <FarmDocPreview type="flock-batch-lifecycle" id={flock.id} can={sessionCan(session, 'farm.read')} />
+        </div>
       </FarmHero>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">

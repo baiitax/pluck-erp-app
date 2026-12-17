@@ -5,6 +5,7 @@ import { NewFarmSaleDrawer } from '@/components/farm/FarmActionDrawers';
 import { approveFarmSaleAction } from '@/actions/farm';
 import DataTable, { type Column } from '@/components/ui/DataTable';
 import Pill from '@/components/ui/Pill';
+import PdfLink from '@/components/ui/PdfLink';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import { requireFarmOrRedirect, sessionCan } from '@/lib/session';
@@ -70,6 +71,13 @@ export default async function FarmSalesPage() {
     { key: 'total', header: 'Total', num: true, render: (r) => r.total },
     { key: 'paid', header: 'Paid', num: true, render: (r) => r.paid },
     { key: 'approval', header: 'Approval', render: (r) => <Pill status={r.approvalStatus} /> },
+    {
+      key: 'doc',
+      header: 'PDF',
+      render: (r) => (
+        <PdfLink href={`/api/pdf/report/farm-gate-invoice-waybill/${r.id}`} label={`Download the invoice & waybill for ${r.saleRef} as PDF`} />
+      ),
+    },
   ];
 
   return (
