@@ -335,6 +335,7 @@ export type FixedAssetWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FixedAsset"> | Date | string
   registeredBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   depreciations?: Prisma.FixedAssetDepreciationListRelationFilter
+  farmSites?: Prisma.FarmSiteListRelationFilter
 }
 
 export type FixedAssetOrderByWithRelationInput = {
@@ -357,6 +358,7 @@ export type FixedAssetOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   registeredBy?: Prisma.UserOrderByWithRelationInput
   depreciations?: Prisma.FixedAssetDepreciationOrderByRelationAggregateInput
+  farmSites?: Prisma.FarmSiteOrderByRelationAggregateInput
 }
 
 export type FixedAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -382,6 +384,7 @@ export type FixedAssetWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"FixedAsset"> | Date | string
   registeredBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   depreciations?: Prisma.FixedAssetDepreciationListRelationFilter
+  farmSites?: Prisma.FarmSiteListRelationFilter
 }, "id" | "assetCode">
 
 export type FixedAssetOrderByWithAggregationInput = {
@@ -451,6 +454,7 @@ export type FixedAssetCreateInput = {
   updatedAt?: Date | string
   registeredBy?: Prisma.UserCreateNestedOneWithoutRegisteredFixedAssetsInput
   depreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutFixedAssetInput
+  farmSites?: Prisma.FarmSiteCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetUncheckedCreateInput = {
@@ -472,6 +476,7 @@ export type FixedAssetUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   depreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutFixedAssetInput
+  farmSites?: Prisma.FarmSiteUncheckedCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetUpdateInput = {
@@ -493,6 +498,7 @@ export type FixedAssetUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredBy?: Prisma.UserUpdateOneWithoutRegisteredFixedAssetsNestedInput
   depreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutFixedAssetNestedInput
+  farmSites?: Prisma.FarmSiteUpdateManyWithoutLinkedFixedAssetNestedInput
 }
 
 export type FixedAssetUncheckedUpdateInput = {
@@ -514,6 +520,7 @@ export type FixedAssetUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   depreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutFixedAssetNestedInput
+  farmSites?: Prisma.FarmSiteUncheckedUpdateManyWithoutLinkedFixedAssetNestedInput
 }
 
 export type FixedAssetCreateManyInput = {
@@ -668,6 +675,11 @@ export type FixedAssetScalarRelationFilter = {
   isNot?: Prisma.FixedAssetWhereInput
 }
 
+export type FixedAssetNullableScalarRelationFilter = {
+  is?: Prisma.FixedAssetWhereInput | null
+  isNot?: Prisma.FixedAssetWhereInput | null
+}
+
 export type FixedAssetCreateNestedManyWithoutRegisteredByInput = {
   create?: Prisma.XOR<Prisma.FixedAssetCreateWithoutRegisteredByInput, Prisma.FixedAssetUncheckedCreateWithoutRegisteredByInput> | Prisma.FixedAssetCreateWithoutRegisteredByInput[] | Prisma.FixedAssetUncheckedCreateWithoutRegisteredByInput[]
   connectOrCreate?: Prisma.FixedAssetCreateOrConnectWithoutRegisteredByInput | Prisma.FixedAssetCreateOrConnectWithoutRegisteredByInput[]
@@ -728,6 +740,22 @@ export type FixedAssetUpdateOneRequiredWithoutDepreciationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FixedAssetUpdateToOneWithWhereWithoutDepreciationsInput, Prisma.FixedAssetUpdateWithoutDepreciationsInput>, Prisma.FixedAssetUncheckedUpdateWithoutDepreciationsInput>
 }
 
+export type FixedAssetCreateNestedOneWithoutFarmSitesInput = {
+  create?: Prisma.XOR<Prisma.FixedAssetCreateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedCreateWithoutFarmSitesInput>
+  connectOrCreate?: Prisma.FixedAssetCreateOrConnectWithoutFarmSitesInput
+  connect?: Prisma.FixedAssetWhereUniqueInput
+}
+
+export type FixedAssetUpdateOneWithoutFarmSitesNestedInput = {
+  create?: Prisma.XOR<Prisma.FixedAssetCreateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedCreateWithoutFarmSitesInput>
+  connectOrCreate?: Prisma.FixedAssetCreateOrConnectWithoutFarmSitesInput
+  upsert?: Prisma.FixedAssetUpsertWithoutFarmSitesInput
+  disconnect?: Prisma.FixedAssetWhereInput | boolean
+  delete?: Prisma.FixedAssetWhereInput | boolean
+  connect?: Prisma.FixedAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FixedAssetUpdateToOneWithWhereWithoutFarmSitesInput, Prisma.FixedAssetUpdateWithoutFarmSitesInput>, Prisma.FixedAssetUncheckedUpdateWithoutFarmSitesInput>
+}
+
 export type FixedAssetCreateWithoutRegisteredByInput = {
   id?: string
   assetCode: string
@@ -746,6 +774,7 @@ export type FixedAssetCreateWithoutRegisteredByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   depreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutFixedAssetInput
+  farmSites?: Prisma.FarmSiteCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetUncheckedCreateWithoutRegisteredByInput = {
@@ -766,6 +795,7 @@ export type FixedAssetUncheckedCreateWithoutRegisteredByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   depreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutFixedAssetInput
+  farmSites?: Prisma.FarmSiteUncheckedCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetCreateOrConnectWithoutRegisteredByInput = {
@@ -835,6 +865,7 @@ export type FixedAssetCreateWithoutDepreciationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registeredBy?: Prisma.UserCreateNestedOneWithoutRegisteredFixedAssetsInput
+  farmSites?: Prisma.FarmSiteCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetUncheckedCreateWithoutDepreciationsInput = {
@@ -855,6 +886,7 @@ export type FixedAssetUncheckedCreateWithoutDepreciationsInput = {
   registeredById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  farmSites?: Prisma.FarmSiteUncheckedCreateNestedManyWithoutLinkedFixedAssetInput
 }
 
 export type FixedAssetCreateOrConnectWithoutDepreciationsInput = {
@@ -891,6 +923,7 @@ export type FixedAssetUpdateWithoutDepreciationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registeredBy?: Prisma.UserUpdateOneWithoutRegisteredFixedAssetsNestedInput
+  farmSites?: Prisma.FarmSiteUpdateManyWithoutLinkedFixedAssetNestedInput
 }
 
 export type FixedAssetUncheckedUpdateWithoutDepreciationsInput = {
@@ -911,6 +944,107 @@ export type FixedAssetUncheckedUpdateWithoutDepreciationsInput = {
   registeredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmSites?: Prisma.FarmSiteUncheckedUpdateManyWithoutLinkedFixedAssetNestedInput
+}
+
+export type FixedAssetCreateWithoutFarmSitesInput = {
+  id?: string
+  assetCode: string
+  assetName: string
+  category?: string | null
+  purchaseDate: Date | string
+  acquisitionCostNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  accumulatedDepreciationNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  impairmentNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netBookValueNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usefulLifeMonths?: number | null
+  status?: $Enums.FixedAssetStatus
+  disposalDate?: Date | string | null
+  disposalProceedsNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registeredBy?: Prisma.UserCreateNestedOneWithoutRegisteredFixedAssetsInput
+  depreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutFixedAssetInput
+}
+
+export type FixedAssetUncheckedCreateWithoutFarmSitesInput = {
+  id?: string
+  assetCode: string
+  assetName: string
+  category?: string | null
+  purchaseDate: Date | string
+  acquisitionCostNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  accumulatedDepreciationNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  impairmentNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netBookValueNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usefulLifeMonths?: number | null
+  status?: $Enums.FixedAssetStatus
+  disposalDate?: Date | string | null
+  disposalProceedsNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: string | null
+  registeredById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  depreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutFixedAssetInput
+}
+
+export type FixedAssetCreateOrConnectWithoutFarmSitesInput = {
+  where: Prisma.FixedAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.FixedAssetCreateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedCreateWithoutFarmSitesInput>
+}
+
+export type FixedAssetUpsertWithoutFarmSitesInput = {
+  update: Prisma.XOR<Prisma.FixedAssetUpdateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedUpdateWithoutFarmSitesInput>
+  create: Prisma.XOR<Prisma.FixedAssetCreateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedCreateWithoutFarmSitesInput>
+  where?: Prisma.FixedAssetWhereInput
+}
+
+export type FixedAssetUpdateToOneWithWhereWithoutFarmSitesInput = {
+  where?: Prisma.FixedAssetWhereInput
+  data: Prisma.XOR<Prisma.FixedAssetUpdateWithoutFarmSitesInput, Prisma.FixedAssetUncheckedUpdateWithoutFarmSitesInput>
+}
+
+export type FixedAssetUpdateWithoutFarmSitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acquisitionCostNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  accumulatedDepreciationNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  impairmentNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netBookValueNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usefulLifeMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumFixedAssetStatusFieldUpdateOperationsInput | $Enums.FixedAssetStatus
+  disposalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disposalProceedsNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registeredBy?: Prisma.UserUpdateOneWithoutRegisteredFixedAssetsNestedInput
+  depreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutFixedAssetNestedInput
+}
+
+export type FixedAssetUncheckedUpdateWithoutFarmSitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  assetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  assetName?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acquisitionCostNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  accumulatedDepreciationNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  impairmentNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netBookValueNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usefulLifeMonths?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumFixedAssetStatusFieldUpdateOperationsInput | $Enums.FixedAssetStatus
+  disposalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disposalProceedsNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registeredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  depreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutFixedAssetNestedInput
 }
 
 export type FixedAssetCreateManyRegisteredByInput = {
@@ -950,6 +1084,7 @@ export type FixedAssetUpdateWithoutRegisteredByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   depreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutFixedAssetNestedInput
+  farmSites?: Prisma.FarmSiteUpdateManyWithoutLinkedFixedAssetNestedInput
 }
 
 export type FixedAssetUncheckedUpdateWithoutRegisteredByInput = {
@@ -970,6 +1105,7 @@ export type FixedAssetUncheckedUpdateWithoutRegisteredByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   depreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutFixedAssetNestedInput
+  farmSites?: Prisma.FarmSiteUncheckedUpdateManyWithoutLinkedFixedAssetNestedInput
 }
 
 export type FixedAssetUncheckedUpdateManyWithoutRegisteredByInput = {
@@ -998,10 +1134,12 @@ export type FixedAssetUncheckedUpdateManyWithoutRegisteredByInput = {
 
 export type FixedAssetCountOutputType = {
   depreciations: number
+  farmSites: number
 }
 
 export type FixedAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   depreciations?: boolean | FixedAssetCountOutputTypeCountDepreciationsArgs
+  farmSites?: boolean | FixedAssetCountOutputTypeCountFarmSitesArgs
 }
 
 /**
@@ -1019,6 +1157,13 @@ export type FixedAssetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type FixedAssetCountOutputTypeCountDepreciationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FixedAssetDepreciationWhereInput
+}
+
+/**
+ * FixedAssetCountOutputType without action
+ */
+export type FixedAssetCountOutputTypeCountFarmSitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmSiteWhereInput
 }
 
 
@@ -1042,6 +1187,7 @@ export type FixedAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   registeredBy?: boolean | Prisma.FixedAsset$registeredByArgs<ExtArgs>
   depreciations?: boolean | Prisma.FixedAsset$depreciationsArgs<ExtArgs>
+  farmSites?: boolean | Prisma.FixedAsset$farmSitesArgs<ExtArgs>
   _count?: boolean | Prisma.FixedAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fixedAsset"]>
 
@@ -1111,6 +1257,7 @@ export type FixedAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type FixedAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registeredBy?: boolean | Prisma.FixedAsset$registeredByArgs<ExtArgs>
   depreciations?: boolean | Prisma.FixedAsset$depreciationsArgs<ExtArgs>
+  farmSites?: boolean | Prisma.FixedAsset$farmSitesArgs<ExtArgs>
   _count?: boolean | Prisma.FixedAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FixedAssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1125,6 +1272,7 @@ export type $FixedAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     registeredBy: Prisma.$UserPayload<ExtArgs> | null
     depreciations: Prisma.$FixedAssetDepreciationPayload<ExtArgs>[]
+    farmSites: Prisma.$FarmSitePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1540,6 +1688,7 @@ export interface Prisma__FixedAssetClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   registeredBy<T extends Prisma.FixedAsset$registeredByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FixedAsset$registeredByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   depreciations<T extends Prisma.FixedAsset$depreciationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FixedAsset$depreciationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FixedAssetDepreciationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  farmSites<T extends Prisma.FixedAsset$farmSitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FixedAsset$farmSitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2027,6 +2176,30 @@ export type FixedAsset$depreciationsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.FixedAssetDepreciationScalarFieldEnum | Prisma.FixedAssetDepreciationScalarFieldEnum[]
+}
+
+/**
+ * FixedAsset.farmSites
+ */
+export type FixedAsset$farmSitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmSite
+   */
+  select?: Prisma.FarmSiteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmSite
+   */
+  omit?: Prisma.FarmSiteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmSiteInclude<ExtArgs> | null
+  where?: Prisma.FarmSiteWhereInput
+  orderBy?: Prisma.FarmSiteOrderByWithRelationInput | Prisma.FarmSiteOrderByWithRelationInput[]
+  cursor?: Prisma.FarmSiteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmSiteScalarFieldEnum | Prisma.FarmSiteScalarFieldEnum[]
 }
 
 /**

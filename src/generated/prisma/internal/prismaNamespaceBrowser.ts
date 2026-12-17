@@ -86,7 +86,23 @@ export const ModelName = {
   PowderMillingLog: 'PowderMillingLog',
   ExportLedger: 'ExportLedger',
   ExportDocument: 'ExportDocument',
-  ImprestAccount: 'ImprestAccount'
+  ImprestAccount: 'ImprestAccount',
+  FarmSite: 'FarmSite',
+  FarmManager: 'FarmManager',
+  PoultryHouse: 'PoultryHouse',
+  FlockBatch: 'FlockBatch',
+  FarmInputItem: 'FarmInputItem',
+  FarmInputTransaction: 'FarmInputTransaction',
+  FeedMillingRun: 'FeedMillingRun',
+  DailyFlockLog: 'DailyFlockLog',
+  DailyEggCollection: 'DailyEggCollection',
+  EggRoomStock: 'EggRoomStock',
+  VaccinationSchedule: 'VaccinationSchedule',
+  FarmSaleOrder: 'FarmSaleOrder',
+  FarmSaleLine: 'FarmSaleLine',
+  GlAccount: 'GlAccount',
+  JournalEntry: 'JournalEntry',
+  JournalLine: 'JournalLine'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -133,6 +149,7 @@ export const ApprovalTicketScalarFieldEnum = {
   requestedById: 'requestedById',
   decidedById: 'decidedById',
   status: 'status',
+  division: 'division',
   decisionNote: 'decisionNote',
   requestedAt: 'requestedAt',
   decidedAt: 'decidedAt',
@@ -345,6 +362,7 @@ export const StockCountScalarFieldEnum = {
   countedQtyKg: 'countedQtyKg',
   varianceKg: 'varianceKg',
   status: 'status',
+  division: 'division',
   notes: 'notes',
   countedById: 'countedById',
   verifiedById: 'verifiedById',
@@ -578,6 +596,7 @@ export const ImprestTransactionScalarFieldEnum = {
   bankAccountId: 'bankAccountId',
   imprestAccountId: 'imprestAccountId',
   wasteSaleId: 'wasteSaleId',
+  division: 'division',
   description: 'description',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
@@ -612,6 +631,7 @@ export const ExpenseScalarFieldEnum = {
   truckNo: 'truckNo',
   bankAccountId: 'bankAccountId',
   status: 'status',
+  division: 'division',
   receiptUrl: 'receiptUrl',
   notes: 'notes',
   expenseById: 'expenseById',
@@ -824,6 +844,370 @@ export const ImprestAccountScalarFieldEnum = {
 } as const
 
 export type ImprestAccountScalarFieldEnum = (typeof ImprestAccountScalarFieldEnum)[keyof typeof ImprestAccountScalarFieldEnum]
+
+
+export const FarmSiteScalarFieldEnum = {
+  id: 'id',
+  siteCode: 'siteCode',
+  name: 'name',
+  location: 'location',
+  linkedFixedAssetId: 'linkedFixedAssetId',
+  imprestFloatLimitNgn: 'imprestFloatLimitNgn',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmSiteScalarFieldEnum = (typeof FarmSiteScalarFieldEnum)[keyof typeof FarmSiteScalarFieldEnum]
+
+
+export const FarmManagerScalarFieldEnum = {
+  id: 'id',
+  managerCode: 'managerCode',
+  userId: 'userId',
+  primaryFarmSiteId: 'primaryFarmSiteId',
+  assignedSiteIds: 'assignedSiteIds',
+  canViewAllSites: 'canViewAllSites',
+  specialization: 'specialization',
+  licenseOrVetRegNo: 'licenseOrVetRegNo',
+  dailyExpenseRequestLimitNgn: 'dailyExpenseRequestLimitNgn',
+  mortalityAlertThresholdPct: 'mortalityAlertThresholdPct',
+  appointedAt: 'appointedAt',
+  appointedById: 'appointedById',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmManagerScalarFieldEnum = (typeof FarmManagerScalarFieldEnum)[keyof typeof FarmManagerScalarFieldEnum]
+
+
+export const PoultryHouseScalarFieldEnum = {
+  id: 'id',
+  farmSiteId: 'farmSiteId',
+  houseCode: 'houseCode',
+  name: 'name',
+  houseType: 'houseType',
+  birdCapacity: 'birdCapacity',
+  currentBirdCount: 'currentBirdCount',
+  biosecurityStatus: 'biosecurityStatus',
+  lastSanitizedDate: 'lastSanitizedDate',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PoultryHouseScalarFieldEnum = (typeof PoultryHouseScalarFieldEnum)[keyof typeof PoultryHouseScalarFieldEnum]
+
+
+export const FlockBatchScalarFieldEnum = {
+  id: 'id',
+  batchRef: 'batchRef',
+  farmSiteId: 'farmSiteId',
+  poultryHouseId: 'poultryHouseId',
+  supplierId: 'supplierId',
+  flockType: 'flockType',
+  breedName: 'breedName',
+  intakeDate: 'intakeDate',
+  hatchDate: 'hatchDate',
+  initialBirdCount: 'initialBirdCount',
+  currentLiveBirds: 'currentLiveBirds',
+  cumulativeMortality: 'cumulativeMortality',
+  cumulativeCulled: 'cumulativeCulled',
+  cumulativeSoldBirds: 'cumulativeSoldBirds',
+  unitAcquisitionCostNgn: 'unitAcquisitionCostNgn',
+  initialAcquisitionTotalNgn: 'initialAcquisitionTotalNgn',
+  capitalizedFeedCostNgn: 'capitalizedFeedCostNgn',
+  capitalizedVetDirectCostNgn: 'capitalizedVetDirectCostNgn',
+  capitalizedPointOfLayTotalNgn: 'capitalizedPointOfLayTotalNgn',
+  residualValuePerBirdNgn: 'residualValuePerBirdNgn',
+  expectedLayingMonths: 'expectedLayingMonths',
+  pointOfLayDate: 'pointOfLayDate',
+  accumulatedAmortizationNgn: 'accumulatedAmortizationNgn',
+  abnormalMortalityWriteOffNgn: 'abnormalMortalityWriteOffNgn',
+  carryingBiologicalValueNgn: 'carryingBiologicalValueNgn',
+  dailyNormalMortalityCapPct: 'dailyNormalMortalityCapPct',
+  withdrawalUntilDate: 'withdrawalUntilDate',
+  status: 'status',
+  version: 'version',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FlockBatchScalarFieldEnum = (typeof FlockBatchScalarFieldEnum)[keyof typeof FlockBatchScalarFieldEnum]
+
+
+export const FarmInputItemScalarFieldEnum = {
+  id: 'id',
+  itemCode: 'itemCode',
+  farmSiteId: 'farmSiteId',
+  name: 'name',
+  category: 'category',
+  unitOfMeasure: 'unitOfMeasure',
+  bagSizeKg: 'bagSizeKg',
+  reorderLevel: 'reorderLevel',
+  currentQty: 'currentQty',
+  movingAvgUnitCostNgn: 'movingAvgUnitCostNgn',
+  carryingValueNgn: 'carryingValueNgn',
+  defaultWithdrawalDays: 'defaultWithdrawalDays',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmInputItemScalarFieldEnum = (typeof FarmInputItemScalarFieldEnum)[keyof typeof FarmInputItemScalarFieldEnum]
+
+
+export const FarmInputTransactionScalarFieldEnum = {
+  id: 'id',
+  txRef: 'txRef',
+  itemId: 'itemId',
+  txType: 'txType',
+  txDate: 'txDate',
+  supplierId: 'supplierId',
+  flockBatchId: 'flockBatchId',
+  millingRunId: 'millingRunId',
+  qtyDelta: 'qtyDelta',
+  unitCostNgn: 'unitCostNgn',
+  totalCostNgn: 'totalCostNgn',
+  batchLotNo: 'batchLotNo',
+  expiryDate: 'expiryDate',
+  paymentSource: 'paymentSource',
+  bankAccountId: 'bankAccountId',
+  status: 'status',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmInputTransactionScalarFieldEnum = (typeof FarmInputTransactionScalarFieldEnum)[keyof typeof FarmInputTransactionScalarFieldEnum]
+
+
+export const FeedMillingRunScalarFieldEnum = {
+  id: 'id',
+  runRef: 'runRef',
+  farmSiteId: 'farmSiteId',
+  millingDate: 'millingDate',
+  outputFeedItemId: 'outputFeedItemId',
+  totalInputIngredientsKg: 'totalInputIngredientsKg',
+  outputFinishedFeedKg: 'outputFinishedFeedKg',
+  millingLossKg: 'millingLossKg',
+  directMillingCostNgn: 'directMillingCostNgn',
+  totalBatchCostNgn: 'totalBatchCostNgn',
+  computedOutputUnitCostNgn: 'computedOutputUnitCostNgn',
+  status: 'status',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FeedMillingRunScalarFieldEnum = (typeof FeedMillingRunScalarFieldEnum)[keyof typeof FeedMillingRunScalarFieldEnum]
+
+
+export const DailyFlockLogScalarFieldEnum = {
+  id: 'id',
+  logRef: 'logRef',
+  flockBatchId: 'flockBatchId',
+  poultryHouseId: 'poultryHouseId',
+  logDate: 'logDate',
+  ageInWeeks: 'ageInWeeks',
+  openingBirds: 'openingBirds',
+  mortalityCount: 'mortalityCount',
+  culledCount: 'culledCount',
+  closingBirds: 'closingBirds',
+  mortalityCause: 'mortalityCause',
+  isAbnormalMortality: 'isAbnormalMortality',
+  abnormalWriteOffNgn: 'abnormalWriteOffNgn',
+  feedItemId: 'feedItemId',
+  feedConsumedKg: 'feedConsumedKg',
+  feedCostNgn: 'feedCostNgn',
+  waterConsumedLiters: 'waterConsumedLiters',
+  avgSampleWeightGrams: 'avgSampleWeightGrams',
+  houseTempCelsius: 'houseTempCelsius',
+  medicationItemId: 'medicationItemId',
+  medicationQtyUsed: 'medicationQtyUsed',
+  medicationCostNgn: 'medicationCostNgn',
+  status: 'status',
+  notes: 'notes',
+  recordedById: 'recordedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyFlockLogScalarFieldEnum = (typeof DailyFlockLogScalarFieldEnum)[keyof typeof DailyFlockLogScalarFieldEnum]
+
+
+export const DailyEggCollectionScalarFieldEnum = {
+  id: 'id',
+  collectionRef: 'collectionRef',
+  flockBatchId: 'flockBatchId',
+  farmSiteId: 'farmSiteId',
+  collectionDate: 'collectionDate',
+  openingLiveHens: 'openingLiveHens',
+  morningEggs: 'morningEggs',
+  middayEggs: 'middayEggs',
+  eveningEggs: 'eveningEggs',
+  totalEggsCollected: 'totalEggsCollected',
+  jumboLargeEggs: 'jumboLargeEggs',
+  mediumEggs: 'mediumEggs',
+  smallPulletEggs: 'smallPulletEggs',
+  crackedEggs: 'crackedEggs',
+  brokenSpoiledEggs: 'brokenSpoiledEggs',
+  goodSalableEggs: 'goodSalableEggs',
+  henDayProductionPct: 'henDayProductionPct',
+  unitCostPerEggNgn: 'unitCostPerEggNgn',
+  totalTransferredCostNgn: 'totalTransferredCostNgn',
+  status: 'status',
+  notes: 'notes',
+  recordedById: 'recordedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DailyEggCollectionScalarFieldEnum = (typeof DailyEggCollectionScalarFieldEnum)[keyof typeof DailyEggCollectionScalarFieldEnum]
+
+
+export const EggRoomStockScalarFieldEnum = {
+  id: 'id',
+  farmSiteId: 'farmSiteId',
+  eggGrade: 'eggGrade',
+  availableEggs: 'availableEggs',
+  movingAvgCostPerEggNgn: 'movingAvgCostPerEggNgn',
+  carryingValueNgn: 'carryingValueNgn',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EggRoomStockScalarFieldEnum = (typeof EggRoomStockScalarFieldEnum)[keyof typeof EggRoomStockScalarFieldEnum]
+
+
+export const VaccinationScheduleScalarFieldEnum = {
+  id: 'id',
+  flockBatchId: 'flockBatchId',
+  vaccineName: 'vaccineName',
+  targetAgeDays: 'targetAgeDays',
+  scheduledDate: 'scheduledDate',
+  completedDate: 'completedDate',
+  vaccineItemId: 'vaccineItemId',
+  dosesAdministered: 'dosesAdministered',
+  withdrawalDaysApplied: 'withdrawalDaysApplied',
+  administeredById: 'administeredById',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VaccinationScheduleScalarFieldEnum = (typeof VaccinationScheduleScalarFieldEnum)[keyof typeof VaccinationScheduleScalarFieldEnum]
+
+
+export const FarmSaleOrderScalarFieldEnum = {
+  id: 'id',
+  saleRef: 'saleRef',
+  farmSiteId: 'farmSiteId',
+  saleDate: 'saleDate',
+  customerId: 'customerId',
+  buyerName: 'buyerName',
+  buyerPhone: 'buyerPhone',
+  paymentMethod: 'paymentMethod',
+  receivingBankId: 'receivingBankId',
+  subtotalNgn: 'subtotalNgn',
+  discountNgn: 'discountNgn',
+  totalAmountNgn: 'totalAmountNgn',
+  amountPaidNgn: 'amountPaidNgn',
+  paymentStatus: 'paymentStatus',
+  approvalStatus: 'approvalStatus',
+  gatePassWaybillNo: 'gatePassWaybillNo',
+  requiresExecutiveApproval: 'requiresExecutiveApproval',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmSaleOrderScalarFieldEnum = (typeof FarmSaleOrderScalarFieldEnum)[keyof typeof FarmSaleOrderScalarFieldEnum]
+
+
+export const FarmSaleLineScalarFieldEnum = {
+  id: 'id',
+  saleOrderId: 'saleOrderId',
+  lineType: 'lineType',
+  flockBatchId: 'flockBatchId',
+  eggGrade: 'eggGrade',
+  cratesCount: 'cratesCount',
+  looseEggsCount: 'looseEggsCount',
+  totalEggsSold: 'totalEggsSold',
+  birdsHeadcount: 'birdsHeadcount',
+  liveOrDressedWeightKg: 'liveOrDressedWeightKg',
+  bagsOrUnitsCount: 'bagsOrUnitsCount',
+  unitPriceNgn: 'unitPriceNgn',
+  lineTotalNgn: 'lineTotalNgn',
+  cogsReliefNgn: 'cogsReliefNgn',
+  createdAt: 'createdAt'
+} as const
+
+export type FarmSaleLineScalarFieldEnum = (typeof FarmSaleLineScalarFieldEnum)[keyof typeof FarmSaleLineScalarFieldEnum]
+
+
+export const GlAccountScalarFieldEnum = {
+  id: 'id',
+  accountCode: 'accountCode',
+  name: 'name',
+  accountType: 'accountType',
+  division: 'division',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GlAccountScalarFieldEnum = (typeof GlAccountScalarFieldEnum)[keyof typeof GlAccountScalarFieldEnum]
+
+
+export const JournalEntryScalarFieldEnum = {
+  id: 'id',
+  entryRef: 'entryRef',
+  entryDate: 'entryDate',
+  division: 'division',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  memo: 'memo',
+  postedById: 'postedById',
+  createdAt: 'createdAt'
+} as const
+
+export type JournalEntryScalarFieldEnum = (typeof JournalEntryScalarFieldEnum)[keyof typeof JournalEntryScalarFieldEnum]
+
+
+export const JournalLineScalarFieldEnum = {
+  id: 'id',
+  journalEntryId: 'journalEntryId',
+  glAccountId: 'glAccountId',
+  debitNgn: 'debitNgn',
+  creditNgn: 'creditNgn',
+  memo: 'memo',
+  createdAt: 'createdAt'
+} as const
+
+export type JournalLineScalarFieldEnum = (typeof JournalLineScalarFieldEnum)[keyof typeof JournalLineScalarFieldEnum]
 
 
 export const SortOrder = {

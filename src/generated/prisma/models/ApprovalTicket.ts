@@ -47,6 +47,7 @@ export type ApprovalTicketMinAggregateOutputType = {
   requestedById: string | null
   decidedById: string | null
   status: $Enums.TicketStatus | null
+  division: $Enums.BusinessDivision | null
   decisionNote: string | null
   requestedAt: Date | null
   decidedAt: Date | null
@@ -65,6 +66,7 @@ export type ApprovalTicketMaxAggregateOutputType = {
   requestedById: string | null
   decidedById: string | null
   status: $Enums.TicketStatus | null
+  division: $Enums.BusinessDivision | null
   decisionNote: string | null
   requestedAt: Date | null
   decidedAt: Date | null
@@ -83,6 +85,7 @@ export type ApprovalTicketCountAggregateOutputType = {
   requestedById: number
   decidedById: number
   status: number
+  division: number
   decisionNote: number
   requestedAt: number
   decidedAt: number
@@ -113,6 +116,7 @@ export type ApprovalTicketMinAggregateInputType = {
   requestedById?: true
   decidedById?: true
   status?: true
+  division?: true
   decisionNote?: true
   requestedAt?: true
   decidedAt?: true
@@ -131,6 +135,7 @@ export type ApprovalTicketMaxAggregateInputType = {
   requestedById?: true
   decidedById?: true
   status?: true
+  division?: true
   decisionNote?: true
   requestedAt?: true
   decidedAt?: true
@@ -149,6 +154,7 @@ export type ApprovalTicketCountAggregateInputType = {
   requestedById?: true
   decidedById?: true
   status?: true
+  division?: true
   decisionNote?: true
   requestedAt?: true
   decidedAt?: true
@@ -254,6 +260,7 @@ export type ApprovalTicketGroupByOutputType = {
   requestedById: string
   decidedById: string | null
   status: $Enums.TicketStatus
+  division: $Enums.BusinessDivision
   decisionNote: string | null
   requestedAt: Date
   decidedAt: Date | null
@@ -295,6 +302,7 @@ export type ApprovalTicketWhereInput = {
   requestedById?: Prisma.UuidFilter<"ApprovalTicket"> | string
   decidedById?: Prisma.UuidNullableFilter<"ApprovalTicket"> | string | null
   status?: Prisma.EnumTicketStatusFilter<"ApprovalTicket"> | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"ApprovalTicket"> | $Enums.BusinessDivision
   decisionNote?: Prisma.StringNullableFilter<"ApprovalTicket"> | string | null
   requestedAt?: Prisma.DateTimeFilter<"ApprovalTicket"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalTicket"> | Date | string | null
@@ -316,6 +324,7 @@ export type ApprovalTicketOrderByWithRelationInput = {
   requestedById?: Prisma.SortOrder
   decidedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -340,6 +349,7 @@ export type ApprovalTicketWhereUniqueInput = Prisma.AtLeast<{
   requestedById?: Prisma.UuidFilter<"ApprovalTicket"> | string
   decidedById?: Prisma.UuidNullableFilter<"ApprovalTicket"> | string | null
   status?: Prisma.EnumTicketStatusFilter<"ApprovalTicket"> | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"ApprovalTicket"> | $Enums.BusinessDivision
   decisionNote?: Prisma.StringNullableFilter<"ApprovalTicket"> | string | null
   requestedAt?: Prisma.DateTimeFilter<"ApprovalTicket"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalTicket"> | Date | string | null
@@ -361,6 +371,7 @@ export type ApprovalTicketOrderByWithAggregationInput = {
   requestedById?: Prisma.SortOrder
   decidedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrderInput | Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -387,6 +398,7 @@ export type ApprovalTicketScalarWhereWithAggregatesInput = {
   requestedById?: Prisma.UuidWithAggregatesFilter<"ApprovalTicket"> | string
   decidedById?: Prisma.UuidNullableWithAggregatesFilter<"ApprovalTicket"> | string | null
   status?: Prisma.EnumTicketStatusWithAggregatesFilter<"ApprovalTicket"> | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"ApprovalTicket"> | $Enums.BusinessDivision
   decisionNote?: Prisma.StringNullableWithAggregatesFilter<"ApprovalTicket"> | string | null
   requestedAt?: Prisma.DateTimeWithAggregatesFilter<"ApprovalTicket"> | Date | string
   decidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApprovalTicket"> | Date | string | null
@@ -403,6 +415,7 @@ export type ApprovalTicketCreateInput = {
   amountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -424,6 +437,7 @@ export type ApprovalTicketUncheckedCreateInput = {
   requestedById: string
   decidedById?: string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -441,6 +455,7 @@ export type ApprovalTicketUpdateInput = {
   amountNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -462,6 +477,7 @@ export type ApprovalTicketUncheckedUpdateInput = {
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -481,6 +497,7 @@ export type ApprovalTicketCreateManyInput = {
   requestedById: string
   decidedById?: string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -497,6 +514,7 @@ export type ApprovalTicketUpdateManyMutationInput = {
   amountNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -515,6 +533,7 @@ export type ApprovalTicketUncheckedUpdateManyInput = {
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -543,6 +562,7 @@ export type ApprovalTicketCountOrderByAggregateInput = {
   requestedById?: Prisma.SortOrder
   decidedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -566,6 +586,7 @@ export type ApprovalTicketMaxOrderByAggregateInput = {
   requestedById?: Prisma.SortOrder
   decidedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -584,6 +605,7 @@ export type ApprovalTicketMinOrderByAggregateInput = {
   requestedById?: Prisma.SortOrder
   decidedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   decisionNote?: Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
@@ -701,6 +723,10 @@ export type EnumTicketStatusFieldUpdateOperationsInput = {
   set?: $Enums.TicketStatus
 }
 
+export type EnumBusinessDivisionFieldUpdateOperationsInput = {
+  set?: $Enums.BusinessDivision
+}
+
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
@@ -730,6 +756,7 @@ export type ApprovalTicketCreateWithoutRequestedByInput = {
   amountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -749,6 +776,7 @@ export type ApprovalTicketUncheckedCreateWithoutRequestedByInput = {
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decidedById?: string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -776,6 +804,7 @@ export type ApprovalTicketCreateWithoutDecidedByInput = {
   amountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -795,6 +824,7 @@ export type ApprovalTicketUncheckedCreateWithoutDecidedByInput = {
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   requestedById: string
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -843,6 +873,7 @@ export type ApprovalTicketScalarWhereInput = {
   requestedById?: Prisma.UuidFilter<"ApprovalTicket"> | string
   decidedById?: Prisma.UuidNullableFilter<"ApprovalTicket"> | string | null
   status?: Prisma.EnumTicketStatusFilter<"ApprovalTicket"> | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"ApprovalTicket"> | $Enums.BusinessDivision
   decisionNote?: Prisma.StringNullableFilter<"ApprovalTicket"> | string | null
   requestedAt?: Prisma.DateTimeFilter<"ApprovalTicket"> | Date | string
   decidedAt?: Prisma.DateTimeNullableFilter<"ApprovalTicket"> | Date | string | null
@@ -875,6 +906,7 @@ export type ApprovalTicketCreateWithoutBankInstructionsInput = {
   amountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -895,6 +927,7 @@ export type ApprovalTicketUncheckedCreateWithoutBankInstructionsInput = {
   requestedById: string
   decidedById?: string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -927,6 +960,7 @@ export type ApprovalTicketUpdateWithoutBankInstructionsInput = {
   amountNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -947,6 +981,7 @@ export type ApprovalTicketUncheckedUpdateWithoutBankInstructionsInput = {
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -964,6 +999,7 @@ export type ApprovalTicketCreateManyRequestedByInput = {
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decidedById?: string | null
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -981,6 +1017,7 @@ export type ApprovalTicketCreateManyDecidedByInput = {
   amountUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   requestedById: string
   status?: $Enums.TicketStatus
+  division?: $Enums.BusinessDivision
   decisionNote?: string | null
   requestedAt?: Date | string
   decidedAt?: Date | string | null
@@ -997,6 +1034,7 @@ export type ApprovalTicketUpdateWithoutRequestedByInput = {
   amountNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1016,6 +1054,7 @@ export type ApprovalTicketUncheckedUpdateWithoutRequestedByInput = {
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1034,6 +1073,7 @@ export type ApprovalTicketUncheckedUpdateManyWithoutRequestedByInput = {
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1050,6 +1090,7 @@ export type ApprovalTicketUpdateWithoutDecidedByInput = {
   amountNgn?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1069,6 +1110,7 @@ export type ApprovalTicketUncheckedUpdateWithoutDecidedByInput = {
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1087,6 +1129,7 @@ export type ApprovalTicketUncheckedUpdateManyWithoutDecidedByInput = {
   amountUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   requestedById?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   decisionNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1136,6 +1179,7 @@ export type ApprovalTicketSelect<ExtArgs extends runtime.Types.Extensions.Intern
   requestedById?: boolean
   decidedById?: boolean
   status?: boolean
+  division?: boolean
   decisionNote?: boolean
   requestedAt?: boolean
   decidedAt?: boolean
@@ -1158,6 +1202,7 @@ export type ApprovalTicketSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   requestedById?: boolean
   decidedById?: boolean
   status?: boolean
+  division?: boolean
   decisionNote?: boolean
   requestedAt?: boolean
   decidedAt?: boolean
@@ -1178,6 +1223,7 @@ export type ApprovalTicketSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   requestedById?: boolean
   decidedById?: boolean
   status?: boolean
+  division?: boolean
   decisionNote?: boolean
   requestedAt?: boolean
   decidedAt?: boolean
@@ -1198,6 +1244,7 @@ export type ApprovalTicketSelectScalar = {
   requestedById?: boolean
   decidedById?: boolean
   status?: boolean
+  division?: boolean
   decisionNote?: boolean
   requestedAt?: boolean
   decidedAt?: boolean
@@ -1205,7 +1252,7 @@ export type ApprovalTicketSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ApprovalTicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ticketRef" | "ticketType" | "title" | "description" | "amountNgn" | "amountUsd" | "requestedById" | "decidedById" | "status" | "decisionNote" | "requestedAt" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["approvalTicket"]>
+export type ApprovalTicketOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ticketRef" | "ticketType" | "title" | "description" | "amountNgn" | "amountUsd" | "requestedById" | "decidedById" | "status" | "division" | "decisionNote" | "requestedAt" | "decidedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["approvalTicket"]>
 export type ApprovalTicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   decidedBy?: boolean | Prisma.ApprovalTicket$decidedByArgs<ExtArgs>
@@ -1239,6 +1286,7 @@ export type $ApprovalTicketPayload<ExtArgs extends runtime.Types.Extensions.Inte
     requestedById: string
     decidedById: string | null
     status: $Enums.TicketStatus
+    division: $Enums.BusinessDivision
     decisionNote: string | null
     requestedAt: Date
     decidedAt: Date | null
@@ -1680,6 +1728,7 @@ export interface ApprovalTicketFieldRefs {
   readonly requestedById: Prisma.FieldRef<"ApprovalTicket", 'String'>
   readonly decidedById: Prisma.FieldRef<"ApprovalTicket", 'String'>
   readonly status: Prisma.FieldRef<"ApprovalTicket", 'TicketStatus'>
+  readonly division: Prisma.FieldRef<"ApprovalTicket", 'BusinessDivision'>
   readonly decisionNote: Prisma.FieldRef<"ApprovalTicket", 'String'>
   readonly requestedAt: Prisma.FieldRef<"ApprovalTicket", 'DateTime'>
   readonly decidedAt: Prisma.FieldRef<"ApprovalTicket", 'DateTime'>

@@ -14,13 +14,14 @@
  * ============================================================================
  */
 
-export type Role = 'DIRECTOR' | 'CFO' | 'HOD' | 'OPERATIONS_STAFF';
+export type Role = 'DIRECTOR' | 'CFO' | 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER';
 
 export const ROLES: readonly Role[] = [
   'DIRECTOR',
   'CFO',
   'HOD',
   'OPERATIONS_STAFF',
+  'FARM_MANAGER',
 ] as const;
 
 export type Permission =
@@ -83,7 +84,21 @@ export type Permission =
   | 'suppliers.write'
   | 'master.write'
   | 'fx.approve'
-  | 'users.manage';
+  | 'users.manage'
+  // ---- Poultry farm division ----
+  // `farm.*` gates the eight `/farm/*` operational pages. They are held by
+  // DIRECTOR, CFO and the dedicated FARM_MANAGER role only — the export-side
+  // HOD and floor staff have no farm visibility at all.
+  | 'farm.read'
+  | 'farm.capture'
+  | 'farm.approve'
+  // Appointment / editing of a Farm Manager profile (site scope, expense
+  // threshold, mortality alert %). DIRECTOR and CFO only.
+  | 'farm.manage'
+  // The consolidated farm-house financial pack at `/finance/farm-house`.
+  // DIRECTOR and CFO only — the Farm Manager sees the operational pages,
+  // never the group's financial statements.
+  | 'farm.finance.view';
 
 /**
  * Permission matrix.
@@ -154,6 +169,11 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'customers.write',
     'suppliers.write',
     'fx.approve',
+    'farm.read',
+    'farm.capture',
+    'farm.approve',
+    'farm.manage',
+    'farm.finance.view',
   ],
   CFO: [
     'master.read',
@@ -208,6 +228,11 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'customers.write',
     'suppliers.write',
     'fx.approve',
+    'farm.read',
+    'farm.capture',
+    'farm.approve',
+    'farm.manage',
+    'farm.finance.view',
   ],
   HOD: [
     'master.read',
@@ -276,6 +301,21 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'reports.view',
     'tickets.create',
   ],
+  // FARM_MANAGER — the poultry division's own operator. Everything it can do
+  // is inside `/farm/*`: pen logs, egg collections, feed & vet store, health
+  // schedule, gate sales and the farm's own daily expenses. It carries NO
+  // export permission (no `po.*`, `stock.*`, `banks.*`, `payables.*`,
+  // `investments.*`), which is what keeps it off the group's treasury and
+  // export books at every layer. `farm.approve` is deliberately absent: a
+  // Farm Manager cannot sign off its own write-offs or its own DOC cost.
+  FARM_MANAGER: [
+    'farm.read',
+    'farm.capture',
+    'expenses.read',
+    'expenses.capture',
+    'reports.view',
+    'tickets.create',
+  ],
 };
 
 /** Pure predicate — safe on the client (sidebar) and the server. */
@@ -315,4 +355,5 @@ export const ROLE_LABEL: Record<Role, string> = {
   CFO: 'Chief Financial Officer',
   HOD: 'Head of Department',
   OPERATIONS_STAFF: 'Operations Staff',
+  FARM_MANAGER: 'Farm Manager',
 };

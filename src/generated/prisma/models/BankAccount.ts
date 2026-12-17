@@ -261,6 +261,8 @@ export type BankAccountWhereInput = {
   imprestTransactions?: Prisma.ImprestTransactionListRelationFilter
   instructionsFrom?: Prisma.BankInstructionListRelationFilter
   receivablesPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  farmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
 }
 
 export type BankAccountOrderByWithRelationInput = {
@@ -285,6 +287,8 @@ export type BankAccountOrderByWithRelationInput = {
   imprestTransactions?: Prisma.ImprestTransactionOrderByRelationAggregateInput
   instructionsFrom?: Prisma.BankInstructionOrderByRelationAggregateInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  farmInputTxs?: Prisma.FarmInputTransactionOrderByRelationAggregateInput
+  farmSaleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
 }
 
 export type BankAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +317,8 @@ export type BankAccountWhereUniqueInput = Prisma.AtLeast<{
   imprestTransactions?: Prisma.ImprestTransactionListRelationFilter
   instructionsFrom?: Prisma.BankInstructionListRelationFilter
   receivablesPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
+  farmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
 }, "id" | "legacyBankCode" | "accountNumber_bankName">
 
 export type BankAccountOrderByWithAggregationInput = {
@@ -377,6 +383,8 @@ export type BankAccountCreateInput = {
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateInput = {
@@ -401,6 +409,8 @@ export type BankAccountUncheckedCreateInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUpdateInput = {
@@ -425,6 +435,8 @@ export type BankAccountUpdateInput = {
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateInput = {
@@ -449,6 +461,8 @@ export type BankAccountUncheckedUpdateInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateManyInput = {
@@ -674,6 +688,38 @@ export type BankAccountUpdateOneRequiredWithoutPayableSettlementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BankAccountUpdateToOneWithWhereWithoutPayableSettlementsInput, Prisma.BankAccountUpdateWithoutPayableSettlementsInput>, Prisma.BankAccountUncheckedUpdateWithoutPayableSettlementsInput>
 }
 
+export type BankAccountCreateNestedOneWithoutFarmInputTxsInput = {
+  create?: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedCreateWithoutFarmInputTxsInput>
+  connectOrCreate?: Prisma.BankAccountCreateOrConnectWithoutFarmInputTxsInput
+  connect?: Prisma.BankAccountWhereUniqueInput
+}
+
+export type BankAccountUpdateOneWithoutFarmInputTxsNestedInput = {
+  create?: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedCreateWithoutFarmInputTxsInput>
+  connectOrCreate?: Prisma.BankAccountCreateOrConnectWithoutFarmInputTxsInput
+  upsert?: Prisma.BankAccountUpsertWithoutFarmInputTxsInput
+  disconnect?: Prisma.BankAccountWhereInput | boolean
+  delete?: Prisma.BankAccountWhereInput | boolean
+  connect?: Prisma.BankAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankAccountUpdateToOneWithWhereWithoutFarmInputTxsInput, Prisma.BankAccountUpdateWithoutFarmInputTxsInput>, Prisma.BankAccountUncheckedUpdateWithoutFarmInputTxsInput>
+}
+
+export type BankAccountCreateNestedOneWithoutFarmSaleOrdersInput = {
+  create?: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedCreateWithoutFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.BankAccountCreateOrConnectWithoutFarmSaleOrdersInput
+  connect?: Prisma.BankAccountWhereUniqueInput
+}
+
+export type BankAccountUpdateOneWithoutFarmSaleOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedCreateWithoutFarmSaleOrdersInput>
+  connectOrCreate?: Prisma.BankAccountCreateOrConnectWithoutFarmSaleOrdersInput
+  upsert?: Prisma.BankAccountUpsertWithoutFarmSaleOrdersInput
+  disconnect?: Prisma.BankAccountWhereInput | boolean
+  delete?: Prisma.BankAccountWhereInput | boolean
+  connect?: Prisma.BankAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankAccountUpdateToOneWithWhereWithoutFarmSaleOrdersInput, Prisma.BankAccountUpdateWithoutFarmSaleOrdersInput>, Prisma.BankAccountUncheckedUpdateWithoutFarmSaleOrdersInput>
+}
+
 export type BankAccountCreateWithoutSupplierAdvancesInput = {
   id?: string
   legacyBankCode?: string | null
@@ -695,6 +741,8 @@ export type BankAccountCreateWithoutSupplierAdvancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutSupplierAdvancesInput = {
@@ -718,6 +766,8 @@ export type BankAccountUncheckedCreateWithoutSupplierAdvancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutSupplierAdvancesInput = {
@@ -757,6 +807,8 @@ export type BankAccountUpdateWithoutSupplierAdvancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutSupplierAdvancesInput = {
@@ -780,6 +832,8 @@ export type BankAccountUncheckedUpdateWithoutSupplierAdvancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutReceivablesPurchaseOrdersInput = {
@@ -803,6 +857,8 @@ export type BankAccountCreateWithoutReceivablesPurchaseOrdersInput = {
   payableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutBankAccountInput
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutReceivablesPurchaseOrdersInput = {
@@ -826,6 +882,8 @@ export type BankAccountUncheckedCreateWithoutReceivablesPurchaseOrdersInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutBankAccountInput
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutReceivablesPurchaseOrdersInput = {
@@ -865,6 +923,8 @@ export type BankAccountUpdateWithoutReceivablesPurchaseOrdersInput = {
   payableSettlements?: Prisma.PayableSettlementUpdateManyWithoutBankAccountNestedInput
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutReceivablesPurchaseOrdersInput = {
@@ -888,6 +948,8 @@ export type BankAccountUncheckedUpdateWithoutReceivablesPurchaseOrdersInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutBankAccountNestedInput
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutCustomerPaymentsInput = {
@@ -911,6 +973,8 @@ export type BankAccountCreateWithoutCustomerPaymentsInput = {
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutCustomerPaymentsInput = {
@@ -934,6 +998,8 @@ export type BankAccountUncheckedCreateWithoutCustomerPaymentsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutCustomerPaymentsInput = {
@@ -973,6 +1039,8 @@ export type BankAccountUpdateWithoutCustomerPaymentsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutCustomerPaymentsInput = {
@@ -996,6 +1064,8 @@ export type BankAccountUncheckedUpdateWithoutCustomerPaymentsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutClosingBalancesInput = {
@@ -1019,6 +1089,8 @@ export type BankAccountCreateWithoutClosingBalancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutClosingBalancesInput = {
@@ -1042,6 +1114,8 @@ export type BankAccountUncheckedCreateWithoutClosingBalancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutClosingBalancesInput = {
@@ -1081,6 +1155,8 @@ export type BankAccountUpdateWithoutClosingBalancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutClosingBalancesInput = {
@@ -1104,6 +1180,8 @@ export type BankAccountUncheckedUpdateWithoutClosingBalancesInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutInstructionsFromInput = {
@@ -1127,6 +1205,8 @@ export type BankAccountCreateWithoutInstructionsFromInput = {
   payableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutBankAccountInput
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutInstructionsFromInput = {
@@ -1150,6 +1230,8 @@ export type BankAccountUncheckedCreateWithoutInstructionsFromInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutBankAccountInput
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutInstructionsFromInput = {
@@ -1189,6 +1271,8 @@ export type BankAccountUpdateWithoutInstructionsFromInput = {
   payableSettlements?: Prisma.PayableSettlementUpdateManyWithoutBankAccountNestedInput
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutInstructionsFromInput = {
@@ -1212,6 +1296,8 @@ export type BankAccountUncheckedUpdateWithoutInstructionsFromInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutBankAccountNestedInput
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutImprestTransactionsInput = {
@@ -1235,6 +1321,8 @@ export type BankAccountCreateWithoutImprestTransactionsInput = {
   payableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutImprestTransactionsInput = {
@@ -1258,6 +1346,8 @@ export type BankAccountUncheckedCreateWithoutImprestTransactionsInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutImprestTransactionsInput = {
@@ -1297,6 +1387,8 @@ export type BankAccountUpdateWithoutImprestTransactionsInput = {
   payableSettlements?: Prisma.PayableSettlementUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutImprestTransactionsInput = {
@@ -1320,6 +1412,8 @@ export type BankAccountUncheckedUpdateWithoutImprestTransactionsInput = {
   payableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountCreateWithoutPayableSettlementsInput = {
@@ -1343,6 +1437,8 @@ export type BankAccountCreateWithoutPayableSettlementsInput = {
   imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountUncheckedCreateWithoutPayableSettlementsInput = {
@@ -1366,6 +1462,8 @@ export type BankAccountUncheckedCreateWithoutPayableSettlementsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
   instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
 }
 
 export type BankAccountCreateOrConnectWithoutPayableSettlementsInput = {
@@ -1405,6 +1503,8 @@ export type BankAccountUpdateWithoutPayableSettlementsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
 }
 
 export type BankAccountUncheckedUpdateWithoutPayableSettlementsInput = {
@@ -1428,6 +1528,240 @@ export type BankAccountUncheckedUpdateWithoutPayableSettlementsInput = {
   imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
   instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
   receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+}
+
+export type BankAccountCreateWithoutFarmInputTxsInput = {
+  id?: string
+  legacyBankCode?: string | null
+  bankName: string
+  accountName: string
+  accountNumber: string
+  currency?: $Enums.Currency
+  swiftCode?: string | null
+  sortCode?: string | null
+  intermediaryBank?: string | null
+  bankAddress?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBankAccountInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutBankAccountInput
+  payableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutBankAccountInput
+  imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
+  instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutReceivingBankInput
+}
+
+export type BankAccountUncheckedCreateWithoutFarmInputTxsInput = {
+  id?: string
+  legacyBankCode?: string | null
+  bankName: string
+  accountName: string
+  accountNumber: string
+  currency?: $Enums.Currency
+  swiftCode?: string | null
+  sortCode?: string | null
+  intermediaryBank?: string | null
+  bankAddress?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBankAccountInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutBankAccountInput
+  payableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutBankAccountInput
+  imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+}
+
+export type BankAccountCreateOrConnectWithoutFarmInputTxsInput = {
+  where: Prisma.BankAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedCreateWithoutFarmInputTxsInput>
+}
+
+export type BankAccountUpsertWithoutFarmInputTxsInput = {
+  update: Prisma.XOR<Prisma.BankAccountUpdateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedUpdateWithoutFarmInputTxsInput>
+  create: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedCreateWithoutFarmInputTxsInput>
+  where?: Prisma.BankAccountWhereInput
+}
+
+export type BankAccountUpdateToOneWithWhereWithoutFarmInputTxsInput = {
+  where?: Prisma.BankAccountWhereInput
+  data: Prisma.XOR<Prisma.BankAccountUpdateWithoutFarmInputTxsInput, Prisma.BankAccountUncheckedUpdateWithoutFarmInputTxsInput>
+}
+
+export type BankAccountUpdateWithoutFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyBankCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBankAccountNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutBankAccountNestedInput
+  payableSettlements?: Prisma.PayableSettlementUpdateManyWithoutBankAccountNestedInput
+  imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
+  instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutReceivingBankNestedInput
+}
+
+export type BankAccountUncheckedUpdateWithoutFarmInputTxsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyBankCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBankAccountNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutBankAccountNestedInput
+  payableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutBankAccountNestedInput
+  imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+}
+
+export type BankAccountCreateWithoutFarmSaleOrdersInput = {
+  id?: string
+  legacyBankCode?: string | null
+  bankName: string
+  accountName: string
+  accountNumber: string
+  currency?: $Enums.Currency
+  swiftCode?: string | null
+  sortCode?: string | null
+  intermediaryBank?: string | null
+  bankAddress?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
+  customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBankAccountInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutBankAccountInput
+  payableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutBankAccountInput
+  imprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutBankAccountInput
+  instructionsFrom?: Prisma.BankInstructionCreateNestedManyWithoutSourceBankInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutBankAccountInput
+}
+
+export type BankAccountUncheckedCreateWithoutFarmSaleOrdersInput = {
+  id?: string
+  legacyBankCode?: string | null
+  bankName: string
+  accountName: string
+  accountNumber: string
+  currency?: $Enums.Currency
+  swiftCode?: string | null
+  sortCode?: string | null
+  intermediaryBank?: string | null
+  bankAddress?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBankAccountInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutBankAccountInput
+  payableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutBankAccountInput
+  imprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+  instructionsFrom?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutSourceBankInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutReceivingBankInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutBankAccountInput
+}
+
+export type BankAccountCreateOrConnectWithoutFarmSaleOrdersInput = {
+  where: Prisma.BankAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedCreateWithoutFarmSaleOrdersInput>
+}
+
+export type BankAccountUpsertWithoutFarmSaleOrdersInput = {
+  update: Prisma.XOR<Prisma.BankAccountUpdateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedUpdateWithoutFarmSaleOrdersInput>
+  create: Prisma.XOR<Prisma.BankAccountCreateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedCreateWithoutFarmSaleOrdersInput>
+  where?: Prisma.BankAccountWhereInput
+}
+
+export type BankAccountUpdateToOneWithWhereWithoutFarmSaleOrdersInput = {
+  where?: Prisma.BankAccountWhereInput
+  data: Prisma.XOR<Prisma.BankAccountUpdateWithoutFarmSaleOrdersInput, Prisma.BankAccountUncheckedUpdateWithoutFarmSaleOrdersInput>
+}
+
+export type BankAccountUpdateWithoutFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyBankCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
+  customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBankAccountNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutBankAccountNestedInput
+  payableSettlements?: Prisma.PayableSettlementUpdateManyWithoutBankAccountNestedInput
+  imprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutBankAccountNestedInput
+  instructionsFrom?: Prisma.BankInstructionUpdateManyWithoutSourceBankNestedInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutBankAccountNestedInput
+}
+
+export type BankAccountUncheckedUpdateWithoutFarmSaleOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyBankCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountName?: Prisma.StringFieldUpdateOperationsInput | string
+  accountNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  swiftCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  intermediaryBank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
+  customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBankAccountNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutBankAccountNestedInput
+  payableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutBankAccountNestedInput
+  imprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
+  instructionsFrom?: Prisma.BankInstructionUncheckedUpdateManyWithoutSourceBankNestedInput
+  receivablesPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutReceivingBankNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutBankAccountNestedInput
 }
 
 
@@ -1443,6 +1777,8 @@ export type BankAccountCountOutputType = {
   imprestTransactions: number
   instructionsFrom: number
   receivablesPurchaseOrders: number
+  farmInputTxs: number
+  farmSaleOrders: number
 }
 
 export type BankAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1453,6 +1789,8 @@ export type BankAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   imprestTransactions?: boolean | BankAccountCountOutputTypeCountImprestTransactionsArgs
   instructionsFrom?: boolean | BankAccountCountOutputTypeCountInstructionsFromArgs
   receivablesPurchaseOrders?: boolean | BankAccountCountOutputTypeCountReceivablesPurchaseOrdersArgs
+  farmInputTxs?: boolean | BankAccountCountOutputTypeCountFarmInputTxsArgs
+  farmSaleOrders?: boolean | BankAccountCountOutputTypeCountFarmSaleOrdersArgs
 }
 
 /**
@@ -1514,6 +1852,20 @@ export type BankAccountCountOutputTypeCountReceivablesPurchaseOrdersArgs<ExtArgs
   where?: Prisma.PurchaseOrderWhereInput
 }
 
+/**
+ * BankAccountCountOutputType without action
+ */
+export type BankAccountCountOutputTypeCountFarmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmInputTransactionWhereInput
+}
+
+/**
+ * BankAccountCountOutputType without action
+ */
+export type BankAccountCountOutputTypeCountFarmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FarmSaleOrderWhereInput
+}
+
 
 export type BankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1537,6 +1889,8 @@ export type BankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   imprestTransactions?: boolean | Prisma.BankAccount$imprestTransactionsArgs<ExtArgs>
   instructionsFrom?: boolean | Prisma.BankAccount$instructionsFromArgs<ExtArgs>
   receivablesPurchaseOrders?: boolean | Prisma.BankAccount$receivablesPurchaseOrdersArgs<ExtArgs>
+  farmInputTxs?: boolean | Prisma.BankAccount$farmInputTxsArgs<ExtArgs>
+  farmSaleOrders?: boolean | Prisma.BankAccount$farmSaleOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.BankAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bankAccount"]>
 
@@ -1600,6 +1954,8 @@ export type BankAccountInclude<ExtArgs extends runtime.Types.Extensions.Internal
   imprestTransactions?: boolean | Prisma.BankAccount$imprestTransactionsArgs<ExtArgs>
   instructionsFrom?: boolean | Prisma.BankAccount$instructionsFromArgs<ExtArgs>
   receivablesPurchaseOrders?: boolean | Prisma.BankAccount$receivablesPurchaseOrdersArgs<ExtArgs>
+  farmInputTxs?: boolean | Prisma.BankAccount$farmInputTxsArgs<ExtArgs>
+  farmSaleOrders?: boolean | Prisma.BankAccount$farmSaleOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.BankAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BankAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1615,6 +1971,8 @@ export type $BankAccountPayload<ExtArgs extends runtime.Types.Extensions.Interna
     imprestTransactions: Prisma.$ImprestTransactionPayload<ExtArgs>[]
     instructionsFrom: Prisma.$BankInstructionPayload<ExtArgs>[]
     receivablesPurchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    farmInputTxs: Prisma.$FarmInputTransactionPayload<ExtArgs>[]
+    farmSaleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2035,6 +2393,8 @@ export interface Prisma__BankAccountClient<T, Null = never, ExtArgs extends runt
   imprestTransactions<T extends Prisma.BankAccount$imprestTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccount$imprestTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImprestTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   instructionsFrom<T extends Prisma.BankAccount$instructionsFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccount$instructionsFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankInstructionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivablesPurchaseOrders<T extends Prisma.BankAccount$receivablesPurchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccount$receivablesPurchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  farmInputTxs<T extends Prisma.BankAccount$farmInputTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccount$farmInputTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmInputTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  farmSaleOrders<T extends Prisma.BankAccount$farmSaleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccount$farmSaleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2636,6 +2996,54 @@ export type BankAccount$receivablesPurchaseOrdersArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * BankAccount.farmInputTxs
+ */
+export type BankAccount$farmInputTxsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmInputTransaction
+   */
+  select?: Prisma.FarmInputTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmInputTransaction
+   */
+  omit?: Prisma.FarmInputTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmInputTransactionInclude<ExtArgs> | null
+  where?: Prisma.FarmInputTransactionWhereInput
+  orderBy?: Prisma.FarmInputTransactionOrderByWithRelationInput | Prisma.FarmInputTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.FarmInputTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmInputTransactionScalarFieldEnum | Prisma.FarmInputTransactionScalarFieldEnum[]
+}
+
+/**
+ * BankAccount.farmSaleOrders
+ */
+export type BankAccount$farmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmSaleOrder
+   */
+  select?: Prisma.FarmSaleOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmSaleOrder
+   */
+  omit?: Prisma.FarmSaleOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmSaleOrderInclude<ExtArgs> | null
+  where?: Prisma.FarmSaleOrderWhereInput
+  orderBy?: Prisma.FarmSaleOrderOrderByWithRelationInput | Prisma.FarmSaleOrderOrderByWithRelationInput[]
+  cursor?: Prisma.FarmSaleOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FarmSaleOrderScalarFieldEnum | Prisma.FarmSaleOrderScalarFieldEnum[]
 }
 
 /**

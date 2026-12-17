@@ -54,6 +54,7 @@ export type StockCountMinAggregateOutputType = {
   countedQtyKg: runtime.Decimal | null
   varianceKg: runtime.Decimal | null
   status: $Enums.StockCountStatus | null
+  division: $Enums.BusinessDivision | null
   notes: string | null
   countedById: string | null
   verifiedById: string | null
@@ -77,6 +78,7 @@ export type StockCountMaxAggregateOutputType = {
   countedQtyKg: runtime.Decimal | null
   varianceKg: runtime.Decimal | null
   status: $Enums.StockCountStatus | null
+  division: $Enums.BusinessDivision | null
   notes: string | null
   countedById: string | null
   verifiedById: string | null
@@ -100,6 +102,7 @@ export type StockCountCountAggregateOutputType = {
   countedQtyKg: number
   varianceKg: number
   status: number
+  division: number
   notes: number
   countedById: number
   verifiedById: number
@@ -139,6 +142,7 @@ export type StockCountMinAggregateInputType = {
   countedQtyKg?: true
   varianceKg?: true
   status?: true
+  division?: true
   notes?: true
   countedById?: true
   verifiedById?: true
@@ -162,6 +166,7 @@ export type StockCountMaxAggregateInputType = {
   countedQtyKg?: true
   varianceKg?: true
   status?: true
+  division?: true
   notes?: true
   countedById?: true
   verifiedById?: true
@@ -185,6 +190,7 @@ export type StockCountCountAggregateInputType = {
   countedQtyKg?: true
   varianceKg?: true
   status?: true
+  division?: true
   notes?: true
   countedById?: true
   verifiedById?: true
@@ -295,6 +301,7 @@ export type StockCountGroupByOutputType = {
   countedQtyKg: runtime.Decimal
   varianceKg: runtime.Decimal
   status: $Enums.StockCountStatus
+  division: $Enums.BusinessDivision
   notes: string | null
   countedById: string
   verifiedById: string | null
@@ -341,6 +348,7 @@ export type StockCountWhereInput = {
   countedQtyKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFilter<"StockCount"> | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"StockCount"> | $Enums.BusinessDivision
   notes?: Prisma.StringNullableFilter<"StockCount"> | string | null
   countedById?: Prisma.UuidFilter<"StockCount"> | string
   verifiedById?: Prisma.UuidNullableFilter<"StockCount"> | string | null
@@ -369,6 +377,7 @@ export type StockCountOrderByWithRelationInput = {
   countedQtyKg?: Prisma.SortOrder
   varianceKg?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   countedById?: Prisma.SortOrder
   verifiedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -400,6 +409,7 @@ export type StockCountWhereUniqueInput = Prisma.AtLeast<{
   countedQtyKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFilter<"StockCount"> | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"StockCount"> | $Enums.BusinessDivision
   notes?: Prisma.StringNullableFilter<"StockCount"> | string | null
   countedById?: Prisma.UuidFilter<"StockCount"> | string
   verifiedById?: Prisma.UuidNullableFilter<"StockCount"> | string | null
@@ -428,6 +438,7 @@ export type StockCountOrderByWithAggregationInput = {
   countedQtyKg?: Prisma.SortOrder
   varianceKg?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   countedById?: Prisma.SortOrder
   verifiedById?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -459,6 +470,7 @@ export type StockCountScalarWhereWithAggregatesInput = {
   countedQtyKg?: Prisma.DecimalWithAggregatesFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalWithAggregatesFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusWithAggregatesFilter<"StockCount"> | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"StockCount"> | $Enums.BusinessDivision
   notes?: Prisma.StringNullableWithAggregatesFilter<"StockCount"> | string | null
   countedById?: Prisma.UuidWithAggregatesFilter<"StockCount"> | string
   verifiedById?: Prisma.UuidNullableWithAggregatesFilter<"StockCount"> | string | null
@@ -481,6 +493,7 @@ export type StockCountCreateInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -506,6 +519,7 @@ export type StockCountUncheckedCreateInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -529,6 +543,7 @@ export type StockCountUpdateInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -554,6 +569,7 @@ export type StockCountUncheckedUpdateInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -578,6 +594,7 @@ export type StockCountCreateManyInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -600,6 +617,7 @@ export type StockCountUpdateManyMutationInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -620,6 +638,7 @@ export type StockCountUncheckedUpdateManyInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -653,6 +672,7 @@ export type StockCountCountOrderByAggregateInput = {
   countedQtyKg?: Prisma.SortOrder
   varianceKg?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   countedById?: Prisma.SortOrder
   verifiedById?: Prisma.SortOrder
@@ -683,6 +703,7 @@ export type StockCountMaxOrderByAggregateInput = {
   countedQtyKg?: Prisma.SortOrder
   varianceKg?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   countedById?: Prisma.SortOrder
   verifiedById?: Prisma.SortOrder
@@ -706,6 +727,7 @@ export type StockCountMinOrderByAggregateInput = {
   countedQtyKg?: Prisma.SortOrder
   varianceKg?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  division?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   countedById?: Prisma.SortOrder
   verifiedById?: Prisma.SortOrder
@@ -936,6 +958,7 @@ export type StockCountCreateWithoutCountedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -960,6 +983,7 @@ export type StockCountUncheckedCreateWithoutCountedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedById?: string | null
   verifiedAt?: Date | string | null
@@ -992,6 +1016,7 @@ export type StockCountCreateWithoutApprovedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -1016,6 +1041,7 @@ export type StockCountUncheckedCreateWithoutApprovedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -1048,6 +1074,7 @@ export type StockCountCreateWithoutVerifiedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -1072,6 +1099,7 @@ export type StockCountUncheckedCreateWithoutVerifiedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedAt?: Date | string | null
@@ -1124,6 +1152,7 @@ export type StockCountScalarWhereInput = {
   countedQtyKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFilter<"StockCount"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFilter<"StockCount"> | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFilter<"StockCount"> | $Enums.BusinessDivision
   notes?: Prisma.StringNullableFilter<"StockCount"> | string | null
   countedById?: Prisma.UuidFilter<"StockCount"> | string
   verifiedById?: Prisma.UuidNullableFilter<"StockCount"> | string | null
@@ -1178,6 +1207,7 @@ export type StockCountCreateWithoutProductInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -1201,6 +1231,7 @@ export type StockCountUncheckedCreateWithoutProductInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -1250,6 +1281,7 @@ export type StockCountCreateWithoutReconciliationInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedAt?: Date | string | null
   approvedAt?: Date | string | null
@@ -1274,6 +1306,7 @@ export type StockCountUncheckedCreateWithoutReconciliationInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -1312,6 +1345,7 @@ export type StockCountUpdateWithoutReconciliationInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1336,6 +1370,7 @@ export type StockCountUncheckedUpdateWithoutReconciliationInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1359,6 +1394,7 @@ export type StockCountCreateManyCountedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   verifiedById?: string | null
   verifiedAt?: Date | string | null
@@ -1381,6 +1417,7 @@ export type StockCountCreateManyApprovedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -1403,6 +1440,7 @@ export type StockCountCreateManyVerifiedByInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedAt?: Date | string | null
@@ -1424,6 +1462,7 @@ export type StockCountUpdateWithoutCountedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1448,6 +1487,7 @@ export type StockCountUncheckedUpdateWithoutCountedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1471,6 +1511,7 @@ export type StockCountUncheckedUpdateManyWithoutCountedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1492,6 +1533,7 @@ export type StockCountUpdateWithoutApprovedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1516,6 +1558,7 @@ export type StockCountUncheckedUpdateWithoutApprovedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1539,6 +1582,7 @@ export type StockCountUncheckedUpdateManyWithoutApprovedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1560,6 +1604,7 @@ export type StockCountUpdateWithoutVerifiedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1584,6 +1629,7 @@ export type StockCountUncheckedUpdateWithoutVerifiedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1607,6 +1653,7 @@ export type StockCountUncheckedUpdateManyWithoutVerifiedByInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1628,6 +1675,7 @@ export type StockCountCreateManyProductInput = {
   countedQtyKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.StockCountStatus
+  division?: $Enums.BusinessDivision
   notes?: string | null
   countedById: string
   verifiedById?: string | null
@@ -1650,6 +1698,7 @@ export type StockCountUpdateWithoutProductInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1673,6 +1722,7 @@ export type StockCountUncheckedUpdateWithoutProductInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1696,6 +1746,7 @@ export type StockCountUncheckedUpdateManyWithoutProductInput = {
   countedQtyKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   varianceKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumStockCountStatusFieldUpdateOperationsInput | $Enums.StockCountStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   countedById?: Prisma.StringFieldUpdateOperationsInput | string
   verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1721,6 +1772,7 @@ export type StockCountSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   countedQtyKg?: boolean
   varianceKg?: boolean
   status?: boolean
+  division?: boolean
   notes?: boolean
   countedById?: boolean
   verifiedById?: boolean
@@ -1749,6 +1801,7 @@ export type StockCountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   countedQtyKg?: boolean
   varianceKg?: boolean
   status?: boolean
+  division?: boolean
   notes?: boolean
   countedById?: boolean
   verifiedById?: boolean
@@ -1776,6 +1829,7 @@ export type StockCountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   countedQtyKg?: boolean
   varianceKg?: boolean
   status?: boolean
+  division?: boolean
   notes?: boolean
   countedById?: boolean
   verifiedById?: boolean
@@ -1803,6 +1857,7 @@ export type StockCountSelectScalar = {
   countedQtyKg?: boolean
   varianceKg?: boolean
   status?: boolean
+  division?: boolean
   notes?: boolean
   countedById?: boolean
   verifiedById?: boolean
@@ -1813,7 +1868,7 @@ export type StockCountSelectScalar = {
   updatedAt?: boolean
 }
 
-export type StockCountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "countRef" | "productId" | "stage" | "countDate" | "warehouseSection" | "counterName" | "fiscalYear" | "systemQtyKg" | "countedQtyKg" | "varianceKg" | "status" | "notes" | "countedById" | "verifiedById" | "verifiedAt" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockCount"]>
+export type StockCountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "countRef" | "productId" | "stage" | "countDate" | "warehouseSection" | "counterName" | "fiscalYear" | "systemQtyKg" | "countedQtyKg" | "varianceKg" | "status" | "division" | "notes" | "countedById" | "verifiedById" | "verifiedAt" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["stockCount"]>
 export type StockCountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   countedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1856,6 +1911,7 @@ export type $StockCountPayload<ExtArgs extends runtime.Types.Extensions.Internal
     countedQtyKg: runtime.Decimal
     varianceKg: runtime.Decimal
     status: $Enums.StockCountStatus
+    division: $Enums.BusinessDivision
     notes: string | null
     countedById: string
     verifiedById: string | null
@@ -2304,6 +2360,7 @@ export interface StockCountFieldRefs {
   readonly countedQtyKg: Prisma.FieldRef<"StockCount", 'Decimal'>
   readonly varianceKg: Prisma.FieldRef<"StockCount", 'Decimal'>
   readonly status: Prisma.FieldRef<"StockCount", 'StockCountStatus'>
+  readonly division: Prisma.FieldRef<"StockCount", 'BusinessDivision'>
   readonly notes: Prisma.FieldRef<"StockCount", 'String'>
   readonly countedById: Prisma.FieldRef<"StockCount", 'String'>
   readonly verifiedById: Prisma.FieldRef<"StockCount", 'String'>

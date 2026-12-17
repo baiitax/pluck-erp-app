@@ -13,7 +13,8 @@ export const Role = {
   DIRECTOR: 'DIRECTOR',
   CFO: 'CFO',
   HOD: 'HOD',
-  OPERATIONS_STAFF: 'OPERATIONS_STAFF'
+  OPERATIONS_STAFF: 'OPERATIONS_STAFF',
+  FARM_MANAGER: 'FARM_MANAGER'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
@@ -330,3 +331,135 @@ export const ExportDocumentType = {
 } as const
 
 export type ExportDocumentType = (typeof ExportDocumentType)[keyof typeof ExportDocumentType]
+
+
+export const BusinessDivision = {
+  AGRO_EXPORT: 'AGRO_EXPORT',
+  POULTRY_FARM: 'POULTRY_FARM',
+  CORPORATE_HQ: 'CORPORATE_HQ'
+} as const
+
+export type BusinessDivision = (typeof BusinessDivision)[keyof typeof BusinessDivision]
+
+
+export const ApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const PoultryHouseType = {
+  BROODER: 'BROODER',
+  LAYER_PEN: 'LAYER_PEN',
+  BROILER_PEN: 'BROILER_PEN',
+  BREEDER_PEN: 'BREEDER_PEN',
+  ISOLATION: 'ISOLATION'
+} as const
+
+export type PoultryHouseType = (typeof PoultryHouseType)[keyof typeof PoultryHouseType]
+
+
+export const HouseBiosecurityStatus = {
+  EMPTY_CLEAN: 'EMPTY_CLEAN',
+  ACTIVE_FLOCK: 'ACTIVE_FLOCK',
+  SANITIZING: 'SANITIZING',
+  QUARANTINE: 'QUARANTINE',
+  MAINTENANCE: 'MAINTENANCE'
+} as const
+
+export type HouseBiosecurityStatus = (typeof HouseBiosecurityStatus)[keyof typeof HouseBiosecurityStatus]
+
+
+export const FlockType = {
+  LAYER: 'LAYER',
+  PULLET: 'PULLET',
+  BROILER: 'BROILER',
+  COCKEREL: 'COCKEREL',
+  BREEDER: 'BREEDER'
+} as const
+
+export type FlockType = (typeof FlockType)[keyof typeof FlockType]
+
+
+export const FlockLifecycleStatus = {
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  BROODING: 'BROODING',
+  GROWING: 'GROWING',
+  LAYING: 'LAYING',
+  DEPLETION_IN_PROGRESS: 'DEPLETION_IN_PROGRESS',
+  DEPLETED: 'DEPLETED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type FlockLifecycleStatus = (typeof FlockLifecycleStatus)[keyof typeof FlockLifecycleStatus]
+
+
+export const FarmInputCategory = {
+  FINISHED_FEED: 'FINISHED_FEED',
+  RAW_FEED_INGREDIENT: 'RAW_FEED_INGREDIENT',
+  VACCINE: 'VACCINE',
+  MEDICATION: 'MEDICATION',
+  DISINFECTANT: 'DISINFECTANT',
+  PACKAGING_CRATES: 'PACKAGING_CRATES',
+  BEDDING_LITTER: 'BEDDING_LITTER'
+} as const
+
+export type FarmInputCategory = (typeof FarmInputCategory)[keyof typeof FarmInputCategory]
+
+
+export const FarmInputTxType = {
+  PURCHASE_RECEIPT: 'PURCHASE_RECEIPT',
+  MILLING_INGREDIENT_ISSUE: 'MILLING_INGREDIENT_ISSUE',
+  MILLING_FEED_OUTPUT: 'MILLING_FEED_OUTPUT',
+  FLOCK_CONSUMPTION: 'FLOCK_CONSUMPTION',
+  RECONCILIATION_ADJUSTMENT: 'RECONCILIATION_ADJUSTMENT',
+  SPOILAGE_WRITEOFF: 'SPOILAGE_WRITEOFF'
+} as const
+
+export type FarmInputTxType = (typeof FarmInputTxType)[keyof typeof FarmInputTxType]
+
+
+export const EggGrade = {
+  JUMBO_LARGE: 'JUMBO_LARGE',
+  MEDIUM: 'MEDIUM',
+  SMALL_PULLET: 'SMALL_PULLET',
+  CRACKED: 'CRACKED',
+  BROKEN_SPOILED: 'BROKEN_SPOILED'
+} as const
+
+export type EggGrade = (typeof EggGrade)[keyof typeof EggGrade]
+
+
+export const FarmSaleLineType = {
+  EGG_CRATES: 'EGG_CRATES',
+  LIVE_BIRDS: 'LIVE_BIRDS',
+  DRESSED_BIRDS: 'DRESSED_BIRDS',
+  SPENT_LAYERS: 'SPENT_LAYERS',
+  POULTRY_MANURE: 'POULTRY_MANURE',
+  EMPTY_FEED_SACKS: 'EMPTY_FEED_SACKS'
+} as const
+
+export type FarmSaleLineType = (typeof FarmSaleLineType)[keyof typeof FarmSaleLineType]
+
+
+export const FarmPaymentMethod = {
+  CASH_IMPREST: 'CASH_IMPREST',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CREDIT_INVOICE: 'CREDIT_INVOICE'
+} as const
+
+export type FarmPaymentMethod = (typeof FarmPaymentMethod)[keyof typeof FarmPaymentMethod]
+
+
+export const VaccinationStatus = {
+  UPCOMING: 'UPCOMING',
+  COMPLETED: 'COMPLETED',
+  OVERDUE: 'OVERDUE',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type VaccinationStatus = (typeof VaccinationStatus)[keyof typeof VaccinationStatus]
