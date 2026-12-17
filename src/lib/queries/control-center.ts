@@ -1542,6 +1542,17 @@ export const WASTE_GRADE_LABELS: Record<string, string> = {
   GRADE_2_SPECIAL: 'Grade 2 Special',
 };
 
+/**
+ * The eight PHYSICAL by-product grades.
+ *
+ * `UNSEEN_LOSS` is also a member of the WasteGrade enum but it is NOT a grade of
+ * stock: it is the control cell that carries the balancing figure, and it has no
+ * physical quantity to count. Listing it as a ninth row under a heading that
+ * says "all eight grades" reads as a real bin. It is excluded here and its
+ * balance is reported separately by `unseenLossControlCell`.
+ */
+export const UNSEEN_LOSS_CONTROL_GRADE = 'UNSEEN_LOSS';
+
 export function buildWasteMatrix(position: InventoryPosition): WasteMatrixRow[] {
   const order = Object.keys(WASTE_GRADE_LABELS);
   const acc = new Map<string, { opening: Decimal; generated: Decimal; sold: Decimal; adjustment: Decimal; closing: Decimal }>();
@@ -1549,6 +1560,7 @@ export function buildWasteMatrix(position: InventoryPosition): WasteMatrixRow[] 
   for (const p of position.products) {
     for (const g of p.wasteByGrade) {
       const grade = String(g.wasteGrade);
+      if (grade === UNSEEN_LOSS_CONTROL_GRADE) continue;
       const prev = acc.get(grade) ?? {
         opening: new Decimal(0), generated: new Decimal(0), sold: new Decimal(0),
         adjustment: new Decimal(0), closing: new Decimal(0),
@@ -1578,6 +1590,23 @@ export function buildWasteMatrix(position: InventoryPosition): WasteMatrixRow[] 
       closingKg: s3(a.closing),
     };
   });
+}
+
+/**
+ * The balance standing in the unseen-loss CONTROL cell, or null when it is
+ * zero. This cell is not stock — a non-zero figure means an unseen-loss
+ * reconciliation has not been netted off and the operator must see it rather
+ * than have it silently dropped from the grade matrix above.
+ */
+export function unseenLossControlCell(position: InventoryPosition): string | null {
+  let total = new Decimal(0);
+  for (const p of position.products) {
+    for (const g of p.wasteByGrade) {
+      if (String(g.wasteGrade) !== UNSEEN_LOSS_CONTROL_GRADE) continue;
+      total = total.plus(g.openingKg).plus(g.generatedKg).minus(g.soldKg).plus(g.adjustmentKg);
+    }
+  }
+  return total.isZero() ? null : total.toFixed(3);
 }
 
 export async function getClosingFxFor(day: Date): Promise<Decimal> {
