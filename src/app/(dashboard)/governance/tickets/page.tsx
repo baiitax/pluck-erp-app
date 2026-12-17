@@ -79,7 +79,7 @@ export default async function TicketsPage() {
             </FormShell>
           </Section>
 
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Decision History</h3></header>
             <table className="cfo-table">
               <thead><tr><th>Ref</th><th>Type</th><th>Title</th><th className="text-right">Amount</th><th>Raised by</th><th>Decided by</th><th>Note</th><th>Status</th></tr></thead>

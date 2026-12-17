@@ -219,7 +219,7 @@ export default async function ProfilePage({
                 No audit events recorded for your account yet.
               </p>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto print:overflow-visible">
                 <table className="cfo-table w-full text-[11.5px] print:text-[9px]">
                   <thead>
                     <tr>

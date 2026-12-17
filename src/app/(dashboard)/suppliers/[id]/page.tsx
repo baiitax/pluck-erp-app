@@ -72,7 +72,7 @@ export default async function SupplierStatementPage({ params }: { params: Promis
         </div>
       )}
 
-      <section className="cfo-card overflow-x-auto">
+      <section className="cfo-card overflow-x-auto print:overflow-visible">
         <header className="border-b border-cfo-line px-4 py-3">
           <h3 className="text-[13px] font-bold text-cfo-ink">Interleaved Statement</h3>
           <p className="text-[11px] text-cfo-muted">Runs from first advance/delivery. Advance and creditor balances are tracked independently.</p>

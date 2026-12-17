@@ -58,7 +58,7 @@ export default async function FxRatesPage() {
             <FxChart data={[...res.data.rates].reverse().map((r) => ({ date: r.effectiveDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }), rate: Number(r.rateNgnPerUsd.toString()) }))} />
           </ChartFrame>
 
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead><tr><th>Effective date</th><th className="text-right">Rate (₦/USD)</th><th>Source</th><th>Recorded by</th><th>Approved by</th></tr></thead>
               <tbody>

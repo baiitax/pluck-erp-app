@@ -53,7 +53,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
         <DataUnavailable message="User administration could not be loaded." detail={res.error} />
       ) : (
         <>
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Users</h3></header>
             <table className="cfo-table">
               <thead><tr><th>Staff code</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr></thead>
@@ -93,7 +93,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           </Section>
 
           {canViewAudit && (
-            <section className="cfo-card overflow-x-auto">
+            <section className="cfo-card overflow-x-auto print:overflow-visible">
               <header className="flex items-center justify-between border-b border-cfo-line px-4 py-3">
                 <div>
                   <h3 className="text-[13px] font-bold text-cfo-ink">Immutable Audit Log</h3>
@@ -104,6 +104,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   {(auditPage + 1) * PAGE < res.data.auditCount && <a href={`/settings/users?auditPage=${auditPage + 1}`} className="rounded-lg border border-cfo-line bg-white px-3 py-1.5 text-[11px] font-semibold text-cfo-ink">Older →</a>}
                 </div>
               </header>
+              <div className="overflow-x-auto print:overflow-visible">
               <table className="cfo-table">
                 <thead><tr><th>When</th><th>Actor</th><th>Role</th><th>Entity</th><th>Action</th><th>Detail</th></tr></thead>
                 <tbody>
@@ -119,6 +120,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   ))}
                 </tbody>
               </table>
+              </div>
             </section>
           )}
         </>

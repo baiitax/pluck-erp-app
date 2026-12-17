@@ -505,7 +505,7 @@ function ControlCenterBody({
         )}
 
         <div className="grid grid-cols-1 gap-0 lg:grid-cols-2">
-          <div className="overflow-x-auto border-b border-cfo-line lg:border-b-0 lg:border-r">
+          <div className="overflow-x-auto border-b border-cfo-line lg:border-b-0 lg:border-r print:overflow-visible">
             <table className="cfo-table">
               <tbody>
                 <StmtRow label="Export Sales (approved POs @ period avg FX)" value={is.exportRevenueNgn} />
@@ -520,7 +520,7 @@ function ControlCenterBody({
             </table>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <tbody>
                 <StmtRow label="Gross Profit (brought forward)" value={is.grossProfitNgn} bold />
@@ -572,7 +572,7 @@ function ControlCenterBody({
               Outstanding per customer in the contract currency, translated at closing FX ₦{data.fx.closing}/USD.
             </p>
           </header>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -633,6 +633,7 @@ function ControlCenterBody({
               receivables and from enterprise value until approved by the CFO/Director.
             </p>
             {data.pipeline.length > 0 && (
+              <div className="overflow-x-auto print:overflow-visible">
               <table className="cfo-table mt-2">
                 <thead>
                   <tr>
@@ -655,6 +656,7 @@ function ControlCenterBody({
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         </section>
@@ -679,7 +681,7 @@ function ControlCenterBody({
               supplier-advance and trade-creditor lines on the balance sheet.
             </p>
           </header>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="cfo-table">
               <thead>
                 <tr>
@@ -802,7 +804,7 @@ function ControlCenterBody({
           </div>
         </header>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto print:overflow-visible">
           <table className="cfo-table">
             <thead>
               <tr>
@@ -976,7 +978,7 @@ function ControlCenterBody({
             );
           };
           return (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto print:overflow-visible">
               <table className="cfo-table">
                 <caption className="sr-only">
                   Bank account closing balances at the reporting date, followed by later statements on the same accounts

@@ -79,7 +79,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             decideAction={decideExpenseAction}
           />
 
-          <section className="cfo-card overflow-x-auto">
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Full Expense Ledger</h3></header>
             <table className="cfo-table">
               <thead><tr><th>Ref</th><th>Date</th><th>Description</th><th>Category</th><th>Bucket</th><th className="text-right">Amount</th><th>Status</th><th>By</th></tr></thead>
