@@ -202,6 +202,19 @@ export function NewEggCollectionDrawer({
   const crates = Math.floor(total / 30);
   const loose = total % 30;
 
+  // Grade breakdown must sum exactly to the day's total (PostgreSQL CHECK
+  // chk_eggs_grade_sum enforces it too; catching it here gives the user a
+  // readable message instead of a driver error).
+  const [jumbo, setJumbo] = useState('0');
+  const [medium, setMedium] = useState('0');
+  const [small, setSmall] = useState('0');
+  const [cracked, setCracked] = useState('0');
+  const [broken, setBroken] = useState('0');
+  const gradeSum = Number(jumbo || 0) + Number(medium || 0) + Number(small || 0) + Number(cracked || 0) + Number(broken || 0);
+  const gradeGap = total - gradeSum;
+  const gradeOk = gradeGap === 0;
+  const goodSalable = total - Number(broken || 0);
+
   return (
     <>
       <AddButton label="Log Egg Collection" onClick={() => setOpen(true)} />
@@ -236,25 +249,31 @@ export function NewEggCollectionDrawer({
             Total collected: <span className="num">{total.toLocaleString()}</span> eggs = <span className="num">{crates}</span> crates{loose > 0 ? <> + <span className="num">{loose}</span> loose</> : null}
           </div>
           <Field label="Jumbo / large eggs">
-            <TextInput name="jumboLargeEggs" type="number" min={0} step={1} required defaultValue="0" />
+            <TextInput name="jumboLargeEggs" type="number" min={0} step={1} required value={jumbo} onChange={(e) => setJumbo(e.target.value)} />
           </Field>
           <Field label="Medium eggs">
-            <TextInput name="mediumEggs" type="number" min={0} step={1} required defaultValue="0" />
+            <TextInput name="mediumEggs" type="number" min={0} step={1} required value={medium} onChange={(e) => setMedium(e.target.value)} />
           </Field>
           <Field label="Small / pullet eggs">
-            <TextInput name="smallPulletEggs" type="number" min={0} step={1} required defaultValue="0" />
+            <TextInput name="smallPulletEggs" type="number" min={0} step={1} required value={small} onChange={(e) => setSmall(e.target.value)} />
           </Field>
           <Field label="Cracked eggs">
-            <TextInput name="crackedEggs" type="number" min={0} step={1} required defaultValue="0" />
+            <TextInput name="crackedEggs" type="number" min={0} step={1} required value={cracked} onChange={(e) => setCracked(e.target.value)} />
           </Field>
           <Field label="Broken / spoiled eggs">
-            <TextInput name="brokenSpoiledEggs" type="number" min={0} step={1} required defaultValue="0" />
+            <TextInput name="brokenSpoiledEggs" type="number" min={0} step={1} required value={broken} onChange={(e) => setBroken(e.target.value)} />
           </Field>
+          <div className={`sm:col-span-2 rounded-lg px-3 py-2 text-[12px] font-semibold ${gradeOk ? 'bg-[#F0F8F4] text-[#0C8838]' : 'bg-amber-50 text-amber-800'}`}>
+            Graded <span className="num">{gradeSum.toLocaleString()}</span> of <span className="num">{total.toLocaleString()}</span>
+            {gradeOk
+              ? <> — matches. Good salable <span className="num">{goodSalable.toLocaleString()}</span> eggs.</>
+              : <> — {gradeGap > 0 ? <><span className="num">{gradeGap.toLocaleString()}</span> egg(s) still to grade</> : <><span className="num">{Math.abs(gradeGap).toLocaleString()}</span> over the total</>}. Grades must equal the day’s total before you can submit.</>}
+          </div>
           <Field label="Daily laying cost to transfer (₦)">
             <TextInput name="dailyLayingCostNgn" type="number" min={0} step="0.01" defaultValue="0.00" />
           </Field>
           <div className="sm:col-span-2 flex justify-end">
-            <SubmitButton>Record collection</SubmitButton>
+            <SubmitButton disabled={!gradeOk}>Record collection</SubmitButton>
           </div>
         </FormShell>
       </SlideOverDrawer>

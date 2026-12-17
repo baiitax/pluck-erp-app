@@ -69,6 +69,9 @@ export const EGGS_PER_CRATE = 30;
 
 /** Poultry GL account codes used by every posting in this module. */
 export const GL = {
+  FARM_CASH: '1110',
+  FARM_RECEIVABLE: '1120',
+  FARM_PAYABLE: '2110',
   FEED_STORE: '1440',
   VET_STORE: '1450',
   EGG_ROOM: '1470',
@@ -681,6 +684,136 @@ export function assertBalancedJournal(legs: readonly JournalLeg[]): { debitNgn: 
     );
   }
   return { debitNgn: debit, creditNgn: credit };
+}
+
+
+// ---------------------------------------------------------------------------
+//  FARM-GATE SALE — revenue split, settlement and COGS legs
+// ---------------------------------------------------------------------------
+
+export interface SaleRevenueSplit {
+  /** Credit to 4130 — egg lines, net of their share of the sale discount. */
+  eggRevenueNgn: Decimal;
+  /** Credit to 4140 — birds, spent layers, manure and empties, net of discount. */
+  otherRevenueNgn: Decimal;
+  /** The order total the two credits sum to (to the kobo). */
+  totalRevenueNgn: Decimal;
+}
+
+/**
+ * Allocate a sale-level discount across the two revenue buckets in proportion
+ * to their line subtotals. The residual of the proportional split lands on the
+ * bird/by-product bucket, so `eggRevenueNgn + otherRevenueNgn` always equals
+ * the order total to the kobo — the journal then balances without a plug.
+ */
+export function splitFarmSaleRevenue(input: {
+  eggSubtotalNgn: Decimal | string | number;
+  otherSubtotalNgn: Decimal | string | number;
+  discountNgn?: Decimal | string | number;
+}): SaleRevenueSplit {
+  const eggSubtotal = round2(input.eggSubtotalNgn);
+  const otherSubtotal = round2(input.otherSubtotalNgn);
+  const discount = round2(input.discountNgn ?? 0);
+  const lineSum = round2(eggSubtotal.plus(otherSubtotal));
+  const total = round2(lineSum.minus(discount));
+
+  if (discount.lte(0) || lineSum.lte(0)) {
+    return { eggRevenueNgn: eggSubtotal, otherRevenueNgn: otherSubtotal, totalRevenueNgn: total };
+  }
+  const eggShare = round2(discount.times(eggSubtotal).div(lineSum));
+  const otherShare = round2(discount.times(otherSubtotal).div(lineSum));
+  const residual = round2(discount.minus(eggShare).minus(otherShare));
+  return {
+    eggRevenueNgn: round2(eggSubtotal.minus(eggShare)),
+    otherRevenueNgn: round2(otherSubtotal.minus(otherShare).minus(residual)),
+    totalRevenueNgn: total,
+  };
+}
+
+export interface FarmSaleJournalInput {
+  saleRef: string;
+  eggRevenueNgn: Decimal | string | number;
+  otherRevenueNgn: Decimal | string | number;
+  amountPaidNgn: Decimal | string | number;
+  eggCogsNgn: Decimal | string | number;
+  birdCogsNgn: Decimal | string | number;
+}
+
+/**
+ * The balanced journal for an approved farm-gate sale:
+ *
+ *   Dr 1110 Farm cash        (what was paid)
+ *   Dr 1120 Farm receivable  (what is still owed)
+ *   Cr 4130 Egg revenue      (egg lines, net of discount)
+ *   Cr 4140 Bird revenue     (bird / by-product lines, net of discount)
+ *   Dr 5130 COGS             (egg + bird relief)
+ *   Cr 1470 Egg room         (egg relief)
+ *   Cr 1560 Layer flock      (bird relief)
+ *
+ * Dr 1110/1120 + Dr 5130 = Cr 4130/4140 + Cr 1470/1560 because
+ * `paid + unpaid = totalRevenue` (amountPaid is clamped to the order total)
+ * and `eggCogs + birdCogs = cogsTotal`.
+ */
+export function farmSaleJournalLegs(input: FarmSaleJournalInput): JournalLeg[] {
+  const eggRev = round2(input.eggRevenueNgn);
+  const otherRev = round2(input.otherRevenueNgn);
+  const totalRev = round2(eggRev.plus(otherRev));
+  const rawPaid = round2(input.amountPaidNgn);
+  // A payment recorded above the order total cannot create a negative
+  // receivable — clamp it to the total and let the over-payment be a separate
+  // refund / credit note.
+  const paid = Decimal.min(rawPaid, totalRev);
+  const unpaid = round2(totalRev.minus(paid));
+  const eggCogs = round2(input.eggCogsNgn);
+  const birdCogs = round2(input.birdCogsNgn);
+
+  const legs: JournalLeg[] = [];
+  if (eggRev.gt(0)) legs.push({ glCode: GL.EGG_REVENUE, side: 'CREDIT', amountNgn: toMoneyString(eggRev), memo: `Egg sales — ${input.saleRef}` });
+  if (otherRev.gt(0)) legs.push({ glCode: GL.BIRD_REVENUE, side: 'CREDIT', amountNgn: toMoneyString(otherRev), memo: `Bird / by-product sales — ${input.saleRef}` });
+  if (paid.gt(0)) legs.push({ glCode: GL.FARM_CASH, side: 'DEBIT', amountNgn: toMoneyString(paid), memo: `Farm gate sale proceeds — ${input.saleRef}` });
+  if (unpaid.gt(0)) legs.push({ glCode: GL.FARM_RECEIVABLE, side: 'DEBIT', amountNgn: toMoneyString(unpaid), memo: `Farm gate sale on credit — ${input.saleRef}` });
+  if (eggCogs.gt(0)) {
+    legs.push({ glCode: GL.FARM_COGS, side: 'DEBIT', amountNgn: toMoneyString(eggCogs), memo: 'COGS relief — eggs sold' });
+    legs.push({ glCode: GL.EGG_ROOM, side: 'CREDIT', amountNgn: toMoneyString(eggCogs), memo: 'Egg-room inventory relieved' });
+  }
+  if (birdCogs.gt(0)) {
+    legs.push({ glCode: GL.FARM_COGS, side: 'DEBIT', amountNgn: toMoneyString(birdCogs), memo: 'COGS relief — birds sold' });
+    legs.push({ glCode: GL.BIOLOGICAL_LAYER, side: 'CREDIT', amountNgn: toMoneyString(birdCogs), memo: 'Biological asset relieved on bird sale' });
+  }
+  return legs;
+}
+
+// ---------------------------------------------------------------------------
+//  LAYING-FLOCK DAILY RUN — feed & vet expensed to COGS as consumed
+// ---------------------------------------------------------------------------
+
+/**
+ * The daily run cost of a LAYING flock: feed and vet/medication issued that day
+ * are a period cost of production — `Dr 5130 / Cr 1440` (feed) and
+ * `Dr 5130 / Cr 1450` (vet). The day's egg collection then moves that cost from
+ * 5130 into the egg-room inventory (1470) across the good salable eggs.
+ *
+ * A laying flock never capitalises its run cost (its biological asset is
+ * already at the frozen point-of-lay total), and it must still be charged to
+ * the P&L — otherwise the egg transfer's credit leaves 5130 negative.
+ */
+export function layingFlockRunLegs(input: {
+  feedCostNgn: Decimal | string | number;
+  vetCostNgn: Decimal | string | number;
+  memo?: string;
+}): JournalLeg[] {
+  const feed = round2(input.feedCostNgn);
+  const vet = round2(input.vetCostNgn);
+  const legs: JournalLeg[] = [];
+  if (feed.gt(0)) {
+    legs.push({ glCode: GL.FARM_COGS, side: 'DEBIT', amountNgn: toMoneyString(feed), memo: input.memo ?? 'Laying feed consumed' });
+    legs.push({ glCode: GL.FEED_STORE, side: 'CREDIT', amountNgn: toMoneyString(feed), memo: 'Feed issued to laying flock' });
+  }
+  if (vet.gt(0)) {
+    legs.push({ glCode: GL.FARM_COGS, side: 'DEBIT', amountNgn: toMoneyString(vet), memo: input.memo ?? 'Laying vet / medication issued' });
+    legs.push({ glCode: GL.VET_STORE, side: 'CREDIT', amountNgn: toMoneyString(vet), memo: 'Vet issued to laying flock' });
+  }
+  return legs;
 }
 
 // ---------------------------------------------------------------------------

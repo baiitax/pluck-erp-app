@@ -26,6 +26,9 @@ import { recordAuditLog, type AuditDb } from '@/services/audit-service';
 import type { Role } from '@/lib/rbac';
 import {
   abnormalMortalityWriteOff,
+  farmSaleJournalLegs,
+  layingFlockRunLegs,
+  splitFarmSaleRevenue,
   assessMortality,
   capitaliseGrowingCosts,
   checkWithdrawalLock,
@@ -41,6 +44,8 @@ import {
   type JournalLeg,
 } from '@/services/poultry-engine';
 import { postJournal, utcDay } from '@/services/poultry-journal';
+
+const ZERO_DECIMAL = toDecimal(0);
 
 export interface PoultryActor {
   userId: string;
@@ -145,10 +150,13 @@ export async function approveFlockIntake(input: { flockBatchId: string; notes?: 
     }
     const total = toDecimal(batch.initialAcquisitionTotalNgn);
 
-    // Dr 1550 / Cr 1440 — DOC cost capitalised into the biological asset.
+    // Dr 1550 / Cr 2110 — the DOC cost capitalises into the biological asset
+    // against the farm trade payable (the hatchery's invoice), NOT against the
+    // feed store. Crediting 1440 here created a negative feed-store balance out
+    // of nothing: the feed store is only credited when feed is actually issued.
     const legs: JournalLeg[] = [
       { glCode: GL.BIOLOGICAL_GROWING, side: 'DEBIT', amountNgn: toMoneyString(total), memo: `DOC capitalisation — ${batch.batchRef}` },
-      { glCode: GL.FEED_STORE, side: 'CREDIT', amountNgn: toMoneyString(total), memo: `DOC cost — ${batch.batchRef}` },
+      { glCode: GL.FARM_PAYABLE, side: 'CREDIT', amountNgn: toMoneyString(total), memo: `DOC cost — ${batch.batchRef}` },
     ];
     const journal = await postJournal(tx, {
       entryDate: batch.intakeDate,
@@ -347,23 +355,27 @@ export async function approveDailyFlockLog(input: { logId: string; notes?: strin
 
     if (batch.status === 'LAYING') {
       // A laying flock's daily run cost is NOT capitalised to the biological
-      // asset (it is already at its frozen point-of-lay total); it is released
-      // to the egg room across the eggs collected. The write-off, if any, is a
-      // loss on the layer asset.
+      // asset (it is already at its frozen point-of-lay total). Feed and vet
+      // issued to a laying flock are a period cost of production: debit 5130
+      // (COGS) and credit the store it came out of (1440 feed / 1450 vet).
+      // The day's egg collection then moves that cost from 5130 into the
+      // egg-room inventory (1470) across the good salable eggs. Both legs are
+      // needed: without the debit the credit raised by the egg transfer left
+      // 5130 carrying a negative balance on the P&L.
+      const runLegs: JournalLeg[] = layingFlockRunLegs({ feedCostNgn: feedCost, vetCostNgn: vetCost, memo: `Laying flock daily run — ${batch.batchRef}` });
       if (writeOff.gt(0)) {
-        const j = await postJournal(tx, {
-          entryDate: log.logDate,
-          sourceType: 'DAILY_FLOCK_LOG',
-          sourceId: log.id,
-          memo: `Abnormal mortality write-off — ${batch.batchRef}`,
-          legs: [
-            { glCode: GL.ABNORMAL_MORTALITY_LOSS, side: 'DEBIT', amountNgn: toMoneyString(writeOff), memo: 'Abnormal mortality loss' },
-            { glCode: GL.BIOLOGICAL_LAYER, side: 'CREDIT', amountNgn: toMoneyString(writeOff), memo: 'Layer flock write-down' },
-          ],
-          postedById: actor.userId,
-        });
-        journalRef = j?.entryRef ?? null;
+        runLegs.push({ glCode: GL.ABNORMAL_MORTALITY_LOSS, side: 'DEBIT', amountNgn: toMoneyString(writeOff), memo: 'Abnormal mortality loss' });
+        runLegs.push({ glCode: GL.BIOLOGICAL_LAYER, side: 'CREDIT', amountNgn: toMoneyString(writeOff), memo: 'Layer flock write-down' });
       }
+      const j = await postJournal(tx, {
+        entryDate: log.logDate,
+        sourceType: 'DAILY_FLOCK_LOG',
+        sourceId: log.id,
+        memo: `Laying flock daily run & write-off — ${batch.batchRef}`,
+        legs: runLegs,
+        postedById: actor.userId,
+      });
+      journalRef = j?.entryRef ?? null;
     } else {
       // Growing flock: capitalise feed + vet into 1550 (Dr 1550 / Cr 1440 & 1450).
       const cap = capitaliseGrowingCosts({ feedCostNgn: feedCost, vetCostNgn: vetCost, memo: `Daily capitalisation — ${batch.batchRef}` });
@@ -504,8 +516,21 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
     const collection = await tx.dailyEggCollection.findUniqueOrThrow({ where: { id: input.collectionId } });
     if (collection.status !== 'PENDING') throw new Error(`Egg collection ${collection.collectionRef} is already ${collection.status}.`);
 
+    // The day's laying cost is what the flock actually consumed that day: the
+    // approved pen log's feed + medication cost, if there is one for this flock
+    // and date. Using a hand-entered figure that differs from the log left 5130
+    // carrying a negative balance (feed debited once, credited twice at two
+    // different numbers). A caller-supplied figure is used only on a day with
+    // no approved pen log (e.g. feed drawn without a daily round recorded).
+    const penLog = await tx.dailyFlockLog.findFirst({
+      where: { flockBatchId: collection.flockBatchId, logDate: collection.collectionDate, status: 'APPROVED' },
+      select: { feedCostNgn: true, medicationCostNgn: true },
+    });
+    const loggedCost = penLog ? money(toDecimal(penLog.feedCostNgn).plus(toDecimal(penLog.medicationCostNgn))) : null;
+    const layingCostNgn = loggedCost && loggedCost.gt(0) ? loggedCost.toFixed(2) : input.dailyLayingCostNgn;
+
     const transfer = transferEggProductionCost({
-      dailyLayingCostNgn: input.dailyLayingCostNgn,
+      dailyLayingCostNgn: layingCostNgn,
       goodSalableEggs: collection.goodSalableEggs,
       memo: `Egg production cost transfer — ${collection.collectionRef}`,
     });
@@ -529,8 +554,27 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
       { grade: 'SMALL_PULLET', eggs: collection.smallPulletEggs },
       { grade: 'CRACKED', eggs: collection.crackedEggs },
     ];
-    for (const g of gradeCounts) {
-      if (g.eggs <= 0) continue;
+
+    // Allocate the transferred cost across the grades so the per-grade money
+    // sums to EXACTLY the figure the journal debited to 1470. Rounding each
+    // grade independently leaves a 1-kobo break between the egg-room stock and
+    // the GL; the residual goes on the largest grade, which is the one that
+    // carries the bulk of the cost anyway.
+    const populated = gradeCounts.filter((g) => g.eggs > 0);
+    const largest = populated.reduce<typeof populated[number] | null>((best, g) => (best === null || g.eggs > best.eggs ? g : best), null);
+    const allocated = new Map<string, Decimal>();
+    let allocatedSum = ZERO_DECIMAL;
+    for (const g of populated) {
+      if (g === largest) continue;
+      const share = money(transfer.unitCostPerEggNgn.times(g.eggs));
+      allocated.set(g.grade, share);
+      allocatedSum = allocatedSum.plus(share);
+    }
+    if (largest) {
+      allocated.set(largest.grade, money(transfer.totalTransferredNgn.minus(allocatedSum)));
+    }
+
+    for (const g of populated) {
       const existing = await tx.eggRoomStock.upsert({
         where: { farmSiteId_eggGrade: { farmSiteId: collection.farmSiteId, eggGrade: g.grade } },
         update: {},
@@ -538,7 +582,7 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
       });
       const prevEggs = existing.availableEggs;
       const prevValue = toDecimal(existing.carryingValueNgn);
-      const addedValue = money(transfer.unitCostPerEggNgn.times(g.eggs));
+      const addedValue = allocated.get(g.grade) ?? money(0);
       const newEggs = prevEggs + g.eggs;
       const newValue = money(prevValue.plus(addedValue));
       const newAvgCost = newEggs > 0 ? roundTo(newValue.div(newEggs), 4) : toDecimal(0);
@@ -567,7 +611,7 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
       actorId: actor.userId, actorRole: actor.role,
       entityType: 'DAILY_EGG_COLLECTION', entityId: collection.id, action: 'APPROVE',
       before: { status: collection.status },
-      after: { status: 'APPROVED', unitCostPerEggNgn: transfer.unitCostPerEggNgn.toFixed(4), transferredNgn: toMoneyString(transfer.totalTransferredNgn), journalRef: journal?.entryRef ?? null },
+      after: { status: 'APPROVED', unitCostPerEggNgn: transfer.unitCostPerEggNgn.toFixed(4), transferredNgn: toMoneyString(transfer.totalTransferredNgn), costSource: loggedCost && loggedCost.gt(0) ? 'PEN_LOG' : 'MANUAL', journalRef: journal?.entryRef ?? null },
     });
 
     return { collection: updated, journal, transfer };
@@ -644,17 +688,18 @@ export async function approveFarmInputTransaction(input: { txId: string }, actor
       data: { currentQty: newQty.toFixed(3), movingAvgUnitCostNgn: newAvgCost.toFixed(4), carryingValueNgn: toMoneyString(newValue) },
     });
 
-    // Purchase receipt posts Dr 1440 / 1450, Cr bank or supplier.
+    // Purchase receipt: Dr 1440 (feed) or 1450 (vet / medication / disinfectant),
+    // Cr 1110 (farm cash & bank) when paid by bank or cash imprest, or Cr 2110
+    // (farm trade payable) when bought on supplier credit. Crediting the same
+    // asset that was debited (the old fallback for cash and supplier credit)
+    // netted the entry to zero, so the store's ledger never moved while the
+    // item's AVCO carrying value did.
     let journalRef: string | null = null;
     if (t.txType === 'PURCHASE_RECEIPT') {
       const glCode = t.item.category === 'VACCINE' || t.item.category === 'MEDICATION' || t.item.category === 'DISINFECTANT'
         ? GL.VET_STORE : GL.FEED_STORE;
-      const creditCode = t.paymentSource === 'BANK_TRANSFER' ? GL.FARM_OVERHEAD : GL.FEED_STORE;
-      // For a receipt the debit is the appropriate asset account; the credit is
-      // the bank/payable. The GL chart does not carry a bank/payable account for
-      // the farm division, so the receipt is capitalised against 6120 (farm-house
-      // overhead) when paid by bank — the cash movement is reconciled at the
-      // group level. This is a booking classification, not a cash movement.
+      const onCredit = t.paymentSource === 'SUPPLIER_CREDIT' || !t.paymentSource;
+      const creditCode = onCredit ? GL.FARM_PAYABLE : GL.FARM_CASH;
       const j = await postJournal(tx, {
         entryDate: t.txDate,
         sourceType: 'FARM_INPUT_TX',
@@ -662,7 +707,7 @@ export async function approveFarmInputTransaction(input: { txId: string }, actor
         memo: `Farm input receipt — ${t.txRef}`,
         legs: [
           { glCode, side: 'DEBIT', amountNgn: toMoneyString(totalCost), memo: `Input receipt — ${t.item.name}` },
-          { glCode: creditCode, side: 'CREDIT', amountNgn: toMoneyString(totalCost), memo: `Input receipt funding — ${t.txRef}` },
+          { glCode: creditCode, side: 'CREDIT', amountNgn: toMoneyString(totalCost), memo: onCredit ? `Input receipt on supplier credit — ${t.txRef}` : `Input receipt paid from farm cash — ${t.txRef}` },
         ],
         postedById: actor.userId,
       });
@@ -822,15 +867,25 @@ export async function createFarmSaleOrder(input: CreateFarmSaleInput, actor: Pou
       if (line.lineType === 'EGG_CRATES') {
         totalEggs = crates * 30 + loose;
         lineTotal = eggLineTotal(crates, loose, line.unitPriceNgn);
-        if (line.flockBatchId) {
-          const stock = await tx.eggRoomStock.findUnique({
-            where: { farmSiteId_eggGrade: { farmSiteId: input.farmSiteId, eggGrade: line.eggGrade ?? 'JUMBO_LARGE' } },
-          });
-          if (stock && stock.availableEggs < totalEggs) {
-            throw new Error(`Egg room has only ${stock.availableEggs} ${line.eggGrade ?? 'JUMBO_LARGE'} eggs; cannot sell ${totalEggs}.`);
-          }
-          cogsRelief = money(toDecimal(stock?.movingAvgCostPerEggNgn ?? 0).times(totalEggs));
+        // Egg-room stock is held per SITE AND GRADE, not per flock — so the
+        // relief value must be computed whether or not a batch is named on the
+        // line. Previously this was gated on `line.flockBatchId`, so an egg
+        // sale without a batch walked the eggs out of the room at zero cost
+        // and posted no COGS at all.
+        const stock = await tx.eggRoomStock.findUnique({
+          where: { farmSiteId_eggGrade: { farmSiteId: input.farmSiteId, eggGrade: line.eggGrade ?? 'JUMBO_LARGE' } },
+        });
+        if (!stock || stock.availableEggs < totalEggs) {
+          throw new Error(`Egg room has only ${stock?.availableEggs ?? 0} ${line.eggGrade ?? 'JUMBO_LARGE'} eggs; cannot sell ${totalEggs}.`);
         }
+        // Relieve the carriage in PROPORTION to the eggs sold, not at the
+        // 4-dp moving average: `avg × eggs` drifts from the stock's carrying
+        // value by a kobo or two, which leaves the egg-room ledger and GL 1470
+        // disagreeing. Selling the whole grade relieves the whole carrying value.
+        const prevCarriage = toDecimal(stock.carryingValueNgn);
+        cogsRelief = totalEggs === stock.availableEggs
+          ? money(prevCarriage)
+          : money(prevCarriage.times(totalEggs).div(stock.availableEggs));
       } else {
         // Bird / manure / sack sales are priced per bird or per bag.
         const qty = birds > 0 ? birds : bags;
@@ -937,19 +992,18 @@ export async function approveFarmSaleOrder(input: { saleOrderId: string }, actor
         const stock = await tx.eggRoomStock.findUnique({
           where: { farmSiteId_eggGrade: { farmSiteId: order.farmSiteId, eggGrade: grade } },
         });
-        if (stock) {
-          if (stock.availableEggs < line.totalEggsSold) {
-            throw new Error(`Egg room has only ${stock.availableEggs} ${grade} eggs; cannot relieve ${line.totalEggsSold}.`);
-          }
-          const relief = toDecimal(line.cogsReliefNgn);
-          await tx.eggRoomStock.update({
-            where: { id: stock.id },
-            data: {
-              availableEggs: stock.availableEggs - line.totalEggsSold,
-              carryingValueNgn: toMoneyString(Decimal.max(0, toDecimal(stock.carryingValueNgn).minus(relief))),
-            },
-          });
+        if (!stock) throw new Error(`Egg room has no ${grade} stock at this site.`);
+        if (stock.availableEggs < line.totalEggsSold) {
+          throw new Error(`Egg room has only ${stock.availableEggs} ${grade} eggs; cannot relieve ${line.totalEggsSold}.`);
         }
+        const relief = toDecimal(line.cogsReliefNgn);
+        await tx.eggRoomStock.update({
+          where: { id: stock.id },
+          data: {
+            availableEggs: stock.availableEggs - line.totalEggsSold,
+            carryingValueNgn: toMoneyString(Decimal.max(0, toDecimal(stock.carryingValueNgn).minus(relief))),
+          },
+        });
       }
       if (line.flockBatchId && (line.lineType === 'LIVE_BIRDS' || line.lineType === 'DRESSED_BIRDS' || line.lineType === 'SPENT_LAYERS')) {
         const batch = await tx.flockBatch.findUniqueOrThrow({ where: { id: line.flockBatchId } });
@@ -967,18 +1021,24 @@ export async function approveFarmSaleOrder(input: { saleOrderId: string }, actor
     }
 
     const revenue = toDecimal(order.totalAmountNgn);
-    const legs: JournalLeg[] = [];
-    if (revenue.gt(0)) {
-      legs.push({ glCode: GL.BIRD_REVENUE, side: 'CREDIT', amountNgn: toMoneyString(revenue), memo: `Farm gate sale — ${order.saleRef}` });
-      // The debit (cash or receivable) does not live on the poultry chart; the
-      // contra is the farm-house clearing account (6120) in the same division,
-      // keeping the entry balanced inside the poultry GL.
-      legs.push({ glCode: GL.FARM_OVERHEAD, side: 'DEBIT', amountNgn: toMoneyString(revenue), memo: `Farm gate sale proceeds — ${order.saleRef}` });
-    }
-    if (cogsTotal.gt(0)) {
-      legs.push({ glCode: GL.FARM_COGS, side: 'DEBIT', amountNgn: toMoneyString(cogsTotal), memo: 'COGS relief on farm sale' });
-      legs.push({ glCode: GL.EGG_ROOM, side: 'CREDIT', amountNgn: toMoneyString(cogsTotal), memo: 'Egg-room inventory relieved' });
-    }
+
+    // Revenue split (egg lines → 4130, everything else → 4140) with the sale
+    // discount allocated pro-rata; settlement to 1110/1120; COGS out of 1470
+    // (eggs) and 1560 (birds). All of it is a pure function of the order, so
+    // the balance is proved by construction and pinned by tests.
+    const eggSubtotal = money(order.lines.filter((l) => l.lineType === 'EGG_CRATES').reduce((a, l) => a.plus(toDecimal(l.lineTotalNgn)), toDecimal(0)));
+    const otherSubtotal = money(order.lines.filter((l) => l.lineType !== 'EGG_CRATES').reduce((a, l) => a.plus(toDecimal(l.lineTotalNgn)), toDecimal(0)));
+    const split = splitFarmSaleRevenue({ eggSubtotalNgn: eggSubtotal, otherSubtotalNgn: otherSubtotal, discountNgn: order.discountNgn });
+    const eggCogs = money(order.lines.filter((l) => l.lineType === 'EGG_CRATES').reduce((a, l) => a.plus(toDecimal(l.cogsReliefNgn)), toDecimal(0)));
+    const birdCogs = money(cogsTotal.minus(eggCogs));
+    const legs: JournalLeg[] = farmSaleJournalLegs({
+      saleRef: order.saleRef,
+      eggRevenueNgn: split.eggRevenueNgn,
+      otherRevenueNgn: split.otherRevenueNgn,
+      amountPaidNgn: order.amountPaidNgn,
+      eggCogsNgn: eggCogs,
+      birdCogsNgn: birdCogs,
+    });
     const journal = await postJournal(tx, {
       entryDate: order.saleDate, sourceType: 'FARM_SALE_ORDER', sourceId: order.id,
       memo: `Farm gate sale — ${order.saleRef}`, legs, postedById: actor.userId,

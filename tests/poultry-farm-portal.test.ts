@@ -14,9 +14,12 @@ import {
   eggLineTotal,
   eggsToCrates,
   extendWithdrawalWindow,
+  farmSaleJournalLegs,
   feedCostPerCrate,
   feedRunwayDays,
   GL,
+  layingFlockRunLegs,
+  splitFarmSaleRevenue,
   henDayProductionPct,
   layerFeedPerCrate,
   planLayerAmortization,
@@ -469,5 +472,111 @@ describe('poultry KPIs', () => {
     expect(feedRunwayDays('4500.000', '300.000')).toBe(15);
     expect(feedRunwayDays('4500.000', '0')).toBeNull();
     expect(feedRunwayDays('0', '300.000')).toBe(0);
+  });
+});
+
+
+// ===========================================================================
+//  7. POSTING LAYER — the journal each farm event writes is balanced and
+//     classified correctly. These pin the four defects the live end-to-end
+//     run exposed: DOC crediting the feed store, a laying flock's run cost
+//     never reaching the P&L, egg revenue landing in bird revenue, and a sale
+//     booked as overhead instead of cash/receivable.
+// ===========================================================================
+
+describe('laying-flock daily run cost reaches the P&L (Dr 5130 / Cr 1440 · 1450)', () => {
+  it('expenses feed and vet to COGS and credits the stores they came from', () => {
+    const legs = layingFlockRunLegs({ feedCostNgn: '260000.00', vetCostNgn: '40000.00' });
+    const bal = assertBalancedJournal(legs);
+    expect(bal.debitNgn.toFixed(2)).toBe('300000.00');
+
+    // Two separate COGS debits — feed and vet are distinct run costs.
+    const cogsDebits = legs.filter((l) => l.glCode === GL.FARM_COGS && l.side === 'DEBIT');
+    expect(cogsDebits.map((l) => l.amountNgn)).toEqual(['260000.00', '40000.00']);
+    expect(cogsDebits.reduce((a, l) => a + Number(l.amountNgn), 0)).toBe(300000);
+    expect(legs.find((l) => l.glCode === GL.FEED_STORE)?.side).toBe('CREDIT');
+    expect(legs.find((l) => l.glCode === GL.FEED_STORE)?.amountNgn).toBe('260000.00');
+    expect(legs.find((l) => l.glCode === GL.VET_STORE)?.amountNgn).toBe('40000.00');
+    // Never capitalised to the biological asset — a laying flock is at its
+    // frozen point-of-lay total.
+    expect(legs.some((l) => l.glCode === GL.BIOLOGICAL_LAYER || l.glCode === GL.BIOLOGICAL_GROWING)).toBe(false);
+  });
+
+  it('writes nothing for a zero-cost day', () => {
+    expect(layingFlockRunLegs({ feedCostNgn: '0', vetCostNgn: '0' })).toHaveLength(0);
+  });
+});
+
+describe('farm-gate sale revenue split and settlement legs', () => {
+  it('credits egg lines to 4130 and everything else to 4140', () => {
+    const split = splitFarmSaleRevenue({ eggSubtotalNgn: '250000.00', otherSubtotalNgn: '50000.00' });
+    expect(split.eggRevenueNgn.toFixed(2)).toBe('250000.00');
+    expect(split.otherRevenueNgn.toFixed(2)).toBe('50000.00');
+    expect(split.totalRevenueNgn.toFixed(2)).toBe('300000.00');
+  });
+
+  it('allocates a discount pro-rata and still ties to the order total to the kobo', () => {
+    // ₦10,000 discount on a ₦250,000 / ₦50,000 split → 5:1
+    const split = splitFarmSaleRevenue({ eggSubtotalNgn: '250000.00', otherSubtotalNgn: '50000.00', discountNgn: '10000.00' });
+    expect(split.eggRevenueNgn.toFixed(2)).toBe('241666.67');
+    expect(split.otherRevenueNgn.toFixed(2)).toBe('48333.33');
+    expect(split.eggRevenueNgn.plus(split.otherRevenueNgn).toFixed(2)).toBe('290000.00');
+    expect(split.totalRevenueNgn.toFixed(2)).toBe('290000.00');
+  });
+
+  it('puts a rounding residual on the bird bucket so the credits sum exactly', () => {
+    // ₦1 discount over a 1:1 split of ₦1,000 / ₦1,000 → 0.50 / 0.50 has no
+    // residual; use ₦1 over ₦1,000 / ₦1,000 with an odd third party split.
+    const split = splitFarmSaleRevenue({ eggSubtotalNgn: '1000.00', otherSubtotalNgn: '1000.00', discountNgn: '0.01' });
+    expect(split.eggRevenueNgn.plus(split.otherRevenueNgn).toFixed(2)).toBe('1999.99');
+    expect(split.totalRevenueNgn.toFixed(2)).toBe('1999.99');
+  });
+
+  it('debits cash received and the unpaid balance as a receivable — never overhead', () => {
+    const legs = farmSaleJournalLegs({
+      saleRef: 'FSO-2026-0001',
+      eggRevenueNgn: '260000.00',
+      otherRevenueNgn: '0.00',
+      amountPaidNgn: '100000.00',
+      eggCogsNgn: '273159.20',
+      birdCogsNgn: '0.00',
+    });
+    assertBalancedJournal(legs);
+    expect(legs.find((l) => l.glCode === GL.FARM_CASH)?.amountNgn).toBe('100000.00');
+    expect(legs.find((l) => l.glCode === GL.FARM_RECEIVABLE)?.amountNgn).toBe('160000.00');
+    expect(legs.find((l) => l.glCode === GL.EGG_REVENUE)?.amountNgn).toBe('260000.00');
+    expect(legs.some((l) => l.glCode === GL.FARM_OVERHEAD)).toBe(false);
+    expect(legs.find((l) => l.glCode === GL.EGG_ROOM)?.side).toBe('CREDIT');
+  });
+
+  it('clamps an over-payment so it cannot create a negative receivable', () => {
+    const legs = farmSaleJournalLegs({
+      saleRef: 'FSO-2026-0002', eggRevenueNgn: '1000.00', otherRevenueNgn: '0.00',
+      amountPaidNgn: '1500.00', eggCogsNgn: '0.00', birdCogsNgn: '0.00',
+    });
+    assertBalancedJournal(legs);
+    expect(legs.find((l) => l.glCode === GL.FARM_CASH)?.amountNgn).toBe('1000.00');
+    expect(legs.some((l) => l.glCode === GL.FARM_RECEIVABLE)).toBe(false);
+  });
+
+  it('splits the COGS credit between the egg room and the layer flock', () => {
+    const legs = farmSaleJournalLegs({
+      saleRef: 'FSO-2026-0003', eggRevenueNgn: '100000.00', otherRevenueNgn: '80000.00',
+      amountPaidNgn: '180000.00', eggCogsNgn: '60000.00', birdCogsNgn: '25000.00',
+    });
+    assertBalancedJournal(legs);
+    const cogsDebits = legs.filter((l) => l.glCode === GL.FARM_COGS && l.side === 'DEBIT');
+    expect(cogsDebits.reduce((a, l) => a + Number(l.amountNgn), 0)).toBe(85000);
+    expect(legs.find((l) => l.glCode === GL.EGG_ROOM)?.amountNgn).toBe('60000.00');
+    expect(legs.find((l) => l.glCode === GL.BIOLOGICAL_LAYER)?.amountNgn).toBe('25000.00');
+    expect(legs.find((l) => l.glCode === GL.BIRD_REVENUE)?.amountNgn).toBe('80000.00');
+  });
+});
+
+describe('the poultry GL carries the settlement accounts the journal needs', () => {
+  it('names the cash, receivable and payable codes', () => {
+    expect(GL.FARM_CASH).toBe('1110');
+    expect(GL.FARM_RECEIVABLE).toBe('1120');
+    expect(GL.FARM_PAYABLE).toBe('2110');
   });
 });

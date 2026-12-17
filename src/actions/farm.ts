@@ -167,21 +167,41 @@ export async function approveDailyLogAction(formData: FormData): Promise<void> {
 export async function createEggCollectionAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
   const actor = await guard('farm.capture', ['/farm/eggs']);
   if (isState(actor)) return actor;
+
+  // Eggs are canonical individuals. The shift totals and the grade breakdown
+  // must both equal the day's total, checked here so a crafted POST gets a
+  // readable message rather than the driver's CHECK-constraint error.
+  const morning = Math.trunc(Number(formData.get('morningEggs') ?? 0));
+  const midday = Math.trunc(Number(formData.get('middayEggs') ?? 0));
+  const evening = Math.trunc(Number(formData.get('eveningEggs') ?? 0));
+  const jumboLargeEggs = Math.trunc(Number(formData.get('jumboLargeEggs') ?? 0));
+  const mediumEggs = Math.trunc(Number(formData.get('mediumEggs') ?? 0));
+  const smallPulletEggs = Math.trunc(Number(formData.get('smallPulletEggs') ?? 0));
+  const crackedEggs = Math.trunc(Number(formData.get('crackedEggs') ?? 0));
+  const brokenSpoiledEggs = Math.trunc(Number(formData.get('brokenSpoiledEggs') ?? 0));
+  const total = morning + midday + evening;
+  if (total <= 0) return { error: 'Enter the eggs collected in at least one shift.' };
+  if (brokenSpoiledEggs > total) return { error: 'Broken/spoiled eggs cannot exceed the total collected.' };
+  const gradeSum = jumboLargeEggs + mediumEggs + smallPulletEggs + crackedEggs + brokenSpoiledEggs;
+  if (gradeSum !== total) {
+    return { error: `Grades must sum to the total collected: graded ${gradeSum.toLocaleString()} of ${total.toLocaleString()} eggs.` };
+  }
+
   try {
     await createEggCollection(
       {
         flockBatchId: String(formData.get('flockBatchId') ?? ''),
         farmSiteId: String(formData.get('farmSiteId') ?? ''),
         collectionDate: String(formData.get('collectionDate') ?? ''),
-        openingLiveHens: Number(formData.get('openingLiveHens') ?? 0),
-        morningEggs: Number(formData.get('morningEggs') ?? 0),
-        middayEggs: Number(formData.get('middayEggs') ?? 0),
-        eveningEggs: Number(formData.get('eveningEggs') ?? 0),
-        jumboLargeEggs: Number(formData.get('jumboLargeEggs') ?? 0),
-        mediumEggs: Number(formData.get('mediumEggs') ?? 0),
-        smallPulletEggs: Number(formData.get('smallPulletEggs') ?? 0),
-        crackedEggs: Number(formData.get('crackedEggs') ?? 0),
-        brokenSpoiledEggs: Number(formData.get('brokenSpoiledEggs') ?? 0),
+        openingLiveHens: Math.trunc(Number(formData.get('openingLiveHens') ?? 0)),
+        morningEggs: morning,
+        middayEggs: midday,
+        eveningEggs: evening,
+        jumboLargeEggs,
+        mediumEggs,
+        smallPulletEggs,
+        crackedEggs,
+        brokenSpoiledEggs,
         dailyLayingCostNgn: String(formData.get('dailyLayingCostNgn') ?? '0'),
         notes: String(formData.get('notes') ?? '') || null,
       },
