@@ -35,11 +35,11 @@ export default function EmptyState({
       {description && <p className="mt-1.5 max-w-sm text-[12.5px] leading-5 text-slate-500">{description}</p>}
       {actionLabel && (
         actionHref ? (
-          <Link href={actionHref} className="mt-4 inline-flex h-9 items-center rounded-lg bg-[#0B1220] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B]">
+          <Link href={actionHref} className="mt-4 inline-flex h-9 items-center rounded-lg bg-[#111C09] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110]">
             {actionLabel}
           </Link>
         ) : (
-          <button type="button" onClick={onAction} className="mt-4 inline-flex h-9 items-center rounded-lg bg-[#0B1220] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B]">
+          <button type="button" onClick={onAction} className="mt-4 inline-flex h-9 items-center rounded-lg bg-[#111C09] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110]">
             {actionLabel}
           </button>
         )

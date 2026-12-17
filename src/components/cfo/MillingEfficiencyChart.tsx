@@ -47,25 +47,25 @@ export default function MillingEfficiencyChart({ data }: { data: MillingPoint[] 
     <div style={{ width: '100%', height: '100%' }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
-          <XAxis dataKey="product" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#DDE3DA" vertical={false} />
+          <XAxis dataKey="product" tick={{ fontSize: 11, fill: '#5F6B57' }} axisLine={false} tickLine={false} />
           <YAxis
             domain={[(dataMin: number) => Math.min(0, Math.floor((dataMin - 2) / 5) * 5), 100]}
             tickFormatter={(v: number) => `${v}%`}
-            tick={{ fontSize: 11, fill: '#64748b' }}
+            tick={{ fontSize: 11, fill: '#5F6B57' }}
             axisLine={false}
             tickLine={false}
             width={44}
           />
-          <ReferenceLine y={0} stroke="#94a3b8" strokeWidth={1} />
-          <ReferenceLine y={100} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth={1} />
+          <ReferenceLine y={0} stroke="#8B948B" strokeWidth={1} />
+          <ReferenceLine y={100} stroke="#8B948B" strokeDasharray="4 4" strokeWidth={1} />
           <Tooltip
             formatter={(value, name) => [`${Number(value ?? 0).toFixed(2)}%`, String(name)]}
-            contentStyle={{ borderRadius: 10, border: '1px solid #e5e7eb', fontSize: 12 }}
+            contentStyle={{ borderRadius: 10, border: '1px solid #DDE3DA', fontSize: 12 }}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} />
-          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#168643" maxBarSize={54} />
-          <Bar dataKey="recoverableWastePct" name="Recoverable Waste %" stackId="a" fill="#d97706" maxBarSize={54} />
+          <Bar dataKey="cleanYieldPct" name="Clean Yield %" stackId="a" fill="#0C8838" maxBarSize={54} />
+          <Bar dataKey="recoverableWastePct" name="Recoverable Waste %" stackId="a" fill="#C68A12" maxBarSize={54} />
           <Bar dataKey="unseenLossPct" name="Unseen / Moisture Loss %" stackId="a" fill="#dc2626" radius={[4, 4, 0, 0]} maxBarSize={54} />
         </BarChart>
       </ResponsiveContainer>

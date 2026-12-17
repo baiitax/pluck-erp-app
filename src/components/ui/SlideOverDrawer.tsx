@@ -107,7 +107,7 @@ export default function SlideOverDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close (Esc)"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
           >
             <BsXLg size={14} />
           </button>
@@ -165,7 +165,7 @@ export function DrawerFooter({
           type="submit"
           form={form}
           disabled={pending || disabled}
-          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#111C09] px-4 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending && (
             <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden />

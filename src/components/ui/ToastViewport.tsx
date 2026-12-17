@@ -15,7 +15,7 @@ export function toast(payload: ToastPayload) {
 const TONES: Record<ToastTone, { cls: string; icon: React.ReactNode }> = {
   success: { cls: 'border-emerald-200 bg-white text-emerald-900', icon: <BsCheck2Circle className="text-emerald-600" size={15} aria-hidden /> },
   error: { cls: 'border-rose-200 bg-white text-rose-900', icon: <BsExclamationOctagon className="text-rose-600" size={15} aria-hidden /> },
-  info: { cls: 'border-slate-200 bg-white text-slate-900', icon: <BsInfoCircle className="text-blue-600" size={15} aria-hidden /> },
+  info: { cls: 'border-slate-200 bg-white text-slate-900', icon: <BsInfoCircle className="text-[#0C8838]" size={15} aria-hidden /> },
 };
 
 /**

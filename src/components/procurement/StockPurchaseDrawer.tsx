@@ -75,7 +75,7 @@ export default function StockPurchaseDrawer({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#16233B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 focus-visible:ring-offset-1"
+        className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#111C09] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#1E3110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30 focus-visible:ring-offset-1"
       >
         <BsPlusCircle size={13} aria-hidden /> Record delivery
       </button>
@@ -110,7 +110,7 @@ export default function StockPurchaseDrawer({
                   type="date"
                   required
                   defaultValue={today}
-                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
                 />
               </FieldShell>
               <FieldShell label="Bags (optional)" htmlFor="stock-purchase-bags" hint="Used for the per-bag rate only.">
@@ -122,7 +122,7 @@ export default function StockPurchaseDrawer({
                   step="1"
                   value={bags}
                   onChange={(e) => setBags(e.target.value)}
-                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
                 />
               </FieldShell>
             </div>
@@ -148,7 +148,7 @@ export default function StockPurchaseDrawer({
                   required
                   value={qtyKg}
                   onChange={(e) => setQtyKg(e.target.value)}
-                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
                 />
               </FieldShell>
               <FieldShell label="Unit cost (NGN/kg)" htmlFor="stock-purchase-unit">
@@ -161,7 +161,7 @@ export default function StockPurchaseDrawer({
                   required
                   value={unitCost}
                   onChange={(e) => setUnitCost(e.target.value)}
-                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                  className="num h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-right text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
                 />
               </FieldShell>
             </div>
@@ -204,7 +204,7 @@ export default function StockPurchaseDrawer({
                 id="stock-purchase-notes"
                 name="notes"
                 rows={2}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] text-slate-900 outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] text-slate-900 outline-none focus-visible:border-[#0C8838] focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
               />
             </FieldShell>
           </DrawerSection>

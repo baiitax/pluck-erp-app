@@ -541,7 +541,7 @@ function StockBody({
           <Link
             key={a.href}
             href={a.href}
-            className="surface group flex items-center justify-between gap-3 p-4 transition-colors hover:border-blue-200"
+            className="surface group flex items-center justify-between gap-3 p-4 transition-colors hover:border-[#0C8838]/35"
           >
             <span className="min-w-0">
               <span className="block text-[12.5px] font-semibold text-slate-900">{a.label}</span>

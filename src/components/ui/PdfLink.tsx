@@ -28,7 +28,7 @@ export default function PdfLink({
       className={
         caption
           ? 'inline-flex items-center gap-1.5 rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11px] font-bold text-cfo-ink transition-colors duration-150 hover:border-[#2C4418]/40 hover:bg-[#EFF3ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30'
-          : 'grid h-7 w-7 place-items-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30'
+          : 'grid h-7 w-7 place-items-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30'
       }
     >
       <BsFileEarmarkPdfFill size={caption ? 12 : 13} aria-hidden />

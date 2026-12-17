@@ -80,7 +80,7 @@ export default function PnlHeroBand({
     <section
       aria-label="Profit and loss headline"
       className="overflow-hidden rounded-[18px] text-white shadow-cfo-card print:rounded-none print:border print:border-gray-900 print:shadow-none"
-      style={{ background: 'linear-gradient(135deg, #14210f 0%, #1d3218 45%, #314a27 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #14210f 0%, #2C4418 45%, #314a27 100%)' }}
     >
       <header className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 px-6 pb-4 pt-5 print:px-3 print:pb-2 print:pt-2.5">
         <div>

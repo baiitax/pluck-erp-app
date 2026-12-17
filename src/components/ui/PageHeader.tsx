@@ -47,7 +47,7 @@ export default function PageHeader({
               ))}
             </nav>
           ) : (
-            eyebrow && <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-700">{eyebrow}</p>
+            eyebrow && <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0A6B2C]">{eyebrow}</p>
           )}
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -75,7 +75,7 @@ export function PrimaryAction({
   href?: string; children: ReactNode; type?: 'link' | 'submit'; form?: string;
 }) {
   const cls =
-    'inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B1220] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 ease-out hover:bg-[#16233B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 focus-visible:ring-offset-1 disabled:opacity-60';
+    'inline-flex h-9 items-center gap-2 rounded-lg bg-[#111C09] px-3.5 text-[12.5px] font-semibold text-white shadow-xs transition-colors duration-150 ease-out hover:bg-[#1E3110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30 focus-visible:ring-offset-1 disabled:opacity-60';
   if (type === 'submit') return <button type="submit" form={form} className={cls}>{children}</button>;
   return href ? <Link href={href} className={cls}>{children}</Link> : <span className={cls}>{children}</span>;
 }
@@ -83,6 +83,6 @@ export function PrimaryAction({
 /** Secondary action: hairline button that never competes with the CTA. */
 export function SecondaryAction({ href, children }: { href?: string; children: ReactNode }) {
   const cls =
-    'inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30';
+    'inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30';
   return href ? <Link href={href} className={cls}>{children}</Link> : <span className={cls}>{children}</span>;
 }

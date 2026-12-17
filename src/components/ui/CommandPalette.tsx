@@ -139,7 +139,7 @@ export default function CommandPalette({ allowedHrefs }: { allowedHrefs: string[
                 type="button"
                 onClick={() => go(entry)}
                 onMouseEnter={() => setActive(index)}
-                className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-100 ${index === active ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-100 ${index === active ? 'bg-[#0C8838]/10' : 'hover:bg-slate-50'}`}
               >
                 <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${entry.kind === 'action' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-500'}`}>
                   {entry.kind === 'action' ? <BsPlusCircle size={13} aria-hidden /> : <BsSearch size={12} aria-hidden />}

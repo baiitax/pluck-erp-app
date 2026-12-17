@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server.edge';
 
+import { FONT_STACK } from '@/lib/typography';
+
 import DocumentViewDispatcher, { type DocumentBody } from '@/components/documents/DocumentViewDispatcher';
 import { bodyTitle, loadDocumentBody } from '@/lib/documents/body';
 import type { DocType } from '@/lib/documents/loaders';
@@ -20,7 +22,8 @@ import type { DocType } from '@/lib/documents/loaders';
 const BASE_CSS = `
   @page { size: A4; margin: 12mm; }
   html, body { margin: 0; padding: 0; background: #fff; }
-  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: ${FONT_STACK.sans}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .snapshot .pluck-mono, .snapshot .num, .snapshot .tabular { font-family: ${FONT_STACK.mono}; }
   .snapshot { padding: 20px 16px; }
   .snapshot .tabular { font-variant-numeric: tabular-nums; }
   .snapshot .num { text-align: right; }

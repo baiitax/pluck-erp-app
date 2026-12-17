@@ -52,7 +52,7 @@ export default function Topbar({
       <button
         type="button"
         onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }))}
-        className="hidden h-9 min-w-[210px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-slate-400 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:flex"
+        className="hidden h-9 min-w-[210px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-slate-400 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30 md:flex"
         aria-label="Search pages and actions (Command K)"
       >
         <BsSearch size={12} aria-hidden />
@@ -72,7 +72,7 @@ export default function Topbar({
           </span>
         )}
         <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 lg:inline-flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-500" aria-hidden />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#00BC60]" aria-hidden />
           Period OPEN
         </span>
         {typeof pendingApprovals === 'number' && pendingApprovals > 0 && (

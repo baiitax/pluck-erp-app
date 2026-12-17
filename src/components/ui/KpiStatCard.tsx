@@ -6,7 +6,7 @@ const MEDALLION: Record<KpiTone, string> = {
   positive: 'bg-emerald-50 text-emerald-600 ring-emerald-600/15',
   negative: 'bg-rose-50 text-rose-600 ring-rose-600/15',
   warning: 'bg-amber-50 text-amber-600 ring-amber-600/15',
-  info: 'bg-blue-50 text-blue-600 ring-blue-600/15',
+  info: 'bg-[#0C8838]/10 text-[#0C8838] ring-[#0C8838]/15',
   neutral: 'bg-slate-100 text-slate-500 ring-slate-400/20',
 };
 

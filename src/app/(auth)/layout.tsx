@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Image from 'next/image';
+import PluckAgroLogo from '@/components/brand/PluckAgroLogo';
 import { BsShieldCheck, BsBoxSeam, BsGlobe2, BsGraphUpArrow } from 'react-icons/bs';
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 /**
  * Executive split-screen authentication shell.
- *   Left  — dark navy brand panel: company identity, commodity-export tagline,
+ *   Left  — Deep Canopy brand panel: company identity, commodity-export tagline,
  *           three control pillars and a security notice.
  *   Right — form column on the CFO surface background.
  */
@@ -19,7 +19,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       {/* ---------------- Brand panel ---------------- */}
       <aside
         className="relative hidden flex-col justify-between overflow-hidden p-10 text-white lg:flex"
-        style={{ background: 'linear-gradient(135deg, #1d3218, #314a27)' }}
+        style={{ background: 'linear-gradient(135deg, #0D1607 0%, #1E3110 52%, #2C4418 100%)' }}
       >
         {/* subtle grid texture */}
         <div
@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         />
 
         <div className="relative flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-xl bg-white"><Image src="/brand/pluck-agro-symbol.jpg" width={48} height={48} alt="" className="h-full w-full object-contain" /></span>
+          <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-xl bg-white"><PluckAgroLogo variant="dark" height={30} withWordmark={false} /></span>
           <div className="leading-tight">
             <p className="text-[15px] font-bold tracking-wide">PLUCK AGRO</p>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Allied Limited</p>
@@ -49,7 +49,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <br />
             Every container.
             <br />
-            <span className="text-emerald-300">Every kobo accounted for.</span>
+            <span className="text-[#00BC60]">Every kobo accounted for.</span>
           </h1>
           <p className="mt-5 max-w-md text-[13px] leading-relaxed text-slate-300">
             Audit-grade ERP for procurement, milling, export logistics, treasury and IAS 2 costing —
@@ -58,21 +58,21 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
           <ul className="mt-7 grid grid-cols-1 gap-3 text-[12px] text-slate-300 sm:grid-cols-3">
             <li className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <BsBoxSeam size={15} className="mb-1.5 text-emerald-300" aria-hidden />
+              <BsBoxSeam size={15} className="mb-1.5 text-[#00BC60]" aria-hidden />
               <p className="font-bold text-white">Mass balance</p>
               <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
                 Raw → Clean + Waste reconciled to the gram; deficits surface, never clamp.
               </p>
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <BsGraphUpArrow size={15} className="mb-1.5 text-emerald-300" aria-hidden />
+              <BsGraphUpArrow size={15} className="mb-1.5 text-[#00BC60]" aria-hidden />
               <p className="font-bold text-white">IAS 2 costing</p>
               <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
                 AVCO raw cost, factory conversion pool and by-product NRV credits per clean KG.
               </p>
             </li>
             <li className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <BsShieldCheck size={15} className="mb-1.5 text-emerald-300" aria-hidden />
+              <BsShieldCheck size={15} className="mb-1.5 text-[#00BC60]" aria-hidden />
               <p className="font-bold text-white">Asset-backed EV</p>
               <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
                 Enterprise value is the accounting identity — assets less liabilities, to the kobo.
@@ -96,7 +96,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <div className="w-full max-w-[400px]">
           {/* Compact brand header for mobile (brand panel hidden below lg) */}
           <div className="mb-6 flex items-center gap-3 lg:hidden">
-            <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-xl border border-cfo-line bg-white"><Image src="/brand/pluck-agro-symbol.jpg" width={44} height={44} alt="" className="h-full w-full object-contain" /></span>
+            <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-xl border border-cfo-line bg-white"><PluckAgroLogo variant="dark" height={28} withWordmark={false} /></span>
             <div className="leading-tight">
               <p className="text-[13px] font-bold tracking-wide text-cfo-ink">PLUCK AGRO</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cfo-muted">Allied Limited</p>

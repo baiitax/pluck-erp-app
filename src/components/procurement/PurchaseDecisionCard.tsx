@@ -152,7 +152,7 @@ export default function PurchaseDecisionCard({
             type="button"
             disabled={pending}
             onClick={() => setConfirming('APPROVED')}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#0B1220] px-3 text-[11.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#16233B] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#111C09] px-3 text-[11.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#1E3110] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30"
           >
             <BsCheck2Circle size={11} aria-hidden /> Approve
           </button>

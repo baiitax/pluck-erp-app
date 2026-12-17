@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BsChevronDown, BsSearch } from 'react-icons/bs';
 
 const FIELD =
-  'h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none transition placeholder:text-slate-400 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:bg-slate-50 disabled:text-slate-400';
+  'h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-[12.5px] text-slate-900 outline-none transition placeholder:text-slate-400 focus-visible:border-[#0C8838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C8838]/30 disabled:bg-slate-50 disabled:text-slate-400';
 
 const LABEL = 'block text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500';
 
@@ -215,7 +215,7 @@ export function SearchableSelect({
                     type="button"
                     onClick={() => choose(option)}
                     onMouseEnter={() => setActive(index)}
-                    className={`flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[12.5px] transition-colors duration-100 ${index === active ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-50'}`}
+                    className={`flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[12.5px] transition-colors duration-100 ${index === active ? 'bg-[#0C8838]/10 text-[#0A6B2C]' : 'text-slate-700 hover:bg-slate-50'}`}
                   >
                     <span className="truncate">{option.label}</span>
                     {option.hint && <span className="num shrink-0 text-[10.5px] text-slate-400">{option.hint}</span>}
