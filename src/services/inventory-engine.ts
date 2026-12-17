@@ -226,6 +226,40 @@ export function splitOpeningFromMovements<T extends { qtyKg: string; movementDat
 //    product_legacy_code, product_name, product_grade, waste_grade, qty_kg
 // ============================================================================
 
+/**
+ * THE TRADING SEASON CUT-OFF
+ * ---------------------------------------------------------------------------
+ * The stock ledger is a SEASON ledger. It opens at 0.00 kg on 1 November (the
+ * day the trading season starts, matching MAIN_SEASON in `src/lib/period.ts`)
+ * and carries nothing in from earlier books. Every movement dated before the
+ * season start stays in the record — the extract still returns it, the audit
+ * trail still shows it — but it never becomes opening stock, so a legacy
+ * carry-forward can no longer seed a closing balance or a negative opening.
+ *
+ * The only thing that may open the ledger is a real physical count: a POSTED
+ * reconciliation with `is_opening_stock = TRUE` **and** a count date on or
+ * after the season start. A carry-in row with no count date (the legacy
+ * closing-stock rows) is history, not an opening.
+ *
+ * When a window starts mid-season (e.g. OFF_SEASON from 1 July) the opening is
+ * the season's own movement before that day — never anything earlier.
+ */
+export const SEASON_START_MONTH = 10; // zero-based: November
+export const SEASON_START_DAY = 1;
+
+/** First day of the trading season the given date belongs to (UTC midnight). */
+export function seasonStartFor(date: Date | string): Date {
+  const d = toUtcDay(date);
+  const closingYear = d.getUTCMonth() >= SEASON_START_MONTH ? d.getUTCFullYear() + 1 : d.getUTCFullYear();
+  return new Date(Date.UTC(closingYear - 1, SEASON_START_MONTH, SEASON_START_DAY));
+}
+
+/** Same rule in SQL, bound to `$1` = period start. */
+export const SEASON_START_SQL = /* sql */ `(CASE WHEN EXTRACT(MONTH FROM $1::date) >= 11
+  THEN make_date(EXTRACT(YEAR FROM $1::date)::int, 11, 1)
+  ELSE make_date(EXTRACT(YEAR FROM $1::date)::int - 1, 11, 1) END)`;
+
+
 /** RAW stage: only approved stock purchases move the raw ledger. */
 export const RAW_MOVEMENTS_SQL = /* sql */ `
 SELECT
@@ -350,63 +384,76 @@ ORDER BY u.movement_date, u.source_ref
 `;
 
 /**
- * All-time movements before a period start, collapsed into opening balances
- * per product (+ waste grade for WASTE). `$1` = period start.
+ * Season movements before a period start, collapsed into opening balances per
+ * product (+ waste grade for WASTE). `$1` = period start.
+ *
+ * Season cut-off: only movements ON OR AFTER the season start (1 November)
+ * count. Anything earlier is retained history and never becomes an opening
+ * balance, so the ledger opens at 0.00 kg unless a physical count says
+ * otherwise. `ledger_from` below is that cut-off.
  */
 export const OPENING_BALANCE_SQL = /* sql */ `
-WITH mv AS (
+WITH bounds AS (
+  SELECT ${SEASON_START_SQL} AS ledger_from
+),
+mv AS (
   -- RAW
   SELECT 'RAW'::text AS stage, sp.product_id, ''::text AS waste_grade, sp.qty_kg AS qty
-  FROM public.stock_purchases sp
-  WHERE sp.status = 'APPROVED' AND sp.purchase_date < $1::date
+  FROM public.stock_purchases sp, bounds b
+  WHERE sp.status = 'APPROVED' AND sp.purchase_date >= b.ledger_from AND sp.purchase_date < $1::date
   UNION ALL
   -- CLEAN
   SELECT 'CLEAN', l.product_id, '', l.clean_output_kg
-  FROM public.daily_cleaning_logs l
+  FROM public.daily_cleaning_logs l, bounds b
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
-    AND l.production_date < $1::date
+    AND l.production_date >= b.ledger_from AND l.production_date < $1::date
   UNION ALL
   SELECT 'CLEAN', t.from_product_id, '', -t.qty_kg
-  FROM public.clean_product_transfers t WHERE t.transfer_date < $1::date
+  FROM public.clean_product_transfers t, bounds b WHERE t.transfer_date >= b.ledger_from AND t.transfer_date < $1::date
   UNION ALL
   SELECT 'CLEAN', t.to_product_id, '', t.qty_kg
-  FROM public.clean_product_transfers t WHERE t.transfer_date < $1::date
+  FROM public.clean_product_transfers t, bounds b WHERE t.transfer_date >= b.ledger_from AND t.transfer_date < $1::date
   UNION ALL
   SELECT 'CLEAN', m.from_product_id, '', -m.input_kg
-  FROM public.powder_milling_logs m WHERE m.milling_date < $1::date
+  FROM public.powder_milling_logs m, bounds b WHERE m.milling_date >= b.ledger_from AND m.milling_date < $1::date
   UNION ALL
   SELECT 'CLEAN', m.to_product_id, '', m.output_kg
-  FROM public.powder_milling_logs m WHERE m.milling_date < $1::date
+  FROM public.powder_milling_logs m, bounds b WHERE m.milling_date >= b.ledger_from AND m.milling_date < $1::date
   UNION ALL
   SELECT 'CLEAN', d.product_id, '', -d.qty_kg
-  FROM public.dispatches d WHERE d.status <> 'CANCELLED' AND d.dispatch_date < $1::date
+  FROM public.dispatches d, bounds b WHERE d.status <> 'CANCELLED' AND d.dispatch_date >= b.ledger_from AND d.dispatch_date < $1::date
   UNION ALL
   SELECT 'CLEAN', r.product_id, '', r.adjustment_qty_kg
-  FROM public.stock_reconciliations r
+  FROM public.stock_reconciliations r, bounds b
   WHERE r.status = 'POSTED' AND r.stage = 'CLEAN'
+    AND (r.is_opening_stock = FALSE OR r.count_date IS NOT NULL)
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) >= b.ledger_from
     AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) < $1::date
   UNION ALL
   -- WASTE
-  SELECT 'WASTE', l.product_id, g.waste_grade, g.qty_kg
+  SELECT 'WASTE', l.product_id, g.waste_grade::text, g.qty_kg
   FROM public.daily_cleaning_logs l
+  CROSS JOIN bounds b
   CROSS JOIN LATERAL (VALUES
     ('RED_GUM', l.red_gum_kg), ('DANGER', l.danger_kg), ('STONE_GUM', l.stone_gum_kg),
     ('TSAKI', l.tsaki_kg), ('DUST', l.dust_kg), ('GRADE_3', l.grade_3_kg),
     ('POWDER', l.powder_kg), ('GRADE_2_SPECIAL', l.grade_2_special_kg)
   ) AS g(waste_grade, qty_kg)
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
-    AND l.production_date < $1::date
+    AND l.production_date >= b.ledger_from AND l.production_date < $1::date
   UNION ALL
   SELECT 'WASTE', w.product_id, w.waste_grade::text, -w.qty_kg
-  FROM public.waste_sales w WHERE w.sale_date < $1::date
+  FROM public.waste_sales w, bounds b WHERE w.sale_date >= b.ledger_from AND w.sale_date < $1::date
   UNION ALL
   -- Store checks posted before the period opens are opening stock too. RAW and
   -- WASTE were missing here while CLEAN was not, so a reconciliation posted
   -- against raw or a by-product grade vanished from every opening balance.
   SELECT r.stage::text, r.product_id, COALESCE(r.waste_grade::text, ''), r.adjustment_qty_kg
-  FROM public.stock_reconciliations r
+  FROM public.stock_reconciliations r, bounds b
   WHERE r.status = 'POSTED'
     AND r.stage IN ('RAW', 'WASTE')
+    AND (r.is_opening_stock = FALSE OR r.count_date IS NOT NULL)
+    AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) >= b.ledger_from
     AND COALESCE(r.count_date, r.posted_at::date, r.created_at::date) < $1::date
 )
 SELECT stage, product_id, waste_grade, SUM(qty) AS opening_qty_kg
@@ -581,6 +628,11 @@ export function computeInventoryPosition(
 ): InventoryPosition {
   const start = toUtcDay(period.start);
   const endExclusive = toUtcDay(period.end);
+  // Season cut-off: the ledger opens on 1 November of the season the window
+  // falls in. Nothing dated earlier reaches the balance sheet — see
+  // `seasonStartFor` above. Rows before it are kept in the books and are
+  // simply not part of this season's ledger.
+  const ledgerStart = seasonStartFor(start);
 
   const byId = new Map(products.map((p) => [p.id, p]));
   const blank = (pid: string): ProductStagePosition => {
@@ -652,6 +704,7 @@ export function computeInventoryPosition(
   for (const m of movements) {
     const pos = positions.get(m.productId) ?? (positions.set(m.productId, blank(m.productId)), positions.get(m.productId)!);
     const date = toUtcDay(m.movementDate);
+    if (date.getTime() < ledgerStart.getTime()) continue; // pre-season: history only
     const before = date.getTime() < start.getTime();
     const inPeriod = date.getTime() >= start.getTime() && date.getTime() < endExclusive.getTime();
     const qty = toDecimal(m.qtyKg);
@@ -1013,6 +1066,10 @@ WITH mv AS (
          r.adjustment_qty_kg, TRUE, r.status::text, r.is_opening_stock, r.reason
   FROM public.stock_reconciliations r
   WHERE r.status IN ('POSTED', 'PENDING', 'REJECTED')
+    -- Season rule: opening stock is only recognised from a real physical count.
+    -- A carry-in row flagged is_opening_stock with no count date (the legacy
+    -- closing-stock rows) stays in the record but never enters the ledger.
+    AND (r.is_opening_stock = FALSE OR r.count_date IS NOT NULL)
 )
 SELECT kind, stage, product_id, waste_grade, movement_date, source_id, source_ref,
        qty_kg::text AS qty_kg, is_reconciliation, reconciliation_status,
@@ -1134,6 +1191,7 @@ export async function getProductAuditTrail(
 
   const start = toUtcDay(periodStart);
   const endExclusive = toUtcDay(periodEnd);
+  const ledgerStart = seasonStartFor(start); // season cut-off — see seasonStartFor
 
   const openingByStage: Record<StockStage, Decimal> = {
     RAW: new Decimal(0),
@@ -1146,6 +1204,9 @@ export async function getProductAuditTrail(
     const date = toUtcDay(r.movement_date);
     // A non-posted reconciliation never moves stock.
     if (r.is_reconciliation && (r.reconciliation_status ?? 'POSTED') !== 'POSTED') continue;
+    // Pre-season rows are retained in the books but are not part of the season
+    // ledger, so they never open a balance and never show as a movement.
+    if (date.getTime() < ledgerStart.getTime()) continue;
     const qty = toDecimal(r.qty_kg);
     if (date.getTime() < start.getTime()) {
       const stage = r.stage as StockStage;

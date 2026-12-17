@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { randomUUID } from 'node:crypto';
-import { INVENTORY_POSITION_SQL } from '@/services/inventory-engine';
+import { INVENTORY_POSITION_SQL, seasonStartFor } from '@/services/inventory-engine';
 import { paymentState, receiptsInPoCurrency, contractTotal } from '@/services/commercial-controls';
 
 import { db } from '@/lib/db';
@@ -140,10 +140,15 @@ export async function createCustomerPaymentAction(_prev: ActionState, formData: 
 
 /** Snapshot from the same canonical movement extract used by InventoryEngine. */
 async function cleanBalanceAt(tx: Parameters<Parameters<typeof db.$transaction>[0]>[0], productId: string, date: string): Promise<string> {
+  // Season cut-off: the balance the user is asked to respect is the season's
+  // own ledger (opens at 0.00 on 1 November), the same figure the dashboards
+  // show. Movements from earlier books are history, not available stock.
+  const seasonStart = seasonStartFor(date).toISOString().slice(0, 10);
   const rows = await tx.$queryRawUnsafe<Array<{ qty: string }>>(
     `SELECT COALESCE(SUM(qty_kg::numeric), 0)::text AS qty FROM (${INVENTORY_POSITION_SQL}) mv
-     WHERE product_id = $1::uuid AND stage = 'CLEAN' AND movement_date <= $2::date
-     AND (NOT is_reconciliation OR reconciliation_status = 'POSTED')`, productId, date,
+     WHERE product_id = $1::uuid AND stage = 'CLEAN'
+       AND movement_date >= $3::date AND movement_date <= $2::date
+       AND (NOT is_reconciliation OR reconciliation_status = 'POSTED')`, productId, date, seasonStart,
   );
   return rows[0]?.qty ?? '0';
 }
