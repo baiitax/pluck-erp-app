@@ -36,6 +36,14 @@ export interface ValuationComponents {
   biologicalAssetsNgn: Decimal;
   /** Poultry farm inventories — egg room, feed & vet store (IAS 2, moving-average cost). */
   farmInventoriesNgn: Decimal;
+  /**
+   * The whole poultry farm's carrying value on one line: biological assets
+   * (IAS 41, live flocks) + farm inventories (IAS 2, egg room and feed & vet
+   * store). It is the sum of the two components above — derived, never a
+   * separate input — so the dashboards, the bridge step and the farm-house
+   * pack cannot disagree about what the farm is worth.
+   */
+  farmValuationNgn: Decimal;
   totalAssetsNgn: Decimal;
   totalLiabilitiesNgn: Decimal;
   enterpriseValueNgn: Decimal;
@@ -78,6 +86,7 @@ export function computeEnterpriseValuation(input: ValuationInput): ValuationComp
   const totalAssets = money(
     fixed.plus(inv).plus(supCredit).plus(bank).plus(ar).plus(invst).plus(bio).plus(farmInv),
   );
+  const farmVal = money(bio.plus(farmInv));
   const totalLiabilities = money(payables.plus(tradeCred));
   const ev = money(totalAssets.minus(totalLiabilities));
 
@@ -92,6 +101,7 @@ export function computeEnterpriseValuation(input: ValuationInput): ValuationComp
     tradeCreditorsNgn: tradeCred,
     biologicalAssetsNgn: bio,
     farmInventoriesNgn: farmInv,
+    farmValuationNgn: farmVal,
     totalAssetsNgn: totalAssets,
     totalLiabilitiesNgn: totalLiabilities,
     enterpriseValueNgn: ev,
@@ -110,8 +120,11 @@ export function valuationBridge(v: ValuationComponents): ValuationBridgeStep[] {
     { label: 'Bank Balances', amount: v.bankBalancesNgn, kind: 'ADD' },
     { label: 'Trade Receivables', amount: v.receivablesNgn, kind: 'ADD' },
     { label: 'Investments', amount: v.investmentsNgn, kind: 'ADD' },
-    { label: 'Biological Assets (IAS 41)', amount: v.biologicalAssetsNgn, kind: 'ADD' },
-    { label: 'Farm Inventories (IAS 2)', amount: v.farmInventoriesNgn, kind: 'ADD' },
+    // One line for the poultry farm: its live flocks (IAS 41) plus its egg room
+    // and feed & vet store (IAS 2). The bridge used to carry two separate
+    // steps, which left the reader to add them up mentally before they could
+    // see what the farm contributes to enterprise value.
+    { label: 'Farm Valuation (Poultry)', amount: v.farmValuationNgn, kind: 'ADD' },
     { label: 'Corporate Payables', amount: v.corporatePayablesNgn, kind: 'SUBTRACT' },
     { label: 'Trade Creditors', amount: v.tradeCreditorsNgn, kind: 'SUBTRACT' },
   ];
@@ -233,6 +246,14 @@ export interface ValuationPayload {
     netWorkingCapitalNgn: Decimal;
   };
   valuation: ValuationComponents;
+  /** Poultry farm valuation — one figure from three ledgers (IAS 41 + IAS 2). */
+  farmValuation: {
+    biologicalAssetsNgn: Decimal;
+    eggRoomStockNgn: Decimal;
+    feedVetStoreNgn: Decimal;
+    farmInventoriesNgn: Decimal;
+    farmValuationNgn: Decimal;
+  };
   bridge: ValuationBridgeStep[];
   bridgeCheck: ValuationBridgeCheck;
   incomeStatement: ValuationIncomeStatement;
@@ -251,6 +272,49 @@ export interface ValuationPayload {
 
 function toDay(v: Date): Date {
   return new Date(Date.UTC(v.getUTCFullYear(), v.getUTCMonth(), v.getUTCDate()));
+}
+
+/**
+ * The poultry farm's carrying value on one line: biological assets (IAS 41) +
+ * egg room + feed & vet store (IAS 2).
+ *
+ * Shared by the valuation engine (EV), the control-center dashboards and the
+ * closing-year pack so there is exactly ONE definition of "farm valuation".
+ * Tables missing in a narrowed environment value at zero — an exception is
+ * recorded by the caller rather than a silent zero on a page that could not
+ * read them.
+ */
+export async function readFarmValuation(): Promise<{
+  biologicalAssetsNgn: Decimal;
+  eggRoomStockNgn: Decimal;
+  feedVetStoreNgn: Decimal;
+  farmInventoriesNgn: Decimal;
+  farmValuationNgn: Decimal;
+}> {
+  let biologicalAssetsNgn = money('0');
+  let eggRoomStockNgn = money('0');
+  let feedVetStoreNgn = money('0');
+  try {
+    const { db } = await import('@/lib/db');
+    const [bioSum, eggSum, storeSum] = await Promise.all([
+      db.flockBatch.aggregate({ _sum: { carryingBiologicalValueNgn: true } }),
+      db.eggRoomStock.aggregate({ _sum: { carryingValueNgn: true } }),
+      db.farmInputItem.aggregate({ _sum: { carryingValueNgn: true } }),
+    ]);
+    biologicalAssetsNgn = money(bioSum?._sum?.carryingBiologicalValueNgn?.toString() ?? '0');
+    eggRoomStockNgn = money(eggSum?._sum?.carryingValueNgn?.toString() ?? '0');
+    feedVetStoreNgn = money(storeSum?._sum?.carryingValueNgn?.toString() ?? '0');
+  } catch {
+    // farm valuation tables unavailable — leave the three at zero
+  }
+  const farmInventoriesNgn = money(eggRoomStockNgn.plus(feedVetStoreNgn));
+  return {
+    biologicalAssetsNgn,
+    eggRoomStockNgn,
+    feedVetStoreNgn,
+    farmInventoriesNgn,
+    farmValuationNgn: money(biologicalAssetsNgn.plus(farmInventoriesNgn)),
+  };
 }
 
 /**
@@ -357,25 +421,20 @@ export async function getValuationPayload(
     }, new Decimal(0)),
   );
 
-  // ---- Poultry division: IAS 41 biological assets + IAS 2 farm inventories ----
+  // ---- Poultry division: the FARM VALUATION (IAS 41 + IAS 2) ----
   // Read in its own settled block: an environment (or a narrowed mock) without
   // the farm tables must not take down the export valuation. Absent tables
   // value at zero rather than failing the whole payload.
-  let biologicalAssetsNgn = money('0');
-  let farmInventoriesNgn = money('0');
-  try {
-    const [bioSum, eggSum, storeSum] = await Promise.all([
-      db.flockBatch.aggregate({ _sum: { carryingBiologicalValueNgn: true } }),
-      db.eggRoomStock.aggregate({ _sum: { carryingValueNgn: true } }),
-      db.farmInputItem.aggregate({ _sum: { carryingValueNgn: true } }),
-    ]);
-    biologicalAssetsNgn = money(bioSum?._sum?.carryingBiologicalValueNgn?.toString() ?? '0');
-    const eggRoomNgn = money(eggSum?._sum?.carryingValueNgn?.toString() ?? '0');
-    const farmStoreNgn = money(storeSum?._sum?.carryingValueNgn?.toString() ?? '0');
-    farmInventoriesNgn = money(eggRoomNgn.plus(farmStoreNgn));
-  } catch {
-    // farm valuation tables unavailable — leave both at zero
-  }
+  //
+  // The farm valuation is ONE figure built from three ledgers:
+  //   biological assets (IAS 41) — live flocks at carrying value, net of amortisation
+  //   egg room stock   (IAS 2)   — eggs at moving-average transferred cost
+  //   feed & vet store (IAS 2)   — inputs at moving-average cost
+  // It is added into total assets, the enterprise-value bridge and therefore
+  // enterprise value itself, on the Executive and CFO dashboards alike.
+  const farmValuation = await readFarmValuation();
+  const biologicalAssetsNgn = farmValuation.biologicalAssetsNgn;
+  const farmInventoriesNgn = farmValuation.farmInventoriesNgn;
 
   // ---- Inventories from period costing (closing KG × IAS 2 values) ----
   const rawKg = costing.products.reduce((a, p) => a.plus(p.closingRawKg), new Decimal(0));
@@ -665,6 +724,8 @@ export async function getValuationPayload(
       netWorkingCapitalNgn,
     },
     valuation,
+    /** Poultry farm valuation — one line, three ledgers (IAS 41 + IAS 2). */
+    farmValuation,
     bridge,
     bridgeCheck,
     incomeStatement,

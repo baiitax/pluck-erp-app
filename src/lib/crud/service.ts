@@ -39,6 +39,15 @@ const PERMISSION: Record<CrudEntity, Permission> = {
   exportLedger: 'dispatches.capture',
   wasteSale: 'waste.capture',
   fixedAsset: 'assets.write',
+  // Poultry farm: masters are managed by the Director/CFO (`farm.manage`);
+  // transactional records are corrected by whoever may capture farm data.
+  farmSite: 'farm.manage',
+  poultryHouse: 'farm.manage',
+  farmInputItem: 'farm.manage',
+  flockBatch: 'farm.capture',
+  dailyFlockLog: 'farm.capture',
+  eggCollection: 'farm.capture',
+  farmSaleOrder: 'farm.capture',
 };
 
 /** Prisma delegate + physical table, for the row lock. */
@@ -55,7 +64,28 @@ const MODEL: Record<CrudEntity, { delegate: string; table: string }> = {
   exportLedger: { delegate: 'exportLedger', table: 'export_ledger' },
   wasteSale: { delegate: 'wasteSale', table: 'waste_sales' },
   fixedAsset: { delegate: 'fixedAsset', table: 'fixed_assets' },
+  farmSite: { delegate: 'farmSite', table: 'farm_sites' },
+  poultryHouse: { delegate: 'poultryHouse', table: 'poultry_houses' },
+  farmInputItem: { delegate: 'farmInputItem', table: 'farm_input_items' },
+  flockBatch: { delegate: 'flockBatch', table: 'flock_batches' },
+  dailyFlockLog: { delegate: 'dailyFlockLog', table: 'daily_flock_logs' },
+  eggCollection: { delegate: 'dailyEggCollection', table: 'daily_egg_collections' },
+  farmSaleOrder: { delegate: 'farmSaleOrder', table: 'farm_sale_orders' },
 };
+
+/**
+ * The column that carries the record's lifecycle status. Almost every ledger
+ * calls it `status`; a farm gate sale calls it `approval_status`, and a master
+ * with no lifecycle at all is ACTIVE/INACTIVE by its `is_active` flag.
+ */
+const STATUS_FIELD: Partial<Record<CrudEntity, string>> = {
+  farmSaleOrder: 'approvalStatus',
+};
+
+function statusOf(entity: CrudEntity, record: Record<string, unknown>): string {
+  const field = STATUS_FIELD[entity] ?? 'status';
+  return String(record[field] ?? (record.isActive === false ? 'INACTIVE' : 'ACTIVE'));
+}
 
 /** Routes that must refresh after a write, per entity. */
 const REVALIDATE: Record<CrudEntity, string[]> = {
@@ -71,6 +101,13 @@ const REVALIDATE: Record<CrudEntity, string[]> = {
   exportLedger: ['/logistics/export-ledger'],
   wasteSale: ['/sales/waste-sales', '/dashboard/stock'],
   fixedAsset: ['/treasury/fixed-assets', '/reports/closing-year', '/', '/dashboard/executive'],
+  farmSite: ['/farm/records', '/farm', '/dashboard/executive', '/'],
+  poultryHouse: ['/farm/records', '/farm', '/farm/flocks', '/dashboard/executive'],
+  farmInputItem: ['/farm/records', '/farm/feed-vet', '/dashboard/executive'],
+  flockBatch: ['/farm/records', '/farm/flocks', '/farm', '/dashboard/executive', '/'],
+  dailyFlockLog: ['/farm/records', '/farm/daily-logs', '/farm/daily-report', '/farm', '/dashboard/executive'],
+  eggCollection: ['/farm/records', '/farm/eggs', '/farm/daily-report', '/farm', '/dashboard/executive'],
+  farmSaleOrder: ['/farm/records', '/farm/sales', '/farm/daily-report', '/farm', '/dashboard/executive', '/'],
 };
 
 /** Delegate access is necessarily dynamic; the name comes from a closed map. */
@@ -204,7 +241,7 @@ export async function updateRecord(
 ): Promise<CrudActionState> {
   const spec = CRUD_SPECS[entity];
   const record = await delegateFor(entity).findUniqueOrThrow({ where: { id } });
-  const status = String(record.status ?? (record.isActive === false ? 'INACTIVE' : 'ACTIVE'));
+  const status = statusOf(entity, record);
 
   const permitted = editableFields(entity, status);
   const submitted = spec.fields.filter((field) => formData.has(field.name));
@@ -307,7 +344,7 @@ export async function retireRecord(
       entityType: spec.auditType,
       entityId: id,
       action,
-      before: { status: String(record.status ?? 'ACTIVE'), isActive: Boolean(record.isActive) },
+      before: { status: statusOf(entity, record), isActive: Boolean(record.isActive) },
       after: data,
     });
   });

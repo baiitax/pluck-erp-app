@@ -113,9 +113,17 @@ const emptyValuationPayload = (
     tradeCreditorsNgn: new Decimal(0),
     biologicalAssetsNgn: new Decimal(0),
     farmInventoriesNgn: new Decimal(0),
+    farmValuationNgn: new Decimal(0),
     totalAssetsNgn: new Decimal(0),
     totalLiabilitiesNgn: new Decimal(0),
     enterpriseValueNgn: new Decimal(0),
+  },
+  farmValuation: {
+    biologicalAssetsNgn: new Decimal(0),
+    eggRoomStockNgn: new Decimal(0),
+    feedVetStoreNgn: new Decimal(0),
+    farmInventoriesNgn: new Decimal(0),
+    farmValuationNgn: new Decimal(0),
   },
   bridge: [],
   bridgeCheck: {
@@ -287,6 +295,23 @@ export interface PriorPeriodComparison {
 }
 
 export interface ControlCenterData {
+  /**
+   * The poultry division's carrying value — one figure, three ledgers:
+   * biological assets (IAS 41) + egg room stock + feed & vet store (IAS 2).
+   * This is the "Farm Valuation" the Executive and CFO dashboards show, and it
+   * is added into enterprise value through the bridge step of the same name.
+   */
+  farmValuation: {
+    biologicalAssetsNgn: string;
+    eggRoomStockNgn: string;
+    feedVetStoreNgn: string;
+    farmInventoriesNgn: string;
+    farmValuationNgn: string;
+    /** Share of total assets the farm represents, when total assets > 0. */
+    shareOfAssetsPct: string;
+    /** True when the farm tables could not be read — value is NOT a real zero. */
+    unavailable: boolean;
+  };
   /** Poultry division rollup for the division segmented control on `/`. */
   farmDivision: {
     revenueNgn: string;
@@ -1283,8 +1308,7 @@ export async function getControlCenterData(
     'Bank Balances': { label: 'Latest weekly bank statements at closing FX', ref: 'bank_closing_balances (latest weekly) @ closing FX' },
     'Trade Receivables': { label: 'Approved POs less customer payments', ref: 'purchase_orders − customer_payments (approved)' },
     'Investments': { label: 'Investment register at closing FX', ref: 'investments.current_value @ closing FX' },
-    'Biological Assets (IAS 41)': { label: 'Poultry flocks at carrying value, net of amortisation', ref: 'flock_batches.carrying_biological_value_ngn (IAS 41)' },
-    'Farm Inventories (IAS 2)': { label: 'Egg room, feed & vet store at moving-average cost', ref: 'egg_room_stocks + farm_input_items (IAS 2)' },
+    'Farm Valuation (Poultry)': { label: 'Live flocks at carrying value, egg room and feed & vet store at moving-average cost', ref: 'flock_batches.carrying_biological_value_ngn (IAS 41) + egg_room_stocks + farm_input_items (IAS 2)' },
     'Corporate Payables': { label: 'Corporate payables outstanding only — settled obligations are not deducted again', ref: 'corporate_payables (principal_ngn + markup_ngn) − payable_settlements to the reporting date' },
     'Trade Creditors': { label: 'Supplier deliveries in excess of advances', ref: 'suppliers: deliveries in excess of advances' },
   };
@@ -1358,7 +1382,33 @@ export async function getControlCenterData(
       }
     : { revenueNgn: '0.00', feedVetCostNgn: '0.00', grossMarginNgn: '0.00', biologicalAssetsNgn: '0.00', farmInventoriesNgn: '0.00', liveBirds: 0, hasData: false };
 
+  // Farm valuation — one line for the dashboards. When the farm-house pack
+  // could not be read the figure is NOT zero on the page: `unavailable` tells
+  // the card to say so rather than to render a confident ₦0.00.
+  const farmValuation = farmPack
+    ? {
+        biologicalAssetsNgn: s2(payload.farmValuation.biologicalAssetsNgn),
+        eggRoomStockNgn: s2(payload.farmValuation.eggRoomStockNgn),
+        feedVetStoreNgn: s2(payload.farmValuation.feedVetStoreNgn),
+        farmInventoriesNgn: s2(payload.farmValuation.farmInventoriesNgn),
+        farmValuationNgn: s2(payload.farmValuation.farmValuationNgn),
+        shareOfAssetsPct: payload.valuation.totalAssetsNgn.gt(0)
+          ? payload.farmValuation.farmValuationNgn.div(payload.valuation.totalAssetsNgn).times(100).toFixed(1)
+          : '0.0',
+        unavailable: false,
+      }
+    : {
+        biologicalAssetsNgn: '0.00',
+        eggRoomStockNgn: '0.00',
+        feedVetStoreNgn: '0.00',
+        farmInventoriesNgn: '0.00',
+        farmValuationNgn: '0.00',
+        shareOfAssetsPct: '0.0',
+        unavailable: true,
+      };
+
   return {
+    farmValuation,
     farmDivision,
     period: {
       season,

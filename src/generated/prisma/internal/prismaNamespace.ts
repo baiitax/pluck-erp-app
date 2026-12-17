@@ -448,7 +448,8 @@ export const ModelName = {
   FarmSaleLine: 'FarmSaleLine',
   GlAccount: 'GlAccount',
   JournalEntry: 'JournalEntry',
-  JournalLine: 'JournalLine'
+  JournalLine: 'JournalLine',
+  FarmDailyReport: 'FarmDailyReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -464,7 +465,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4316,6 +4317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FarmDailyReport: {
+      payload: Prisma.$FarmDailyReportPayload<ExtArgs>
+      fields: Prisma.FarmDailyReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FarmDailyReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FarmDailyReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        findFirst: {
+          args: Prisma.FarmDailyReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FarmDailyReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        findMany: {
+          args: Prisma.FarmDailyReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>[]
+        }
+        create: {
+          args: Prisma.FarmDailyReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        createMany: {
+          args: Prisma.FarmDailyReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FarmDailyReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>[]
+        }
+        delete: {
+          args: Prisma.FarmDailyReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        update: {
+          args: Prisma.FarmDailyReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.FarmDailyReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FarmDailyReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FarmDailyReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.FarmDailyReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FarmDailyReportPayload>
+        }
+        aggregate: {
+          args: Prisma.FarmDailyReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFarmDailyReport>
+        }
+        groupBy: {
+          args: Prisma.FarmDailyReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FarmDailyReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FarmDailyReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FarmDailyReportCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5444,6 +5519,39 @@ export const JournalLineScalarFieldEnum = {
 export type JournalLineScalarFieldEnum = (typeof JournalLineScalarFieldEnum)[keyof typeof JournalLineScalarFieldEnum]
 
 
+export const FarmDailyReportScalarFieldEnum = {
+  id: 'id',
+  reportRef: 'reportRef',
+  reportDate: 'reportDate',
+  version: 'version',
+  status: 'status',
+  farmSiteId: 'farmSiteId',
+  siteLabel: 'siteLabel',
+  totalIntakeHeads: 'totalIntakeHeads',
+  closingBirds: 'closingBirds',
+  totalMortality: 'totalMortality',
+  totalCulled: 'totalCulled',
+  feedConsumedKg: 'feedConsumedKg',
+  eggsCollected: 'eggsCollected',
+  goodSalableEggs: 'goodSalableEggs',
+  henDayPct: 'henDayPct',
+  gateSalesNgn: 'gateSalesNgn',
+  farmExpensesNgn: 'farmExpensesNgn',
+  biologicalValueNgn: 'biologicalValueNgn',
+  eggRoomValueNgn: 'eggRoomValueNgn',
+  alertCount: 'alertCount',
+  payload: 'payload',
+  preparedByName: 'preparedByName',
+  generatedById: 'generatedById',
+  supersededById: 'supersededById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmDailyReportScalarFieldEnum = (typeof FarmDailyReportScalarFieldEnum)[keyof typeof FarmDailyReportScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5458,6 +5566,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -6157,6 +6272,20 @@ export type ListEnumFarmSaleLineTypeFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'FarmReportStatus'
+ */
+export type EnumFarmReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FarmReportStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'FarmReportStatus[]'
+ */
+export type ListEnumFarmReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FarmReportStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -6372,6 +6501,7 @@ export type GlobalOmitConfig = {
   glAccount?: Prisma.GlAccountOmit
   journalEntry?: Prisma.JournalEntryOmit
   journalLine?: Prisma.JournalLineOmit
+  farmDailyReport?: Prisma.FarmDailyReportOmit
 }
 
 /* Types for Logging */

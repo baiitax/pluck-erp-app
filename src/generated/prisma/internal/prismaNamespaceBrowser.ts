@@ -102,7 +102,8 @@ export const ModelName = {
   FarmSaleLine: 'FarmSaleLine',
   GlAccount: 'GlAccount',
   JournalEntry: 'JournalEntry',
-  JournalLine: 'JournalLine'
+  JournalLine: 'JournalLine',
+  FarmDailyReport: 'FarmDailyReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1210,6 +1211,39 @@ export const JournalLineScalarFieldEnum = {
 export type JournalLineScalarFieldEnum = (typeof JournalLineScalarFieldEnum)[keyof typeof JournalLineScalarFieldEnum]
 
 
+export const FarmDailyReportScalarFieldEnum = {
+  id: 'id',
+  reportRef: 'reportRef',
+  reportDate: 'reportDate',
+  version: 'version',
+  status: 'status',
+  farmSiteId: 'farmSiteId',
+  siteLabel: 'siteLabel',
+  totalIntakeHeads: 'totalIntakeHeads',
+  closingBirds: 'closingBirds',
+  totalMortality: 'totalMortality',
+  totalCulled: 'totalCulled',
+  feedConsumedKg: 'feedConsumedKg',
+  eggsCollected: 'eggsCollected',
+  goodSalableEggs: 'goodSalableEggs',
+  henDayPct: 'henDayPct',
+  gateSalesNgn: 'gateSalesNgn',
+  farmExpensesNgn: 'farmExpensesNgn',
+  biologicalValueNgn: 'biologicalValueNgn',
+  eggRoomValueNgn: 'eggRoomValueNgn',
+  alertCount: 'alertCount',
+  payload: 'payload',
+  preparedByName: 'preparedByName',
+  generatedById: 'generatedById',
+  supersededById: 'supersededById',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FarmDailyReportScalarFieldEnum = (typeof FarmDailyReportScalarFieldEnum)[keyof typeof FarmDailyReportScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1224,6 +1258,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

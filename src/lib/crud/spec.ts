@@ -30,7 +30,15 @@ export type CrudEntity =
   | 'dispatch'
   | 'exportLedger'
   | 'wasteSale'
-  | 'fixedAsset';
+  | 'fixedAsset'
+  // ---- Poultry farm (Director dashboard CRUD) ----
+  | 'farmSite'
+  | 'poultryHouse'
+  | 'farmInputItem'
+  | 'flockBatch'
+  | 'dailyFlockLog'
+  | 'eggCollection'
+  | 'farmSaleOrder';
 
 export type FieldKind = 'text' | 'textarea' | 'number' | 'date' | 'select';
 
@@ -86,6 +94,40 @@ const ASSET_STATUS = [
 ] as const;
 
 const PENDING = ['PENDING'] as const;
+
+const HOUSE_TYPE_OPTIONS = [
+  { value: 'BROODER', label: 'Brooder' },
+  { value: 'LAYER_PEN', label: 'Layer pen' },
+  { value: 'BROILER_PEN', label: 'Broiler pen' },
+  { value: 'BREEDER_PEN', label: 'Breeder pen' },
+  { value: 'ISOLATION', label: 'Isolation' },
+] as const;
+
+const BIOSECURITY_OPTIONS = [
+  { value: 'EMPTY_CLEAN', label: 'Empty · clean' },
+  { value: 'ACTIVE_FLOCK', label: 'Active flock' },
+  { value: 'SANITIZING', label: 'Sanitizing' },
+  { value: 'QUARANTINE', label: 'Quarantine' },
+  { value: 'MAINTENANCE', label: 'Maintenance' },
+] as const;
+
+const FARM_INPUT_CATEGORY_OPTIONS = [
+  { value: 'FINISHED_FEED', label: 'Finished feed' },
+  { value: 'RAW_FEED_INGREDIENT', label: 'Raw feed ingredient' },
+  { value: 'VACCINE', label: 'Vaccine' },
+  { value: 'MEDICATION', label: 'Medication' },
+  { value: 'DISINFECTANT', label: 'Disinfectant' },
+  { value: 'PACKAGING_CRATES', label: 'Packaging / crates' },
+  { value: 'BEDDING_LITTER', label: 'Bedding / litter' },
+] as const;
+
+const FLOCK_TYPE_OPTIONS = [
+  { value: 'LAYER', label: 'Layer' },
+  { value: 'PULLET', label: 'Pullet' },
+  { value: 'BROILER', label: 'Broiler' },
+  { value: 'COCKEREL', label: 'Cockerel' },
+  { value: 'BREEDER', label: 'Breeder' },
+] as const;
 
 export const CRUD_SPECS: Record<CrudEntity, EntitySpec> = {
   supplier: {
@@ -278,6 +320,120 @@ export const CRUD_SPECS: Record<CrudEntity, EntitySpec> = {
       { name: 'status', label: 'Status', kind: 'select', options: ASSET_STATUS },
       { name: 'disposalDate', label: 'Disposal date', kind: 'date', hint: 'Required when status is Disposed.' },
       { name: 'disposalProceedsNgn', label: 'Disposal proceeds (₦)', kind: 'number', step: '0.01', min: '0' },
+      { name: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+
+  // ==========================================================================
+  //  POULTRY FARM — the Director dashboard's CRUD
+  //  --------------------------------------------------------------------------
+  //  Masters (site, house, input item) are deactivated, never deleted: the
+  //  flock and the pen log that point at them must keep resolving. Posted
+  //  transactions (a capitalised flock, an approved pen log, an approved sale)
+  //  lock their money and take prose only; a PENDING one can still be
+  //  corrected, and can be cancelled/rejected but not deleted.
+  // ==========================================================================
+
+  farmSite: {
+    label: 'Farm site',
+    auditType: 'FARM_SITE',
+    retirement: { kind: 'flag', on: 'deactivate', off: 'reactivate', label: 'Deactivate site', reactivateLabel: 'Reactivate site' },
+    fields: [
+      { name: 'name', label: 'Site name', kind: 'text', required: true },
+      { name: 'location', label: 'Location', kind: 'text', required: true },
+      { name: 'imprestFloatLimitNgn', label: 'Imprest float limit (₦)', kind: 'number', step: '0.01', min: '0', hint: 'Daily cash float the site may hold.' },
+    ],
+  },
+
+  poultryHouse: {
+    label: 'Poultry house',
+    auditType: 'POULTRY_HOUSE',
+    retirement: { kind: 'flag', on: 'deactivate', off: 'reactivate', label: 'Deactivate house', reactivateLabel: 'Reactivate house' },
+    fields: [
+      { name: 'name', label: 'House name', kind: 'text', required: true },
+      { name: 'houseType', label: 'House type', kind: 'select', required: true, options: HOUSE_TYPE_OPTIONS },
+      { name: 'birdCapacity', label: 'Bird capacity', kind: 'number', step: '1', min: '1' },
+      { name: 'biosecurityStatus', label: 'Biosecurity status', kind: 'select', required: true, options: BIOSECURITY_OPTIONS },
+      { name: 'lastSanitizedDate', label: 'Last sanitized', kind: 'date' },
+      { name: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+
+  farmInputItem: {
+    label: 'Farm input item',
+    auditType: 'FARM_INPUT_ITEM',
+    retirement: { kind: 'flag', on: 'deactivate', off: 'reactivate', label: 'Deactivate item', reactivateLabel: 'Reactivate item' },
+    // Quantities and carrying value are the store ledger's own arithmetic (AVCO
+    // on every movement) — an operator sets the catalogue, never the balance.
+    fields: [
+      { name: 'name', label: 'Item name', kind: 'text', required: true },
+      { name: 'category', label: 'Category', kind: 'select', required: true, options: FARM_INPUT_CATEGORY_OPTIONS },
+      { name: 'unitOfMeasure', label: 'Unit of measure', kind: 'text', required: true, hint: 'e.g. kg, litre, dose, crate' },
+      { name: 'bagSizeKg', label: 'Bag size (kg)', kind: 'number', step: '0.001', min: '0' },
+      { name: 'reorderLevel', label: 'Reorder level', kind: 'number', step: '0.001', min: '0' },
+      { name: 'defaultWithdrawalDays', label: 'Default withdrawal days', kind: 'number', step: '1', min: '0' },
+    ],
+  },
+
+  flockBatch: {
+    label: 'Flock batch',
+    auditType: 'FLOCK_BATCH',
+    retirement: {
+      kind: 'status', field: 'status', value: 'REJECTED', from: ['PENDING_APPROVAL'],
+      label: 'Reject intake',
+    },
+    fields: [
+      { name: 'breedName', label: 'Breed', kind: 'text', required: true, editableWhen: ['PENDING_APPROVAL'] },
+      { name: 'flockType', label: 'Flock type', kind: 'select', required: true, options: FLOCK_TYPE_OPTIONS, editableWhen: ['PENDING_APPROVAL'] },
+      { name: 'hatchDate', label: 'Hatch date', kind: 'date', editableWhen: ['PENDING_APPROVAL'] },
+      { name: 'expectedLayingMonths', label: 'Expected laying months', kind: 'number', step: '1', min: '1', editableWhen: ['PENDING_APPROVAL'] },
+      // The capitalisation rate is a cost input; once the CFO has capitalised
+      // the intake it is posted and cannot be re-typed, only re-stated.
+      { name: 'residualValuePerBirdNgn', label: 'Residual value per bird (₦)', kind: 'number', step: '0.0001', min: '0', editableWhen: ['PENDING_APPROVAL'] },
+      { name: 'dailyNormalMortalityCapPct', label: 'Daily normal mortality cap (%)', kind: 'number', step: '0.01', min: '0' },
+      { name: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+
+  dailyFlockLog: {
+    label: 'Daily pen log',
+    auditType: 'DAILY_FLOCK_LOG',
+    retirement: {
+      kind: 'status', field: 'status', value: 'CANCELLED', from: ['PENDING'],
+      label: 'Cancel pen log',
+    },
+    fields: [
+      // Counts feed the closing identity (closing = opening − mortality − culled)
+      // and post to 5130/5140 on approval — the record stays with the approver,
+      // the prose is what a manager may still fix.
+      { name: 'mortalityCause', label: 'Mortality cause', kind: 'text', editableWhen: ['PENDING'] },
+      { name: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+
+  eggCollection: {
+    label: 'Egg collection',
+    auditType: 'DAILY_EGG_COLLECTION',
+    retirement: {
+      kind: 'status', field: 'status', value: 'CANCELLED', from: ['PENDING'],
+      label: 'Cancel collection',
+    },
+    fields: [
+      { name: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+
+  farmSaleOrder: {
+    label: 'Farm gate sale',
+    auditType: 'FARM_SALE_ORDER',
+    retirement: {
+      kind: 'status', field: 'approvalStatus', value: 'CANCELLED', from: ['PENDING'],
+      label: 'Cancel sale',
+    },
+    fields: [
+      { name: 'buyerName', label: 'Buyer name', kind: 'text', required: true, editableWhen: ['PENDING'] },
+      { name: 'buyerPhone', label: 'Buyer phone', kind: 'text', editableWhen: ['PENDING'] },
+      { name: 'gatePassWaybillNo', label: 'Gate pass / waybill no.', kind: 'text' },
       { name: 'notes', label: 'Notes', kind: 'textarea' },
     ],
   },

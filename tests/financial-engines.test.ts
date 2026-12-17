@@ -613,6 +613,40 @@ describe('ValuationEngine — the bridge control can actually fail', () => {
   });
 });
 
+describe('ValuationEngine — the farm valuation is one line in EV', () => {
+  it('adds biological assets and farm inventories into a single Farm Valuation step', () => {
+    const v = computeEnterpriseValuation({
+      fixedAssetsNgn: '1000', inventoriesNgn: '0', supplierCreditNgn: '0',
+      bankBalancesNgn: '0', receivablesNgn: '0', investmentsNgn: '0',
+      corporatePayablesNgn: '0', tradeCreditorsNgn: '0',
+      biologicalAssetsNgn: '4500000', farmInventoriesNgn: '450000',
+    });
+    // The derived figure: IAS 41 flocks + IAS 2 egg room + feed & vet store.
+    expect(v.farmValuationNgn.toFixed(2)).toBe('4950000.00');
+    // EV = 1000 + 4,950,000 — the farm moves EV by exactly its carrying value.
+    expect(v.enterpriseValueNgn.toFixed(2)).toBe('4951000.00');
+    expect(valuationTiesOut(v)).toBe(true);
+
+    const bridge = valuationBridge(v);
+    const farmStep = bridge.find((step) => step.label === 'Farm Valuation (Poultry)');
+    expect(farmStep?.amountNgn.toFixed(2)).toBe('4950000.00');
+    // One farm step, not two: the bridge no longer splits IAS 41 from IAS 2.
+    expect(bridge.some((step) => step.label === 'Biological Assets (IAS 41)')).toBe(false);
+    expect(bridge.some((step) => step.label === 'Farm Inventories (IAS 2)')).toBe(false);
+    expect(bridge[bridge.length - 1]?.runningNgn.toFixed(2)).toBe(v.enterpriseValueNgn.toFixed(2));
+  });
+
+  it('defaults the farm valuation to zero when no farm arguments are passed', () => {
+    const v = computeEnterpriseValuation({
+      fixedAssetsNgn: '100', inventoriesNgn: '0', supplierCreditNgn: '0',
+      bankBalancesNgn: '0', receivablesNgn: '0', investmentsNgn: '0',
+      corporatePayablesNgn: '0', tradeCreditorsNgn: '0',
+    });
+    expect(v.farmValuationNgn.toFixed(2)).toBe('0.00');
+    expect(v.enterpriseValueNgn.toFixed(2)).toBe('100.00');
+  });
+});
+
 describe('ValuationEngine — COGS component split sums to the single total', () => {
   it('raw + conversion − NRV credit equals total COGS to the kobo', () => {
     // Mirrors the per-product share maths introduced to remove the global

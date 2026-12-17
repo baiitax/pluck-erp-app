@@ -21,6 +21,7 @@ export const FARM_PAGES = [
   { href: '/farm/health', label: 'Health & Biosecurity', short: 'Health' },
   { href: '/farm/sales', label: 'Farm Gate Sales', short: 'Sales' },
   { href: '/farm/expenses', label: 'Farm Expenses', short: 'Expenses' },
+  { href: '/farm/daily-report', label: 'Daily Report', short: 'Daily Report' },
 ] as const;
 
 /** The farm hero: canopy gradient band with the page title and a live badge. */

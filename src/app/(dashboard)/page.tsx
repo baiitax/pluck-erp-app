@@ -22,6 +22,7 @@ import PhysicalMovementChain from '@/components/cfo/PhysicalMovementChain';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import DivisionSegmentedControl, { type DivisionView } from '@/components/cfo/DivisionSegmentedControl';
 import FarmDivisionBand from '@/components/cfo/FarmDivisionBand';
+import FarmValuationCard from '@/components/cfo/FarmValuationCard';
 import ValuationBridgeCard from '@/components/cfo/ValuationBridgeCard';
 import { InventoryCompositionChart, ProfitTrendChart } from '@/components/cfo/FinancialCharts';
 import { requireFinanceOrRedirect } from '@/lib/session';
@@ -104,6 +105,12 @@ export default async function ControlCenterPage({
 
       {division === 'POULTRY_FARM' && result.ok && (
         <FarmDivisionBand data={result.data} season={season} year={year} href="/finance/farm-house" />
+      )}
+
+      {/* Farm valuation — shown in the CONSOLIDATED view as well as the poultry
+          view: the farm is an asset of the group, not a footnote. */}
+      {result.ok && (
+        <FarmValuationCard data={result.data} season={season} year={year} href="/finance/farm-house" />
       )}
 
       {division === 'POULTRY_FARM' && (

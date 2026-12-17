@@ -463,3 +463,11 @@ export const VaccinationStatus = {
 } as const
 
 export type VaccinationStatus = (typeof VaccinationStatus)[keyof typeof VaccinationStatus]
+
+
+export const FarmReportStatus = {
+  GENERATED: 'GENERATED',
+  SUPERSEDED: 'SUPERSEDED'
+} as const
+
+export type FarmReportStatus = (typeof FarmReportStatus)[keyof typeof FarmReportStatus]
