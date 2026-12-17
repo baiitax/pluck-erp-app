@@ -848,6 +848,15 @@ model Dispatch {
   expectedArrivalDate DateTime?      @map("expected_arrival_date") @db.Date
   shippingDocUrl      String?        @map("shipping_doc_url") @db.VarChar(500)
   status              DispatchStatus @default(IN_TRANSIT)
+  /// The trading season whose STOCK ledger this dispatch draws from, written
+  /// as the season's CLOSING year (2026 = 1 Nov 2025 → 31 Oct 2026). NULL
+  /// means "the season of dispatch_date". A dispatch that leaves on the first
+  /// days of a new season often ships stock that was cleaned and counted in
+  /// the PREVIOUS season, so the stock movement — not the money or the
+  /// revenue — can be attributed back to that season. Attribution never
+  /// moves the dispatch date; it only decides which season's ledger the
+  /// quantity is taken out of.
+  stockSeasonYear     Int?           @map("stock_season_year")
   notes               String?        @db.Text
   createdById         String         @map("created_by_id") @db.Uuid
   createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)

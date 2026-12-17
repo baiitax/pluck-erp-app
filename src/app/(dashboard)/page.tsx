@@ -23,7 +23,7 @@ import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import ValuationBridgeCard from '@/components/cfo/ValuationBridgeCard';
 import { InventoryCompositionChart, ProfitTrendChart } from '@/components/cfo/FinancialCharts';
 import { requireFinanceOrRedirect } from '@/lib/session';
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { runQuery } from '@/lib/data-result';
 import { getControlCenterDataResilient, type ControlCenterData } from '@/lib/queries/control-center';
 import { kgFormat, moneyCompact, moneyNGN, toDecimal } from '@/lib/money';
@@ -48,7 +48,7 @@ export default async function ControlCenterPage({
 }) {
   await requireFinanceOrRedirect();
   const sp = await searchParams;
-  const year = parseYear(sp.year);
+  const year = parseYear(sp.year, defaultYearFor(parseSeason(sp.season)));
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
   const todayUtc = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));

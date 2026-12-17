@@ -4,7 +4,7 @@ import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
 import PrintToolbar from '@/components/ui/PrintToolbar';
 import PrintOrientation from '@/app/(dashboard)/reports/management/PrintOrientation';
 import { requirePermissionOrRedirect } from '@/lib/session';
-import { parseSeason, parseYear, resolvePeriod } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod } from '@/lib/period';
 import { runQuery } from '@/lib/data-result';
 import { getManagementReportData, type ManagementReportData } from '@/lib/queries/management-report';
 import { moneyNGN } from '@/lib/money';
@@ -37,7 +37,7 @@ export default async function ManagementPrintPage({
 }) {
   await requirePermissionOrRedirect('reports.view');
   const sp = await searchParams;
-  const year = parseYear(sp.year);
+  const year = parseYear(sp.year, defaultYearFor(parseSeason(sp.season)));
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
 

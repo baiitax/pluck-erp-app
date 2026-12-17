@@ -96,7 +96,14 @@ async function main() {
        UNION ALL SELECT 'CLEAN', m.from_product_id, '', -m.input_kg, m.milling_date FROM public.powder_milling_logs m
        UNION ALL SELECT 'CLEAN', m.to_product_id, '', m.output_kg, m.milling_date FROM public.powder_milling_logs m
        UNION ALL SELECT 'CLEAN', d.product_id, '', -d.qty_kg, d.dispatch_date
-         FROM public.dispatches d WHERE d.status <> 'CANCELLED'
+         FROM public.dispatches d
+        WHERE d.status <> 'CANCELLED'
+          -- attribution: a dispatch flagged to another season leaves the date
+          -- rule behind and belongs to the season it was flagged to
+          AND (d.stock_season_year IS NULL
+               OR d.stock_season_year = (CASE WHEN EXTRACT(MONTH FROM d.dispatch_date) >= 11
+                                              THEN EXTRACT(YEAR FROM d.dispatch_date)::int + 1
+                                              ELSE EXTRACT(YEAR FROM d.dispatch_date)::int END))
        UNION ALL SELECT 'WASTE', l.product_id, g.wg, g.q, l.production_date
          FROM public.daily_cleaning_logs l
          CROSS JOIN LATERAL (VALUES
@@ -145,6 +152,24 @@ async function main() {
   const key = (lc: string, st: string, wg: string) => `${lc}|${st}|${wg}`;
   const balance = new Map<string, number>(balRows.map((r) => [key(r.legacy_code, r.stage, r.wg), Number(r.bal)]));
 
+  // A dispatch whose stock was attributed to this season draws on its ledger
+  // whatever its own date: add it in, so the season's closing count carries it.
+  const attributed = await db.$queryRawUnsafe<Array<{ legacy_code: string; qty: string }>>(
+    `SELECT p.legacy_code, (-d.qty_kg)::text AS qty
+       FROM public.dispatches d JOIN public.products p ON p.id = d.product_id
+      WHERE d.status <> 'CANCELLED' AND d.stock_season_year IS NOT NULL
+        AND d.stock_season_year <> (CASE WHEN EXTRACT(MONTH FROM d.dispatch_date) >= 11
+                                         THEN EXTRACT(YEAR FROM d.dispatch_date)::int + 1
+                                         ELSE EXTRACT(YEAR FROM d.dispatch_date)::int END)
+        AND d.stock_season_year = $1::int`,
+    year,
+  );
+  for (const a of attributed) {
+    const k = key(a.legacy_code, 'CLEAN', '');
+    balance.set(k, (balance.get(k) ?? 0) + Number(a.qty));
+    console.log(`  attributed dispatch → ${a.legacy_code} CLEAN ${Number(a.qty).toFixed(1)} kg counted in season ${year}`);
+  }
+
   // A reset row belongs to the season its own count date falls in, and it must
   // bring that cell to zero as at that date. REC-261101-OPEN-01 is dated
   // 1 Nov 2026 — the FIRST day of the next season — so it absorbs that
@@ -164,7 +189,12 @@ async function main() {
            FROM public.daily_cleaning_logs l
           WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
          UNION ALL SELECT 'CLEAN', d.product_id, '', -d.qty_kg, d.dispatch_date
-           FROM public.dispatches d WHERE d.status <> 'CANCELLED'
+           FROM public.dispatches d
+          WHERE d.status <> 'CANCELLED'
+            AND (d.stock_season_year IS NULL
+                 OR d.stock_season_year = (CASE WHEN EXTRACT(MONTH FROM d.dispatch_date) >= 11
+                                                THEN EXTRACT(YEAR FROM d.dispatch_date)::int + 1
+                                                ELSE EXTRACT(YEAR FROM d.dispatch_date)::int END))
        )
        SELECT p.legacy_code, mv.stage, mv.wg, SUM(mv.q)::text AS bal
          FROM mv JOIN public.products p ON p.id = mv.pid

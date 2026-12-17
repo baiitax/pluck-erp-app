@@ -10,7 +10,7 @@ import { decideExpenseAction } from '@/actions/finance';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
-import { parseSeason, parseYear, resolvePeriod } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod } from '@/lib/period';
 import { moneyCompact } from '@/lib/money';
 
 export const metadata: Metadata = { title: 'Expenses' };
@@ -20,7 +20,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
   const canCapture = sessionCan(session, 'expenses.capture');
   const canApprove = sessionCan(session, 'expenses.approve');
   const sp = await searchParams;
-  const period = resolvePeriod(parseSeason(sp.season), parseYear(sp.year));
+  const period = resolvePeriod(parseSeason(sp.season), parseYear(sp.year, defaultYearFor(parseSeason(sp.season))));
 
   const res = await runQuery(async () => {
     const [expenses, pending, categories, buckets] = await Promise.all([
