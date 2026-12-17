@@ -30,11 +30,13 @@ export type AggregateDispatch = {
 export type DispatchAvgAggregateOutputType = {
   bagsCount: number | null
   qtyKg: runtime.Decimal | null
+  stockSeasonYear: number | null
 }
 
 export type DispatchSumAggregateOutputType = {
   bagsCount: number | null
   qtyKg: runtime.Decimal | null
+  stockSeasonYear: number | null
 }
 
 export type DispatchMinAggregateOutputType = {
@@ -59,6 +61,7 @@ export type DispatchMinAggregateOutputType = {
   expectedArrivalDate: Date | null
   shippingDocUrl: string | null
   status: $Enums.DispatchStatus | null
+  stockSeasonYear: number | null
   notes: string | null
   createdById: string | null
   createdAt: Date | null
@@ -87,6 +90,7 @@ export type DispatchMaxAggregateOutputType = {
   expectedArrivalDate: Date | null
   shippingDocUrl: string | null
   status: $Enums.DispatchStatus | null
+  stockSeasonYear: number | null
   notes: string | null
   createdById: string | null
   createdAt: Date | null
@@ -115,6 +119,7 @@ export type DispatchCountAggregateOutputType = {
   expectedArrivalDate: number
   shippingDocUrl: number
   status: number
+  stockSeasonYear: number
   notes: number
   createdById: number
   createdAt: number
@@ -126,11 +131,13 @@ export type DispatchCountAggregateOutputType = {
 export type DispatchAvgAggregateInputType = {
   bagsCount?: true
   qtyKg?: true
+  stockSeasonYear?: true
 }
 
 export type DispatchSumAggregateInputType = {
   bagsCount?: true
   qtyKg?: true
+  stockSeasonYear?: true
 }
 
 export type DispatchMinAggregateInputType = {
@@ -155,6 +162,7 @@ export type DispatchMinAggregateInputType = {
   expectedArrivalDate?: true
   shippingDocUrl?: true
   status?: true
+  stockSeasonYear?: true
   notes?: true
   createdById?: true
   createdAt?: true
@@ -183,6 +191,7 @@ export type DispatchMaxAggregateInputType = {
   expectedArrivalDate?: true
   shippingDocUrl?: true
   status?: true
+  stockSeasonYear?: true
   notes?: true
   createdById?: true
   createdAt?: true
@@ -211,6 +220,7 @@ export type DispatchCountAggregateInputType = {
   expectedArrivalDate?: true
   shippingDocUrl?: true
   status?: true
+  stockSeasonYear?: true
   notes?: true
   createdById?: true
   createdAt?: true
@@ -326,6 +336,7 @@ export type DispatchGroupByOutputType = {
   expectedArrivalDate: Date | null
   shippingDocUrl: string | null
   status: $Enums.DispatchStatus
+  stockSeasonYear: number | null
   notes: string | null
   createdById: string
   createdAt: Date
@@ -377,6 +388,7 @@ export type DispatchWhereInput = {
   expectedArrivalDate?: Prisma.DateTimeNullableFilter<"Dispatch"> | Date | string | null
   shippingDocUrl?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   status?: Prisma.EnumDispatchStatusFilter<"Dispatch"> | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.IntNullableFilter<"Dispatch"> | number | null
   notes?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   createdById?: Prisma.UuidFilter<"Dispatch"> | string
   createdAt?: Prisma.DateTimeFilter<"Dispatch"> | Date | string
@@ -410,6 +422,7 @@ export type DispatchOrderByWithRelationInput = {
   expectedArrivalDate?: Prisma.SortOrderInput | Prisma.SortOrder
   shippingDocUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -446,6 +459,7 @@ export type DispatchWhereUniqueInput = Prisma.AtLeast<{
   expectedArrivalDate?: Prisma.DateTimeNullableFilter<"Dispatch"> | Date | string | null
   shippingDocUrl?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   status?: Prisma.EnumDispatchStatusFilter<"Dispatch"> | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.IntNullableFilter<"Dispatch"> | number | null
   notes?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   createdById?: Prisma.UuidFilter<"Dispatch"> | string
   createdAt?: Prisma.DateTimeFilter<"Dispatch"> | Date | string
@@ -479,6 +493,7 @@ export type DispatchOrderByWithAggregationInput = {
   expectedArrivalDate?: Prisma.SortOrderInput | Prisma.SortOrder
   shippingDocUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -515,6 +530,7 @@ export type DispatchScalarWhereWithAggregatesInput = {
   expectedArrivalDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Dispatch"> | Date | string | null
   shippingDocUrl?: Prisma.StringNullableWithAggregatesFilter<"Dispatch"> | string | null
   status?: Prisma.EnumDispatchStatusWithAggregatesFilter<"Dispatch"> | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.IntNullableWithAggregatesFilter<"Dispatch"> | number | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Dispatch"> | string | null
   createdById?: Prisma.UuidWithAggregatesFilter<"Dispatch"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Dispatch"> | Date | string
@@ -540,6 +556,7 @@ export type DispatchCreateInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -572,6 +589,7 @@ export type DispatchUncheckedCreateInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -598,6 +616,7 @@ export type DispatchUpdateInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -630,6 +649,7 @@ export type DispatchUncheckedUpdateInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -659,6 +679,7 @@ export type DispatchCreateManyInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -684,6 +705,7 @@ export type DispatchUpdateManyMutationInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -711,6 +733,7 @@ export type DispatchUncheckedUpdateManyInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -749,6 +772,7 @@ export type DispatchCountOrderByAggregateInput = {
   expectedArrivalDate?: Prisma.SortOrder
   shippingDocUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -758,6 +782,7 @@ export type DispatchCountOrderByAggregateInput = {
 export type DispatchAvgOrderByAggregateInput = {
   bagsCount?: Prisma.SortOrder
   qtyKg?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrder
 }
 
 export type DispatchMaxOrderByAggregateInput = {
@@ -782,6 +807,7 @@ export type DispatchMaxOrderByAggregateInput = {
   expectedArrivalDate?: Prisma.SortOrder
   shippingDocUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -810,6 +836,7 @@ export type DispatchMinOrderByAggregateInput = {
   expectedArrivalDate?: Prisma.SortOrder
   shippingDocUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -819,6 +846,7 @@ export type DispatchMinOrderByAggregateInput = {
 export type DispatchSumOrderByAggregateInput = {
   bagsCount?: Prisma.SortOrder
   qtyKg?: Prisma.SortOrder
+  stockSeasonYear?: Prisma.SortOrder
 }
 
 export type DispatchNullableScalarRelationFilter = {
@@ -1033,6 +1061,7 @@ export type DispatchCreateWithoutCreatedByInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1064,6 +1093,7 @@ export type DispatchUncheckedCreateWithoutCreatedByInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1121,6 +1151,7 @@ export type DispatchScalarWhereInput = {
   expectedArrivalDate?: Prisma.DateTimeNullableFilter<"Dispatch"> | Date | string | null
   shippingDocUrl?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   status?: Prisma.EnumDispatchStatusFilter<"Dispatch"> | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.IntNullableFilter<"Dispatch"> | number | null
   notes?: Prisma.StringNullableFilter<"Dispatch"> | string | null
   createdById?: Prisma.UuidFilter<"Dispatch"> | string
   createdAt?: Prisma.DateTimeFilter<"Dispatch"> | Date | string
@@ -1146,6 +1177,7 @@ export type DispatchCreateWithoutProductInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1176,6 +1208,7 @@ export type DispatchUncheckedCreateWithoutProductInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1228,6 +1261,7 @@ export type DispatchCreateWithoutCustomerInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1258,6 +1292,7 @@ export type DispatchUncheckedCreateWithoutCustomerInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1310,6 +1345,7 @@ export type DispatchCreateWithoutPurchaseOrderInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1340,6 +1376,7 @@ export type DispatchUncheckedCreateWithoutPurchaseOrderInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1392,6 +1429,7 @@ export type DispatchCreateWithoutExportLedgerEntriesInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1423,6 +1461,7 @@ export type DispatchUncheckedCreateWithoutExportLedgerEntriesInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1464,6 +1503,7 @@ export type DispatchUpdateWithoutExportLedgerEntriesInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1495,6 +1535,7 @@ export type DispatchUncheckedUpdateWithoutExportLedgerEntriesInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1523,6 +1564,7 @@ export type DispatchCreateManyCreatedByInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1547,6 +1589,7 @@ export type DispatchUpdateWithoutCreatedByInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1578,6 +1621,7 @@ export type DispatchUncheckedUpdateWithoutCreatedByInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1606,6 +1650,7 @@ export type DispatchUncheckedUpdateManyWithoutCreatedByInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1632,6 +1677,7 @@ export type DispatchCreateManyProductInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1657,6 +1703,7 @@ export type DispatchUpdateWithoutProductInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1687,6 +1734,7 @@ export type DispatchUncheckedUpdateWithoutProductInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1715,6 +1763,7 @@ export type DispatchUncheckedUpdateManyWithoutProductInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1742,6 +1791,7 @@ export type DispatchCreateManyCustomerInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1767,6 +1817,7 @@ export type DispatchUpdateWithoutCustomerInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1797,6 +1848,7 @@ export type DispatchUncheckedUpdateWithoutCustomerInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1825,6 +1877,7 @@ export type DispatchUncheckedUpdateManyWithoutCustomerInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1852,6 +1905,7 @@ export type DispatchCreateManyPurchaseOrderInput = {
   expectedArrivalDate?: Date | string | null
   shippingDocUrl?: string | null
   status?: $Enums.DispatchStatus
+  stockSeasonYear?: number | null
   notes?: string | null
   createdById: string
   createdAt?: Date | string
@@ -1877,6 +1931,7 @@ export type DispatchUpdateWithoutPurchaseOrderInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1907,6 +1962,7 @@ export type DispatchUncheckedUpdateWithoutPurchaseOrderInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1935,6 +1991,7 @@ export type DispatchUncheckedUpdateManyWithoutPurchaseOrderInput = {
   expectedArrivalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   shippingDocUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDispatchStatusFieldUpdateOperationsInput | $Enums.DispatchStatus
+  stockSeasonYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1994,6 +2051,7 @@ export type DispatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   expectedArrivalDate?: boolean
   shippingDocUrl?: boolean
   status?: boolean
+  stockSeasonYear?: boolean
   notes?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2028,6 +2086,7 @@ export type DispatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   expectedArrivalDate?: boolean
   shippingDocUrl?: boolean
   status?: boolean
+  stockSeasonYear?: boolean
   notes?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2060,6 +2119,7 @@ export type DispatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   expectedArrivalDate?: boolean
   shippingDocUrl?: boolean
   status?: boolean
+  stockSeasonYear?: boolean
   notes?: boolean
   createdById?: boolean
   createdAt?: boolean
@@ -2092,13 +2152,14 @@ export type DispatchSelectScalar = {
   expectedArrivalDate?: boolean
   shippingDocUrl?: boolean
   status?: boolean
+  stockSeasonYear?: boolean
   notes?: boolean
   createdById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type DispatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingRef" | "productId" | "customerId" | "purchaseOrderId" | "containerNo" | "batchNo" | "waybillNo" | "bagsCount" | "qtyKg" | "truckNo" | "agentName" | "agentPhone" | "driverName" | "driverPhone" | "escortName" | "escortPhone" | "dispatchDate" | "expectedArrivalDate" | "shippingDocUrl" | "status" | "notes" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["dispatch"]>
+export type DispatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingRef" | "productId" | "customerId" | "purchaseOrderId" | "containerNo" | "batchNo" | "waybillNo" | "bagsCount" | "qtyKg" | "truckNo" | "agentName" | "agentPhone" | "driverName" | "driverPhone" | "escortName" | "escortPhone" | "dispatchDate" | "expectedArrivalDate" | "shippingDocUrl" | "status" | "stockSeasonYear" | "notes" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["dispatch"]>
 export type DispatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -2151,6 +2212,17 @@ export type $DispatchPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     expectedArrivalDate: Date | null
     shippingDocUrl: string | null
     status: $Enums.DispatchStatus
+    /**
+     * The trading season whose STOCK ledger this dispatch draws from, written
+     * as the season's CLOSING year (2026 = 1 Nov 2025 → 31 Oct 2026). NULL
+     * means "the season of dispatch_date". A dispatch that leaves on the first
+     * days of a new season often ships stock that was cleaned and counted in
+     * the PREVIOUS season, so the stock movement — not the money or the
+     * revenue — can be attributed back to that season. Attribution never
+     * moves the dispatch date; it only decides which season's ledger the
+     * quantity is taken out of.
+     */
+    stockSeasonYear: number | null
     notes: string | null
     createdById: string
     createdAt: Date
@@ -2604,6 +2676,7 @@ export interface DispatchFieldRefs {
   readonly expectedArrivalDate: Prisma.FieldRef<"Dispatch", 'DateTime'>
   readonly shippingDocUrl: Prisma.FieldRef<"Dispatch", 'String'>
   readonly status: Prisma.FieldRef<"Dispatch", 'DispatchStatus'>
+  readonly stockSeasonYear: Prisma.FieldRef<"Dispatch", 'Int'>
   readonly notes: Prisma.FieldRef<"Dispatch", 'String'>
   readonly createdById: Prisma.FieldRef<"Dispatch", 'String'>
   readonly createdAt: Prisma.FieldRef<"Dispatch", 'DateTime'>

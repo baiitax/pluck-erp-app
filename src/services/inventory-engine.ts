@@ -526,6 +526,13 @@ export interface InventoryMovement {
   reconciliationStatus?: 'PENDING' | 'POSTED' | 'REJECTED' | null;
   /** TRUE when the reconciliation establishes an opening balance. */
   isOpeningStock?: boolean;
+  /**
+   * The season (closing year) whose STOCK ledger this movement belongs to,
+   * when that is not the season of `movementDate`. Set on a dispatch that
+   * ships stock cleaned in the previous season. NULL/undefined = the season of
+   * the movement date.
+   */
+  stockSeasonYear?: number | null;
   notes?: string | null;
 }
 
@@ -633,6 +640,9 @@ export function computeInventoryPosition(
   // `seasonStartFor` above. Rows before it are kept in the books and are
   // simply not part of this season's ledger.
   const ledgerStart = seasonStartFor(start);
+  // Closing year of the season this window reports on (None for a window that
+  // spans several seasons, e.g. FULL_YEAR — then attribution is not applied).
+  const seasonYear = ledgerStart.getUTCFullYear() + 1;
 
   const byId = new Map(products.map((p) => [p.id, p]));
   const blank = (pid: string): ProductStagePosition => {
@@ -704,6 +714,21 @@ export function computeInventoryPosition(
   for (const m of movements) {
     const pos = positions.get(m.productId) ?? (positions.set(m.productId, blank(m.productId)), positions.get(m.productId)!);
     const date = toUtcDay(m.movementDate);
+    // Stock attribution: a dispatch flagged to a season OTHER than the one its
+    // date falls in belongs to that season's ledger alone. It is skipped here
+    // and picked up when that season is computed.
+    const attr = m.stockSeasonYear == null ? null : Number(m.stockSeasonYear);
+    const dateSeason = seasonStartFor(date).getUTCFullYear() + 1;
+    const attributed = attr !== null && attr !== dateSeason;
+    if (attributed) {
+      if (seasonYear !== attr) continue;
+      // In the attributed season the quantity is a movement ON the season it
+      // was flagged to, whatever its own date.
+      const qtyAttr = toDecimal(m.qtyKg);
+      if (m.kind === 'DISPATCH') pos.cleanDispatchedKg = pos.cleanDispatchedKg.plus(qtyAttr.abs());
+      else pos.cleanGeneratedKg = pos.cleanGeneratedKg.plus(qtyAttr);
+      continue;
+    }
     if (date.getTime() < ledgerStart.getTime()) continue; // pre-season: history only
     const before = date.getTime() < start.getTime();
     const inPeriod = date.getTime() >= start.getTime() && date.getTime() < endExclusive.getTime();
@@ -996,28 +1021,28 @@ WITH mv AS (
          NULL::text AS waste_grade, sp.purchase_date AS movement_date,
          sp.id AS source_id, sp.stock_ref AS source_ref, sp.qty_kg,
          FALSE AS is_reconciliation, NULL::text AS reconciliation_status,
-         sp.is_opening_stock, NULL::text AS notes
+         sp.is_opening_stock, NULL::int AS stock_season_year, NULL::text AS notes
   FROM public.stock_purchases sp
   WHERE sp.status = 'APPROVED'
 
   UNION ALL
   -- RAW consumed by approved production rows (negative = stock out of RAW)
   SELECT 'RAW_USED', 'RAW', l.product_id, NULL, l.production_date,
-         l.id, l.log_ref, -l.raw_used_kg, FALSE, NULL, FALSE, l.notes
+         l.id, l.log_ref, -l.raw_used_kg, FALSE, NULL, FALSE, NULL::int, l.notes
   FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
 
   UNION ALL
   -- CLEAN output (approved production rows only)
   SELECT 'CLEAN_OUTPUT', 'CLEAN', l.product_id, NULL, l.production_date,
-         l.id, l.log_ref, l.clean_output_kg, FALSE, NULL, FALSE, l.notes
+         l.id, l.log_ref, l.clean_output_kg, FALSE, NULL, FALSE, NULL::int, l.notes
   FROM public.daily_cleaning_logs l
   WHERE l.status = 'APPROVED' AND l.is_reconciliation_adjustment = FALSE
 
   UNION ALL
   -- WASTE generated: one row per non-zero by-product column
   SELECT 'WASTE_GENERATED', 'WASTE', l.product_id, g.waste_grade, l.production_date,
-         l.id, l.log_ref, g.qty_kg, FALSE, NULL, FALSE, NULL
+         l.id, l.log_ref, g.qty_kg, FALSE, NULL, FALSE, NULL::int, NULL
   FROM public.daily_cleaning_logs l
   CROSS JOIN LATERAL (VALUES
     ('RED_GUM', l.red_gum_kg), ('DANGER', l.danger_kg), ('STONE_GUM', l.stone_gum_kg),
@@ -1029,41 +1054,41 @@ WITH mv AS (
   UNION ALL
   -- CLEAN transfers
   SELECT 'TRANSFER_OUT', 'CLEAN', t.from_product_id, NULL, t.transfer_date,
-         t.id, t.transfer_ref, -t.qty_kg, FALSE, NULL, FALSE, t.reason
+         t.id, t.transfer_ref, -t.qty_kg, FALSE, NULL, FALSE, NULL::int, t.reason
   FROM public.clean_product_transfers t
   UNION ALL
   SELECT 'TRANSFER_IN', 'CLEAN', t.to_product_id, NULL, t.transfer_date,
-         t.id, t.transfer_ref, t.qty_kg, FALSE, NULL, FALSE, t.reason
+         t.id, t.transfer_ref, t.qty_kg, FALSE, NULL, FALSE, NULL::int, t.reason
   FROM public.clean_product_transfers t
 
   UNION ALL
   -- Powder milling
   SELECT 'POWDER_OUT', 'CLEAN', m.from_product_id, NULL, m.milling_date,
-         m.id, m.milling_ref, -m.input_kg, FALSE, NULL, FALSE, m.notes
+         m.id, m.milling_ref, -m.input_kg, FALSE, NULL, FALSE, NULL::int, m.notes
   FROM public.powder_milling_logs m
   UNION ALL
   SELECT 'POWDER_IN', 'CLEAN', m.to_product_id, NULL, m.milling_date,
-         m.id, m.milling_ref, m.output_kg, FALSE, NULL, FALSE, m.notes
+         m.id, m.milling_ref, m.output_kg, FALSE, NULL, FALSE, NULL::int, m.notes
   FROM public.powder_milling_logs m
 
   UNION ALL
   -- Dispatches (non-cancelled)
   SELECT 'DISPATCH', 'CLEAN', d.product_id, NULL, d.dispatch_date,
-         d.id, d.tracking_ref, -d.qty_kg, FALSE, NULL, FALSE, d.notes
+         d.id, d.tracking_ref, -d.qty_kg, FALSE, NULL, FALSE, d.stock_season_year, d.notes
   FROM public.dispatches d
   WHERE d.status <> 'CANCELLED'
 
   UNION ALL
   -- Waste sales
   SELECT 'WASTE_SOLD', 'WASTE', w.product_id, w.waste_grade::text, w.sale_date,
-         w.id, w.sales_ref, -w.qty_kg, FALSE, NULL, FALSE, w.notes
+         w.id, w.sales_ref, -w.qty_kg, FALSE, NULL, FALSE, NULL::int, w.notes
   FROM public.waste_sales w
 
   UNION ALL
   -- Reconciliations: POSTED move stock; PENDING/REJECTED are flagged only.
   SELECT 'RECONCILIATION', r.stage::text, r.product_id, r.waste_grade::text,
          COALESCE(r.count_date, r.posted_at::date, r.created_at::date), r.id, r.reconciliation_ref,
-         r.adjustment_qty_kg, TRUE, r.status::text, r.is_opening_stock, r.reason
+         r.adjustment_qty_kg, TRUE, r.status::text, r.is_opening_stock, NULL::int, r.reason
   FROM public.stock_reconciliations r
   WHERE r.status IN ('POSTED', 'PENDING', 'REJECTED')
     -- Season rule: opening stock is only recognised from a real physical count.
@@ -1073,7 +1098,7 @@ WITH mv AS (
 )
 SELECT kind, stage, product_id, waste_grade, movement_date, source_id, source_ref,
        qty_kg::text AS qty_kg, is_reconciliation, reconciliation_status,
-       is_opening_stock, notes
+       is_opening_stock, stock_season_year, notes
 FROM mv
 ORDER BY movement_date, source_ref
 `;
@@ -1090,6 +1115,7 @@ interface PositionRow {
   is_reconciliation: boolean;
   reconciliation_status: string | null;
   is_opening_stock: boolean;
+  stock_season_year: number | null;
   notes: string | null;
 }
 
@@ -1117,6 +1143,7 @@ export async function getInventoryPosition(periodStart: Date, periodEnd: Date): 
     isReconciliation: r.is_reconciliation,
     reconciliationStatus: (r.reconciliation_status as InventoryMovement['reconciliationStatus']) ?? null,
     isOpeningStock: r.is_opening_stock,
+    stockSeasonYear: r.stock_season_year,
     notes: r.notes,
   }));
 
@@ -1143,6 +1170,7 @@ export interface AuditTrailRow {
   isReconciliation: boolean;
   reconciliationStatus: string | null;
   isOpeningStock: boolean;
+  stockSeasonYear: number | null;
   notes: string | null;
 }
 
@@ -1182,7 +1210,7 @@ export async function getProductAuditTrail(
     WITH all_mv AS (${INVENTORY_POSITION_SQL})
     SELECT kind, stage, product_id, waste_grade, movement_date, source_id, source_ref,
            qty_kg::text AS qty_kg, is_reconciliation, reconciliation_status,
-           is_opening_stock, notes
+           is_opening_stock, stock_season_year, notes
     FROM all_mv
     WHERE product_id = $1::uuid
     ORDER BY movement_date, source_ref
@@ -1200,10 +1228,16 @@ export async function getProductAuditTrail(
   };
 
   const inPeriod: AuditTrailRow[] = [];
+  const ledgerSeasonYear = ledgerStart.getUTCFullYear() + 1;
   for (const r of all) {
     const date = toUtcDay(r.movement_date);
     // A non-posted reconciliation never moves stock.
     if (r.is_reconciliation && (r.reconciliation_status ?? 'POSTED') !== 'POSTED') continue;
+    // Stock attribution: a dispatch flagged to another season's ledger is not
+    // part of this season, whichever side of the season start its date falls.
+    const attr = r.stock_season_year == null ? null : Number(r.stock_season_year);
+    const dateSeason = seasonStartFor(date).getUTCFullYear() + 1;
+    if (attr !== null && attr !== dateSeason && ledgerSeasonYear !== attr) continue;
     // Pre-season rows are retained in the books but are not part of the season
     // ledger, so they never open a balance and never show as a movement.
     if (date.getTime() < ledgerStart.getTime()) continue;
@@ -1225,6 +1259,7 @@ export async function getProductAuditTrail(
       isReconciliation: r.is_reconciliation,
       reconciliationStatus: r.reconciliation_status,
       isOpeningStock: r.is_opening_stock,
+      stockSeasonYear: r.stock_season_year,
       notes: r.notes,
     });
   }

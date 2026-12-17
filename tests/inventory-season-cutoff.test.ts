@@ -22,6 +22,11 @@ import { resolvePeriod } from '@/lib/period';
 const GR1: ProductRef = { id: 'p-gr1', legacyCode: 'Plck-Prd-0001', name: 'Gum Arabic — Grade I', grade: 'GR_I' };
 const PRODUCTS: ProductRef[] = [GR1];
 const DAY = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+const positionOf = (position: ReturnType<typeof computeInventoryPosition>, ref: ProductRef) => {
+  const row = position.products.find((p) => p.productId === ref.id);
+  if (!row) throw new Error(`Product ${ref.legacyCode} missing`);
+  return row;
+};
 const SEASON_2026 = { start: DAY('2025-11-01'), end: DAY('2026-11-01') };
 
 let seq = 0;
@@ -130,5 +135,44 @@ describe('season cut-off — the ledger opens at zero', () => {
     const p = position.products[0]!;
     expect(p.cleanOpeningKg.toFixed(3)).toBe('21000.000');
     expect(p.cleanClosingKg.toFixed(3)).toBe('26000.000');
+  });
+});
+
+describe('stock attribution — a dispatch that ships the previous season\'s stock', () => {
+  const season2026 = { start: DAY('2025-11-01'), end: DAY('2026-11-01') };
+  const season2027 = { start: DAY('2026-11-01'), end: DAY('2027-11-01') };
+
+  const flagged = (date: string, seasonYear: number): InventoryMovement =>
+    mv('DISPATCH', '-21000', date, {
+      sourceRef: 'Plck-Log-791-277',
+      stage: 'CLEAN',
+      stockSeasonYear: seasonYear,
+    });
+
+  it('draws on the season it was flagged to, not the season of its date', () => {
+    const movements = [
+      mv('CLEAN_OUTPUT', '131000', '2026-04-01', { sourceRef: 'SEASON-CLEAN' }),
+      flagged('2026-11-01', 2026), // 1 Nov 2026 — first day of season 2027
+    ];
+    const s26 = positionOf(computeInventoryPosition(PRODUCTS, movements, season2026), GR1);
+    const s27 = positionOf(computeInventoryPosition(PRODUCTS, movements, season2027), GR1);
+
+    expect(s26.cleanDispatchedKg.toFixed(3)).toBe('21000.000');
+    expect(s26.cleanClosingKg.toFixed(3)).toBe('110000.000'); // 131,000 − 21,000
+    expect(s27.cleanDispatchedKg.toFixed(3)).toBe('0.000');
+    expect(s27.cleanClosingKg.toFixed(3)).toBe('0.000'); // the new season opens flat
+  });
+
+  it('a dispatch with no flag stays in the season of its date', () => {
+    const movements = [mv('DISPATCH', '-21000', '2026-11-01', { stage: 'CLEAN' })];
+    const s26 = positionOf(computeInventoryPosition(PRODUCTS, movements, season2026), GR1);
+    const s27 = positionOf(computeInventoryPosition(PRODUCTS, movements, season2027), GR1);
+    expect(s26.cleanDispatchedKg.toFixed(3)).toBe('0.000');
+    expect(s27.cleanDispatchedKg.toFixed(3)).toBe('21000.000');
+  });
+
+  it('the default year is the season in progress on the real date', () => {
+    // 17 Dec 2026 is inside Main Season 2027 (1 Nov 2026 → 31 Oct 2027).
+    expect(resolvePeriod('MAIN_SEASON', 2027).start.toISOString().slice(0, 10)).toBe('2026-11-01');
   });
 });

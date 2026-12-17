@@ -96,10 +96,39 @@ function clampToPeriod(today: Date, start: Date, endExclusive: Date): Date {
   return today;
 }
 
+/**
+ * Parse the season. The trading season is the default view everywhere, and the
+ * default YEAR is the season in progress on the real current date: today is
+ * mid-December 2026, so the default window is Main Season 2027 (1 Nov 2026 →
+ * 31 Oct 2027). The year selector still lists every year, and a past season is
+ * one click away.
+ */
 export function parseSeason(raw: string | undefined): Season {
   if (raw === 'OFF_SEASON' || raw === 'FULL_YEAR' || raw === 'MAIN_SEASON') return raw;
   // The trading season is the default view everywhere.
   return 'MAIN_SEASON';
+}
+
+/**
+ * Default year for a season when the URL carries none, measured on the real
+ * current date: the trading season in progress (today 17 Dec 2026 → Main
+ * Season 2027) for MAIN_SEASON/OFF_SEASON, and the current calendar year for
+ * FULL_YEAR (a full-year view is named by its calendar year, so defaulting it
+ * to 2027 would open an empty window).
+ */
+export function defaultYearFor(season: Season, today = new Date()): number {
+  return season === 'FULL_YEAR' ? today.getUTCFullYear() : seasonYearOf(today);
+}
+
+/** `parseSeason` + `parseYear` + `resolvePeriod` with the real-date defaults. */
+export function resolvePeriodParams(
+  seasonRaw: string | undefined,
+  yearRaw: string | undefined,
+  today = new Date(),
+): PeriodBounds {
+  const season = parseSeason(seasonRaw);
+  const year = parseYear(yearRaw, defaultYearFor(season, today));
+  return resolvePeriod(season, year, today);
 }
 
 export function parseYear(raw: string | undefined, fallback = new Date().getUTCFullYear()): number {

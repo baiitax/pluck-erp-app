@@ -5,7 +5,7 @@ import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import PrintOrientation from './PrintOrientation';
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { getManagementReportData, type ManagementReportData } from '@/lib/queries/management-report';
 import { moneyNGN } from '@/lib/money';
 
@@ -47,7 +47,7 @@ export default async function ManagementReportPage({
 }) {
   await requireFinanceOrRedirect();
   const sp = await searchParams;
-  const year = parseYear(sp.year);
+  const year = parseYear(sp.year, defaultYearFor(parseSeason(sp.season)));
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
   const years = yearOptions(new Date().getUTCFullYear(), 2023);

@@ -17,7 +17,7 @@ import PrintButton from '@/components/ui/PrintButton';
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { getLiquidityData, type LiquidityData } from '@/lib/queries/liquidity';
 import { moneyCompact, moneyNGN } from '@/lib/money';
 import type { ControlCenterException } from '@/lib/queries/control-center';
@@ -47,7 +47,7 @@ export default async function LiquidityPage({
   await requireFinanceOrRedirect();
   const params = await searchParams;
   const season = parseSeason(params.season);
-  const year = parseYear(params.year);
+  const year = parseYear(params.year, defaultYearFor(season));
   const period = resolvePeriod(season, year);
   // The position is struck at the SAME reporting date the CFO Control Center
   // and Executive Dashboard use for this period, not at "today". Today's date

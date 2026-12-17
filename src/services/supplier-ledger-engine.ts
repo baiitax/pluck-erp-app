@@ -287,8 +287,21 @@ export async function getSupplierPositions(endDate?: Date): Promise<SupplierLedg
   const cutoffExclusive = cutoff ? new Date(cutoff.getTime() + 86_400_000) : null;
 
   const [supplierRows, advanceRows, deliveryRows] = await Promise.all([
+    // Only suppliers that exist on the supplier register (`supplier_sheet` in
+    // the legacy archive) hold a position in these statements. The masters
+    // table carries 61 rows — a tail of placeholder, twin and one-off names
+    // that were never on the register — and listing them all put names on the
+    // schedule that the sheet does not recognise. The register is the source
+    // of truth for "who is a supplier".
     db.$queryRawUnsafe<Array<{ id: string; legacy_supplier_code: string | null; name: string }>>(
-      `SELECT id, legacy_supplier_code, name FROM public.suppliers ORDER BY name`,
+      `SELECT s.id, s.legacy_supplier_code, s.name
+         FROM public.suppliers s
+        WHERE EXISTS (
+          SELECT 1
+            FROM legacy_mysql_archive.supplier_sheet sh
+           WHERE sh.supplier_id = s.legacy_supplier_code
+        )
+        ORDER BY s.name`,
     ),
     cutoff
       ? db.$queryRawUnsafe<SupplierAdvanceJoinRow[]>(

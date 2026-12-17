@@ -23,7 +23,7 @@
 
 import { db } from '@/lib/db';
 import { Decimal, money, pct, toDecimal } from '@/lib/money';
-import { parseSeason, parseYear, resolvePeriod } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod } from '@/lib/period';
 import { requireActionSession } from '@/lib/session';
 import type { AuditDrawerPayload, AuditDrawerTabRow } from '@/lib/serializers';
 import { WASTE_GRADE_LABELS } from '@/lib/queries/control-center';
@@ -66,7 +66,7 @@ export async function getProductAuditTrailAction(input: AuditTrailActionInput): 
   }
 
   const season = parseSeason(input.season);
-  const year = parseYear(input.year);
+  const year = parseYear(input.year, defaultYearFor(season));
   const period = resolvePeriod(season, year);
   const start = utcDay(period.start);
   const end = utcDay(period.end);

@@ -7,7 +7,7 @@ import MillingEfficiencyChart from '@/components/cfo/MillingEfficiencyChart';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import { exceptionHref, severityBand, type ControlCenterException } from '@/lib/queries/control-center';
 import { requireUserOrRedirect } from '@/lib/session';
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { runQuery } from '@/lib/data-result';
 import { getStockDashboardData, type StockDashboardData } from '@/lib/queries/stock-dashboard';
 import { Decimal, kgFormat, toDecimal } from '@/lib/money';
@@ -51,7 +51,7 @@ export default async function StockPage({
     );
   }
   const sp = await searchParams;
-  const year = parseYear(sp.year);
+  const year = parseYear(sp.year, defaultYearFor(parseSeason(sp.season)));
   const season = parseSeason(sp.season);
   const period = resolvePeriod(season, year);
   const years = yearOptions(new Date().getUTCFullYear(), 2023);

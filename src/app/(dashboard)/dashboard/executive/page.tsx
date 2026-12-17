@@ -7,7 +7,7 @@ import { hasIncompleteBankEvidence } from '@/lib/executive-accounting';
 import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
 import { runQuery } from '@/lib/data-result';
 import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
-import { parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
+import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { getControlCenterDataResilient, type ControlCenterData } from '@/lib/queries/control-center';
 import { requireFinanceOrRedirect } from '@/lib/session';
 import { getExecutiveActions, type ExecutiveAction } from '@/services/executive-actions';
@@ -28,7 +28,7 @@ export default async function ExecutiveDashboard({ searchParams }: { searchParam
   await requireFinanceOrRedirect();
   const params = await searchParams;
   const season = parseSeason(params.season);
-  const year = parseYear(params.year);
+  const year = parseYear(params.year, defaultYearFor(season));
   const period = resolvePeriod(season, year);
   const [result, actions] = await Promise.all([
     runQuery(() => getControlCenterDataResilient(season, year), 'ExecutiveDashboard'),

@@ -454,6 +454,7 @@ export const DispatchScalarFieldEnum = {
   expectedArrivalDate: 'expectedArrivalDate',
   shippingDocUrl: 'shippingDocUrl',
   status: 'status',
+  stockSeasonYear: 'stockSeasonYear',
   notes: 'notes',
   createdById: 'createdById',
   createdAt: 'createdAt',
