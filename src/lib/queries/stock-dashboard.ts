@@ -30,7 +30,7 @@
 import { db } from '@/lib/db';
 import { Decimal, toDecimal } from '@/lib/money';
 import { getInventoryPosition, seasonStartFor, type InventoryPosition } from '@/services/inventory-engine';
-import { buildWasteMatrix, type WasteMatrixRow } from '@/lib/queries/control-center';
+import { buildWasteMatrix, unseenLossControlCell, type WasteMatrixRow } from '@/lib/queries/control-center';
 import { warehouseCards, type WarehouseCards } from '@/lib/warehouse-flows';
 import {
   balanceCleanRow,
@@ -95,6 +95,8 @@ export interface StockDashboardData {
   };
   wasteMatrix: WasteMatrixRow[];
   wasteTotals: { generatedKg: string; soldKg: string; closingKg: string };
+  /** Balance standing in the unseen-loss control cell; null when it is zero. */
+  unseenLossControlKg: string | null;
   milling: MillingRow[];
   millingTotals: {
     runs: number;
@@ -329,6 +331,7 @@ export async function getStockDashboardData(periodStart: Date, periodEnd: Date):
       soldKg: s3(wasteTotals.sold),
       closingKg: s3(wasteTotals.closing),
     },
+    unseenLossControlKg: unseenLossControlCell(pos),
     milling,
     millingTotals: {
       runs,

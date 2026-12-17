@@ -41,3 +41,34 @@ describe('control center — severity banding', () => {
     expect(severityBand('LOW')).toBe('INFO');
   });
 });
+
+describe('waste matrix — the unseen-loss control cell is not a grade of stock', () => {
+  it('lists exactly the eight physical grades and keeps UNSEEN_LOSS out of them', async () => {
+    const { buildWasteMatrix } = await import('@/lib/queries/control-center');
+    const { Decimal } = await import('@/lib/money');
+    const grade = (wasteGrade: string, adjustmentKg: string) => ({
+      wasteGrade, openingKg: new Decimal(0), generatedKg: new Decimal(0), soldKg: new Decimal(0),
+      adjustmentKg: new Decimal(adjustmentKg), closingKg: new Decimal(adjustmentKg),
+    });
+    const position = {
+      products: [
+        { wasteByGrade: [grade('RED_GUM', '0'), grade('DUST', '0'), grade('UNSEEN_LOSS', '2926.000')] },
+      ],
+    };
+    const rows = buildWasteMatrix(position as never);
+    const gradesListed = rows.map((r) => r.grade).sort();
+    expect(gradesListed).toEqual(['DUST', 'RED_GUM']);
+    expect(gradesListed).not.toContain('UNSEEN_LOSS');
+  });
+
+  it('reports a non-zero unseen-loss control balance so it is never silently dropped', async () => {
+    const { unseenLossControlCell } = await import('@/lib/queries/control-center');
+    const { Decimal } = await import('@/lib/money');
+    const cell = (adjustmentKg: string) => ({
+      wasteGrade: 'UNSEEN_LOSS', openingKg: new Decimal(0), generatedKg: new Decimal(0), soldKg: new Decimal(0),
+      adjustmentKg: new Decimal(adjustmentKg), closingKg: new Decimal(adjustmentKg),
+    });
+    expect(unseenLossControlCell({ products: [{ wasteByGrade: [cell('2926.000')] }] } as never)).toBe('2926.000');
+    expect(unseenLossControlCell({ products: [{ wasteByGrade: [cell('0.000')] }] } as never)).toBeNull();
+  });
+});
