@@ -222,14 +222,12 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'transfers.read',
     'transfers.capture',
     'reconciliation.read',
-    // DEVIATION from the blueprint's ✓·· row, deliberate and documented: the
-    // blueprint reserves reconciliation to finance, but `reconciliation.capture`
-    // is the permission that gates the HOD's own stock-count form
-    // (inventory/stock-counts -> createStockCountAction). A physical count IS
-    // the HOD's job, and the count now reads its system quantity from the
-    // ledger rather than the form, so the gate here is capture-only; approval
-    // of the resulting adjustment stays with DIRECTOR/CFO.
-    'reconciliation.capture',
+    // `reconciliation.capture` is DELIBERATELY absent: the blueprint's row is
+    // `✓··` for the HOD. It used to be granted only because that permission
+    // gated the HOD's own stock-count form, but the count belongs to the
+    // `stock.*` family (`stock.capture` / `stock.approve`), which is what
+    // createStockCountAction and verifyStockCountAction now require. Approval
+    // of a resulting adjustment stays with DIRECTOR/CFO.
     'po.read',
     'po.capture',
     'payments.read',

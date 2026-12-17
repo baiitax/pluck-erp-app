@@ -21,7 +21,8 @@ import {
 import { db } from '@/lib/db';
 import { runQuery } from '@/lib/data-result';
 import { kgFormat } from '@/lib/money';
-import { requireFinanceOrRedirect, sessionCan } from '@/lib/session';
+import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
+import { operationsBalanceVisibility } from '@/services/operations-blind-count';
 import { WASTE_GRADES, getStockOnHand, wasteGradeLabel, type ReconStage } from '@/services/stock-reconciliation-engine';
 
 export const metadata: Metadata = { title: 'Stock Reconciliation' };
@@ -41,9 +42,34 @@ export default async function ReconciliationPage({
 }: {
   searchParams: Promise<{ edit?: string; ref?: string }>;
 }) {
-  const session = await requireFinanceOrRedirect();
+  // The register is readable by every role the blueprint grants
+  // `reconciliation.read` (all four). Capture and approval stay gated below on
+  // their own permissions, so a read-only reader sees the history and no form.
+  const session = await requirePermissionOrRedirect('reconciliation.read');
   const canCapture = sessionCan(session, 'reconciliation.capture');
   const canApprove = sessionCan(session, 'reconciliation.approve');
+  // A floor reader must not learn the book balance while a physical count is
+  // open — this page prints the on-hand figure and every system→counted
+  // adjustment, which is exactly what the blind count withholds. Same service
+  // and same fail-closed notice as /dashboard/stock.
+  const visibility = await operationsBalanceVisibility(session.role);
+  if (visibility !== 'visible') {
+    return (
+      <div className="space-y-5">
+        <PageHeader
+          eyebrow="Milling & Warehouse"
+          title="Stock Reconciliation"
+          description="The store counts, the ERP follows. Nothing is edited — the difference is posted as a signed adjustment, so the original records stay intact and every report picks the correction up."
+        />
+        <section className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-slate-900" role="status">
+          <h2 className="text-xl font-bold">{visibility === 'blind' ? 'Blind Count Active' : 'Stock visibility unavailable'}</h2>
+          <p className="mt-2">{visibility === 'blind'
+            ? 'The reconciliation register is hidden while a physical count is open. Contact your supervisor when the count is complete.'
+            : 'The count status could not be checked. The reconciliation register is withheld until it can be verified.'}</p>
+        </section>
+      </div>
+    );
+  }
   const params = await searchParams;
 
   const res = await runQuery(async () => {

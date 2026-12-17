@@ -4,20 +4,19 @@
  *  ---------------------------------------------------------------------------
  *  `exceptionHref()` in `control-center.ts` answers "where is the record?" for
  *  a FINANCE reader: a NEGATIVE_STOCK or MASS_BALANCE_GAP card points at
- *  `/inventory/reconciliation`, which is a DIRECTOR/CFO page. The Stock &
- *  Milling dashboard is the HOD's landing page (and the floor hub for
- *  OPERATIONS_STAFF), so for those roles that link is a dead end: the route
- *  guard redirects them straight back to the page they clicked from.
+ *  `/inventory/reconciliation`, which the blueprint opens read-only to all
+ *  four roles (`reconciliation.read`), so HOD and floor staff may follow it.
+ *  A destination that IS finance-only (customer payments, investments, the
+ *  reports) would still bounce them back to their landing page.
  *
  *  This wraps the same resolver with the role's own route policy:
  *
- *    · a finance role gets the finance destination unchanged (with the record
- *      deep-link, because `/inventory/reconciliation` honours `?ref=`)
- *    · any other role is sent to the nearest page it MAY open — the stock-count
- *      register, which is where an HOD reads the count and raises the
- *      correction — and no `?ref=` is appended, since that page does not read
- *      one (a query string the target ignores is worse than none: it looks
- *      like the row was selected when it was not).
+ *    · a destination the role may open is returned unchanged, record deep-link
+ *      included (`/inventory/reconciliation` honours `?ref=`)
+ *    · a finance-only destination is re-routed to the nearest page the role MAY
+ *      open — the stock-count register — and no `?ref=` is appended, since that
+ *      page does not read one (a query string the target ignores is worse than
+ *      none: it looks like the row was selected when it was not).
  *
  *  Pure, no I/O — safe to unit-test and to call from a Server Component.
  * ============================================================================

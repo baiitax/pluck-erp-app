@@ -158,7 +158,7 @@ export async function createPowderMillingAction(_prev: ActionState, formData: Fo
 
 export async function createStockCountAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   let session;
-  try { session = await requireActionSession('reconciliation.capture'); } catch (e) { return { error: (e as Error).message }; }
+  try { session = await requireActionSession('stock.capture'); } catch (e) { return { error: (e as Error).message }; }
   const parsed = stockCountSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
@@ -201,9 +201,12 @@ export async function createStockCountAction(_prev: ActionState, formData: FormD
 }
 
 export async function verifyStockCountAction(formData: FormData): Promise<void> {
-  // VERIFY is a write: it must be gated by the capture permission, not the
-  // read permission (any role could previously advance a stock count).
-  const session = await requireActionSession('reconciliation.capture');
+  // VERIFY is the first-level approval of a physical count, so it is gated on
+  // `stock.approve` (the blueprint's stock family: DIRECTOR/CFO/HOD hold it,
+  // OPERATIONS_STAFF does not). It is NOT the reconciliation family: the count
+  // itself belongs to `stock.*`, which keeps `reconciliation.capture` free to
+  // mean what the blueprint says it means — finance-only.
+  const session = await requireActionSession('stock.approve');
   if (!['DIRECTOR', 'CFO', 'HOD'].includes(session.role)) throw new Error('FORBIDDEN: stock count verification');
   const id = String(formData.get('id') ?? '');
   if (!id) return;

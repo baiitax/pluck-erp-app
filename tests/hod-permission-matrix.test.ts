@@ -24,10 +24,11 @@ const HOD_EXPECTED: ReadonlyArray<[Permission, boolean]> = [
   ['cleaning.read', true], ['cleaning.capture', true], ['cleaning.approve', true],
   // transfers — read + capture
   ['transfers.read', true], ['transfers.capture', true],
-  // reconciliation — the blueprint says read-only for the HOD, but the capture
-  // permission is what gates the HOD's OWN stock-count form (stock-counts/page.tsx,
-  // createStockCountAction), so capture is granted here. Approval stays finance.
-  ['reconciliation.read', true], ['reconciliation.capture', true], ['reconciliation.approve', false],
+  // reconciliation — read-only, exactly as the blueprint's ✓·· row says. The
+  // HOD's own stock-count form is gated on the `stock.*` family instead
+  // (createStockCountAction → stock.capture, verifyStockCountAction →
+  // stock.approve), so this row needs no deviation.
+  ['reconciliation.read', true], ['reconciliation.capture', false], ['reconciliation.approve', false],
   // purchase orders — read + capture
   ['po.read', true], ['po.capture', true], ['po.approve', false],
   // payments — read only
