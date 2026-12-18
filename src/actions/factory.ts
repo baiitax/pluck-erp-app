@@ -10,12 +10,9 @@ import { money, toDecimal, toKgString, toMoneyString } from '@/lib/money';
 import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { cleaningLogSchema, powderMillingSchema, reconciliationSchema, stockCountSchema, transferSchema, expenseCategorySchema } from '@/schemas';
 import { readSystemQuantity, countVariance, withGradeNote } from '@/actions/stock-count-system';
+import { allocateRef } from '@/lib/ref-sequence';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
-
-async function refOf(prefix: string, count: number): Promise<string> {
-  return `${prefix}-${new Date().getUTCFullYear()}-${String(count + 1).padStart(4, '0')}`;
-}
 
 export async function createCleaningLogAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   let session;
@@ -31,11 +28,14 @@ export async function createCleaningLogAction(_prev: ActionState, formData: Form
 
   const waste = [d.redGumKg, d.dangerKg, d.stoneGumKg, d.tsakiKg, d.dustKg, d.grade3Kg, d.powderKg, d.grade2SpecialKg].reduce((sum, value) => sum.plus(value), toDecimal('0'));
   const unseenLoss = toDecimal(d.rawUsedKg).minus(d.cleanOutputKg).minus(waste);
-  const logRef = await refOf('CLN', await db.dailyCleaningLog.count());
-  await db.$transaction(async (tx) => {
+  // Allocated inside the transaction that inserts it (see lib/ref-sequence.ts):
+  // two cleaners saving in the same minute used to be handed the same number
+  // and the second insert died on the unique index.
+  const logRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'CLN', table: 'daily_cleaning_logs', column: 'log_ref' });
     const log = await tx.dailyCleaningLog.create({
       data: {
-        logRef, productId: d.productId, productionDate: new Date(d.productionDate),
+        logRef: ref, productId: d.productId, productionDate: new Date(d.productionDate),
         rawUsedKg: toKgString(d.rawUsedKg), cleanOutputKg: toKgString(d.cleanOutputKg),
         redGumKg: toKgString(d.redGumKg), dangerKg: toKgString(d.dangerKg), stoneGumKg: toKgString(d.stoneGumKg),
         tsakiKg: toKgString(d.tsakiKg), dustKg: toKgString(d.dustKg), grade3Kg: toKgString(d.grade3Kg),
@@ -43,7 +43,8 @@ export async function createCleaningLogAction(_prev: ActionState, formData: Form
         status: 'SUBMITTED', notes: d.notes || null, recordedById: session.userId,
       },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: log.id, action: 'CREATE', after: { logRef, rawUsedKg: toKgString(d.rawUsedKg), cleanOutputKg: toKgString(d.cleanOutputKg) } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'DAILY_CLEANING_LOG', entityId: log.id, action: 'CREATE', after: { logRef: ref, rawUsedKg: toKgString(d.rawUsedKg), cleanOutputKg: toKgString(d.cleanOutputKg) } });
+    return ref;
   });
   revalidatePath('/inventory/daily-cleaning');
   revalidatePath('/inventory/daily-cleaning/approve');
@@ -126,12 +127,17 @@ export async function createTransferAction(_prev: ActionState, formData: FormDat
   const parsed = transferSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
-  const transferRef = await refOf('TRF', await db.cleanProductTransfer.count());
-  await db.$transaction(async (tx) => {
+  const transferRef = await db.$transaction(async (tx) => {
+    // The two products are locked too: a transfer is read-then-write on both
+    // balances, and two transfers touching the same pair could interleave and
+    // leave one of them applied to a stale quantity.
+    await tx.$queryRawUnsafe(`SELECT id FROM public.products WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [d.fromProductId, d.toProductId]);
+    const ref = await allocateRef(tx, { prefix: 'TRF', table: 'clean_product_transfers', column: 'transfer_ref' });
     const t = await tx.cleanProductTransfer.create({
-      data: { transferRef, fromProductId: d.fromProductId, toProductId: d.toProductId, qtyKg: toKgString(d.qtyKg), transferDate: new Date(d.transferDate), reason: d.reason || null, createdById: session.userId },
+      data: { transferRef: ref, fromProductId: d.fromProductId, toProductId: d.toProductId, qtyKg: toKgString(d.qtyKg), transferDate: new Date(d.transferDate), reason: d.reason || null, createdById: session.userId },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CLEAN_PRODUCT_TRANSFER', entityId: t.id, action: 'CREATE', after: { transferRef, qtyKg: toKgString(d.qtyKg) } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CLEAN_PRODUCT_TRANSFER', entityId: t.id, action: 'CREATE', after: { transferRef: ref, qtyKg: toKgString(d.qtyKg) } });
+    return ref;
   });
   revalidatePath('/inventory/transfers');
   return { ok: true, message: `Transfer ${transferRef} posted.` };
@@ -145,12 +151,16 @@ export async function createPowderMillingAction(_prev: ActionState, formData: Fo
   const d = parsed.data;
   const input = toDecimal(d.inputKg); const output = toDecimal(d.outputKg);
   if (output.gt(input)) return { error: 'Output cannot exceed input.' };
-  const millingRef = await refOf('PWD', await db.powderMillingLog.count());
-  await db.$transaction(async (tx) => {
+  const millingRef = await db.$transaction(async (tx) => {
+    // Both products locked, same reason as the transfer: the mill converts one
+    // product's kilos into another's.
+    await tx.$queryRawUnsafe(`SELECT id FROM public.products WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, [d.fromProductId, d.toProductId]);
+    const ref = await allocateRef(tx, { prefix: 'PWD', table: 'powder_milling_logs', column: 'milling_ref' });
     const m = await tx.powderMillingLog.create({
-      data: { millingRef, fromProductId: d.fromProductId, toProductId: d.toProductId, millingDate: new Date(d.millingDate), inputKg: toKgString(input), outputKg: toKgString(output), lossKg: toKgString(input.minus(output)), notes: d.notes || null, recordedById: session.userId },
+      data: { millingRef: ref, fromProductId: d.fromProductId, toProductId: d.toProductId, millingDate: new Date(d.millingDate), inputKg: toKgString(input), outputKg: toKgString(output), lossKg: toKgString(input.minus(output)), notes: d.notes || null, recordedById: session.userId },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'POWDER_MILLING_LOG', entityId: m.id, action: 'CREATE', after: { millingRef } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'POWDER_MILLING_LOG', entityId: m.id, action: 'CREATE', after: { millingRef: ref } });
+    return ref;
   });
   revalidatePath('/inventory/transfers');
   return { ok: true, message: `Powder milling ${millingRef} posted.` };
@@ -181,11 +191,11 @@ export async function createStockCountAction(_prev: ActionState, formData: FormD
   }
   const variance = countVariance(counted, system);
   const notes = withGradeNote(d.notes, d.stage, wasteGrade);
-  const countRef = await refOf('SC', await db.stockCount.count());
-  await db.$transaction(async (tx) => {
+  const countRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'SC', table: 'stock_counts', column: 'count_ref' });
     const c = await tx.stockCount.create({
       data: {
-        countRef, productId: d.productId, stage: d.stage, countDate: new Date(d.countDate),
+        countRef: ref, productId: d.productId, stage: d.stage, countDate: new Date(d.countDate),
         warehouseSection: d.warehouseSection, counterName: d.counterName, fiscalYear: new Date(d.countDate).getUTCFullYear(),
         systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(variance),
         status: 'SUBMITTED', notes, countedById: session.userId,
@@ -193,8 +203,9 @@ export async function createStockCountAction(_prev: ActionState, formData: FormD
     });
     await writeAudit(tx, {
       actorId: session.userId, actorRole: session.role, entityType: 'STOCK_COUNT', entityId: c.id, action: 'CREATE',
-      after: { countRef, cellLabel, systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(variance), submittedSystemQtyIgnored: d.systemQtyKg !== toKgString(system) },
+      after: { countRef: ref, cellLabel, systemQtyKg: toKgString(system), countedQtyKg: toKgString(counted), varianceKg: toKgString(variance), submittedSystemQtyIgnored: d.systemQtyKg !== toKgString(system) },
     });
+    return ref;
   });
   revalidatePath('/inventory/stock-counts');
   return { ok: true, message: `Stock count ${countRef} submitted — variance ${variance.toFixed(3)} kg against the ledger.` };
@@ -244,17 +255,18 @@ export async function createReconciliationAction(_prev: ActionState, formData: F
   if (count.status !== 'VERIFIED') return { error: 'Stock count must be VERIFIED before posting a reconciliation.' };
   if (toDecimal(count.varianceKg.toString()).isZero()) return { error: 'A zero variance needs no reconciliation.' };
 
-  const reconciliationRef = await refOf('REC', await db.stockReconciliation.count());
-  await db.$transaction(async (tx) => {
+  const reconciliationRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'REC', table: 'stock_reconciliations', column: 'reconciliation_ref' });
     const r = await tx.stockReconciliation.create({
       data: {
-        reconciliationRef, stockCountId: count.id, productId: count.productId, stage: count.stage,
+        reconciliationRef: ref, stockCountId: count.id, productId: count.productId, stage: count.stage,
         adjustmentQtyKg: toKgString(count.varianceKg.toString()),
         adjustmentValueNgn: parsed.data.adjustmentValueNgn ? toMoneyString(parsed.data.adjustmentValueNgn) : null,
         reason: parsed.data.reason, status: 'PENDING', createdById: session.userId,
       },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: r.id, action: 'CREATE', after: { reconciliationRef, adjustmentQtyKg: toKgString(count.varianceKg.toString()) } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_RECONCILIATION', entityId: r.id, action: 'CREATE', after: { reconciliationRef: ref, adjustmentQtyKg: toKgString(count.varianceKg.toString()) } });
+    return ref;
   });
   revalidatePath('/inventory/reconciliation');
   return { ok: true, message: `Reconciliation ${reconciliationRef} created (PENDING).` };

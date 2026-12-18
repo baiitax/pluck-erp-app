@@ -48,6 +48,7 @@ const farmMore: MobileSheetLink[] = [
   { label: 'Health & Biosecurity', href: '/farm/health' },
   { label: 'Farm Gate Sales', href: '/farm/sales' },
   { label: 'Farm Expenses', href: '/farm/expenses' },
+  { label: 'Daily report', href: '/farm/daily-report' },
   { label: 'Governance tickets', href: '/governance/tickets' },
 ];
 export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER'; allowedHrefs: string[]; counts: Record<string, number | null> }) {
@@ -64,7 +65,16 @@ export default function MobileBottomNav({ role, allowedHrefs, counts }: { role: 
     return () => { clearTimeout(timer); document.removeEventListener('focusin', update); document.removeEventListener('focusout', afterBlur); };
   }, []);
   const permitted = (items: MobileSheetLink[]) => items.filter(item => allowedHrefs.includes(item.href));
-  const approvalLinks = permitted(triage).map(item => ({ ...item, count: counts[item.href] ?? null }));
+  // A href the shell does not track must render NO badge, exactly as the
+  // Sidebar's `PendingBadge` does. `counts[item.href] ?? null` turned an absent
+  // key into `null`, which this sheet prints as the word "Unavailable" — so
+  // every untracked triage link claimed its count was unavailable when there
+  // was simply nothing to count.
+  const approvalLinks = permitted(triage).map(item =>
+    Object.prototype.hasOwnProperty.call(counts, item.href)
+      ? { ...item, count: counts[item.href] ?? null }
+      : { ...item },
+  );
   const knownCounts = approvalLinks.map(item => item.count);
   const aggregate = knownCounts.some(value => value === null) ? null : knownCounts.reduce<number>((sum, value) => sum + (value ?? 0), 0);
   const menu = permitted(NAV_SECTIONS.flatMap(section => section.items.map(item => ({ label: `${section.title} · ${item.label}`, href: item.href }))));

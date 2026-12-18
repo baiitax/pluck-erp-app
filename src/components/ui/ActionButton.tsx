@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { BsArrowRepeat, BsCheckCircle, BsExclamationCircle } from 'react-icons/bs';
+import { describeActionError } from '@/lib/action-error-text';
 
 /**
  * A single-click approval that can actually fail loudly.
@@ -26,6 +27,7 @@ export default function ActionButton({
   pendingLabel,
   className = '',
   label,
+  selfCaptured = false,
 }: {
   /** Resolves to `{ ok, message }` or `{ error }` so the reason is shown inline. */
   action: (fd: FormData) => Promise<{ ok?: boolean; error?: string; message?: string } | void>;
@@ -37,6 +39,14 @@ export default function ActionButton({
   className?: string;
   /** Accessible label when the button text alone would be ambiguous (table rows). */
   label?: string;
+  /**
+   * TRUE when the signed-in approver is also the officer who captured the
+   * document. The server will refuse a self-approval unless it comes from a
+   * DIRECTOR with a written justification (see lib/dual-control.ts), so the
+   * button asks for that justification up front instead of failing on click.
+   * Skipped entirely in the normal two-person case.
+   */
+  selfCaptured?: boolean;
 }) {
   const [pending, start] = useTransition();
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
@@ -50,20 +60,29 @@ export default function ActionButton({
         aria-label={label}
         onClick={() => {
           setResult(null);
+          let justification: string | null = null;
+          if (selfCaptured) {
+            const j = window.prompt(
+              `${typeof children === 'string' ? children : 'Approve'} — you recorded this document too. Say why no second approver is available (at least 12 characters). This is stored on the record.`,
+            );
+            if (j === null) return; // cancelled — do not post
+            justification = j.trim();
+          }
           start(async () => {
             try {
               const fd = new FormData();
               fd.set('id', id);
               for (const [key, value] of Object.entries(fields ?? {})) fd.set(key, value);
+              if (justification) fd.set('selfApprovalReason', justification);
               const outcome = await action(fd);
               if (outcome && outcome.error) {
-                setResult({ ok: false, text: describe(outcome.error) });
+                setResult({ ok: false, text: describeActionError(outcome.error) });
                 return;
               }
               setResult({ ok: true, text: outcome?.message ?? 'Posted' });
               router.refresh();
             } catch (error) {
-              setResult({ ok: false, text: describe(error) });
+              setResult({ ok: false, text: describeActionError(error) });
             }
           });
         }}
@@ -86,13 +105,3 @@ export default function ActionButton({
   );
 }
 
-/** Server-action errors arrive as plain Error; keep the operator-facing sentence. */
-function describe(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
-  // Next prefixes server-action failures with a digest line in production.
-  const cleaned = message.split('\n').filter((line) => !/^Digest:/i.test(line)).join(' ').trim();
-  if (/^UNAUTHENTICATED$/.test(cleaned)) return 'Your session has expired — sign in again.';
-  if (/^FORBIDDEN/.test(cleaned)) return 'You do not have permission to approve this.';
-  if (/^NEXT_REDIRECT/.test(cleaned)) return 'Redirected — reload the page.';
-  return cleaned.slice(0, 220) || 'The action failed.';
-}

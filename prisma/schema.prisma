@@ -313,6 +313,12 @@ model User {
   /// TRUE for accounts migrated from a legacy plaintext password: the holder
   /// must set a new password at next sign-in.
   mustChangePassword Boolean @default(false) @map("must_change_password")
+  /// Bumped whenever the password is rotated. The signed session cookie carries
+  /// the value it was minted at; `getCurrentUser()` refuses a cookie whose
+  /// value no longer matches the row, so rotating a compromised password
+  /// revokes every other session for that account instead of leaving them
+  /// valid until the token expires.
+  sessionVersion Int @default(0) @map("session_version")
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
@@ -1124,6 +1130,13 @@ model Expense {
   /// Operating division this cost belongs to. Existing rows default to the
   /// gum-arabic export business; farm-house costs are POULTRY_FARM.
   division      BusinessDivision @default(AGRO_EXPORT)
+  /// The farm site a POULTRY_FARM expense belongs to, taken from the raising
+  /// manager's primary site. NULL means "not attributable to a site" — the
+  /// export divisions never set it, and rows raised before this column existed
+  /// stay NULL. A single-site farm report only counts its own rows and says so
+  /// when unattributed farm expenses exist, instead of pulling every site's
+  /// costs into one site's cash figure.
+  farmSiteId    String?         @map("farm_site_id") @db.Uuid
   receiptUrl    String?       @map("receipt_url") @db.VarChar(500)
   notes         String?       @db.Text
   expenseById   String        @map("expense_by_id") @db.Uuid
@@ -1133,6 +1146,7 @@ model Expense {
   updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   category   ExpenseCategory @relation(fields: [categoryId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite   FarmSite?       @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
   expenseBy  User            @relation("ExpenseRecordedBy", fields: [expenseById], references: [id], onUpdate: Cascade, onDelete: Restrict)
   approvedBy User?           @relation("ExpenseApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
@@ -1140,6 +1154,7 @@ model Expense {
   @@index([categoryId, expenseDate])
   @@index([status, expenseDate])
   @@index([expenseDate])
+  @@index([farmSiteId, expenseDate])
   @@map("expenses")
 }
 
@@ -1591,6 +1606,7 @@ model FarmSite {
   eggCollections  DailyEggCollection[]
   eggRoomStocks   EggRoomStock[]
   saleOrders      FarmSaleOrder[]
+  expenses        Expense[]
 
   @@index([isActive])
   @@map("farm_sites")

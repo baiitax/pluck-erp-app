@@ -132,6 +132,7 @@ export const UserScalarFieldEnum = {
   role: 'role',
   isActive: 'isActive',
   mustChangePassword: 'mustChangePassword',
+  sessionVersion: 'sessionVersion',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -633,6 +634,7 @@ export const ExpenseScalarFieldEnum = {
   bankAccountId: 'bankAccountId',
   status: 'status',
   division: 'division',
+  farmSiteId: 'farmSiteId',
   receiptUrl: 'receiptUrl',
   notes: 'notes',
   expenseById: 'expenseById',

@@ -51,6 +51,13 @@ export interface FarmDayInput {
   intakes: DailyIntakeInput[];
   sales: DailySaleInput[];
   expenses: DailyExpenseInput[];
+  /**
+   * POULTRY_FARM expenses for the day that carry no farm site. A single-site
+   * report cannot attribute them, so it excludes them and names the figure
+   * instead of silently folding every site's spend into one site's cash line.
+   */
+  unattributedExpensesNgn?: string;
+  unattributedExpenseCount?: number;
   inputReceiptsNgn: string;
   inputReceipts: number;
   eggRoomValueNgn: string;
@@ -69,7 +76,7 @@ export async function loadFarmDayInput(reportDate: string, siteId: string | null
   const { start, end } = dayWindow(reportDate);
   const siteWhere = siteId ? { farmSiteId: siteId } : undefined;
 
-  const [logs, eggs, intakes, sales, pendingSales, expenses, inputTxs, eggStocks, storeItems, flocks, site] = await Promise.all([
+  const [logs, eggs, intakes, sales, pendingSales, expenses, inputTxs, eggStocks, storeItems, flocks, site, unattributedExpenses] = await Promise.all([
     db.dailyFlockLog.findMany({
       where: { logDate: { gte: start, lt: end }, ...(siteId ? { poultryHouse: { farmSiteId: siteId } } : {}) },
       include: { flockBatch: { select: { batchRef: true, flockType: true, status: true } }, poultryHouse: { select: { name: true } } },
@@ -93,10 +100,17 @@ export async function loadFarmDayInput(reportDate: string, siteId: string | null
       where: { saleDate: { gte: start, lt: end }, approvalStatus: 'PENDING', ...siteWhere },
       select: { totalAmountNgn: true },
     }),
+    // Farm expenses attributed to this site. A site report must not count
+    // another site's costs; rows with no site (raised before the column
+    // existed, or by someone with no farm-manager record) are counted
+    // separately and named in the alerts rather than folded into this site's
+    // cash figure.
     db.expense.findMany({
-      where: { division: 'POULTRY_FARM', expenseDate: { gte: start, lt: end } },
+      where: { division: 'POULTRY_FARM', expenseDate: { gte: start, lt: end }, ...(siteId ? { farmSiteId: siteId } : {}) },
       orderBy: { id: 'asc' },
     }),
+
+
     db.farmInputTransaction.findMany({
       where: { txDate: { gte: start, lt: end }, status: 'APPROVED', ...(siteId ? { item: { farmSiteId: siteId } } : {}) },
       select: { totalCostNgn: true },
@@ -105,6 +119,12 @@ export async function loadFarmDayInput(reportDate: string, siteId: string | null
     db.farmInputItem.findMany({ where: siteId ? { farmSiteId: siteId } : {}, select: { carryingValueNgn: true } }),
     db.flockBatch.findMany({ where: siteWhere ?? {} }),
     siteId ? db.farmSite.findUnique({ where: { id: siteId }, select: { siteCode: true, name: true } }) : Promise.resolve(null),
+    siteId
+      ? db.expense.findMany({
+          where: { division: 'POULTRY_FARM', expenseDate: { gte: start, lt: end }, farmSiteId: null },
+          select: { amountNgn: true },
+        })
+      : Promise.resolve([] as Array<{ amountNgn: unknown }>),
   ]);
 
   const siteLabel = site
@@ -142,6 +162,7 @@ export async function loadFarmDayInput(reportDate: string, siteId: string | null
       crackedEggs: e.crackedEggs,
       brokenSpoiledEggs: e.brokenSpoiledEggs,
       henDayProductionPct: e.henDayProductionPct.toString(),
+      openingLiveHens: e.openingLiveHens,
     })),
     intakes: intakes.map((f) => ({
       batchRef: f.batchRef,
@@ -160,6 +181,8 @@ export async function loadFarmDayInput(reportDate: string, siteId: string | null
       approvalStatus: String(s.approvalStatus),
     })),
     expenses: expenses.map((x) => ({ totalAmountNgn: x.amountNgn.toString() })),
+    unattributedExpensesNgn: sum(unattributedExpenses.map((x) => x.amountNgn as Decimal)).toFixed(2),
+    unattributedExpenseCount: unattributedExpenses.length,
     inputReceiptsNgn: sum(inputTxs.map((t) => t.totalCostNgn)).toFixed(2),
     inputReceipts: inputTxs.length,
     eggRoomValueNgn: sum(eggStocks.map((s) => s.carryingValueNgn)).toFixed(2),
@@ -179,9 +202,22 @@ export async function previewFarmDayReport(reportDate: string, siteId: string | 
   return { payload: buildDailyReportPayload(input), siteLabel: input.siteLabel };
 }
 
-/** Every generated report, newest first. Superseded versions remain visible. */
-export async function getFarmDailyReports(limit = 60): Promise<FarmDailyReportRecord[]> {
+/**
+ * Every generated report, newest first. Superseded versions remain visible.
+ *
+ * `siteIds` SCOPE: pass the caller's permitted site ids to restrict the archive
+ * to reports for those sites (a report with `farmSiteId = null` is the
+ * consolidated view and is only shown to an all-sites reader). Omitting it
+ * returns everything — used by the all-sites CFO/Director views and the tests.
+ */
+export async function getFarmDailyReports(limit = 60, siteIds?: string[] | null): Promise<FarmDailyReportRecord[]> {
+  const where = siteIds && siteIds.length > 0
+    ? { OR: [{ farmSiteId: { in: siteIds } }, { farmSiteId: null }] }
+    : siteIds && siteIds.length === 0
+      ? { id: { in: [] as string[] } }
+      : {};
   const rows = await db.farmDailyReport.findMany({
+    where,
     orderBy: [{ reportDate: 'desc' }, { version: 'desc' }],
     take: limit,
     include: { generatedBy: { select: { fullName: true } } },
@@ -211,13 +247,19 @@ export async function getFarmDailyReports(limit = 60): Promise<FarmDailyReportRe
   }));
 }
 
-/** One report by id (the archive detail / PDF path). */
-export async function getFarmDailyReport(id: string): Promise<FarmDailyReportRecord | null> {
+/**
+ * One report by id (the archive detail / PDF path).
+ * `siteIds` restricts the read to the caller's permitted sites, so a scoped
+ * manager cannot open another site's frozen report by guessing its id.
+ */
+export async function getFarmDailyReport(id: string, siteIds?: string[] | null): Promise<FarmDailyReportRecord | null> {
   const r = await db.farmDailyReport.findUnique({
     where: { id },
     include: { generatedBy: { select: { fullName: true } } },
   });
   if (!r) return null;
+  if (siteIds && r.farmSiteId && !siteIds.includes(r.farmSiteId)) return null;
+  if (siteIds && !r.farmSiteId) return null;
   return {
     id: r.id,
     reportRef: r.reportRef,

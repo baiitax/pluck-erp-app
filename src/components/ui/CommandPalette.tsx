@@ -25,6 +25,8 @@ const QUICK_ACTIONS: PaletteAction[] = [
   { label: 'Container cost calculator', href: '/tools/cost-calculator', hint: 'Decision tool', requires: '/tools/cost-calculator' },
   { label: 'Open imprest & petty cash', href: '/treasury/imprest', hint: 'Treasury', requires: '/treasury/imprest' },
   { label: 'Management report', href: '/reports/management', hint: 'Reports', requires: '/reports/management' },
+  { label: 'Farm daily report', href: '/farm/daily-report', hint: 'Poultry farm', requires: '/farm/daily-report' },
+  { label: 'Farm records console', href: '/dashboard/executive/farm-records', hint: 'Poultry farm', requires: '/dashboard/executive/farm-records' },
 ];
 
 interface Entry {

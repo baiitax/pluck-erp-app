@@ -8,16 +8,9 @@ import { requireActionSession } from '@/lib/session';
 import { assertDualControl, dualControlAuditFields, readJustification, selfApprovalReasonSuffix } from '@/lib/dual-control';
 import { money, toDecimal, toKgString, toMoneyString, toRateString } from '@/lib/money';
 import { stockPurchaseSchema, supplierAdvanceSchema, supplierSchema } from '@/schemas';
+import { allocateRef } from '@/lib/ref-sequence';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
-
-async function nextRef(prefix: string, model: 'stockPurchase' | 'supplierAdvance'): Promise<string> {
-  const year = new Date().getUTCFullYear();
-  const count = model === 'stockPurchase'
-    ? await db.stockPurchase.count()
-    : await db.supplierAdvance.count();
-  return `${prefix}-${year}-${String(count + 1).padStart(4, '0')}`;
-}
 
 export async function createStockPurchaseAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   let session;
@@ -38,9 +31,9 @@ export async function createStockPurchaseAction(_prev: ActionState, formData: Fo
   const qty = toDecimal(d.qtyKg);
   const unitCost = toDecimal(d.unitCostNgn);
   const total = money(qty.times(unitCost));
-  const stockRef = await nextRef('STK', 'stockPurchase');
-
-  await db.$transaction(async (tx) => {
+  // Allocated inside the transaction that inserts it (see lib/ref-sequence.ts).
+  const stockRef = await db.$transaction(async (tx) => {
+    const stockRef = await allocateRef(tx, { prefix: 'STK', table: 'stock_purchases', column: 'stock_ref' });
     const sp = await tx.stockPurchase.create({
       data: {
         stockRef,
@@ -57,6 +50,7 @@ export async function createStockPurchaseAction(_prev: ActionState, formData: Fo
       },
     });
     await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'STOCK_PURCHASE', entityId: sp.id, action: 'CREATE', after: { stockRef, qtyKg: toKgString(qty), totalNgn: toMoneyString(total) } });
+    return stockRef;
   });
 
   revalidatePath('/procurement/stock-purchases');
@@ -127,11 +121,11 @@ export async function createSupplierAdvanceAction(_prev: ActionState, formData: 
   if (d.entryType === 'REFUND' && amount.gt(0)) amount = amount.neg(); // refunds are outflows from agent
   if (amount.isZero()) return { error: 'Amount cannot be zero.' };
 
-  const ref = await nextRef('ADV', 'supplierAdvance');
-  await db.$transaction(async (tx) => {
+  const ref = await db.$transaction(async (tx) => {
+    const transactionRef = await allocateRef(tx, { prefix: 'ADV', table: 'supplier_advances', column: 'transaction_ref' });
     const adv = await tx.supplierAdvance.create({
       data: {
-        transactionRef: ref,
+        transactionRef,
         supplierId: d.supplierId,
         productId: d.productId || null,
         bankAccountId: d.bankAccountId || null,
@@ -142,7 +136,8 @@ export async function createSupplierAdvanceAction(_prev: ActionState, formData: 
         recordedById: session.userId,
       },
     });
-    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'SUPPLIER_ADVANCE', entityId: adv.id, action: 'CREATE', after: { transactionRef: ref, entryType: d.entryType, amountNgn: toMoneyString(amount) } });
+    await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'SUPPLIER_ADVANCE', entityId: adv.id, action: 'CREATE', after: { transactionRef, entryType: d.entryType, amountNgn: toMoneyString(amount) } });
+    return transactionRef;
   });
 
   revalidatePath('/procurement/supplier-advances');

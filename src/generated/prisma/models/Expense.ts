@@ -49,6 +49,7 @@ export type ExpenseMinAggregateOutputType = {
   bankAccountId: string | null
   status: $Enums.ExpenseStatus | null
   division: $Enums.BusinessDivision | null
+  farmSiteId: string | null
   receiptUrl: string | null
   notes: string | null
   expenseById: string | null
@@ -71,6 +72,7 @@ export type ExpenseMaxAggregateOutputType = {
   bankAccountId: string | null
   status: $Enums.ExpenseStatus | null
   division: $Enums.BusinessDivision | null
+  farmSiteId: string | null
   receiptUrl: string | null
   notes: string | null
   expenseById: string | null
@@ -93,6 +95,7 @@ export type ExpenseCountAggregateOutputType = {
   bankAccountId: number
   status: number
   division: number
+  farmSiteId: number
   receiptUrl: number
   notes: number
   expenseById: number
@@ -125,6 +128,7 @@ export type ExpenseMinAggregateInputType = {
   bankAccountId?: true
   status?: true
   division?: true
+  farmSiteId?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -147,6 +151,7 @@ export type ExpenseMaxAggregateInputType = {
   bankAccountId?: true
   status?: true
   division?: true
+  farmSiteId?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -169,6 +174,7 @@ export type ExpenseCountAggregateInputType = {
   bankAccountId?: true
   status?: true
   division?: true
+  farmSiteId?: true
   receiptUrl?: true
   notes?: true
   expenseById?: true
@@ -278,6 +284,7 @@ export type ExpenseGroupByOutputType = {
   bankAccountId: string | null
   status: $Enums.ExpenseStatus
   division: $Enums.BusinessDivision
+  farmSiteId: string | null
   receiptUrl: string | null
   notes: string | null
   expenseById: string
@@ -323,6 +330,7 @@ export type ExpenseWhereInput = {
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
+  farmSiteId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -331,6 +339,7 @@ export type ExpenseWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   category?: Prisma.XOR<Prisma.ExpenseCategoryScalarRelationFilter, Prisma.ExpenseCategoryWhereInput>
+  farmSite?: Prisma.XOR<Prisma.FarmSiteNullableScalarRelationFilter, Prisma.FarmSiteWhereInput> | null
   expenseBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
@@ -348,6 +357,7 @@ export type ExpenseOrderByWithRelationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   division?: Prisma.SortOrder
+  farmSiteId?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -356,6 +366,7 @@ export type ExpenseOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   category?: Prisma.ExpenseCategoryOrderByWithRelationInput
+  farmSite?: Prisma.FarmSiteOrderByWithRelationInput
   expenseBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
 }
@@ -376,6 +387,7 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
+  farmSiteId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -384,6 +396,7 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Expense"> | Date | string
   category?: Prisma.XOR<Prisma.ExpenseCategoryScalarRelationFilter, Prisma.ExpenseCategoryWhereInput>
+  farmSite?: Prisma.XOR<Prisma.FarmSiteNullableScalarRelationFilter, Prisma.FarmSiteWhereInput> | null
   expenseBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "expenseRef">
@@ -401,6 +414,7 @@ export type ExpenseOrderByWithAggregationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   division?: Prisma.SortOrder
+  farmSiteId?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -431,6 +445,7 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   bankAccountId?: Prisma.UuidNullableWithAggregatesFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusWithAggregatesFilter<"Expense"> | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"Expense"> | $Enums.BusinessDivision
+  farmSiteId?: Prisma.UuidNullableWithAggregatesFilter<"Expense"> | string | null
   receiptUrl?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidWithAggregatesFilter<"Expense"> | string
@@ -458,6 +473,7 @@ export type ExpenseCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.ExpenseCategoryCreateNestedOneWithoutExpensesInput
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutExpensesInput
   expenseBy: Prisma.UserCreateNestedOneWithoutRecordedExpensesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedExpensesInput
 }
@@ -475,6 +491,7 @@ export type ExpenseUncheckedCreateInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -502,6 +519,7 @@ export type ExpenseUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ExpenseCategoryUpdateOneRequiredWithoutExpensesNestedInput
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutExpensesNestedInput
   expenseBy?: Prisma.UserUpdateOneRequiredWithoutRecordedExpensesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedExpensesNestedInput
 }
@@ -519,6 +537,7 @@ export type ExpenseUncheckedUpdateInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -541,6 +560,7 @@ export type ExpenseCreateManyInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -582,6 +602,7 @@ export type ExpenseUncheckedUpdateManyInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -614,6 +635,7 @@ export type ExpenseCountOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   division?: Prisma.SortOrder
+  farmSiteId?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -640,6 +662,7 @@ export type ExpenseMaxOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   division?: Prisma.SortOrder
+  farmSiteId?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -662,6 +685,7 @@ export type ExpenseMinOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   division?: Prisma.SortOrder
+  farmSiteId?: Prisma.SortOrder
   receiptUrl?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   expenseById?: Prisma.SortOrder
@@ -805,6 +829,48 @@ export type EnumExpenseStatusFieldUpdateOperationsInput = {
   set?: $Enums.ExpenseStatus
 }
 
+export type ExpenseCreateNestedManyWithoutFarmSiteInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput> | Prisma.ExpenseCreateWithoutFarmSiteInput[] | Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput | Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput[]
+  createMany?: Prisma.ExpenseCreateManyFarmSiteInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
+export type ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput> | Prisma.ExpenseCreateWithoutFarmSiteInput[] | Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput | Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput[]
+  createMany?: Prisma.ExpenseCreateManyFarmSiteInputEnvelope
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+}
+
+export type ExpenseUpdateManyWithoutFarmSiteNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput> | Prisma.ExpenseCreateWithoutFarmSiteInput[] | Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput | Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutFarmSiteInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutFarmSiteInput[]
+  createMany?: Prisma.ExpenseCreateManyFarmSiteInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutFarmSiteInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutFarmSiteInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutFarmSiteInput | Prisma.ExpenseUpdateManyWithWhereWithoutFarmSiteInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
+export type ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput = {
+  create?: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput> | Prisma.ExpenseCreateWithoutFarmSiteInput[] | Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput[]
+  connectOrCreate?: Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput | Prisma.ExpenseCreateOrConnectWithoutFarmSiteInput[]
+  upsert?: Prisma.ExpenseUpsertWithWhereUniqueWithoutFarmSiteInput | Prisma.ExpenseUpsertWithWhereUniqueWithoutFarmSiteInput[]
+  createMany?: Prisma.ExpenseCreateManyFarmSiteInputEnvelope
+  set?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  disconnect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  delete?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  connect?: Prisma.ExpenseWhereUniqueInput | Prisma.ExpenseWhereUniqueInput[]
+  update?: Prisma.ExpenseUpdateWithWhereUniqueWithoutFarmSiteInput | Prisma.ExpenseUpdateWithWhereUniqueWithoutFarmSiteInput[]
+  updateMany?: Prisma.ExpenseUpdateManyWithWhereWithoutFarmSiteInput | Prisma.ExpenseUpdateManyWithWhereWithoutFarmSiteInput[]
+  deleteMany?: Prisma.ExpenseScalarWhereInput | Prisma.ExpenseScalarWhereInput[]
+}
+
 export type ExpenseCreateWithoutExpenseByInput = {
   id?: string
   expenseRef: string
@@ -823,6 +889,7 @@ export type ExpenseCreateWithoutExpenseByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.ExpenseCategoryCreateNestedOneWithoutExpensesInput
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutExpensesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedExpensesInput
 }
 
@@ -839,6 +906,7 @@ export type ExpenseUncheckedCreateWithoutExpenseByInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   approvedById?: string | null
@@ -875,6 +943,7 @@ export type ExpenseCreateWithoutApprovedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.ExpenseCategoryCreateNestedOneWithoutExpensesInput
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutExpensesInput
   expenseBy: Prisma.UserCreateNestedOneWithoutRecordedExpensesInput
 }
 
@@ -891,6 +960,7 @@ export type ExpenseUncheckedCreateWithoutApprovedByInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -941,6 +1011,7 @@ export type ExpenseScalarWhereInput = {
   bankAccountId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   status?: Prisma.EnumExpenseStatusFilter<"Expense"> | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFilter<"Expense"> | $Enums.BusinessDivision
+  farmSiteId?: Prisma.UuidNullableFilter<"Expense"> | string | null
   receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
   notes?: Prisma.StringNullableFilter<"Expense"> | string | null
   expenseById?: Prisma.UuidFilter<"Expense"> | string
@@ -983,6 +1054,7 @@ export type ExpenseCreateWithoutCategoryInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutExpensesInput
   expenseBy: Prisma.UserCreateNestedOneWithoutRecordedExpensesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedExpensesInput
 }
@@ -999,6 +1071,7 @@ export type ExpenseUncheckedCreateWithoutCategoryInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1034,6 +1107,76 @@ export type ExpenseUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.ExpenseUpdateManyMutationInput, Prisma.ExpenseUncheckedUpdateManyWithoutCategoryInput>
 }
 
+export type ExpenseCreateWithoutFarmSiteInput = {
+  id?: string
+  expenseRef: string
+  costBucket: $Enums.CostBucket
+  description: string
+  amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate: Date | string
+  vendorName?: string | null
+  truckNo?: string | null
+  bankAccountId?: string | null
+  status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
+  receiptUrl?: string | null
+  notes?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.ExpenseCategoryCreateNestedOneWithoutExpensesInput
+  expenseBy: Prisma.UserCreateNestedOneWithoutRecordedExpensesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedExpensesInput
+}
+
+export type ExpenseUncheckedCreateWithoutFarmSiteInput = {
+  id?: string
+  expenseRef: string
+  categoryId: string
+  costBucket: $Enums.CostBucket
+  description: string
+  amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate: Date | string
+  vendorName?: string | null
+  truckNo?: string | null
+  bankAccountId?: string | null
+  status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
+  receiptUrl?: string | null
+  notes?: string | null
+  expenseById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ExpenseCreateOrConnectWithoutFarmSiteInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput>
+}
+
+export type ExpenseCreateManyFarmSiteInputEnvelope = {
+  data: Prisma.ExpenseCreateManyFarmSiteInput | Prisma.ExpenseCreateManyFarmSiteInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExpenseUpsertWithWhereUniqueWithoutFarmSiteInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExpenseUpdateWithoutFarmSiteInput, Prisma.ExpenseUncheckedUpdateWithoutFarmSiteInput>
+  create: Prisma.XOR<Prisma.ExpenseCreateWithoutFarmSiteInput, Prisma.ExpenseUncheckedCreateWithoutFarmSiteInput>
+}
+
+export type ExpenseUpdateWithWhereUniqueWithoutFarmSiteInput = {
+  where: Prisma.ExpenseWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateWithoutFarmSiteInput, Prisma.ExpenseUncheckedUpdateWithoutFarmSiteInput>
+}
+
+export type ExpenseUpdateManyWithWhereWithoutFarmSiteInput = {
+  where: Prisma.ExpenseScalarWhereInput
+  data: Prisma.XOR<Prisma.ExpenseUpdateManyMutationInput, Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteInput>
+}
+
 export type ExpenseCreateManyExpenseByInput = {
   id?: string
   expenseRef: string
@@ -1047,6 +1190,7 @@ export type ExpenseCreateManyExpenseByInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   approvedById?: string | null
@@ -1068,6 +1212,7 @@ export type ExpenseCreateManyApprovedByInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1094,6 +1239,7 @@ export type ExpenseUpdateWithoutExpenseByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ExpenseCategoryUpdateOneRequiredWithoutExpensesNestedInput
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutExpensesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedExpensesNestedInput
 }
 
@@ -1110,6 +1256,7 @@ export type ExpenseUncheckedUpdateWithoutExpenseByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1131,6 +1278,7 @@ export type ExpenseUncheckedUpdateManyWithoutExpenseByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1157,6 +1305,7 @@ export type ExpenseUpdateWithoutApprovedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ExpenseCategoryUpdateOneRequiredWithoutExpensesNestedInput
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutExpensesNestedInput
   expenseBy?: Prisma.UserUpdateOneRequiredWithoutRecordedExpensesNestedInput
 }
 
@@ -1173,6 +1322,7 @@ export type ExpenseUncheckedUpdateWithoutApprovedByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1194,6 +1344,7 @@ export type ExpenseUncheckedUpdateManyWithoutApprovedByInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expenseById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1214,6 +1365,7 @@ export type ExpenseCreateManyCategoryInput = {
   bankAccountId?: string | null
   status?: $Enums.ExpenseStatus
   division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
   receiptUrl?: string | null
   notes?: string | null
   expenseById: string
@@ -1240,6 +1392,7 @@ export type ExpenseUpdateWithoutCategoryInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutExpensesNestedInput
   expenseBy?: Prisma.UserUpdateOneRequiredWithoutRecordedExpensesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedExpensesNestedInput
 }
@@ -1247,6 +1400,95 @@ export type ExpenseUpdateWithoutCategoryInput = {
 export type ExpenseUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   expenseRef?: Prisma.StringFieldUpdateOperationsInput | string
+  costBucket?: Prisma.EnumCostBucketFieldUpdateOperationsInput | $Enums.CostBucket
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expenseById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ExpenseUncheckedUpdateManyWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expenseRef?: Prisma.StringFieldUpdateOperationsInput | string
+  costBucket?: Prisma.EnumCostBucketFieldUpdateOperationsInput | $Enums.CostBucket
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expenseById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ExpenseCreateManyFarmSiteInput = {
+  id?: string
+  expenseRef: string
+  categoryId: string
+  costBucket: $Enums.CostBucket
+  description: string
+  amountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate: Date | string
+  vendorName?: string | null
+  truckNo?: string | null
+  bankAccountId?: string | null
+  status?: $Enums.ExpenseStatus
+  division?: $Enums.BusinessDivision
+  receiptUrl?: string | null
+  notes?: string | null
+  expenseById: string
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ExpenseUpdateWithoutFarmSiteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expenseRef?: Prisma.StringFieldUpdateOperationsInput | string
+  costBucket?: Prisma.EnumCostBucketFieldUpdateOperationsInput | $Enums.CostBucket
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  truckNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumExpenseStatusFieldUpdateOperationsInput | $Enums.ExpenseStatus
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.ExpenseCategoryUpdateOneRequiredWithoutExpensesNestedInput
+  expenseBy?: Prisma.UserUpdateOneRequiredWithoutRecordedExpensesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedExpensesNestedInput
+}
+
+export type ExpenseUncheckedUpdateWithoutFarmSiteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  expenseRef?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   costBucket?: Prisma.EnumCostBucketFieldUpdateOperationsInput | $Enums.CostBucket
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1265,9 +1507,10 @@ export type ExpenseUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ExpenseUncheckedUpdateManyWithoutCategoryInput = {
+export type ExpenseUncheckedUpdateManyWithoutFarmSiteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   expenseRef?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   costBucket?: Prisma.EnumCostBucketFieldUpdateOperationsInput | $Enums.CostBucket
   description?: Prisma.StringFieldUpdateOperationsInput | string
   amountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1301,6 +1544,7 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bankAccountId?: boolean
   status?: boolean
   division?: boolean
+  farmSiteId?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1309,6 +1553,7 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
@@ -1326,6 +1571,7 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   bankAccountId?: boolean
   status?: boolean
   division?: boolean
+  farmSiteId?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1334,6 +1580,7 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
@@ -1351,6 +1598,7 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   bankAccountId?: boolean
   status?: boolean
   division?: boolean
+  farmSiteId?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1359,6 +1607,7 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["expense"]>
@@ -1376,6 +1625,7 @@ export type ExpenseSelectScalar = {
   bankAccountId?: boolean
   status?: boolean
   division?: boolean
+  farmSiteId?: boolean
   receiptUrl?: boolean
   notes?: boolean
   expenseById?: boolean
@@ -1385,19 +1635,22 @@ export type ExpenseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "expenseRef" | "categoryId" | "costBucket" | "description" | "amountNgn" | "expenseDate" | "vendorName" | "truckNo" | "bankAccountId" | "status" | "division" | "receiptUrl" | "notes" | "expenseById" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "expenseRef" | "categoryId" | "costBucket" | "description" | "amountNgn" | "expenseDate" | "vendorName" | "truckNo" | "bankAccountId" | "status" | "division" | "farmSiteId" | "receiptUrl" | "notes" | "expenseById" | "approvedById" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
 export type ExpenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }
 export type ExpenseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }
 export type ExpenseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
+  farmSite?: boolean | Prisma.Expense$farmSiteArgs<ExtArgs>
   expenseBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Expense$approvedByArgs<ExtArgs>
 }
@@ -1406,6 +1659,7 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Expense"
   objects: {
     category: Prisma.$ExpenseCategoryPayload<ExtArgs>
+    farmSite: Prisma.$FarmSitePayload<ExtArgs> | null
     expenseBy: Prisma.$UserPayload<ExtArgs>
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
   }
@@ -1426,6 +1680,15 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      * gum-arabic export business; farm-house costs are POULTRY_FARM.
      */
     division: $Enums.BusinessDivision
+    /**
+     * The farm site a POULTRY_FARM expense belongs to, taken from the raising
+     * manager's primary site. NULL means "not attributable to a site" — the
+     * export divisions never set it, and rows raised before this column existed
+     * stay NULL. A single-site farm report only counts its own rows and says so
+     * when unattributed farm expenses exist, instead of pulling every site's
+     * costs into one site's cash figure.
+     */
+    farmSiteId: string | null
     receiptUrl: string | null
     notes: string | null
     expenseById: string
@@ -1828,6 +2091,7 @@ readonly fields: ExpenseFieldRefs;
 export interface Prisma__ExpenseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.ExpenseCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExpenseCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__ExpenseCategoryClient<runtime.Types.Result.GetResult<Prisma.$ExpenseCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  farmSite<T extends Prisma.Expense$farmSiteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$farmSiteArgs<ExtArgs>>): Prisma.Prisma__FarmSiteClient<runtime.Types.Result.GetResult<Prisma.$FarmSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   expenseBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.Expense$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Expense$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1871,6 +2135,7 @@ export interface ExpenseFieldRefs {
   readonly bankAccountId: Prisma.FieldRef<"Expense", 'String'>
   readonly status: Prisma.FieldRef<"Expense", 'ExpenseStatus'>
   readonly division: Prisma.FieldRef<"Expense", 'BusinessDivision'>
+  readonly farmSiteId: Prisma.FieldRef<"Expense", 'String'>
   readonly receiptUrl: Prisma.FieldRef<"Expense", 'String'>
   readonly notes: Prisma.FieldRef<"Expense", 'String'>
   readonly expenseById: Prisma.FieldRef<"Expense", 'String'>
@@ -2276,6 +2541,25 @@ export type ExpenseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Expenses to delete.
    */
   limit?: number
+}
+
+/**
+ * Expense.farmSite
+ */
+export type Expense$farmSiteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FarmSite
+   */
+  select?: Prisma.FarmSiteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FarmSite
+   */
+  omit?: Prisma.FarmSiteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FarmSiteInclude<ExtArgs> | null
+  where?: Prisma.FarmSiteWhereInput
 }
 
 /**

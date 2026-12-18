@@ -6,6 +6,7 @@ import { registerPdfFonts } from '@/lib/pdf/fonts';
 import FarmDailyReportPdf from '@/lib/pdf/farm-daily-report';
 import { canRoleAccessPath } from '@/lib/route-access';
 import { can } from '@/lib/rbac';
+import { resolveFarmScope } from '@/lib/farm-scope';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,7 +31,14 @@ export async function GET(
 
   const { id } = await context.params;
   try {
-    const report = await getFarmDailyReport(decodeURIComponent(id));
+    // SITE SCOPE. `farm.read` says the caller may read farm data, not WHICH
+    // site's data. Without this a manager assigned to Kano could download
+    // Abuja's frozen report by guessing or reusing its id — the PDF route had
+    // only the role/permission check. A scoped manager's own sites are passed
+    // through, so an out-of-scope id resolves to "not found" rather than
+    // disclosing that it exists.
+    const scope = await resolveFarmScope(user);
+    const report = await getFarmDailyReport(decodeURIComponent(id), scope.allSites ? null : scope.siteIds);
     if (!report) return NextResponse.json({ ok: false, error: 'REPORT_NOT_FOUND' }, { status: 404 });
     registerPdfFonts();
     const { renderToBuffer } = await import('@react-pdf/renderer');

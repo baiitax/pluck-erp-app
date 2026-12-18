@@ -115,6 +115,7 @@ export default async function FarmSalesPage() {
                       <ActionButton
                         action={approveFarmSaleAction}
                         id={o.id}
+                        selfCaptured={o.createdById === session.userId}
                         label={`Approve and post sale ${o.saleRef}`}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
                         pendingLabel="Posting…"

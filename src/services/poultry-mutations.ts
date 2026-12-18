@@ -23,6 +23,7 @@ import type { Prisma } from '@/generated/prisma/client';
 import { db } from '@/lib/db';
 import { Decimal, money, roundTo, toDecimal, toMoneyString, toRateString } from '@/lib/money';
 import { recordAuditLog, type AuditDb } from '@/services/audit-service';
+import { assertDualControl, dualControlAuditFields } from '@/lib/dual-control';
 import type { Role } from '@/lib/rbac';
 import {
   abnormalMortalityWriteOff,
@@ -37,6 +38,7 @@ import {
   extendWithdrawalWindow,
   henDayProductionPct,
   planLayerAmortization,
+  round2,
   transferEggProductionCost,
   transferToPointOfLay,
   GL,
@@ -141,13 +143,19 @@ export async function createFlockBatch(input: CreateFlockInput, actor: PoultryAc
  * Capitalise a flock intake: `Dr 1550 / Cr 1440` for the DOC (day-old chick)
  * cost. This is the approval gate — the flock becomes BROODING.
  */
-export async function approveFlockIntake(input: { flockBatchId: string; notes?: string | null }, actor: PoultryActor) {
+export async function approveFlockIntake(input: { flockBatchId: string; notes?: string | null; justification?: string | null }, actor: PoultryActor) {
   return db.$transaction(async (tx) => {
     await lockRow(tx, 'flock_batches', input.flockBatchId);
     const batch = await tx.flockBatch.findUniqueOrThrow({ where: { id: input.flockBatchId } });
     if (batch.status !== 'PENDING_APPROVAL') {
       throw new Error(`Flock ${batch.batchRef} is ${batch.status}, not PENDING_APPROVAL.`);
     }
+    // DUAL CONTROL — the officer who captured the intake may not also capitalise
+    // it. The whole point of the step is a second signature on the DOC cost.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: batch.createdById,
+      justification: input.justification ?? null,
+    });
     const total = toDecimal(batch.initialAcquisitionTotalNgn);
 
     // Dr 1550 / Cr 2110 — the DOC cost capitalises into the biological asset
@@ -185,7 +193,7 @@ export async function approveFlockIntake(input: { flockBatchId: string; notes?: 
       entityId: batch.id,
       action: 'APPROVE_INTAKE',
       before: { status: batch.status },
-      after: { status: 'BROODING', capitalisedNgn: toMoneyString(total), journalRef: journal?.entryRef ?? null },
+      after: { status: 'BROODING', capitalisedNgn: toMoneyString(total), journalRef: journal?.entryRef ?? null, ...dualControlAuditFields(dual) },
     });
 
     return { batch: updated, journal };
@@ -341,11 +349,17 @@ function weeksBetween(from: Date, to: Date): number {
  * the abnormal write-off; and for a laying flock transfers the day's cost into
  * egg-room inventory when the eggs are approved separately.
  */
-export async function approveDailyFlockLog(input: { logId: string; notes?: string | null }, actor: PoultryActor) {
+export async function approveDailyFlockLog(input: { logId: string; notes?: string | null; justification?: string | null }, actor: PoultryActor) {
   return db.$transaction(async (tx) => {
     await lockRow(tx, 'daily_flock_logs', input.logId);
     const log = await tx.dailyFlockLog.findUniqueOrThrow({ where: { id: input.logId } });
     if (log.status !== 'PENDING') throw new Error(`Pen log ${log.logRef} is already ${log.status}.`);
+    // DUAL CONTROL — a pen log posts feed/vet cost and any write-off to the GL;
+    // the officer who recorded it cannot also sign it off.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: log.recordedById,
+      justification: input.justification ?? null,
+    });
 
     const batch = await tx.flockBatch.findUniqueOrThrow({ where: { id: log.flockBatchId } });
     const feedCost = toDecimal(log.feedCostNgn);
@@ -420,7 +434,7 @@ export async function approveDailyFlockLog(input: { logId: string; notes?: strin
     await recordAuditLog(tx, {
       actorId: actor.userId, actorRole: actor.role,
       entityType: 'DAILY_FLOCK_LOG', entityId: log.id, action: 'APPROVE',
-      before: { status: log.status }, after: { status: 'APPROVED', journalRef, abnormalWriteOffNgn: toMoneyString(writeOff), newLiveBirds: newLive },
+      before: { status: log.status }, after: { status: 'APPROVED', journalRef, abnormalWriteOffNgn: toMoneyString(writeOff), newLiveBirds: newLive, ...dualControlAuditFields(dual) },
     });
 
     // Abnormal mortality is escalated to the CFO/Director as an approval ticket.
@@ -510,11 +524,18 @@ export async function createEggCollection(input: CreateEggCollectionInput, actor
  * inventory across the good salable eggs at the moving-average cost, and
  * raise the egg-room stock rows by grade.
  */
-export async function approveEggCollection(input: { collectionId: string; dailyLayingCostNgn: string; notes?: string | null }, actor: PoultryActor) {
+export async function approveEggCollection(input: { collectionId: string; dailyLayingCostNgn: string; notes?: string | null; justification?: string | null }, actor: PoultryActor) {
   return db.$transaction(async (tx) => {
     await lockRow(tx, 'daily_egg_collections', input.collectionId);
     const collection = await tx.dailyEggCollection.findUniqueOrThrow({ where: { id: input.collectionId } });
     if (collection.status !== 'PENDING') throw new Error(`Egg collection ${collection.collectionRef} is already ${collection.status}.`);
+    const flock = await tx.flockBatch.findUniqueOrThrow({ where: { id: collection.flockBatchId }, select: { batchRef: true } });
+    // DUAL CONTROL — the transfer moves the day's laying cost from 5130 into
+    // egg-room inventory (1470); the recorder cannot also approve it.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: collection.recordedById,
+      justification: input.justification ?? null,
+    });
 
     // The day's laying cost is what the flock actually consumed that day: the
     // approved pen log's feed + medication cost, if there is one for this flock
@@ -527,22 +548,44 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
       select: { feedCostNgn: true, medicationCostNgn: true },
     });
     const loggedCost = penLog ? money(toDecimal(penLog.feedCostNgn).plus(toDecimal(penLog.medicationCostNgn))) : null;
-    const layingCostNgn = loggedCost && loggedCost.gt(0) ? loggedCost.toFixed(2) : input.dailyLayingCostNgn;
+
+    // A day with no approved pen log has no computed laying cost. Falling back
+    // to the caller's figure and letting it default to 0.00 moved the eggs into
+    // the egg room at ZERO cost: 1470 was debited ₦0.00, 5130 was credited
+    // ₦0.00, and the eggs then sat in stock at a ₦0.0000 unit cost, understating
+    // inventory and overstating the margin on every carton sold from that batch.
+    // A zero transfer is now refused with the reason, and the approver is told
+    // what to do about it — approve the pen log first, or type the day's cost.
+    const manualCost = money(toDecimal(input.dailyLayingCostNgn || '0'));
+    const layingCostNgn = loggedCost && loggedCost.gt(0) ? loggedCost : manualCost;
+
+    if (layingCostNgn.lte(0)) {
+      throw new Error(
+        `No approved pen log for ${flock.batchRef} on ${collection.collectionDate.toISOString().slice(0, 10)}, and no laying cost was entered. `
+        + 'Approving now would move the eggs into stock at ₦0.00. Approve that day\'s pen log first so the feed and medication cost can be computed, or enter the day\'s laying cost and approve again.',
+      );
+    }
 
     const transfer = transferEggProductionCost({
-      dailyLayingCostNgn: layingCostNgn,
+      dailyLayingCostNgn: layingCostNgn.toFixed(2),
       goodSalableEggs: collection.goodSalableEggs,
       memo: `Egg production cost transfer — ${collection.collectionRef}`,
     });
 
-    const journal = await postJournal(tx, {
-      entryDate: collection.collectionDate,
-      sourceType: 'DAILY_EGG_COLLECTION',
-      sourceId: collection.id,
-      memo: `Egg production → egg room — ${collection.collectionRef}`,
-      legs: transfer.legs,
-      postedById: actor.userId,
-    });
+    // `transferEggProductionCost` returns empty legs when there are no good
+    // salable eggs (every egg broken/spoiled) or the cost is nil. There is
+    // nothing to post in that case — record it, but do not open an empty
+    // journal entry against the day.
+    const journal = transfer.legs.length > 0
+      ? await postJournal(tx, {
+          entryDate: collection.collectionDate,
+          sourceType: 'DAILY_EGG_COLLECTION',
+          sourceId: collection.id,
+          memo: `Egg production → egg room — ${collection.collectionRef}`,
+          legs: transfer.legs,
+          postedById: actor.userId,
+        })
+      : null;
 
     // Add the good salable eggs to the site's egg room, grade by grade. The
     // four edible grades (JUMBO_LARGE, MEDIUM, SMALL_PULLET, CRACKED) receive
@@ -611,7 +654,7 @@ export async function approveEggCollection(input: { collectionId: string; dailyL
       actorId: actor.userId, actorRole: actor.role,
       entityType: 'DAILY_EGG_COLLECTION', entityId: collection.id, action: 'APPROVE',
       before: { status: collection.status },
-      after: { status: 'APPROVED', unitCostPerEggNgn: transfer.unitCostPerEggNgn.toFixed(4), transferredNgn: toMoneyString(transfer.totalTransferredNgn), costSource: loggedCost && loggedCost.gt(0) ? 'PEN_LOG' : 'MANUAL', journalRef: journal?.entryRef ?? null },
+      after: { status: 'APPROVED', unitCostPerEggNgn: transfer.unitCostPerEggNgn.toFixed(4), transferredNgn: toMoneyString(transfer.totalTransferredNgn), costSource: loggedCost && loggedCost.gt(0) ? 'PEN_LOG' : 'MANUAL', journalRef: journal?.entryRef ?? null, ...dualControlAuditFields(dual) },
     });
 
     return { collection: updated, journal, transfer };
@@ -668,19 +711,52 @@ export async function createFarmInputTransaction(input: CreateInputTxInput, acto
  * cost, and post the purchase to its GL account (1440 feed / 1450 vet) against
  * the payment source / the supplier or bank.
  */
-export async function approveFarmInputTransaction(input: { txId: string }, actor: PoultryActor) {
+export async function approveFarmInputTransaction(input: { txId: string; justification?: string | null }, actor: PoultryActor) {
   return db.$transaction(async (tx) => {
     await lockRow(tx, 'farm_input_transactions', input.txId);
     const t = await tx.farmInputTransaction.findUniqueOrThrow({ where: { id: input.txId }, include: { item: true } });
     if (t.status !== 'PENDING') throw new Error(`Input transaction ${t.txRef} is already ${t.status}.`);
+    // DUAL CONTROL — an input receipt moves the item's AVCO carrying value and
+    // posts 1440/1450 against cash or the farm payable; the capturer cannot also
+    // approve it.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: t.createdById,
+      justification: input.justification ?? null,
+    });
 
     const qty = toDecimal(t.qtyDelta);
     const unitCost = toDecimal(t.unitCostNgn);
     const totalCost = toDecimal(t.totalCostNgn);
     const prevQty = toDecimal(t.item.currentQty);
     const prevValue = toDecimal(t.item.carryingValueNgn);
+
+    // What the transaction does to the item's quantity and carrying value.
+    //
+    //   PURCHASE_RECEIPT          qty +, value +        (acquire at cost)
+    //   SPOILAGE_WRITEOFF         qty −, value −        (relieve at AVCO)
+    //   RECONCILIATION_ADJUSTMENT qty ±, value ±        (same sign as qty)
+    //   MILLING_INGREDIENT_ISSUE  qty −, value −        (relieve at AVCO)
+    //   FLOCK_CONSUMPTION         qty −, value −        (relieve at AVCO)
+    //   MILLING_FEED_OUTPUT       qty +, value +        (feed out of the mill)
+    //
+    // A negative-quantity movement used to add its positive `totalCostNgn` to
+    // the carrying value, so writing off a spoiled bag INCREASED the store's
+    // book value and left the ledger unmoved. Value now follows the sign of the
+    // quantity movement, and a later negative movement is valued at the item's
+    // moving-average cost — the same basis the store is carried on (IAS 2).
+    const releases = qty.lt(0) || t.txType === 'SPOILAGE_WRITEOFF';
+    const releaseQty = qty.abs();
+    const movement = releases
+      ? round2(releaseQty.times(prevQty.gt(0) ? prevValue.div(prevQty) : unitCost))
+      : totalCost;
+
     const newQty = prevQty.plus(qty);
-    const newValue = money(prevValue.plus(totalCost));
+    if (releases && newQty.lt(0)) {
+      throw new Error(
+        `Only ${prevQty.toFixed(3)} ${t.item.unitOfMeasure} of ${t.item.name} are on hand — a release of ${releaseQty.toFixed(3)} would drive the store negative.`,
+      );
+    }
+    const newValue = money(Decimal.max(0, prevValue.plus(releases ? movement.negated() : movement)));
     const newAvgCost = newQty.gt(0) ? roundTo(newValue.div(newQty), 4) : toDecimal(0);
 
     await tx.farmInputItem.update({
@@ -688,16 +764,51 @@ export async function approveFarmInputTransaction(input: { txId: string }, actor
       data: { currentQty: newQty.toFixed(3), movingAvgUnitCostNgn: newAvgCost.toFixed(4), carryingValueNgn: toMoneyString(newValue) },
     });
 
-    // Purchase receipt: Dr 1440 (feed) or 1450 (vet / medication / disinfectant),
-    // Cr 1110 (farm cash & bank) when paid by bank or cash imprest, or Cr 2110
-    // (farm trade payable) when bought on supplier credit. Crediting the same
-    // asset that was debited (the old fallback for cash and supplier credit)
-    // netted the entry to zero, so the store's ledger never moved while the
-    // item's AVCO carrying value did.
+    // EVERY approved transaction posts. A purchase debits the store and credits
+    // the payment source; a release credits the store and debits the cost
+    // account the stock went to. Before this, only PURCHASE_RECEIPT posted, so
+    // a spoilage write-off or a reconciliation adjustment moved the item's
+    // quantity and carrying value with no journal behind it — the store ledger
+    // and the store's AVCO carrying value drifted apart with each adjustment,
+    // and the trial balance never saw it.
     let journalRef: string | null = null;
-    if (t.txType === 'PURCHASE_RECEIPT') {
-      const glCode = t.item.category === 'VACCINE' || t.item.category === 'MEDICATION' || t.item.category === 'DISINFECTANT'
-        ? GL.VET_STORE : GL.FEED_STORE;
+    const glCode = t.item.category === 'VACCINE' || t.item.category === 'MEDICATION' || t.item.category === 'DISINFECTANT'
+      ? GL.VET_STORE : GL.FEED_STORE;
+
+    if (releases) {
+      if (movement.gt(0)) {
+        // Where the released stock went:
+        //   SPOILAGE_WRITEOFF                   → farm overhead 6120 (abnormal spoilage)
+        //   FLOCK_CONSUMPTION                   → egg production cost 5130
+        //   MILLING_INGREDIENT_ISSUE            → egg production cost 5130
+        //   RECONCILIATION_ADJUSTMENT (short)   → farm overhead 6120 (a book shortfall)
+        const debitCode = t.txType === 'FLOCK_CONSUMPTION' || t.txType === 'MILLING_INGREDIENT_ISSUE'
+          ? GL.FARM_COGS
+          : GL.FARM_OVERHEAD;
+        const j = await postJournal(tx, {
+          entryDate: t.txDate,
+          sourceType: 'FARM_INPUT_TX',
+          sourceId: t.id,
+          memo: `Farm input ${t.txType === 'SPOILAGE_WRITEOFF' ? 'write-off' : t.txType === 'FLOCK_CONSUMPTION' ? 'flock consumption' : t.txType === 'MILLING_INGREDIENT_ISSUE' ? 'milling issue' : 'adjustment (short)'} — ${t.txRef}`,
+          legs: [
+            { glCode: debitCode, side: 'DEBIT', amountNgn: toMoneyString(movement), memo: `Input released — ${t.item.name}` },
+            { glCode, side: 'CREDIT', amountNgn: toMoneyString(movement), memo: `Store relieved at AVCO — ${t.txRef}` },
+          ],
+          postedById: actor.userId,
+        });
+        journalRef = j?.entryRef ?? null;
+      } else if (qty.lt(0) || t.txType === 'SPOILAGE_WRITEOFF') {
+        // A release of stock that is carried at zero: the quantity moves, the
+        // value does not, and there is no journal to post. Nothing to invent.
+        journalRef = null;
+      }
+    } else if (t.txType === 'PURCHASE_RECEIPT') {
+      // Purchase receipt: Dr 1440 (feed) or 1450 (vet / medication / disinfectant),
+      // Cr 1110 (farm cash & bank) when paid by bank or cash imprest, or Cr 2110
+      // (farm trade payable) when bought on supplier credit. Crediting the same
+      // asset that was debited (the old fallback for cash and supplier credit)
+      // netted the entry to zero, so the store's ledger never moved while the
+      // item's AVCO carrying value did.
       const onCredit = t.paymentSource === 'SUPPLIER_CREDIT' || !t.paymentSource;
       const creditCode = onCredit ? GL.FARM_PAYABLE : GL.FARM_CASH;
       const j = await postJournal(tx, {
@@ -712,10 +823,30 @@ export async function approveFarmInputTransaction(input: { txId: string }, actor
         postedById: actor.userId,
       });
       journalRef = j?.entryRef ?? null;
+    } else {
+      // MILLING_FEED_OUTPUT: finished feed is produced out of ingredients that
+      // were already debited to the store, so the value moves INSIDE the store.
+      // The ingredient issue posted Dr 5130 / Cr 1440; the output brings it back
+      // Dr 1440 / Cr 5130, so the mill's conversion nets to zero on the cost
+      // line and the feed store carries the finished bags.
+      if (movement.gt(0)) {
+        const j = await postJournal(tx, {
+          entryDate: t.txDate,
+          sourceType: 'FARM_INPUT_TX',
+          sourceId: t.id,
+          memo: `Farm feed mill output — ${t.txRef}`,
+          legs: [
+            { glCode, side: 'DEBIT', amountNgn: toMoneyString(movement), memo: `Finished feed received into store — ${t.item.name}` },
+            { glCode: GL.FARM_COGS, side: 'CREDIT', amountNgn: toMoneyString(movement), memo: `Ingredients consumed by the mill — ${t.txRef}` },
+          ],
+          postedById: actor.userId,
+        });
+        journalRef = j?.entryRef ?? null;
+      }
     }
 
     const updated = await tx.farmInputTransaction.update({ where: { id: t.id }, data: { status: 'APPROVED', approvedById: actor.userId, approvedAt: new Date() } });
-    await recordAuditLog(tx, { actorId: actor.userId, actorRole: actor.role, entityType: 'FARM_INPUT_TX', entityId: t.id, action: 'APPROVE', before: { status: t.status }, after: { status: 'APPROVED', newQty: newQty.toFixed(3), movingAvgUnitCostNgn: newAvgCost.toFixed(4), journalRef } });
+    await recordAuditLog(tx, { actorId: actor.userId, actorRole: actor.role, entityType: 'FARM_INPUT_TX', entityId: t.id, action: 'APPROVE', before: { status: t.status }, after: { status: 'APPROVED', newQty: newQty.toFixed(3), movingAvgUnitCostNgn: newAvgCost.toFixed(4), journalRef, ...dualControlAuditFields(dual) } });
     return { tx: updated, journalRef };
   }, { isolationLevel: 'Serializable', timeout: 30_000 });
 }
@@ -978,11 +1109,17 @@ export async function createFarmSaleOrder(input: CreateFarmSaleInput, actor: Pou
  * Approve a farm gate sale: relieve the egg-room/bird inventory at COGS and
  * post the double entry (Dr cash/receivable, Cr revenue, Dr COGS, Cr inventory).
  */
-export async function approveFarmSaleOrder(input: { saleOrderId: string }, actor: PoultryActor) {
+export async function approveFarmSaleOrder(input: { saleOrderId: string; justification?: string | null }, actor: PoultryActor) {
   return db.$transaction(async (tx) => {
     await lockRow(tx, 'farm_sale_orders', input.saleOrderId);
     const order = await tx.farmSaleOrder.findUniqueOrThrow({ where: { id: input.saleOrderId }, include: { lines: true } });
     if (order.approvalStatus !== 'PENDING') throw new Error(`Sale ${order.saleRef} is already ${order.approvalStatus}.`);
+    // DUAL CONTROL — a gate sale relieves inventory at COGS and posts revenue;
+    // the officer who raised it cannot also approve it.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: order.createdById,
+      justification: input.justification ?? null,
+    });
 
     let cogsTotal = toDecimal(0);
     for (const line of order.lines) {
@@ -1053,7 +1190,7 @@ export async function approveFarmSaleOrder(input: { saleOrderId: string }, actor
       actorId: actor.userId, actorRole: actor.role,
       entityType: 'FARM_SALE_ORDER', entityId: order.id, action: 'APPROVE',
       before: { approvalStatus: order.approvalStatus },
-      after: { approvalStatus: 'APPROVED', revenueNgn: toMoneyString(revenue), cogsNgn: toMoneyString(cogsTotal), journalRef: journal?.entryRef ?? null },
+      after: { approvalStatus: 'APPROVED', revenueNgn: toMoneyString(revenue), cogsNgn: toMoneyString(cogsTotal), journalRef: journal?.entryRef ?? null, ...dualControlAuditFields(dual) },
     });
 
     return { order: updated, journal };

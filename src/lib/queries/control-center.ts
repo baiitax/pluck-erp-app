@@ -124,6 +124,10 @@ const emptyValuationPayload = (
     feedVetStoreNgn: new Decimal(0),
     farmInventoriesNgn: new Decimal(0),
     farmValuationNgn: new Decimal(0),
+    // The fallback payload is itself an unreadable state — never present it as
+    // a confident zero.
+    unavailable: true,
+    unavailableReason: 'The valuation payload could not be assembled.',
   },
   bridge: [],
   bridgeCheck: {
@@ -1385,7 +1389,12 @@ export async function getControlCenterData(
   // Farm valuation — one line for the dashboards. When the farm-house pack
   // could not be read the figure is NOT zero on the page: `unavailable` tells
   // the card to say so rather than to render a confident ₦0.00.
-  const farmValuation = farmPack
+  // The farm valuation is unavailable if EITHER the farm-house pack or the
+  // valuation engine's own three-ledger read failed. The engine's read used to
+  // swallow its error and return zeros, so this flag stayed false while the
+  // card printed a confident ₦0.00.
+  const farmValUnavailable = !farmPack || payload.farmValuation.unavailable === true;
+  const farmValuation = farmPack && !farmValUnavailable
     ? {
         biologicalAssetsNgn: s2(payload.farmValuation.biologicalAssetsNgn),
         eggRoomStockNgn: s2(payload.farmValuation.eggRoomStockNgn),

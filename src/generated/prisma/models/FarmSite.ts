@@ -259,6 +259,7 @@ export type FarmSiteWhereInput = {
   eggCollections?: Prisma.DailyEggCollectionListRelationFilter
   eggRoomStocks?: Prisma.EggRoomStockListRelationFilter
   saleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  expenses?: Prisma.ExpenseListRelationFilter
 }
 
 export type FarmSiteOrderByWithRelationInput = {
@@ -280,6 +281,7 @@ export type FarmSiteOrderByWithRelationInput = {
   eggCollections?: Prisma.DailyEggCollectionOrderByRelationAggregateInput
   eggRoomStocks?: Prisma.EggRoomStockOrderByRelationAggregateInput
   saleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
+  expenses?: Prisma.ExpenseOrderByRelationAggregateInput
 }
 
 export type FarmSiteWhereUniqueInput = Prisma.AtLeast<{
@@ -304,6 +306,7 @@ export type FarmSiteWhereUniqueInput = Prisma.AtLeast<{
   eggCollections?: Prisma.DailyEggCollectionListRelationFilter
   eggRoomStocks?: Prisma.EggRoomStockListRelationFilter
   saleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  expenses?: Prisma.ExpenseListRelationFilter
 }, "id" | "siteCode">
 
 export type FarmSiteOrderByWithAggregationInput = {
@@ -356,6 +359,7 @@ export type FarmSiteCreateInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateInput = {
@@ -376,6 +380,7 @@ export type FarmSiteUncheckedCreateInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUpdateInput = {
@@ -396,6 +401,7 @@ export type FarmSiteUpdateInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateInput = {
@@ -416,6 +422,7 @@ export type FarmSiteUncheckedUpdateInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateManyInput = {
@@ -451,6 +458,11 @@ export type FarmSiteUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FarmSiteNullableScalarRelationFilter = {
+  is?: Prisma.FarmSiteWhereInput | null
+  isNot?: Prisma.FarmSiteWhereInput | null
 }
 
 export type FarmSiteListRelationFilter = {
@@ -510,6 +522,22 @@ export type FarmSiteSumOrderByAggregateInput = {
 export type FarmSiteScalarRelationFilter = {
   is?: Prisma.FarmSiteWhereInput
   isNot?: Prisma.FarmSiteWhereInput
+}
+
+export type FarmSiteCreateNestedOneWithoutExpensesInput = {
+  create?: Prisma.XOR<Prisma.FarmSiteCreateWithoutExpensesInput, Prisma.FarmSiteUncheckedCreateWithoutExpensesInput>
+  connectOrCreate?: Prisma.FarmSiteCreateOrConnectWithoutExpensesInput
+  connect?: Prisma.FarmSiteWhereUniqueInput
+}
+
+export type FarmSiteUpdateOneWithoutExpensesNestedInput = {
+  create?: Prisma.XOR<Prisma.FarmSiteCreateWithoutExpensesInput, Prisma.FarmSiteUncheckedCreateWithoutExpensesInput>
+  connectOrCreate?: Prisma.FarmSiteCreateOrConnectWithoutExpensesInput
+  upsert?: Prisma.FarmSiteUpsertWithoutExpensesInput
+  disconnect?: Prisma.FarmSiteWhereInput | boolean
+  delete?: Prisma.FarmSiteWhereInput | boolean
+  connect?: Prisma.FarmSiteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FarmSiteUpdateToOneWithWhereWithoutExpensesInput, Prisma.FarmSiteUpdateWithoutExpensesInput>, Prisma.FarmSiteUncheckedUpdateWithoutExpensesInput>
 }
 
 export type FarmSiteCreateNestedManyWithoutLinkedFixedAssetInput = {
@@ -666,6 +694,102 @@ export type FarmSiteUpdateOneRequiredWithoutSaleOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FarmSiteUpdateToOneWithWhereWithoutSaleOrdersInput, Prisma.FarmSiteUpdateWithoutSaleOrdersInput>, Prisma.FarmSiteUncheckedUpdateWithoutSaleOrdersInput>
 }
 
+export type FarmSiteCreateWithoutExpensesInput = {
+  id?: string
+  siteCode: string
+  name: string
+  location: string
+  imprestFloatLimitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedFixedAsset?: Prisma.FixedAssetCreateNestedOneWithoutFarmSitesInput
+  managers?: Prisma.FarmManagerCreateNestedManyWithoutPrimarySiteInput
+  houses?: Prisma.PoultryHouseCreateNestedManyWithoutFarmSiteInput
+  flocks?: Prisma.FlockBatchCreateNestedManyWithoutFarmSiteInput
+  inputItems?: Prisma.FarmInputItemCreateNestedManyWithoutFarmSiteInput
+  millingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutFarmSiteInput
+  eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
+  eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
+  saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+}
+
+export type FarmSiteUncheckedCreateWithoutExpensesInput = {
+  id?: string
+  siteCode: string
+  name: string
+  location: string
+  linkedFixedAssetId?: string | null
+  imprestFloatLimitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutPrimarySiteInput
+  houses?: Prisma.PoultryHouseUncheckedCreateNestedManyWithoutFarmSiteInput
+  flocks?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutFarmSiteInput
+  inputItems?: Prisma.FarmInputItemUncheckedCreateNestedManyWithoutFarmSiteInput
+  millingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutFarmSiteInput
+  eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
+  eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
+  saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+}
+
+export type FarmSiteCreateOrConnectWithoutExpensesInput = {
+  where: Prisma.FarmSiteWhereUniqueInput
+  create: Prisma.XOR<Prisma.FarmSiteCreateWithoutExpensesInput, Prisma.FarmSiteUncheckedCreateWithoutExpensesInput>
+}
+
+export type FarmSiteUpsertWithoutExpensesInput = {
+  update: Prisma.XOR<Prisma.FarmSiteUpdateWithoutExpensesInput, Prisma.FarmSiteUncheckedUpdateWithoutExpensesInput>
+  create: Prisma.XOR<Prisma.FarmSiteCreateWithoutExpensesInput, Prisma.FarmSiteUncheckedCreateWithoutExpensesInput>
+  where?: Prisma.FarmSiteWhereInput
+}
+
+export type FarmSiteUpdateToOneWithWhereWithoutExpensesInput = {
+  where?: Prisma.FarmSiteWhereInput
+  data: Prisma.XOR<Prisma.FarmSiteUpdateWithoutExpensesInput, Prisma.FarmSiteUncheckedUpdateWithoutExpensesInput>
+}
+
+export type FarmSiteUpdateWithoutExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  siteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  imprestFloatLimitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedFixedAsset?: Prisma.FixedAssetUpdateOneWithoutFarmSitesNestedInput
+  managers?: Prisma.FarmManagerUpdateManyWithoutPrimarySiteNestedInput
+  houses?: Prisma.PoultryHouseUpdateManyWithoutFarmSiteNestedInput
+  flocks?: Prisma.FlockBatchUpdateManyWithoutFarmSiteNestedInput
+  inputItems?: Prisma.FarmInputItemUpdateManyWithoutFarmSiteNestedInput
+  millingRuns?: Prisma.FeedMillingRunUpdateManyWithoutFarmSiteNestedInput
+  eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
+  eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
+  saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+}
+
+export type FarmSiteUncheckedUpdateWithoutExpensesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  siteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  linkedFixedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imprestFloatLimitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managers?: Prisma.FarmManagerUncheckedUpdateManyWithoutPrimarySiteNestedInput
+  houses?: Prisma.PoultryHouseUncheckedUpdateManyWithoutFarmSiteNestedInput
+  flocks?: Prisma.FlockBatchUncheckedUpdateManyWithoutFarmSiteNestedInput
+  inputItems?: Prisma.FarmInputItemUncheckedUpdateManyWithoutFarmSiteNestedInput
+  millingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutFarmSiteNestedInput
+  eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
+  eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
+  saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+}
+
 export type FarmSiteCreateWithoutLinkedFixedAssetInput = {
   id?: string
   siteCode: string
@@ -683,6 +807,7 @@ export type FarmSiteCreateWithoutLinkedFixedAssetInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutLinkedFixedAssetInput = {
@@ -702,6 +827,7 @@ export type FarmSiteUncheckedCreateWithoutLinkedFixedAssetInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutLinkedFixedAssetInput = {
@@ -762,6 +888,7 @@ export type FarmSiteCreateWithoutManagersInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutManagersInput = {
@@ -781,6 +908,7 @@ export type FarmSiteUncheckedCreateWithoutManagersInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutManagersInput = {
@@ -816,6 +944,7 @@ export type FarmSiteUpdateWithoutManagersInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutManagersInput = {
@@ -835,6 +964,7 @@ export type FarmSiteUncheckedUpdateWithoutManagersInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutHousesInput = {
@@ -854,6 +984,7 @@ export type FarmSiteCreateWithoutHousesInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutHousesInput = {
@@ -873,6 +1004,7 @@ export type FarmSiteUncheckedCreateWithoutHousesInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutHousesInput = {
@@ -908,6 +1040,7 @@ export type FarmSiteUpdateWithoutHousesInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutHousesInput = {
@@ -927,6 +1060,7 @@ export type FarmSiteUncheckedUpdateWithoutHousesInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutFlocksInput = {
@@ -946,6 +1080,7 @@ export type FarmSiteCreateWithoutFlocksInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutFlocksInput = {
@@ -965,6 +1100,7 @@ export type FarmSiteUncheckedCreateWithoutFlocksInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutFlocksInput = {
@@ -1000,6 +1136,7 @@ export type FarmSiteUpdateWithoutFlocksInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutFlocksInput = {
@@ -1019,6 +1156,7 @@ export type FarmSiteUncheckedUpdateWithoutFlocksInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutInputItemsInput = {
@@ -1038,6 +1176,7 @@ export type FarmSiteCreateWithoutInputItemsInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutInputItemsInput = {
@@ -1057,6 +1196,7 @@ export type FarmSiteUncheckedCreateWithoutInputItemsInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutInputItemsInput = {
@@ -1092,6 +1232,7 @@ export type FarmSiteUpdateWithoutInputItemsInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutInputItemsInput = {
@@ -1111,6 +1252,7 @@ export type FarmSiteUncheckedUpdateWithoutInputItemsInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutMillingRunsInput = {
@@ -1130,6 +1272,7 @@ export type FarmSiteCreateWithoutMillingRunsInput = {
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutMillingRunsInput = {
@@ -1149,6 +1292,7 @@ export type FarmSiteUncheckedCreateWithoutMillingRunsInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutMillingRunsInput = {
@@ -1184,6 +1328,7 @@ export type FarmSiteUpdateWithoutMillingRunsInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutMillingRunsInput = {
@@ -1203,6 +1348,7 @@ export type FarmSiteUncheckedUpdateWithoutMillingRunsInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutEggCollectionsInput = {
@@ -1222,6 +1368,7 @@ export type FarmSiteCreateWithoutEggCollectionsInput = {
   millingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutEggCollectionsInput = {
@@ -1241,6 +1388,7 @@ export type FarmSiteUncheckedCreateWithoutEggCollectionsInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutEggCollectionsInput = {
@@ -1276,6 +1424,7 @@ export type FarmSiteUpdateWithoutEggCollectionsInput = {
   millingRuns?: Prisma.FeedMillingRunUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutEggCollectionsInput = {
@@ -1295,6 +1444,7 @@ export type FarmSiteUncheckedUpdateWithoutEggCollectionsInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutEggRoomStocksInput = {
@@ -1314,6 +1464,7 @@ export type FarmSiteCreateWithoutEggRoomStocksInput = {
   millingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutFarmSiteInput
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutEggRoomStocksInput = {
@@ -1333,6 +1484,7 @@ export type FarmSiteUncheckedCreateWithoutEggRoomStocksInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutFarmSiteInput
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutEggRoomStocksInput = {
@@ -1368,6 +1520,7 @@ export type FarmSiteUpdateWithoutEggRoomStocksInput = {
   millingRuns?: Prisma.FeedMillingRunUpdateManyWithoutFarmSiteNestedInput
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutEggRoomStocksInput = {
@@ -1387,6 +1540,7 @@ export type FarmSiteUncheckedUpdateWithoutEggRoomStocksInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateWithoutSaleOrdersInput = {
@@ -1406,6 +1560,7 @@ export type FarmSiteCreateWithoutSaleOrdersInput = {
   millingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutFarmSiteInput
   eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteUncheckedCreateWithoutSaleOrdersInput = {
@@ -1425,6 +1580,7 @@ export type FarmSiteUncheckedCreateWithoutSaleOrdersInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutFarmSiteInput
   eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
 }
 
 export type FarmSiteCreateOrConnectWithoutSaleOrdersInput = {
@@ -1460,6 +1616,7 @@ export type FarmSiteUpdateWithoutSaleOrdersInput = {
   millingRuns?: Prisma.FeedMillingRunUpdateManyWithoutFarmSiteNestedInput
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutSaleOrdersInput = {
@@ -1479,6 +1636,7 @@ export type FarmSiteUncheckedUpdateWithoutSaleOrdersInput = {
   millingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteCreateManyLinkedFixedAssetInput = {
@@ -1509,6 +1667,7 @@ export type FarmSiteUpdateWithoutLinkedFixedAssetInput = {
   eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateWithoutLinkedFixedAssetInput = {
@@ -1528,6 +1687,7 @@ export type FarmSiteUncheckedUpdateWithoutLinkedFixedAssetInput = {
   eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
 
 export type FarmSiteUncheckedUpdateManyWithoutLinkedFixedAssetInput = {
@@ -1555,6 +1715,7 @@ export type FarmSiteCountOutputType = {
   eggCollections: number
   eggRoomStocks: number
   saleOrders: number
+  expenses: number
 }
 
 export type FarmSiteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1566,6 +1727,7 @@ export type FarmSiteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   eggCollections?: boolean | FarmSiteCountOutputTypeCountEggCollectionsArgs
   eggRoomStocks?: boolean | FarmSiteCountOutputTypeCountEggRoomStocksArgs
   saleOrders?: boolean | FarmSiteCountOutputTypeCountSaleOrdersArgs
+  expenses?: boolean | FarmSiteCountOutputTypeCountExpensesArgs
 }
 
 /**
@@ -1634,6 +1796,13 @@ export type FarmSiteCountOutputTypeCountSaleOrdersArgs<ExtArgs extends runtime.T
   where?: Prisma.FarmSaleOrderWhereInput
 }
 
+/**
+ * FarmSiteCountOutputType without action
+ */
+export type FarmSiteCountOutputTypeCountExpensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExpenseWhereInput
+}
+
 
 export type FarmSiteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1654,6 +1823,7 @@ export type FarmSiteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   eggCollections?: boolean | Prisma.FarmSite$eggCollectionsArgs<ExtArgs>
   eggRoomStocks?: boolean | Prisma.FarmSite$eggRoomStocksArgs<ExtArgs>
   saleOrders?: boolean | Prisma.FarmSite$saleOrdersArgs<ExtArgs>
+  expenses?: boolean | Prisma.FarmSite$expensesArgs<ExtArgs>
   _count?: boolean | Prisma.FarmSiteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["farmSite"]>
 
@@ -1706,6 +1876,7 @@ export type FarmSiteInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   eggCollections?: boolean | Prisma.FarmSite$eggCollectionsArgs<ExtArgs>
   eggRoomStocks?: boolean | Prisma.FarmSite$eggRoomStocksArgs<ExtArgs>
   saleOrders?: boolean | Prisma.FarmSite$saleOrdersArgs<ExtArgs>
+  expenses?: boolean | Prisma.FarmSite$expensesArgs<ExtArgs>
   _count?: boolean | Prisma.FarmSiteCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FarmSiteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1727,6 +1898,7 @@ export type $FarmSitePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     eggCollections: Prisma.$DailyEggCollectionPayload<ExtArgs>[]
     eggRoomStocks: Prisma.$EggRoomStockPayload<ExtArgs>[]
     saleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
+    expenses: Prisma.$ExpensePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2141,6 +2313,7 @@ export interface Prisma__FarmSiteClient<T, Null = never, ExtArgs extends runtime
   eggCollections<T extends Prisma.FarmSite$eggCollectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$eggCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyEggCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   eggRoomStocks<T extends Prisma.FarmSite$eggRoomStocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$eggRoomStocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EggRoomStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   saleOrders<T extends Prisma.FarmSite$saleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$saleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  expenses<T extends Prisma.FarmSite$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2788,6 +2961,30 @@ export type FarmSite$saleOrdersArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.FarmSaleOrderScalarFieldEnum | Prisma.FarmSaleOrderScalarFieldEnum[]
+}
+
+/**
+ * FarmSite.expenses
+ */
+export type FarmSite$expensesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Expense
+   */
+  select?: Prisma.ExpenseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Expense
+   */
+  omit?: Prisma.ExpenseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExpenseInclude<ExtArgs> | null
+  where?: Prisma.ExpenseWhereInput
+  orderBy?: Prisma.ExpenseOrderByWithRelationInput | Prisma.ExpenseOrderByWithRelationInput[]
+  cursor?: Prisma.ExpenseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExpenseScalarFieldEnum | Prisma.ExpenseScalarFieldEnum[]
 }
 
 /**

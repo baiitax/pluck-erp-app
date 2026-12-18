@@ -5,6 +5,16 @@ import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { requireActionSession } from '@/lib/session';
 import { can, type Role } from '@/lib/rbac';
+import { describeActionError } from '@/lib/action-error-text';
+import { allocateRef } from '@/lib/ref-sequence';
+import { readJustification } from '@/lib/dual-control';
+import {
+  assertFarmSiteAccess,
+  assertFlockAccess,
+  assertInputItemAccess,
+  assertInputTxAccess,
+  assertPenLogAccess,
+} from '@/lib/farm-action-scope';
 import {
   approveDailyFlockLog,
   approveEggCollection,
@@ -27,13 +37,18 @@ export interface FarmActionState {
   message?: string;
 }
 
-/** Wrap a farm action: assert the permission, run the mutation, revalidate. */
+/**
+ * Wrap a farm action: assert the permission before the mutation runs.
+ * `revalidate` is the list of paths this action is responsible for refreshing
+ * — it is revalidated on success by the caller's own `revalidatePath` calls,
+ * and is accepted here only so the declaration sits next to the permission.
+ */
 async function guard(permission: 'farm.capture' | 'farm.approve', revalidate: string[]): Promise<{ userId: string; role: Role } | FarmActionState> {
   let session;
   try {
     session = await requireActionSession(permission);
   } catch (e) {
-    return { error: (e as Error).message };
+    return { error: describeActionError(e) };
   }
   void revalidate;
   return { userId: session.userId, role: session.role };
@@ -53,6 +68,7 @@ export async function createFlockBatchAction(_prev: FarmActionState, formData: F
   const initialBirdCount = Number(formData.get('initialBirdCount') ?? 0);
   if (!Number.isInteger(initialBirdCount) || initialBirdCount <= 0) return { error: 'Initial bird count must be a positive whole number.' };
   try {
+    await assertFarmSiteAccess(actor, String(formData.get('farmSiteId') ?? '') || null);
     await createFlockBatch(
       {
         farmSiteId: String(formData.get('farmSiteId') ?? ''),
@@ -83,9 +99,10 @@ export async function approveFlockIntakeAction(formData: FormData): Promise<Farm
   const id = String(formData.get('id') ?? '');
   if (!id) return { error: 'Missing flock batch.' };
   try {
-    await approveFlockIntake({ flockBatchId: id }, actor);
+    await assertFlockAccess(actor, id);
+    await approveFlockIntake({ flockBatchId: id, justification: readJustification(formData) }, actor);
   } catch (e) {
-    return { error: (e as Error).message.slice(0, 300) };
+    return { error: describeActionError(e) };
   }
   revalidatePath('/farm/flocks');
   revalidatePath('/finance/farm-house');
@@ -98,6 +115,7 @@ export async function transferToPointOfLayAction(_prev: FarmActionState, formDat
   const id = String(formData.get('flockBatchId') ?? '');
   if (!id) return { error: 'Missing flock batch.' };
   try {
+    await assertFlockAccess(actor, id);
     await transferFlockToPointOfLay(
       {
         flockBatchId: id,
@@ -121,6 +139,7 @@ export async function createDailyLogAction(_prev: FarmActionState, formData: For
   const actor = await guard('farm.capture', ['/farm/daily-logs']);
   if (isState(actor)) return actor;
   try {
+    await assertFlockAccess(actor, String(formData.get('flockBatchId') ?? '') || null);
     const result = await createDailyFlockLog(
       {
         flockBatchId: String(formData.get('flockBatchId') ?? ''),
@@ -161,9 +180,10 @@ export async function approveDailyLogAction(formData: FormData): Promise<FarmAct
   const id = String(formData.get('id') ?? '');
   if (!id) return { error: 'Missing pen log.' };
   try {
-    await approveDailyFlockLog({ logId: id }, actor);
+    await assertPenLogAccess(actor, id);
+    await approveDailyFlockLog({ logId: id, justification: readJustification(formData) }, actor);
   } catch (e) {
-    return { error: (e as Error).message.slice(0, 300) };
+    return { error: describeActionError(e) };
   }
   revalidatePath('/farm/daily-logs');
   revalidatePath('/finance/farm-house');
@@ -198,6 +218,8 @@ export async function createEggCollectionAction(_prev: FarmActionState, formData
   }
 
   try {
+    await assertFarmSiteAccess(actor, String(formData.get('farmSiteId') ?? '') || null);
+    await assertFlockAccess(actor, String(formData.get('flockBatchId') ?? '') || null);
     await createEggCollection(
       {
         flockBatchId: String(formData.get('flockBatchId') ?? ''),
@@ -231,11 +253,16 @@ export async function approveEggCollectionAction(_prev: FarmActionState, formDat
   const id = String(formData.get('id') ?? '');
   if (!id) return { error: 'Missing collection.' };
   try {
-    const result = await approveEggCollection({ collectionId: id, dailyLayingCostNgn: String(formData.get('dailyLayingCostNgn') ?? '0') }, actor);
+    const target = await db.dailyEggCollection.findUnique({ where: { id }, select: { farmSiteId: true } });
+    await assertFarmSiteAccess(actor, target?.farmSiteId ?? null);
+    const result = await approveEggCollection(
+      { collectionId: id, dailyLayingCostNgn: String(formData.get('dailyLayingCostNgn') ?? ''), justification: readJustification(formData) },
+      actor,
+    );
     revalidatePath('/farm/eggs');
     return { ok: true, message: `Approved. ₦${result.transfer.totalTransferredNgn.toFixed(2)} transferred to egg room at ₦${result.transfer.unitCostPerEggNgn.toFixed(4)}/egg.` };
   } catch (e) {
-    return { error: (e as Error).message.slice(0, 300) };
+    return { error: describeActionError(e) };
   }
 }
 
@@ -247,6 +274,7 @@ export async function createInputTxAction(_prev: FarmActionState, formData: Form
   const actor = await guard('farm.capture', ['/farm/feed-vet']);
   if (isState(actor)) return actor;
   try {
+    await assertInputItemAccess(actor, String(formData.get('itemId') ?? '') || null);
     await createFarmInputTransaction(
       {
         itemId: String(formData.get('itemId') ?? ''),
@@ -274,9 +302,10 @@ export async function approveInputTxAction(formData: FormData): Promise<FarmActi
   const id = String(formData.get('id') ?? '');
   if (!id) return { error: 'Missing input transaction.' };
   try {
-    await approveFarmInputTransaction({ txId: id }, actor);
+    await assertInputTxAccess(actor, id);
+    await approveFarmInputTransaction({ txId: id, justification: readJustification(formData) }, actor);
   } catch (e) {
-    return { error: (e as Error).message.slice(0, 300) };
+    return { error: describeActionError(e) };
   }
   revalidatePath('/farm/feed-vet');
   revalidatePath('/finance/farm-house');
@@ -287,6 +316,7 @@ export async function createFarmSaleAction(_prev: FarmActionState, formData: For
   const actor = await guard('farm.capture', ['/farm/sales']);
   if (isState(actor)) return actor;
   try {
+    await assertFarmSiteAccess(actor, String(formData.get('farmSiteId') ?? '') || null);
     const lines = JSON.parse(String(formData.get('lines') ?? '[]')) as Array<Record<string, unknown>>;
     if (!Array.isArray(lines) || lines.length === 0) return { error: 'Add at least one sale line.' };
     await createFarmSaleOrder(
@@ -324,9 +354,11 @@ export async function approveFarmSaleAction(formData: FormData): Promise<FarmAct
   const id = String(formData.get('id') ?? '');
   if (!id) return { error: 'Missing sale order.' };
   try {
-    await approveFarmSaleOrder({ saleOrderId: id }, actor);
+    const target = await db.farmSaleOrder.findUnique({ where: { id }, select: { farmSiteId: true } });
+    await assertFarmSiteAccess(actor, target?.farmSiteId ?? null);
+    await approveFarmSaleOrder({ saleOrderId: id, justification: readJustification(formData) }, actor);
   } catch (e) {
-    return { error: (e as Error).message.slice(0, 300) };
+    return { error: describeActionError(e) };
   }
   revalidatePath('/farm/sales');
   revalidatePath('/finance/farm-house');
@@ -407,13 +439,18 @@ export async function createFarmExpenseAction(_prev: FarmActionState, formData: 
   const overLimit = manager ? Number(amountRaw) > Number(manager.dailyExpenseRequestLimitNgn) : false;
 
   try {
-    const count = await db.expense.count();
-    const expenseRef = `FEXP-${new Date().getUTCFullYear()}-${String(count + 1).padStart(4, '0')}`;
     await db.$transaction(async (tx) => {
+      // Allocated inside the transaction, from the highest number actually
+      // issued — `count() + 1` outside it let two managers saving at once
+      // collide on the same reference and fail on the unique index.
+      const expenseRef = await allocateRef(tx, { prefix: 'FEXP', table: 'expenses', column: 'expense_ref' });
       const created = await tx.expense.create({
         data: {
           expenseRef,
           categoryId,
+          // Attribute the cost to the raising manager's site so a single-site
+          // daily report counts only its own expenses.
+          farmSiteId: manager?.primaryFarmSiteId ?? null,
           costBucket: category.costBucket,
           description,
           amountNgn: Number(amountRaw).toFixed(2),

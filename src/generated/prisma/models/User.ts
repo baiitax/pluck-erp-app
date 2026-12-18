@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  sessionVersion: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  sessionVersion: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -34,6 +44,7 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   isActive: boolean | null
   mustChangePassword: boolean | null
+  sessionVersion: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +59,7 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   isActive: boolean | null
   mustChangePassword: boolean | null
+  sessionVersion: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,11 +74,20 @@ export type UserCountAggregateOutputType = {
   role: number
   isActive: number
   mustChangePassword: number
+  sessionVersion: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  sessionVersion?: true
+}
+
+export type UserSumAggregateInputType = {
+  sessionVersion?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -78,6 +99,7 @@ export type UserMinAggregateInputType = {
   role?: true
   isActive?: true
   mustChangePassword?: true
+  sessionVersion?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +114,7 @@ export type UserMaxAggregateInputType = {
   role?: true
   isActive?: true
   mustChangePassword?: true
+  sessionVersion?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +129,7 @@ export type UserCountAggregateInputType = {
   role?: true
   isActive?: true
   mustChangePassword?: true
+  sessionVersion?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -149,6 +173,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -179,6 +215,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -193,9 +231,12 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   isActive: boolean
   mustChangePassword: boolean
+  sessionVersion: number
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -228,6 +269,7 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolFilter<"User"> | boolean
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
+  sessionVersion?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   requestedTickets?: Prisma.ApprovalTicketListRelationFilter
@@ -298,6 +340,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestedTickets?: Prisma.ApprovalTicketOrderByRelationAggregateInput
@@ -371,6 +414,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolFilter<"User"> | boolean
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
+  sessionVersion?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   requestedTickets?: Prisma.ApprovalTicketListRelationFilter
@@ -441,11 +485,14 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -461,6 +508,7 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  sessionVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -475,6 +523,7 @@ export type UserCreateInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -545,6 +594,7 @@ export type UserUncheckedCreateInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -615,6 +665,7 @@ export type UserUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -685,6 +736,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -755,6 +807,7 @@ export type UserCreateManyInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -769,6 +822,7 @@ export type UserUpdateManyMutationInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -783,6 +837,7 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -797,8 +852,13 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  sessionVersion?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -811,6 +871,7 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -825,8 +886,13 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
+  sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  sessionVersion?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -853,6 +919,14 @@ export type EnumRoleFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -1707,6 +1781,7 @@ export type UserCreateWithoutRequestedTicketsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
@@ -1776,6 +1851,7 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
@@ -1850,6 +1926,7 @@ export type UserCreateWithoutDecidedTicketsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -1919,6 +1996,7 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2004,6 +2082,7 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
@@ -2073,6 +2152,7 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
@@ -2153,6 +2233,7 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -2222,6 +2303,7 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2291,6 +2373,7 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -2360,6 +2443,7 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2434,6 +2518,7 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -2503,6 +2588,7 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2588,6 +2674,7 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -2657,6 +2744,7 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2737,6 +2825,7 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -2806,6 +2895,7 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2875,6 +2965,7 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -2944,6 +3035,7 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3029,6 +3121,7 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -3098,6 +3191,7 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3167,6 +3261,7 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -3236,6 +3331,7 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3310,6 +3406,7 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -3379,6 +3476,7 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3464,6 +3562,7 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -3533,6 +3632,7 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3613,6 +3713,7 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -3682,6 +3783,7 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3751,6 +3853,7 @@ export type UserCreateWithoutCreatedTransfersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -3820,6 +3923,7 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3905,6 +4009,7 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -3974,6 +4079,7 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4043,6 +4149,7 @@ export type UserCreateWithoutCountedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -4112,6 +4219,7 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4186,6 +4294,7 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -4255,6 +4364,7 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4329,6 +4439,7 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -4398,6 +4509,7 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4483,6 +4595,7 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -4552,6 +4665,7 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4632,6 +4746,7 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -4701,6 +4816,7 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4781,6 +4897,7 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -4850,6 +4967,7 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4919,6 +5037,7 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -4988,6 +5107,7 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5062,6 +5182,7 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -5131,6 +5252,7 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5216,6 +5338,7 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -5285,6 +5408,7 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5365,6 +5489,7 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -5434,6 +5559,7 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5503,6 +5629,7 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -5572,6 +5699,7 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5646,6 +5774,7 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -5715,6 +5844,7 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5800,6 +5930,7 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -5869,6 +6000,7 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5949,6 +6081,7 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -6018,6 +6151,7 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6087,6 +6221,7 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -6156,6 +6291,7 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6241,6 +6377,7 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -6310,6 +6447,7 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6379,6 +6517,7 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -6448,6 +6587,7 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6533,6 +6673,7 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -6602,6 +6743,7 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6671,6 +6813,7 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -6740,6 +6883,7 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6825,6 +6969,7 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -6894,6 +7039,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6963,6 +7109,7 @@ export type UserCreateWithoutRecordedWasteNrvRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -7032,6 +7179,7 @@ export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7117,6 +7265,7 @@ export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -7186,6 +7335,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7255,6 +7405,7 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -7324,6 +7475,7 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7398,6 +7550,7 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -7467,6 +7620,7 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7552,6 +7706,7 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -7621,6 +7776,7 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7701,6 +7857,7 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -7770,6 +7927,7 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7839,6 +7997,7 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -7908,6 +8067,7 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7993,6 +8153,7 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -8062,6 +8223,7 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8131,6 +8293,7 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -8200,6 +8363,7 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8274,6 +8438,7 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -8343,6 +8508,7 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8428,6 +8594,7 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -8497,6 +8664,7 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8577,6 +8745,7 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -8646,6 +8815,7 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8715,6 +8885,7 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -8784,6 +8955,7 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8869,6 +9041,7 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -8938,6 +9111,7 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9007,6 +9181,7 @@ export type UserCreateWithoutRecordedExpensesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -9076,6 +9251,7 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9150,6 +9326,7 @@ export type UserCreateWithoutApprovedExpensesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -9219,6 +9396,7 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9304,6 +9482,7 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -9373,6 +9552,7 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9453,6 +9633,7 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -9522,6 +9703,7 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9591,6 +9773,7 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -9660,6 +9843,7 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9734,6 +9918,7 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -9803,6 +9988,7 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9888,6 +10074,7 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -9957,6 +10144,7 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10037,6 +10225,7 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -10106,6 +10295,7 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10175,6 +10365,7 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -10244,6 +10435,7 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10329,6 +10521,7 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -10398,6 +10591,7 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10467,6 +10661,7 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -10536,6 +10731,7 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10621,6 +10817,7 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -10690,6 +10887,7 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10759,6 +10957,7 @@ export type UserCreateWithoutPostedDepreciationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -10828,6 +11027,7 @@ export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -10913,6 +11113,7 @@ export type UserUpdateWithoutPostedDepreciationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -10982,6 +11183,7 @@ export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11051,6 +11253,7 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -11120,6 +11323,7 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11205,6 +11409,7 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -11274,6 +11479,7 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11343,6 +11549,7 @@ export type UserCreateWithoutAuditLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -11412,6 +11619,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11497,6 +11705,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -11566,6 +11775,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11635,6 +11845,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -11704,6 +11915,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -11789,6 +12001,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -11858,6 +12071,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11927,6 +12141,7 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -11996,6 +12211,7 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12081,6 +12297,7 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -12150,6 +12367,7 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12219,6 +12437,7 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -12288,6 +12507,7 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12373,6 +12593,7 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -12442,6 +12663,7 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12511,6 +12733,7 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -12580,6 +12803,7 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12665,6 +12889,7 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -12734,6 +12959,7 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -12803,6 +13029,7 @@ export type UserCreateWithoutImprestAccountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -12872,6 +13099,7 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -12957,6 +13185,7 @@ export type UserUpdateWithoutImprestAccountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -13026,6 +13255,7 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -13095,6 +13325,7 @@ export type UserCreateWithoutFarmManagerProfileInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -13164,6 +13395,7 @@ export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13238,6 +13470,7 @@ export type UserCreateWithoutAppointedFarmManagersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -13307,6 +13540,7 @@ export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13392,6 +13626,7 @@ export type UserUpdateWithoutFarmManagerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -13461,6 +13696,7 @@ export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -13541,6 +13777,7 @@ export type UserUpdateWithoutAppointedFarmManagersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -13610,6 +13847,7 @@ export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -13679,6 +13917,7 @@ export type UserCreateWithoutCreatedFlockBatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -13748,6 +13987,7 @@ export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13822,6 +14062,7 @@ export type UserCreateWithoutApprovedFlockBatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -13891,6 +14132,7 @@ export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -13976,6 +14218,7 @@ export type UserUpdateWithoutCreatedFlockBatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -14045,6 +14288,7 @@ export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14125,6 +14369,7 @@ export type UserUpdateWithoutApprovedFlockBatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -14194,6 +14439,7 @@ export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14263,6 +14509,7 @@ export type UserCreateWithoutCreatedFarmInputTxsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -14332,6 +14579,7 @@ export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14406,6 +14654,7 @@ export type UserCreateWithoutApprovedFarmInputTxsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -14475,6 +14724,7 @@ export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14560,6 +14810,7 @@ export type UserUpdateWithoutCreatedFarmInputTxsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -14629,6 +14880,7 @@ export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14709,6 +14961,7 @@ export type UserUpdateWithoutApprovedFarmInputTxsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -14778,6 +15031,7 @@ export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -14847,6 +15101,7 @@ export type UserCreateWithoutCreatedFeedMillingRunsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -14916,6 +15171,7 @@ export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -14990,6 +15246,7 @@ export type UserCreateWithoutApprovedFeedMillingRunsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -15059,6 +15316,7 @@ export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15144,6 +15402,7 @@ export type UserUpdateWithoutCreatedFeedMillingRunsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -15213,6 +15472,7 @@ export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15293,6 +15553,7 @@ export type UserUpdateWithoutApprovedFeedMillingRunsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -15362,6 +15623,7 @@ export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15431,6 +15693,7 @@ export type UserCreateWithoutRecordedDailyFlockLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -15500,6 +15763,7 @@ export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15574,6 +15838,7 @@ export type UserCreateWithoutApprovedDailyFlockLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -15643,6 +15908,7 @@ export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -15728,6 +15994,7 @@ export type UserUpdateWithoutRecordedDailyFlockLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -15797,6 +16064,7 @@ export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -15877,6 +16145,7 @@ export type UserUpdateWithoutApprovedDailyFlockLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -15946,6 +16215,7 @@ export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16015,6 +16285,7 @@ export type UserCreateWithoutRecordedEggCollectionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -16084,6 +16355,7 @@ export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -16158,6 +16430,7 @@ export type UserCreateWithoutApprovedEggCollectionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -16227,6 +16500,7 @@ export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -16312,6 +16586,7 @@ export type UserUpdateWithoutRecordedEggCollectionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -16381,6 +16656,7 @@ export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16461,6 +16737,7 @@ export type UserUpdateWithoutApprovedEggCollectionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -16530,6 +16807,7 @@ export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16599,6 +16877,7 @@ export type UserCreateWithoutAdministeredVaccinationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -16668,6 +16947,7 @@ export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -16753,6 +17033,7 @@ export type UserUpdateWithoutAdministeredVaccinationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -16822,6 +17103,7 @@ export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -16891,6 +17173,7 @@ export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -16960,6 +17243,7 @@ export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17034,6 +17318,7 @@ export type UserCreateWithoutApprovedFarmSaleOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -17103,6 +17388,7 @@ export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17188,6 +17474,7 @@ export type UserUpdateWithoutCreatedFarmSaleOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -17257,6 +17544,7 @@ export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17337,6 +17625,7 @@ export type UserUpdateWithoutApprovedFarmSaleOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -17406,6 +17695,7 @@ export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17475,6 +17765,7 @@ export type UserCreateWithoutPostedJournalEntriesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -17544,6 +17835,7 @@ export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17629,6 +17921,7 @@ export type UserUpdateWithoutPostedJournalEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -17698,6 +17991,7 @@ export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -17767,6 +18061,7 @@ export type UserCreateWithoutGeneratedFarmDailyReportsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
@@ -17836,6 +18131,7 @@ export type UserUncheckedCreateWithoutGeneratedFarmDailyReportsInput = {
   role?: $Enums.Role
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
@@ -17921,6 +18217,7 @@ export type UserUpdateWithoutGeneratedFarmDailyReportsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
@@ -17990,6 +18287,7 @@ export type UserUncheckedUpdateWithoutGeneratedFarmDailyReportsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -18576,6 +18874,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   requestedTickets?: boolean | Prisma.User$requestedTicketsArgs<ExtArgs>
@@ -18647,6 +18946,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -18661,6 +18961,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -18675,11 +18976,12 @@ export type UserSelectScalar = {
   role?: boolean
   isActive?: boolean
   mustChangePassword?: boolean
+  sessionVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "staffCode" | "fullName" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "mustChangePassword" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "staffCode" | "fullName" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "mustChangePassword" | "sessionVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestedTickets?: boolean | Prisma.User$requestedTicketsArgs<ExtArgs>
   decidedTickets?: boolean | Prisma.User$decidedTicketsArgs<ExtArgs>
@@ -18816,6 +19118,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      * must set a new password at next sign-in.
      */
     mustChangePassword: boolean
+    /**
+     * Bumped whenever the password is rotated. The signed session cookie carries
+     * the value it was minted at; `getCurrentUser()` refuses a cookie whose
+     * value no longer matches the row, so rotating a compromised password
+     * revokes every other session for that account instead of leaving them
+     * valid until the token expires.
+     */
+    sessionVersion: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -19306,6 +19616,7 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>
+  readonly sessionVersion: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
