@@ -108,6 +108,7 @@ async function main(): Promise<void> {
   await migrateMissingPurchaseOrders();
   await migrateDispatches();
   await migratePaymentRecords(payables);
+  await reconcilePayableStatuses();
   void imprestAccounts;
 
   report();
@@ -318,11 +319,14 @@ async function migrateCorporatePayables(): Promise<Map<string, string>> {
       principalNgn: principal.toFixed(2),
       markupNgn: num(r.mackup).toFixed(2),
       dueDate: parseDate(r.due_date),
-      // The engine derives the outstanding balance from settlements, so this
-      // status is descriptive only; it is still carried across faithfully.
-      status: (statusRaw === 'paid' ? 'SETTLED' : statusRaw === 'unpaid' ? 'OUTSTANDING' : 'OUTSTANDING') as
-        | 'SETTLED'
-        | 'OUTSTANDING',
+      // The source sheet says "Paid"/"Unpaid" for the whole facility when the
+      // payables sheet was exported; it does NOT reflect the payment_records
+      // that are imported afterwards. The canonical rule derives status from
+      // the settlement ledger (payableState in services/commercial-controls),
+      // and `reconcilePayableStatuses()` below re-derives it once the
+      // settlements are in — so a facility the legacy sheet called "Unpaid"
+      // but 80% settled reads PARTIALLY_SETTLED, not OUTSTANDING.
+      status: (statusRaw === 'paid' ? 'SETTLED' : 'OUTSTANDING') as 'SETTLED' | 'OUTSTANDING',
       notes: `Imported from legacy \`payables\` id ${r.id} (source status "${cleanTextOrEmpty(r.status) || 'blank'}").`,
       createdById: systemUser,
       approvedById: null,
@@ -789,6 +793,40 @@ async function fxOn(date: Date): Promise<number> {
     `SELECT rate_ngn_per_usd::text FROM public.fx_rates ORDER BY effective_date ASC LIMIT 1`,
   );
   return earliest[0] ? Number(earliest[0].rate_ngn_per_usd) : 1;
+}
+
+// ---------------------------------------------------------------------------
+// H. re-derive corporate_payables.status from the settlements just loaded
+// ---------------------------------------------------------------------------
+//  `payables.status` in the legacy sheet is a whole-facility label ("Paid" /
+//  "Unpaid"), written before the individual payments were split out into
+//  `payment_records`. Once those settlements are imported the canonical state
+//  is the one the settlement ledger implies — the same rule
+//  `settlePayableAction` applies (services/commercial-controls.payableState).
+//  Without this step a facility the sheet called "Unpaid" but which is 80%
+//  settled stays OUTSTANDING for ever.
+async function reconcilePayableStatuses(): Promise<void> {
+  const { payableState } = await import('../src/services/commercial-controls');
+  const rows = await db.corporatePayable.findMany({
+    select: { id: true, payableRef: true, principalNgn: true, markupNgn: true, status: true, settlements: { select: { amountNgn: true } } },
+  });
+  let changed = 0;
+  for (const p of rows) {
+    if (p.status === 'CANCELLED' || p.status === 'WRITTEN_OFF') continue;
+    const obligation = Number(p.principalNgn) + Number(p.markupNgn);
+    const settled = p.settlements.reduce((sum, s) => sum + Number(s.amountNgn), 0);
+    const expected = payableState(String(settled), String(obligation));
+    if (expected === p.status) continue;
+    changed += 1;
+    if (DRY_RUN) { bump('corporate_payables: status re-derived (planned)'); continue; }
+    await db.corporatePayable.update({
+      where: { id: p.id },
+      data: { status: expected, settledAt: expected === 'SETTLED' ? new Date() : null },
+    });
+    bump('corporate_payables: status re-derived');
+    console.log(`  ${p.payableRef}: status ${p.status} -> ${expected} (settled ${settled.toFixed(2)} of ${obligation.toFixed(2)})`);
+  }
+  if (changed === 0) console.log('\nCorporate payable statuses already match their settlements.');
 }
 
 // ---------------------------------------------------------------------------

@@ -11,7 +11,8 @@ import { db } from '@/lib/db';
 import { Decimal } from '@/lib/money';
 import { getInventoryPosition } from '@/services/inventory-engine';
 import { getValuationPayload } from '@/services/valuation-engine';
-import { contractTotal, paymentState, receiptsInPoCurrency } from '@/services/commercial-controls';
+import { contractTotal, payableState, paymentState, receiptsInPoCurrency } from '@/services/commercial-controls';
+import { hasLegacyAnomaly, readLegacyAnomalyRegister } from '@/lib/legacy-anomaly';
 
 type Result = { check: string; state: 'PASS' | 'FAIL' | 'ERROR'; detail: string };
 const results: Result[] = [];
@@ -50,10 +51,23 @@ async function main(): Promise<void> {
 
   try {
     const orders = await db.purchaseOrder.findMany({ select: { poNumber: true, status: true, currency: true, qtyKg: true, unitPrice: true, freightAmount: true, totalAmount: true, paymentStatus: true, customerPayments: { select: { amount: true, currency: true, fxRateAtReceipt: true } } } });
-    let errors = 0; let arithmeticErrors = 0;
+    // A contract-total mismatch is only excused when a DIRECTOR classified that
+    // exact record and that exact figure pair in the append-only audit register
+    // (see lib/legacy-anomaly.ts). Any other mismatch still fails.
+    const anomalies = await readLegacyAnomalyRegister(db);
+    let errors = 0; let arithmeticErrors = 0; let classified = 0;
     for (const po of orders) {
       const calculated = contractTotal(po.qtyKg.toString(), po.unitPrice.toString(), po.freightAmount.toString());
-      if (!calculated.eq(po.totalAmount.toString())) { arithmeticErrors++; console.error(`  PO ${po.poNumber}: contract total=${po.totalAmount.toString()} vs calculated=${calculated.toFixed(2)} ${po.currency}`); }
+      const stored = new Decimal(po.totalAmount.toString());
+      if (!calculated.eq(stored)) {
+        if (hasLegacyAnomaly(anomalies, 'PURCHASE_ORDER', po.poNumber, stored.toFixed(2), calculated.toFixed(2))) {
+          classified++;
+          console.error(`  PO ${po.poNumber}: classified legacy anomaly — invoiced total=${stored.toFixed(2)} vs contractTotal()=${calculated.toFixed(2)} ${po.currency}`);
+        } else {
+          arithmeticErrors++;
+          console.error(`  PO ${po.poNumber}: contract total=${po.totalAmount.toString()} vs calculated=${calculated.toFixed(2)} ${po.currency}`);
+        }
+      }
       const paid = receiptsInPoCurrency(po.customerPayments.map(p => ({ amount: p.amount.toString(), currency: p.currency, fxRateAtReceipt: p.fxRateAtReceipt.toString() })), po.currency);
       const total = new Decimal(po.totalAmount.toString());
       const expected = paymentState(paid, total);
@@ -61,7 +75,7 @@ async function main(): Promise<void> {
         errors++; console.error(`  PO ${po.poNumber}: status=${po.status}, payment=${po.paymentStatus}, expected=${expected}, paid=${paid.toFixed(2)}, total=${total.toFixed(2)} ${po.currency}`);
       }
     }
-    record('PO contract arithmetic', arithmeticErrors ? 'FAIL' : 'PASS', `${orders.length} orders checked; ${arithmeticErrors} mismatches`);
+    record('PO contract arithmetic', arithmeticErrors ? 'FAIL' : 'PASS', `${orders.length} orders checked; ${arithmeticErrors} unexplained mismatches, ${classified} classified legacy anomalies`);
     record('PO payment states', errors ? 'FAIL' : 'PASS', `${orders.length} orders checked; ${errors} mismatches or overpayments`);
   } catch (e) { record('PO payment states', 'ERROR', String(e)); }
 
@@ -72,7 +86,7 @@ async function main(): Promise<void> {
       if (p.status === 'CANCELLED' || p.status === 'WRITTEN_OFF') { excluded++; continue; }
       const total = new Decimal(p.principalNgn.toString()).plus(p.markupNgn.toString());
       const settled = p.settlements.reduce((sum, item) => sum.plus(item.amountNgn.toString()), new Decimal(0));
-      const expected = settled.gte(total) ? 'SETTLED' : settled.gt(0) ? 'PARTIALLY_SETTLED' : 'OUTSTANDING';
+      const expected = payableState(settled, total);
       if (p.dueDate && p.dueDate < asOf && settled.lt(total)) overdue++;
       if (expected !== p.status || settled.gt(total)) {
         errors++; console.error(`  Payable ${p.payableRef}: status=${p.status}, expected=${expected}, settled=${settled.toFixed(2)}, due=${total.toFixed(2)} NGN`);

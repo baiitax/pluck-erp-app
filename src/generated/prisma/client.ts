@@ -360,3 +360,134 @@ export type JournalLine = Prisma.JournalLineModel
  * A generated, frozen farm daily report for one calendar day (one farm day).
  */
 export type FarmDailyReport = Prisma.FarmDailyReportModel
+/**
+ * Model FiscalPeriod
+ * ============================================================================
+ * FISCAL PERIOD — the close register for the whole ledger (IAS 1 cutoff)
+ * ----------------------------------------------------------------------------
+ * One row per calendar month, non-overlapping by exclusion constraint
+ * (`excl_fiscal_periods_no_overlap`: `daterange(start_date, end_date, '[]')
+ * WITH &&`, backed by `btree_gist`). This replaces the poultry-only
+ * `fiscal_period_locks` table as the authority the `enforce_open_fiscal_period`
+ * trigger reads, and it governs EVERY division — journal entries and the
+ * AGRO_EXPORT / treasury dated tables as well as the poultry ones.
+ * 
+ * Lifecycle, forward only:
+ * 
+ * OPEN  ──►  SOFT_CLOSED  ──►  HARD_LOCKED
+ * │                    │
+ * │  refused for       │  refused for
+ * │  everyone except   │  everyone, with no
+ * │  DIRECTOR / CFO    │  override at all
+ * │  posting with      │
+ * │  SET LOCAL app.    │
+ * │  allow_soft_       │
+ * │  closed_override   │
+ * │  = 'true'          │
+ * 
+ * A SOFT_CLOSED period is the month-end review window: the books are closed
+ * to routine operators but a DIRECTOR or CFO correcting an adjusting entry
+ * can still post into it, and that override is recorded on the audit trail.
+ * A HARD_LOCKED period is final: the trigger refuses every write, including
+ * one carrying the override flag, so a restatement has to reopen the period
+ * through an audited administrative action rather than slip past a setting.
+ * ============================================================================
+ */
+export type FiscalPeriod = Prisma.FiscalPeriodModel
+/**
+ * Model TaxCode
+ * A Nigerian tax code (VAT 7.5%, WHT, zero-rated, exempt) pointing at the GL
+ * account that carries the collected/recoverable VAT or withheld tax.
+ */
+export type TaxCode = Prisma.TaxCodeModel
+/**
+ * Model RecurringJournalTemplate
+ * A recurring journal template header (monthly rent, salaries, insurance…).
+ */
+export type RecurringJournalTemplate = Prisma.RecurringJournalTemplateModel
+/**
+ * Model RecurringJournalTemplateLine
+ * One debit/credit line of a recurring journal template.
+ */
+export type RecurringJournalTemplateLine = Prisma.RecurringJournalTemplateLineModel
+/**
+ * Model BankStatementImport
+ * One CSV statement import batch for a bank account.
+ */
+export type BankStatementImport = Prisma.BankStatementImportModel
+/**
+ * Model BankStatementFeedLine
+ * One line of an imported bank statement — a bank-feed card in the inbox.
+ */
+export type BankStatementFeedLine = Prisma.BankStatementFeedLineModel
+/**
+ * Model BankFeedRule
+ * A named auto-categorisation rule for bank feed lines.
+ */
+export type BankFeedRule = Prisma.BankFeedRuleModel
+/**
+ * Model VendorBill
+ * A vendor bill (accounts payable document) with VAT and WHT.
+ */
+export type VendorBill = Prisma.VendorBillModel
+/**
+ * Model VendorBillLine
+ * One line of a vendor bill: an expense/asset account, division and taxes.
+ */
+export type VendorBillLine = Prisma.VendorBillLineModel
+/**
+ * Model VendorBillPayment
+ * A vendor bill payment — one disbursement that may settle several bills.
+ */
+export type VendorBillPayment = Prisma.VendorBillPaymentModel
+/**
+ * Model VendorBillPaymentAllocation
+ * Allocates part of one vendor bill payment to a specific vendor bill.
+ */
+export type VendorBillPaymentAllocation = Prisma.VendorBillPaymentAllocationModel
+/**
+ * Model VendorCreditNote
+ * A vendor credit note — a reduction of what we owe a supplier.
+ */
+export type VendorCreditNote = Prisma.VendorCreditNoteModel
+/**
+ * Model AccountingInvoice
+ * A general / service / ancillary sales invoice (non-PO billing).
+ */
+export type AccountingInvoice = Prisma.AccountingInvoiceModel
+/**
+ * Model AccountingInvoiceLine
+ * One line of an accounting invoice.
+ */
+export type AccountingInvoiceLine = Prisma.AccountingInvoiceLineModel
+/**
+ * Model AccountingInvoiceReceipt
+ * A receipt against an accounting invoice (allocation of a customer payment).
+ */
+export type AccountingInvoiceReceipt = Prisma.AccountingInvoiceReceiptModel
+/**
+ * Model CustomerCreditNote
+ * A customer credit note / credit memo.
+ */
+export type CustomerCreditNote = Prisma.CustomerCreditNoteModel
+/**
+ * Model BudgetHeader
+ * A budget header (one per fiscal year, optionally per division).
+ */
+export type BudgetHeader = Prisma.BudgetHeaderModel
+/**
+ * Model BudgetLine
+ * One budget amount per account / division / fiscal period.
+ */
+export type BudgetLine = Prisma.BudgetLineModel
+/**
+ * Model BankTransaction
+ * One movement on a bank account as the ERP recorded it (from an approved
+ * payment, receipt, transfer or categorised bank-feed line).
+ */
+export type BankTransaction = Prisma.BankTransactionModel
+/**
+ * Model BankReconciliation
+ * A tick-to-clear bank reconciliation session.
+ */
+export type BankReconciliation = Prisma.BankReconciliationModel

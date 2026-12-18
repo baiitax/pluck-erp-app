@@ -8,6 +8,8 @@ const MAP: Record<string, string> = {
   REJECTED: 'cfo-pill-red', CANCELLED: 'cfo-pill-red', IMPAIRED: 'cfo-pill-red', OVERDUE: 'cfo-pill-red',
   IN_TRANSIT: 'cfo-pill-blue', OFFLOADED: 'cfo-pill-blue', LIQUIDATED: 'cfo-pill-slate', DISPOSED: 'cfo-pill-slate',
   OUTSTANDING_: 'cfo-pill-orange', FULLY_DEPRECIATED: 'cfo-pill-slate', WRITTEN_OFF: 'cfo-pill-red',
+  // Fiscal-period lifecycle (FiscalPeriodStatus).
+  SOFT_CLOSED: 'cfo-pill-orange', HARD_LOCKED: 'cfo-pill-red',
 };
 
 const LABELS: Record<string, string> = {
@@ -17,6 +19,7 @@ const LABELS: Record<string, string> = {
   MAIN_SEASON: 'Main Season', OFF_SEASON: 'Off Season', FULL_YEAR: 'Full Year',
   GR_2_SPECIAL: 'GR-II Special', IN_TRANSIT: 'In Transit', PARTIALLY_PAID: 'Partially Paid',
   PARTIALLY_SETTLED: 'Partially Settled', PARTIALLY_DISPATCHED: 'Partially Dispatched',
+  SOFT_CLOSED: 'Soft Closed', HARD_LOCKED: 'Hard Locked',
 };
 
 export default function Pill({ status }: { status: string }) {

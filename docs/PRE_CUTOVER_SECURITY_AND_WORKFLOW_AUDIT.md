@@ -188,15 +188,32 @@ a separate, later signature. Left as-is.
 | **Fix** | New `periodStatus()` in `src/lib/period.ts`; the dashboard layout resolves the real state and passes it through `DashboardShell` to the `Topbar`, which renders OPEN / CLOSED · Nd ago / NOT STARTED with matching tone. |
 | **Verification** | Live: `periodStatus(resolvePeriod(MAIN_SEASON, …))` → `{status:'OPEN', label:'Period OPEN'}` for today's season; typecheck clean. |
 
-### 3.9 Fiscal period enforcement — **DEFERRED (documented, not a code change)**
+### 3.9 Fiscal period enforcement — **FIXED (High)**
 
-There is no `FiscalPeriod` model; period locking is a database trigger
-(`enforce_open_fiscal_period`) over `public.fiscal_period_locks` covering five
-poultry tables — not `journal_entries`, `expenses`, `flock_batches` or
-`farm_daily_reports`, and with no TypeScript reader/writer. Building a full
-period model is a larger change than this audit's scope; the Topbar/dashboard
-drift was the user-visible defect and is fixed (3.8). Recorded here so cutover
-knows the trigger scope.
+| | |
+| --- | --- |
+| **Where** | `prisma/schema.prisma` (`FiscalPeriod`), `prisma/migrations/0021_fiscal_period_cutoff/`, `src/services/fiscal-period.ts`, `src/actions/fiscal-period.ts`, `src/app/(dashboard)/finance/periods/page.tsx`, `src/app/(dashboard)/layout.tsx`, `src/components/ui/Pill.tsx` |
+| **Scenario** | There was no `FiscalPeriod` model. Period locking was a database trigger over `public.fiscal_period_locks` covering five poultry tables — **not** `journal_entries`, `expenses`, `purchase_orders`, `dispatches` and ten more dated documents — and with no TypeScript reader/writer. Every division could post into a closed month, and the Topbar/dashboard chip derived "OPEN" from a date window rather than a close decision. |
+| **Fix** | Migration `0021` adds the `fiscal_periods` register (72 periods 2023-01 → 2028-12, `chk_fiscal_period_bounds`, `excl_fiscal_periods_no_overlap` gist exclusion, 5 indexes) and installs `enforce_open_fiscal_period` triggers on **14** dated tables (`journal_entries`, `stock_purchases`, `daily_cleaning_logs`, `clean_product_transfers`, `stock_reconciliations`, `purchase_orders`, `customer_payments`, `dispatches`, `waste_sales`, `supplier_advances`, `expenses`, `payable_settlements`, `bank_closing_balances`, `imprest_transactions`) alongside the 5 poultry triggers. Lifecycle is forward-only — OPEN → SOFT_CLOSED → HARD_LOCKED, no direct OPEN → HARD_LOCKED, a DIRECTOR-only reopen of HARD_LOCKED back to OPEN — enforced by `transitionFiscalPeriod` (row-locked, DIRECTOR/CFO only, `PERIOD_<TARGET>` audit row in the same transaction). The only sanctioned write into a SOFT_CLOSED period is `withSoftClosedOverride` (DIRECTOR/CFO, `SET LOCAL app.allow_soft_closed_override`, called from exactly one place); a HARD_LOCKED period refuses even that. A period outside the calendar is refused `FISCAL_PERIOD_NOT_OPEN`. `/finance/periods` is the 21:9 close register (finance-only route); the Topbar pill now reads the register (`fiscalPeriodPill`) with SOFT_CLOSED/HARD_LOCKED tones in `Pill`. |
+| **Verification** | PGlite PostgreSQL proof in `tests/fiscal-period-cutoff.test.ts`: overlap exclusion, OPEN allowed, SOFT_CLOSED refused `FISCAL_PERIOD_LOCKED`, override allowed, HARD_LOCKED refused **with** override, adjacent OPEN period unaffected, uncovered date refused `FISCAL_PERIOD_NOT_OPEN`. Live DB (transaction rolled back, period still OPEN): same three states confirmed. Data probe: 0 rows in any dated table fall outside the seeded calendar (earliest 2024-12-19, latest 2026-12-16). Typecheck clean; `/finance/periods` renders 200 with the register. |
+
+### 3.10 Feed milling — no draft existed to approve — **FIXED (Medium)**
+
+| | | |
+| --- | --- | --- |
+| **Where** | `src/services/poultry-engine.ts` (AVCO + `planMillingBatch` + `millingRunJournalLegs`), `src/services/poultry-mutations.ts` (`createFeedMillingRun`, `approveFeedMillingRun`, `rejectFeedMillingRun`), `src/actions/farm.ts`, `src/components/farm/FarmActionDrawers.tsx`, `src/components/farm/FarmHouseBody.tsx`, `src/app/(dashboard)/farm/feed-vet/page.tsx` |
+| **Scenario** | `feed_milling_runs` and the `MILLING_INGREDIENT_ISSUE` / `MILLING_FEED_OUTPUT` transaction types existed in the schema with no writer and no approval path: the queue was structurally empty, a run could never be raised, and the finished-feed conversion had no AVCO arithmetic behind it. |
+| **Fix** | **Capture** (`createFeedMillingRun`, drawer on `/farm/feed-vet`): a DRAFT that validates site/category/KG/stock, plans the batch with `planMillingBatch`, writes the run + one `PENDING` `MILLING_INGREDIENT_ISSUE` line per ingredient linked by `millingRunId`. **Nothing moves in the store or the ledger until approval.** **Approve** (`approveFeedMillingRun`): locks the run + every item in a stable order, `assertDualControl`, re-plans with `planMillingBatch`, relieves each ingredient at its moving average (`avcoReleaseValue`/`avcoAfterMovement`), sets those issue lines APPROVED with the released AVCO unit/total cost, receives ONE `MILLING_FEED_OUTPUT` (`FMT-…`) at total batch cost = ingredient AVCO + direct milling cost, posts `millingRunJournalLegs` (Dr 1440 total / Cr 1440 ingredient / Cr 1110 direct when >0), writes `FEED_MILLING_RUN` APPROVE. **Reject** requires a ≥3-char reason, cancels the PENDING issues, stores `REJECTED: <reason>` on `notes`, writes REJECT; the reason is shown on `/farm/feed-vet`. Queue on `/finance/farm-house` carries approve + reject controls. |
+| **Verification** | `tests/feed-milling-and-avco.test.ts` (32 tests): AVCO arithmetic, plan totals/loss/unit cost, impossible-mass refusals, journal balance, dual control, lock-then-read ordering, PENDING-only, one output receipt, Serializable, audit rows, capture creates no journal. Live: `/farm/feed-vet` serves 200 with the New Milling Run drawer; `/finance/farm-house` serves 200 with the milling queue. |
+
+### 3.11 Unattributed farm expenses had no cure — **FIXED (Low)**
+
+| | | |
+| --- | --- | --- |
+| **Where** | `src/services/farm-expense-reclass.ts`, `src/actions/farm.ts` (`reclassifyFarmExpensesAction`), `src/app/(dashboard)/finance/farm-house/page.tsx` |
+| **Scenario** | Fix 3.7 added `expenses.farm_site_id` and the single-site daily report excludes NULL-site rows with an honest alert — but there was no way to assign a site to a row that arrived without one, so the alert could only be read, never cleared. |
+| **Fix** | DIRECTOR/CFO-only `reclassifyUnassignedFarmExpenses`: locks the selected rows, refuses any row that is not `POULTRY_FARM` or that already has a site (a mis-click cannot move an attributed cost), assigns the site, and writes a `RECLASSIFY_FARM_SITE` audit row with the before/after state of every row. No amount, date or category changes. Surfaced as an amber section on `/finance/farm-house` that lists the unattributed rows; currently 0 rows live, so it renders nothing. |
+| **Verification** | `tests/feed-milling-and-avco.test.ts` pins role gate, eligibility refusal, `FOR UPDATE`, audit shape and page wiring; typecheck clean. |
 
 ---
 

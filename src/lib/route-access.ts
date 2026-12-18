@@ -25,6 +25,7 @@ export const FINANCE_ROLES: readonly Role[] = ['DIRECTOR', 'CFO'];
 export const ROLE_LANDING: Record<Role, string> = {
   DIRECTOR: '/',
   CFO: '/',
+  ACCOUNTANT: '/accounting',
   HOD: '/dashboard/stock',
   OPERATIONS_STAFF: '/dashboard/stock',
   FARM_MANAGER: '/farm',
@@ -57,6 +58,8 @@ const FINANCE_ONLY_PREFIXES: readonly string[] = [
   '/treasury/investments',
   '/settings/users',
   '/finance/farm-house',
+  // The close register (IAS 1 cutoff) — DIRECTOR and CFO only.
+  '/finance/periods',
 ];
 
 /**
@@ -69,6 +72,16 @@ const FARM_PREFIXES: readonly string[] = ['/farm'];
 
 /** Roles permitted anywhere under `/farm`. */
 export const FARM_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'FARM_MANAGER'];
+
+/**
+ * The accounting module surface (`/accounting/*`). DIRECTOR, CFO and the
+ * dedicated ACCOUNTANT role may open it; every other role is refused at the
+ * proxy, the page guard and the Server Action.
+ */
+const ACCOUNTING_PREFIXES: readonly string[] = ['/accounting'];
+
+/** Roles permitted anywhere under `/accounting`. */
+export const ACCOUNTING_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'ACCOUNTANT'];
 
 /**
  * The Farm Manager's own allow-list. A FARM_MANAGER is confined to the farm
@@ -105,6 +118,11 @@ export function isFarmPath(pathname: string): boolean {
   return FARM_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+/** TRUE when the path is inside the accounting module surface. */
+export function isAccountingPath(pathname: string): boolean {
+  return ACCOUNTING_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 /** TRUE when the path is inside the Farm Manager's own allow-list. */
 function isFarmManagerAllowedPath(pathname: string): boolean {
   return FARM_MANAGER_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -125,6 +143,11 @@ export function canRoleAccessPath(role: Role, pathname: string): boolean {
   if (isFinanceOnlyPath(pathname) && !FINANCE_ROLES.includes(role)) return false;
   // The farm suite is closed to the export-side roles.
   if (isFarmPath(pathname) && !FARM_ROLES.includes(role)) return false;
+  // The accounting suite is for DIRECTOR, CFO and ACCOUNTANT only.
+  if (isAccountingPath(pathname) && !ACCOUNTING_ROLES.includes(role)) return false;
+  // An ACCOUNTANT works in `/accounting/*` and the account page only — every
+  // export-side and farm surface is closed to the bookkeeper role.
+  if (role === 'ACCOUNTANT' && !isAccountingPath(pathname)) return false;
   return true;
 }
 

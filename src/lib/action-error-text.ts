@@ -34,6 +34,34 @@ const KNOWN_CODES = new Set([
   'HOUSE_CODE_TAKEN',
   'ITEM_CODE_TAKEN',
   'SITE_CODE_TAKEN',
+  // Fiscal-period close register (services/fiscal-period.ts). The database
+  // trigger raises these too, with the same `CODE: sentence` shape, so a
+  // period refusal reads the same whether it came from the service or from
+  // PostgreSQL.
+  'FISCAL_PERIOD_LOCKED',
+  'FISCAL_PERIOD_NOT_OPEN',
+  'FISCAL_PERIOD_INVALID_TRANSITION',
+  'FISCAL_PERIOD_NO_CHANGE',
+  'FISCAL_PERIOD_NOT_FOUND',
+  // Accounting module (services/accounting/*) — PostingError codes. Every one
+  // is raised on purpose with a sentence written for the operator, so the
+  // exception itself is the message.
+  'UNBALANCED_JOURNAL', 'JOURNAL_NEEDS_LINES', 'JOURNAL_NEEDS_MEMO', 'JOURNAL_LINE_TWO_SIDED',
+  'JOURNAL_NOT_FOUND', 'JOURNAL_NOT_PENDING', 'JOURNAL_ALREADY_REVERSED',
+  'CONTROL_ACCOUNT_REQUIRES_OVERRIDE', 'OVERRIDE_REASON_REQUIRED',
+  'BILL_NEEDS_LINES', 'BILL_NOT_FOUND', 'BILL_NOT_PENDING', 'BILL_NOT_OPEN', 'BILL_OVERPAYMENT',
+  'BILL_SUPPLIER_MISMATCH', 'BILL_NEGATIVE_PAYABLE', 'BILL_EMPTY',
+  'PAYMENT_EMPTY', 'PAYMENT_NEEDS_ALLOCATION',
+  'CREDIT_AMOUNT', 'CREDIT_EXCEEDS_BILL', 'CREDIT_EXCEEDS_INVOICE', 'REASON_REQUIRED',
+  'INVOICE_NEEDS_LINES', 'INVOICE_NOT_FOUND', 'INVOICE_NOT_PENDING', 'INVOICE_NOT_OPEN',
+  'INVOICE_OVERPAYMENT', 'INVOICE_NEGATIVE_RECEIVABLE', 'INVOICE_EMPTY', 'RECEIPT_AMOUNT',
+  'FEED_LINE_NOT_FOUND', 'FEED_LINE_ALREADY_PROCESSED', 'FEED_LINE_NOT_CATEGORIZED',
+  'BANK_NOT_FOUND', 'BANK_ACCOUNT_MISMATCH', 'BANK_TX_NOT_FOUND', 'BANK_TX_RECONCILED',
+  'BANK_TX_ALREADY_MATCHED',
+  'CATEGORIZE_NEEDS_LEGS', 'CATEGORIZE_SPLIT_MISMATCH', 'CATEGORIZE_EMPTY',
+  'REVERSAL_EMPTY', 'TEMPLATE_NEEDS_LINES',
+  // Codes raised as plain Error in src/actions/accounting.ts.
+  'ACCOUNT_CODE_EXISTS', 'BUDGET_NOT_FOUND', 'BUDGET_NOT_DRAFT', 'DUAL_CONTROL',
 ]);
 
 /** Next prefixes server-action failures with a `Digest:` line in production. */
@@ -74,7 +102,11 @@ export function describeActionError(error: unknown): string {
 
   // A constraint/trigger message that names the rule (a closed fiscal period,
   // a stock shortfall) is still actionable; a connection/driver error is not.
-  if (/(fiscal period|is CLOSED|cannot sell|only \d+|shortfall|egg room has)/i.test(message)) {
+  // The raw PostgreSQL trigger text is `ERROR: FISCAL_PERIOD_LOCKED: …`, which
+  // the coded branch above will not have matched — unwrap it here.
+  const pgCoded = /^(?:\w+:\s*)?(FISCAL_PERIOD_[A-Z_]+): (.+)$/.exec(message.replace(/^ERROR:\s*/i, ''));
+  if (pgCoded && KNOWN_CODES.has(pgCoded[1]!)) return pgCoded[2]!.slice(0, 240);
+  if (/(fiscal period|FISCAL_PERIOD_|is CLOSED|cannot sell|only \d+|shortfall|egg room has)/i.test(message)) {
     return message.slice(0, 240);
   }
 

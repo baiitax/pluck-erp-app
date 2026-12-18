@@ -103,7 +103,27 @@ export const ModelName = {
   GlAccount: 'GlAccount',
   JournalEntry: 'JournalEntry',
   JournalLine: 'JournalLine',
-  FarmDailyReport: 'FarmDailyReport'
+  FarmDailyReport: 'FarmDailyReport',
+  FiscalPeriod: 'FiscalPeriod',
+  TaxCode: 'TaxCode',
+  RecurringJournalTemplate: 'RecurringJournalTemplate',
+  RecurringJournalTemplateLine: 'RecurringJournalTemplateLine',
+  BankStatementImport: 'BankStatementImport',
+  BankStatementFeedLine: 'BankStatementFeedLine',
+  BankFeedRule: 'BankFeedRule',
+  VendorBill: 'VendorBill',
+  VendorBillLine: 'VendorBillLine',
+  VendorBillPayment: 'VendorBillPayment',
+  VendorBillPaymentAllocation: 'VendorBillPaymentAllocation',
+  VendorCreditNote: 'VendorCreditNote',
+  AccountingInvoice: 'AccountingInvoice',
+  AccountingInvoiceLine: 'AccountingInvoiceLine',
+  AccountingInvoiceReceipt: 'AccountingInvoiceReceipt',
+  CustomerCreditNote: 'CustomerCreditNote',
+  BudgetHeader: 'BudgetHeader',
+  BudgetLine: 'BudgetLine',
+  BankTransaction: 'BankTransaction',
+  BankReconciliation: 'BankReconciliation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1178,6 +1198,15 @@ export const GlAccountScalarFieldEnum = {
   accountType: 'accountType',
   division: 'division',
   isActive: 'isActive',
+  parentAccountId: 'parentAccountId',
+  normalBalance: 'normalBalance',
+  cashFlowSection: 'cashFlowSection',
+  detailType: 'detailType',
+  description: 'description',
+  currency: 'currency',
+  defaultTaxCodeId: 'defaultTaxCodeId',
+  isControlAccount: 'isControlAccount',
+  isSystemLocked: 'isSystemLocked',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1194,7 +1223,19 @@ export const JournalEntryScalarFieldEnum = {
   sourceId: 'sourceId',
   memo: 'memo',
   postedById: 'postedById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  journalType: 'journalType',
+  approvalStatus: 'approvalStatus',
+  referenceNo: 'referenceNo',
+  isAutoReversing: 'isAutoReversing',
+  autoReverseDate: 'autoReverseDate',
+  recurringTemplateId: 'recurringTemplateId',
+  attachmentUrl: 'attachmentUrl',
+  rejectionReason: 'rejectionReason',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  controlOverrideReason: 'controlOverrideReason'
 } as const
 
 export type JournalEntryScalarFieldEnum = (typeof JournalEntryScalarFieldEnum)[keyof typeof JournalEntryScalarFieldEnum]
@@ -1207,7 +1248,14 @@ export const JournalLineScalarFieldEnum = {
   debitNgn: 'debitNgn',
   creditNgn: 'creditNgn',
   memo: 'memo',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  lineNo: 'lineNo',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  customerId: 'customerId',
+  supplierId: 'supplierId',
+  taxCodeId: 'taxCodeId',
+  reconcileStatus: 'reconcileStatus'
 } as const
 
 export type JournalLineScalarFieldEnum = (typeof JournalLineScalarFieldEnum)[keyof typeof JournalLineScalarFieldEnum]
@@ -1244,6 +1292,413 @@ export const FarmDailyReportScalarFieldEnum = {
 } as const
 
 export type FarmDailyReportScalarFieldEnum = (typeof FarmDailyReportScalarFieldEnum)[keyof typeof FarmDailyReportScalarFieldEnum]
+
+
+export const FiscalPeriodScalarFieldEnum = {
+  id: 'id',
+  periodCode: 'periodCode',
+  name: 'name',
+  fiscalYear: 'fiscalYear',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  softClosedById: 'softClosedById',
+  softClosedAt: 'softClosedAt',
+  hardLockedById: 'hardLockedById',
+  hardLockedAt: 'hardLockedAt',
+  closingNotes: 'closingNotes',
+  version: 'version'
+} as const
+
+export type FiscalPeriodScalarFieldEnum = (typeof FiscalPeriodScalarFieldEnum)[keyof typeof FiscalPeriodScalarFieldEnum]
+
+
+export const TaxCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  taxKind: 'taxKind',
+  ratePct: 'ratePct',
+  glAccountId: 'glAccountId',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaxCodeScalarFieldEnum = (typeof TaxCodeScalarFieldEnum)[keyof typeof TaxCodeScalarFieldEnum]
+
+
+export const RecurringJournalTemplateScalarFieldEnum = {
+  id: 'id',
+  templateRef: 'templateRef',
+  templateName: 'templateName',
+  frequency: 'frequency',
+  startDate: 'startDate',
+  nextRunDate: 'nextRunDate',
+  endDate: 'endDate',
+  autoSubmitForApproval: 'autoSubmitForApproval',
+  memo: 'memo',
+  isActive: 'isActive',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecurringJournalTemplateScalarFieldEnum = (typeof RecurringJournalTemplateScalarFieldEnum)[keyof typeof RecurringJournalTemplateScalarFieldEnum]
+
+
+export const RecurringJournalTemplateLineScalarFieldEnum = {
+  id: 'id',
+  templateId: 'templateId',
+  lineNo: 'lineNo',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  debitNgn: 'debitNgn',
+  creditNgn: 'creditNgn',
+  memo: 'memo'
+} as const
+
+export type RecurringJournalTemplateLineScalarFieldEnum = (typeof RecurringJournalTemplateLineScalarFieldEnum)[keyof typeof RecurringJournalTemplateLineScalarFieldEnum]
+
+
+export const BankStatementImportScalarFieldEnum = {
+  id: 'id',
+  importRef: 'importRef',
+  bankAccountId: 'bankAccountId',
+  fileName: 'fileName',
+  statementFromDate: 'statementFromDate',
+  statementToDate: 'statementToDate',
+  totalRowsImported: 'totalRowsImported',
+  duplicateRowsSkipped: 'duplicateRowsSkipped',
+  importedById: 'importedById',
+  createdAt: 'createdAt'
+} as const
+
+export type BankStatementImportScalarFieldEnum = (typeof BankStatementImportScalarFieldEnum)[keyof typeof BankStatementImportScalarFieldEnum]
+
+
+export const BankStatementFeedLineScalarFieldEnum = {
+  id: 'id',
+  importId: 'importId',
+  bankAccountId: 'bankAccountId',
+  rowFingerprint: 'rowFingerprint',
+  txDate: 'txDate',
+  valueDate: 'valueDate',
+  description: 'description',
+  externalReference: 'externalReference',
+  direction: 'direction',
+  amount: 'amount',
+  runningStatementBalance: 'runningStatementBalance',
+  status: 'status',
+  suggestedBankTxId: 'suggestedBankTxId',
+  matchConfidencePct: 'matchConfidencePct',
+  matchedBankTransactionId: 'matchedBankTransactionId',
+  postedJournalEntryId: 'postedJournalEntryId',
+  appliedRuleId: 'appliedRuleId',
+  excludedReason: 'excludedReason',
+  processedById: 'processedById',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BankStatementFeedLineScalarFieldEnum = (typeof BankStatementFeedLineScalarFieldEnum)[keyof typeof BankStatementFeedLineScalarFieldEnum]
+
+
+export const BankFeedRuleScalarFieldEnum = {
+  id: 'id',
+  ruleName: 'ruleName',
+  priority: 'priority',
+  bankAccountId: 'bankAccountId',
+  direction: 'direction',
+  matchField: 'matchField',
+  matchMode: 'matchMode',
+  matchPattern: 'matchPattern',
+  minAmount: 'minAmount',
+  maxAmount: 'maxAmount',
+  actionType: 'actionType',
+  targetAccountId: 'targetAccountId',
+  targetBankAccountId: 'targetBankAccountId',
+  targetDivision: 'targetDivision',
+  taxCodeId: 'taxCodeId',
+  autoConfirm: 'autoConfirm',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankFeedRuleScalarFieldEnum = (typeof BankFeedRuleScalarFieldEnum)[keyof typeof BankFeedRuleScalarFieldEnum]
+
+
+export const VendorBillScalarFieldEnum = {
+  id: 'id',
+  billRef: 'billRef',
+  vendorInvoiceNo: 'vendorInvoiceNo',
+  supplierId: 'supplierId',
+  billDate: 'billDate',
+  dueDate: 'dueDate',
+  currency: 'currency',
+  fxRate: 'fxRate',
+  subtotalAmount: 'subtotalAmount',
+  vatAmount: 'vatAmount',
+  whtDeductedAmount: 'whtDeductedAmount',
+  grossTotalAmount: 'grossTotalAmount',
+  netPayableToVendor: 'netPayableToVendor',
+  amountPaid: 'amountPaid',
+  creditsApplied: 'creditsApplied',
+  status: 'status',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  attachmentUrl: 'attachmentUrl',
+  version: 'version',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VendorBillScalarFieldEnum = (typeof VendorBillScalarFieldEnum)[keyof typeof VendorBillScalarFieldEnum]
+
+
+export const VendorBillLineScalarFieldEnum = {
+  id: 'id',
+  vendorBillId: 'vendorBillId',
+  lineNo: 'lineNo',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  description: 'description',
+  qty: 'qty',
+  unitPrice: 'unitPrice',
+  lineSubtotal: 'lineSubtotal',
+  vatTaxCodeId: 'vatTaxCodeId',
+  vatAmount: 'vatAmount',
+  whtTaxCodeId: 'whtTaxCodeId',
+  whtAmount: 'whtAmount'
+} as const
+
+export type VendorBillLineScalarFieldEnum = (typeof VendorBillLineScalarFieldEnum)[keyof typeof VendorBillLineScalarFieldEnum]
+
+
+export const VendorBillPaymentScalarFieldEnum = {
+  id: 'id',
+  paymentRef: 'paymentRef',
+  supplierId: 'supplierId',
+  paymentDate: 'paymentDate',
+  currency: 'currency',
+  fxRate: 'fxRate',
+  totalAmount: 'totalAmount',
+  bankAccountId: 'bankAccountId',
+  imprestAccountId: 'imprestAccountId',
+  paymentMethod: 'paymentMethod',
+  reference: 'reference',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type VendorBillPaymentScalarFieldEnum = (typeof VendorBillPaymentScalarFieldEnum)[keyof typeof VendorBillPaymentScalarFieldEnum]
+
+
+export const VendorBillPaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  vendorBillPaymentId: 'vendorBillPaymentId',
+  vendorBillId: 'vendorBillId',
+  amount: 'amount'
+} as const
+
+export type VendorBillPaymentAllocationScalarFieldEnum = (typeof VendorBillPaymentAllocationScalarFieldEnum)[keyof typeof VendorBillPaymentAllocationScalarFieldEnum]
+
+
+export const VendorCreditNoteScalarFieldEnum = {
+  id: 'id',
+  creditRef: 'creditRef',
+  supplierId: 'supplierId',
+  vendorBillId: 'vendorBillId',
+  creditDate: 'creditDate',
+  currency: 'currency',
+  fxRate: 'fxRate',
+  amount: 'amount',
+  remainingAmount: 'remainingAmount',
+  reason: 'reason',
+  status: 'status',
+  journalEntryId: 'journalEntryId',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type VendorCreditNoteScalarFieldEnum = (typeof VendorCreditNoteScalarFieldEnum)[keyof typeof VendorCreditNoteScalarFieldEnum]
+
+
+export const AccountingInvoiceScalarFieldEnum = {
+  id: 'id',
+  invoiceRef: 'invoiceRef',
+  customerId: 'customerId',
+  invoiceDate: 'invoiceDate',
+  dueDate: 'dueDate',
+  currency: 'currency',
+  fxRate: 'fxRate',
+  subtotalAmount: 'subtotalAmount',
+  vatAmount: 'vatAmount',
+  whtReceivableAmount: 'whtReceivableAmount',
+  grossTotalAmount: 'grossTotalAmount',
+  netReceivableToCompany: 'netReceivableToCompany',
+  amountReceived: 'amountReceived',
+  creditsApplied: 'creditsApplied',
+  status: 'status',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  attachmentUrl: 'attachmentUrl',
+  version: 'version',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountingInvoiceScalarFieldEnum = (typeof AccountingInvoiceScalarFieldEnum)[keyof typeof AccountingInvoiceScalarFieldEnum]
+
+
+export const AccountingInvoiceLineScalarFieldEnum = {
+  id: 'id',
+  accountingInvoiceId: 'accountingInvoiceId',
+  lineNo: 'lineNo',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  description: 'description',
+  qty: 'qty',
+  unitPrice: 'unitPrice',
+  lineSubtotal: 'lineSubtotal',
+  vatTaxCodeId: 'vatTaxCodeId',
+  vatAmount: 'vatAmount',
+  whtTaxCodeId: 'whtTaxCodeId',
+  whtAmount: 'whtAmount'
+} as const
+
+export type AccountingInvoiceLineScalarFieldEnum = (typeof AccountingInvoiceLineScalarFieldEnum)[keyof typeof AccountingInvoiceLineScalarFieldEnum]
+
+
+export const AccountingInvoiceReceiptScalarFieldEnum = {
+  id: 'id',
+  receiptRef: 'receiptRef',
+  accountingInvoiceId: 'accountingInvoiceId',
+  amount: 'amount',
+  receiptDate: 'receiptDate',
+  bankAccountId: 'bankAccountId',
+  bankReference: 'bankReference',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type AccountingInvoiceReceiptScalarFieldEnum = (typeof AccountingInvoiceReceiptScalarFieldEnum)[keyof typeof AccountingInvoiceReceiptScalarFieldEnum]
+
+
+export const CustomerCreditNoteScalarFieldEnum = {
+  id: 'id',
+  creditRef: 'creditRef',
+  customerId: 'customerId',
+  accountingInvoiceId: 'accountingInvoiceId',
+  creditDate: 'creditDate',
+  currency: 'currency',
+  fxRate: 'fxRate',
+  amount: 'amount',
+  remainingAmount: 'remainingAmount',
+  reason: 'reason',
+  status: 'status',
+  journalEntryId: 'journalEntryId',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCreditNoteScalarFieldEnum = (typeof CustomerCreditNoteScalarFieldEnum)[keyof typeof CustomerCreditNoteScalarFieldEnum]
+
+
+export const BudgetHeaderScalarFieldEnum = {
+  id: 'id',
+  budgetCode: 'budgetCode',
+  name: 'name',
+  fiscalYear: 'fiscalYear',
+  divisionScope: 'divisionScope',
+  status: 'status',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetHeaderScalarFieldEnum = (typeof BudgetHeaderScalarFieldEnum)[keyof typeof BudgetHeaderScalarFieldEnum]
+
+
+export const BudgetLineScalarFieldEnum = {
+  id: 'id',
+  budgetHeaderId: 'budgetHeaderId',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  fiscalPeriodId: 'fiscalPeriodId',
+  budgetAmountNgn: 'budgetAmountNgn',
+  notes: 'notes'
+} as const
+
+export type BudgetLineScalarFieldEnum = (typeof BudgetLineScalarFieldEnum)[keyof typeof BudgetLineScalarFieldEnum]
+
+
+export const BankTransactionScalarFieldEnum = {
+  id: 'id',
+  txRef: 'txRef',
+  bankAccountId: 'bankAccountId',
+  txDate: 'txDate',
+  direction: 'direction',
+  amount: 'amount',
+  currency: 'currency',
+  description: 'description',
+  reference: 'reference',
+  counterparty: 'counterparty',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  journalEntryId: 'journalEntryId',
+  reconcileStatus: 'reconcileStatus',
+  bankReconciliationId: 'bankReconciliationId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type BankTransactionScalarFieldEnum = (typeof BankTransactionScalarFieldEnum)[keyof typeof BankTransactionScalarFieldEnum]
+
+
+export const BankReconciliationScalarFieldEnum = {
+  id: 'id',
+  reconciliationRef: 'reconciliationRef',
+  bankAccountId: 'bankAccountId',
+  statementStartDate: 'statementStartDate',
+  statementEndDate: 'statementEndDate',
+  statementEndingBalance: 'statementEndingBalance',
+  openingClearedBalance: 'openingClearedBalance',
+  clearedBalance: 'clearedBalance',
+  difference: 'difference',
+  status: 'status',
+  notes: 'notes',
+  createdById: 'createdById',
+  completedById: 'completedById',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BankReconciliationScalarFieldEnum = (typeof BankReconciliationScalarFieldEnum)[keyof typeof BankReconciliationScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -4,7 +4,7 @@ import { BatchEconomicsChart, FarmMonthlyChart, type BatchEconPoint, type FarmMo
 import FormShell from '@/components/forms/FormShell';
 import SubmitButton from '@/components/forms/SubmitButton';
 import ActionButton from '@/components/ui/ActionButton';
-import { approveDailyLogAction, approveEggCollectionAction, approveFarmSaleAction, approveFlockIntakeAction, approveInputTxAction } from '@/actions/farm';
+import { approveDailyLogAction, approveEggCollectionAction, approveFarmSaleAction, approveFeedMillingRunAction, approveFlockIntakeAction, approveInputTxAction, rejectFeedMillingRunAction } from '@/actions/farm';
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import type { FarmHousePack } from '@/lib/queries/farm-house';
@@ -96,7 +96,7 @@ export function FinancialsTab({ pack }: { pack: FarmHousePack }) {
 /** Tab 2 — the five approval queues with inline approve actions. */
 export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
   const q = pack.approvalQueues;
-  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs, pendingMilling, pendingExpenses] = await Promise.all([
+  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs, pendingMillingRuns, pendingExpenses] = await Promise.all([
     db.flockBatch.findMany({ where: { status: 'PENDING_APPROVAL' }, include: { farmSite: { select: { siteCode: true } } }, take: 50 }),
     db.farmInputTransaction.findMany({ where: { status: 'PENDING' }, include: { item: { select: { name: true } } }, take: 50 }),
     db.farmSaleOrder.findMany({ where: { approvalStatus: 'PENDING' }, take: 50 }),
@@ -109,7 +109,18 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
       take: 50,
     }),
     db.dailyEggCollection.findMany({ where: { status: 'PENDING' }, include: { flockBatch: { select: { batchRef: true } } }, take: 50 }),
-    db.feedMillingRun.count({ where: { status: 'PENDING' } }),
+    // The pending milling runs themselves (not just a count) so the queue can
+    // offer an approve/reject control per row.
+    db.feedMillingRun.findMany({
+      where: { status: 'PENDING' },
+      include: {
+        farmSite: { select: { siteCode: true } },
+        outputItem: { select: { name: true, unitOfMeasure: true } },
+        createdBy: { select: { fullName: true } },
+      },
+      orderBy: { millingDate: 'desc' },
+      take: 50,
+    }),
     db.expense.count({ where: { division: 'POULTRY_FARM', status: 'PENDING' } }),
   ]);
 
@@ -203,10 +214,54 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
         ))}
       </Queue>
 
+      <Queue
+        title={`6 · Feed milling runs awaiting approval (${q.millingRuns})`}
+        empty="No feed milling runs awaiting approval."
+        columns={['Run', 'Site', 'Date', 'Ingredients in', 'Finished feed out', 'Loss', 'Batch cost', 'Output unit cost', 'Decision']}
+      >
+        {pendingMillingRuns.map((r) => (
+          <tr key={r.id}>
+            <td className="font-mono text-[11px]">{r.runRef}</td>
+            <td>{r.farmSite.siteCode}</td>
+            <td>{r.millingDate.toLocaleDateString('en-GB')}</td>
+            <td className="cfo-num">{toDecimal(r.totalInputIngredientsKg).toFixed(3)} kg</td>
+            <td className="cfo-num">{toDecimal(r.outputFinishedFeedKg).toFixed(3)} kg → {r.outputItem.name}</td>
+            <td className="cfo-num">{toDecimal(r.millingLossKg).toFixed(3)} kg</td>
+            <td className="cfo-num">{moneyNGN(r.totalBatchCostNgn, { code: false })}</td>
+            <td className="cfo-num">{toDecimal(r.computedOutputUnitCostNgn).toFixed(4)}</td>
+            <td>
+              <div className="flex flex-col gap-1.5">
+                <ActionButton
+                  action={approveFeedMillingRunAction}
+                  id={r.id}
+                  label={`Approve feed milling run ${r.runRef}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
+                  pendingLabel="Issuing & receiving…"
+                >
+                  Approve
+                </ActionButton>
+                <FormShell action={rejectFeedMillingRunAction} className="flex items-center gap-1.5">
+                  <input type="hidden" name="id" value={r.id} />
+                  <input
+                    name="reason"
+                    placeholder="rejection reason"
+                    required
+                    aria-label={`Rejection reason for ${r.runRef}`}
+                    className="w-32 rounded border border-[#DDE3DA] px-1.5 py-1 text-[11px]"
+                  />
+                  <SubmitButton>Reject</SubmitButton>
+                </FormShell>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </Queue>
+
       <p className="text-[11px] leading-5 text-[#5F6B57]">
         Every approval runs inside a serializable transaction with a row lock and writes an immutable audit entry.
-        {pendingMilling > 0 && (
-          <> {pendingMilling} feed milling run(s) also await approval. </>
+        {q.millingRuns > 0 && (
+          <> {q.millingRuns} feed milling run(s) also await approval — approving one issues its ingredients at AVCO and
+          receives the finished feed into the store. </>
         )}
         {pendingExpenses > 0 && (
           <>

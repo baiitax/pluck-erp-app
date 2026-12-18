@@ -106,3 +106,14 @@ export async function assertInputTxAccess(
   if (!tx) throw new FarmScopeError('That input transaction no longer exists.');
   await assertFarmSiteAccess(session, tx.flockBatch?.farmSiteId ?? tx.item.farmSiteId);
 }
+
+/** Assert the caller may act on the site a feed milling run belongs to. */
+export async function assertMillingRunAccess(
+  session: { userId: string; role: Role | string },
+  runId: string | null | undefined,
+): Promise<void> {
+  if (!runId) return;
+  const run = await db.feedMillingRun.findUnique({ where: { id: runId }, select: { farmSiteId: true } });
+  if (!run) throw new FarmScopeError('That feed milling run no longer exists.');
+  await assertFarmSiteAccess(session, run.farmSiteId);
+}

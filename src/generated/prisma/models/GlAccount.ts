@@ -31,6 +31,15 @@ export type GlAccountMinAggregateOutputType = {
   accountType: string | null
   division: $Enums.BusinessDivision | null
   isActive: boolean | null
+  parentAccountId: string | null
+  normalBalance: $Enums.NormalBalanceSide | null
+  cashFlowSection: $Enums.CashFlowSection | null
+  detailType: string | null
+  description: string | null
+  currency: $Enums.Currency | null
+  defaultTaxCodeId: string | null
+  isControlAccount: boolean | null
+  isSystemLocked: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +51,15 @@ export type GlAccountMaxAggregateOutputType = {
   accountType: string | null
   division: $Enums.BusinessDivision | null
   isActive: boolean | null
+  parentAccountId: string | null
+  normalBalance: $Enums.NormalBalanceSide | null
+  cashFlowSection: $Enums.CashFlowSection | null
+  detailType: string | null
+  description: string | null
+  currency: $Enums.Currency | null
+  defaultTaxCodeId: string | null
+  isControlAccount: boolean | null
+  isSystemLocked: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +71,15 @@ export type GlAccountCountAggregateOutputType = {
   accountType: number
   division: number
   isActive: number
+  parentAccountId: number
+  normalBalance: number
+  cashFlowSection: number
+  detailType: number
+  description: number
+  currency: number
+  defaultTaxCodeId: number
+  isControlAccount: number
+  isSystemLocked: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +93,15 @@ export type GlAccountMinAggregateInputType = {
   accountType?: true
   division?: true
   isActive?: true
+  parentAccountId?: true
+  normalBalance?: true
+  cashFlowSection?: true
+  detailType?: true
+  description?: true
+  currency?: true
+  defaultTaxCodeId?: true
+  isControlAccount?: true
+  isSystemLocked?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +113,15 @@ export type GlAccountMaxAggregateInputType = {
   accountType?: true
   division?: true
   isActive?: true
+  parentAccountId?: true
+  normalBalance?: true
+  cashFlowSection?: true
+  detailType?: true
+  description?: true
+  currency?: true
+  defaultTaxCodeId?: true
+  isControlAccount?: true
+  isSystemLocked?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +133,15 @@ export type GlAccountCountAggregateInputType = {
   accountType?: true
   division?: true
   isActive?: true
+  parentAccountId?: true
+  normalBalance?: true
+  cashFlowSection?: true
+  detailType?: true
+  description?: true
+  currency?: true
+  defaultTaxCodeId?: true
+  isControlAccount?: true
+  isSystemLocked?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +226,15 @@ export type GlAccountGroupByOutputType = {
   accountType: string
   division: $Enums.BusinessDivision
   isActive: boolean
+  parentAccountId: string | null
+  normalBalance: $Enums.NormalBalanceSide
+  cashFlowSection: $Enums.CashFlowSection
+  detailType: string
+  description: string | null
+  currency: $Enums.Currency
+  defaultTaxCodeId: string | null
+  isControlAccount: boolean
+  isSystemLocked: boolean
   createdAt: Date
   updatedAt: Date
   _count: GlAccountCountAggregateOutputType | null
@@ -204,9 +267,27 @@ export type GlAccountWhereInput = {
   accountType?: Prisma.StringFilter<"GlAccount"> | string
   division?: Prisma.EnumBusinessDivisionFilter<"GlAccount"> | $Enums.BusinessDivision
   isActive?: Prisma.BoolFilter<"GlAccount"> | boolean
+  parentAccountId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFilter<"GlAccount"> | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFilter<"GlAccount"> | $Enums.CashFlowSection
+  detailType?: Prisma.StringFilter<"GlAccount"> | string
+  description?: Prisma.StringNullableFilter<"GlAccount"> | string | null
+  currency?: Prisma.EnumCurrencyFilter<"GlAccount"> | $Enums.Currency
+  defaultTaxCodeId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  isControlAccount?: Prisma.BoolFilter<"GlAccount"> | boolean
+  isSystemLocked?: Prisma.BoolFilter<"GlAccount"> | boolean
   createdAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
   lines?: Prisma.JournalLineListRelationFilter
+  parent?: Prisma.XOR<Prisma.GlAccountNullableScalarRelationFilter, Prisma.GlAccountWhereInput> | null
+  children?: Prisma.GlAccountListRelationFilter
+  defaultTaxCode?: Prisma.XOR<Prisma.TaxCodeNullableScalarRelationFilter, Prisma.TaxCodeWhereInput> | null
+  taxCodes?: Prisma.TaxCodeListRelationFilter
+  bankRuleTargets?: Prisma.BankFeedRuleListRelationFilter
+  billLines?: Prisma.VendorBillLineListRelationFilter
+  invoiceLines?: Prisma.AccountingInvoiceLineListRelationFilter
+  budgetLines?: Prisma.BudgetLineListRelationFilter
+  templateLines?: Prisma.RecurringJournalTemplateLineListRelationFilter
 }
 
 export type GlAccountOrderByWithRelationInput = {
@@ -216,9 +297,27 @@ export type GlAccountOrderByWithRelationInput = {
   accountType?: Prisma.SortOrder
   division?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  parentAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  normalBalance?: Prisma.SortOrder
+  cashFlowSection?: Prisma.SortOrder
+  detailType?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  defaultTaxCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isControlAccount?: Prisma.SortOrder
+  isSystemLocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   lines?: Prisma.JournalLineOrderByRelationAggregateInput
+  parent?: Prisma.GlAccountOrderByWithRelationInput
+  children?: Prisma.GlAccountOrderByRelationAggregateInput
+  defaultTaxCode?: Prisma.TaxCodeOrderByWithRelationInput
+  taxCodes?: Prisma.TaxCodeOrderByRelationAggregateInput
+  bankRuleTargets?: Prisma.BankFeedRuleOrderByRelationAggregateInput
+  billLines?: Prisma.VendorBillLineOrderByRelationAggregateInput
+  invoiceLines?: Prisma.AccountingInvoiceLineOrderByRelationAggregateInput
+  budgetLines?: Prisma.BudgetLineOrderByRelationAggregateInput
+  templateLines?: Prisma.RecurringJournalTemplateLineOrderByRelationAggregateInput
 }
 
 export type GlAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -231,9 +330,27 @@ export type GlAccountWhereUniqueInput = Prisma.AtLeast<{
   accountType?: Prisma.StringFilter<"GlAccount"> | string
   division?: Prisma.EnumBusinessDivisionFilter<"GlAccount"> | $Enums.BusinessDivision
   isActive?: Prisma.BoolFilter<"GlAccount"> | boolean
+  parentAccountId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFilter<"GlAccount"> | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFilter<"GlAccount"> | $Enums.CashFlowSection
+  detailType?: Prisma.StringFilter<"GlAccount"> | string
+  description?: Prisma.StringNullableFilter<"GlAccount"> | string | null
+  currency?: Prisma.EnumCurrencyFilter<"GlAccount"> | $Enums.Currency
+  defaultTaxCodeId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  isControlAccount?: Prisma.BoolFilter<"GlAccount"> | boolean
+  isSystemLocked?: Prisma.BoolFilter<"GlAccount"> | boolean
   createdAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
   lines?: Prisma.JournalLineListRelationFilter
+  parent?: Prisma.XOR<Prisma.GlAccountNullableScalarRelationFilter, Prisma.GlAccountWhereInput> | null
+  children?: Prisma.GlAccountListRelationFilter
+  defaultTaxCode?: Prisma.XOR<Prisma.TaxCodeNullableScalarRelationFilter, Prisma.TaxCodeWhereInput> | null
+  taxCodes?: Prisma.TaxCodeListRelationFilter
+  bankRuleTargets?: Prisma.BankFeedRuleListRelationFilter
+  billLines?: Prisma.VendorBillLineListRelationFilter
+  invoiceLines?: Prisma.AccountingInvoiceLineListRelationFilter
+  budgetLines?: Prisma.BudgetLineListRelationFilter
+  templateLines?: Prisma.RecurringJournalTemplateLineListRelationFilter
 }, "id" | "accountCode">
 
 export type GlAccountOrderByWithAggregationInput = {
@@ -243,6 +360,15 @@ export type GlAccountOrderByWithAggregationInput = {
   accountType?: Prisma.SortOrder
   division?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  parentAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  normalBalance?: Prisma.SortOrder
+  cashFlowSection?: Prisma.SortOrder
+  detailType?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  defaultTaxCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isControlAccount?: Prisma.SortOrder
+  isSystemLocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.GlAccountCountOrderByAggregateInput
@@ -260,6 +386,15 @@ export type GlAccountScalarWhereWithAggregatesInput = {
   accountType?: Prisma.StringWithAggregatesFilter<"GlAccount"> | string
   division?: Prisma.EnumBusinessDivisionWithAggregatesFilter<"GlAccount"> | $Enums.BusinessDivision
   isActive?: Prisma.BoolWithAggregatesFilter<"GlAccount"> | boolean
+  parentAccountId?: Prisma.UuidNullableWithAggregatesFilter<"GlAccount"> | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideWithAggregatesFilter<"GlAccount"> | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionWithAggregatesFilter<"GlAccount"> | $Enums.CashFlowSection
+  detailType?: Prisma.StringWithAggregatesFilter<"GlAccount"> | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"GlAccount"> | string | null
+  currency?: Prisma.EnumCurrencyWithAggregatesFilter<"GlAccount"> | $Enums.Currency
+  defaultTaxCodeId?: Prisma.UuidNullableWithAggregatesFilter<"GlAccount"> | string | null
+  isControlAccount?: Prisma.BoolWithAggregatesFilter<"GlAccount"> | boolean
+  isSystemLocked?: Prisma.BoolWithAggregatesFilter<"GlAccount"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GlAccount"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GlAccount"> | Date | string
 }
@@ -271,9 +406,25 @@ export type GlAccountCreateInput = {
   accountType: string
   division?: $Enums.BusinessDivision
   isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
 }
 
 export type GlAccountUncheckedCreateInput = {
@@ -283,9 +434,25 @@ export type GlAccountUncheckedCreateInput = {
   accountType: string
   division?: $Enums.BusinessDivision
   isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
 }
 
 export type GlAccountUpdateInput = {
@@ -295,9 +462,25 @@ export type GlAccountUpdateInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
 }
 
 export type GlAccountUncheckedUpdateInput = {
@@ -307,9 +490,25 @@ export type GlAccountUncheckedUpdateInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
 }
 
 export type GlAccountCreateManyInput = {
@@ -319,6 +518,15 @@ export type GlAccountCreateManyInput = {
   accountType: string
   division?: $Enums.BusinessDivision
   isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -330,6 +538,13 @@ export type GlAccountUpdateManyMutationInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -341,8 +556,32 @@ export type GlAccountUncheckedUpdateManyInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type GlAccountNullableScalarRelationFilter = {
+  is?: Prisma.GlAccountWhereInput | null
+  isNot?: Prisma.GlAccountWhereInput | null
+}
+
+export type GlAccountListRelationFilter = {
+  every?: Prisma.GlAccountWhereInput
+  some?: Prisma.GlAccountWhereInput
+  none?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type GlAccountCountOrderByAggregateInput = {
@@ -352,6 +591,15 @@ export type GlAccountCountOrderByAggregateInput = {
   accountType?: Prisma.SortOrder
   division?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  parentAccountId?: Prisma.SortOrder
+  normalBalance?: Prisma.SortOrder
+  cashFlowSection?: Prisma.SortOrder
+  detailType?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  defaultTaxCodeId?: Prisma.SortOrder
+  isControlAccount?: Prisma.SortOrder
+  isSystemLocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -363,6 +611,15 @@ export type GlAccountMaxOrderByAggregateInput = {
   accountType?: Prisma.SortOrder
   division?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  parentAccountId?: Prisma.SortOrder
+  normalBalance?: Prisma.SortOrder
+  cashFlowSection?: Prisma.SortOrder
+  detailType?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  defaultTaxCodeId?: Prisma.SortOrder
+  isControlAccount?: Prisma.SortOrder
+  isSystemLocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -374,6 +631,15 @@ export type GlAccountMinOrderByAggregateInput = {
   accountType?: Prisma.SortOrder
   division?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  parentAccountId?: Prisma.SortOrder
+  normalBalance?: Prisma.SortOrder
+  cashFlowSection?: Prisma.SortOrder
+  detailType?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  defaultTaxCodeId?: Prisma.SortOrder
+  isControlAccount?: Prisma.SortOrder
+  isSystemLocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -381,6 +647,72 @@ export type GlAccountMinOrderByAggregateInput = {
 export type GlAccountScalarRelationFilter = {
   is?: Prisma.GlAccountWhereInput
   isNot?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountCreateNestedOneWithoutChildrenInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutChildrenInput, Prisma.GlAccountUncheckedCreateWithoutChildrenInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutChildrenInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput> | Prisma.GlAccountCreateWithoutParentInput[] | Prisma.GlAccountUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutParentInput | Prisma.GlAccountCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.GlAccountCreateManyParentInputEnvelope
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+}
+
+export type GlAccountUncheckedCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput> | Prisma.GlAccountCreateWithoutParentInput[] | Prisma.GlAccountUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutParentInput | Prisma.GlAccountCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.GlAccountCreateManyParentInputEnvelope
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+}
+
+export type EnumNormalBalanceSideFieldUpdateOperationsInput = {
+  set?: $Enums.NormalBalanceSide
+}
+
+export type EnumCashFlowSectionFieldUpdateOperationsInput = {
+  set?: $Enums.CashFlowSection
+}
+
+export type GlAccountUpdateOneWithoutChildrenNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutChildrenInput, Prisma.GlAccountUncheckedCreateWithoutChildrenInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutChildrenInput
+  upsert?: Prisma.GlAccountUpsertWithoutChildrenInput
+  disconnect?: Prisma.GlAccountWhereInput | boolean
+  delete?: Prisma.GlAccountWhereInput | boolean
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutChildrenInput, Prisma.GlAccountUpdateWithoutChildrenInput>, Prisma.GlAccountUncheckedUpdateWithoutChildrenInput>
+}
+
+export type GlAccountUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput> | Prisma.GlAccountCreateWithoutParentInput[] | Prisma.GlAccountUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutParentInput | Prisma.GlAccountCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.GlAccountUpsertWithWhereUniqueWithoutParentInput | Prisma.GlAccountUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.GlAccountCreateManyParentInputEnvelope
+  set?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  disconnect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  delete?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  update?: Prisma.GlAccountUpdateWithWhereUniqueWithoutParentInput | Prisma.GlAccountUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.GlAccountUpdateManyWithWhereWithoutParentInput | Prisma.GlAccountUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
+}
+
+export type GlAccountUncheckedUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput> | Prisma.GlAccountCreateWithoutParentInput[] | Prisma.GlAccountUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutParentInput | Prisma.GlAccountCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.GlAccountUpsertWithWhereUniqueWithoutParentInput | Prisma.GlAccountUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.GlAccountCreateManyParentInputEnvelope
+  set?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  disconnect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  delete?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  update?: Prisma.GlAccountUpdateWithWhereUniqueWithoutParentInput | Prisma.GlAccountUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.GlAccountUpdateManyWithWhereWithoutParentInput | Prisma.GlAccountUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
 }
 
 export type GlAccountCreateNestedOneWithoutLinesInput = {
@@ -397,6 +729,361 @@ export type GlAccountUpdateOneRequiredWithoutLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutLinesInput, Prisma.GlAccountUpdateWithoutLinesInput>, Prisma.GlAccountUncheckedUpdateWithoutLinesInput>
 }
 
+export type GlAccountCreateNestedOneWithoutTaxCodesInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutTaxCodesInput, Prisma.GlAccountUncheckedCreateWithoutTaxCodesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutTaxCodesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountCreateNestedManyWithoutDefaultTaxCodeInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput> | Prisma.GlAccountCreateWithoutDefaultTaxCodeInput[] | Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput | Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput[]
+  createMany?: Prisma.GlAccountCreateManyDefaultTaxCodeInputEnvelope
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+}
+
+export type GlAccountUncheckedCreateNestedManyWithoutDefaultTaxCodeInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput> | Prisma.GlAccountCreateWithoutDefaultTaxCodeInput[] | Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput | Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput[]
+  createMany?: Prisma.GlAccountCreateManyDefaultTaxCodeInputEnvelope
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+}
+
+export type GlAccountUpdateOneRequiredWithoutTaxCodesNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutTaxCodesInput, Prisma.GlAccountUncheckedCreateWithoutTaxCodesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutTaxCodesInput
+  upsert?: Prisma.GlAccountUpsertWithoutTaxCodesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutTaxCodesInput, Prisma.GlAccountUpdateWithoutTaxCodesInput>, Prisma.GlAccountUncheckedUpdateWithoutTaxCodesInput>
+}
+
+export type GlAccountUpdateManyWithoutDefaultTaxCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput> | Prisma.GlAccountCreateWithoutDefaultTaxCodeInput[] | Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput | Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput[]
+  upsert?: Prisma.GlAccountUpsertWithWhereUniqueWithoutDefaultTaxCodeInput | Prisma.GlAccountUpsertWithWhereUniqueWithoutDefaultTaxCodeInput[]
+  createMany?: Prisma.GlAccountCreateManyDefaultTaxCodeInputEnvelope
+  set?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  disconnect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  delete?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  update?: Prisma.GlAccountUpdateWithWhereUniqueWithoutDefaultTaxCodeInput | Prisma.GlAccountUpdateWithWhereUniqueWithoutDefaultTaxCodeInput[]
+  updateMany?: Prisma.GlAccountUpdateManyWithWhereWithoutDefaultTaxCodeInput | Prisma.GlAccountUpdateManyWithWhereWithoutDefaultTaxCodeInput[]
+  deleteMany?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
+}
+
+export type GlAccountUncheckedUpdateManyWithoutDefaultTaxCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput> | Prisma.GlAccountCreateWithoutDefaultTaxCodeInput[] | Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput[]
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput | Prisma.GlAccountCreateOrConnectWithoutDefaultTaxCodeInput[]
+  upsert?: Prisma.GlAccountUpsertWithWhereUniqueWithoutDefaultTaxCodeInput | Prisma.GlAccountUpsertWithWhereUniqueWithoutDefaultTaxCodeInput[]
+  createMany?: Prisma.GlAccountCreateManyDefaultTaxCodeInputEnvelope
+  set?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  disconnect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  delete?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  connect?: Prisma.GlAccountWhereUniqueInput | Prisma.GlAccountWhereUniqueInput[]
+  update?: Prisma.GlAccountUpdateWithWhereUniqueWithoutDefaultTaxCodeInput | Prisma.GlAccountUpdateWithWhereUniqueWithoutDefaultTaxCodeInput[]
+  updateMany?: Prisma.GlAccountUpdateManyWithWhereWithoutDefaultTaxCodeInput | Prisma.GlAccountUpdateManyWithWhereWithoutDefaultTaxCodeInput[]
+  deleteMany?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
+}
+
+export type GlAccountCreateNestedOneWithoutTemplateLinesInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedCreateWithoutTemplateLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutTemplateLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountUpdateOneRequiredWithoutTemplateLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedCreateWithoutTemplateLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutTemplateLinesInput
+  upsert?: Prisma.GlAccountUpsertWithoutTemplateLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutTemplateLinesInput, Prisma.GlAccountUpdateWithoutTemplateLinesInput>, Prisma.GlAccountUncheckedUpdateWithoutTemplateLinesInput>
+}
+
+export type GlAccountCreateNestedOneWithoutBankRuleTargetsInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedCreateWithoutBankRuleTargetsInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBankRuleTargetsInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountUpdateOneWithoutBankRuleTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedCreateWithoutBankRuleTargetsInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBankRuleTargetsInput
+  upsert?: Prisma.GlAccountUpsertWithoutBankRuleTargetsInput
+  disconnect?: Prisma.GlAccountWhereInput | boolean
+  delete?: Prisma.GlAccountWhereInput | boolean
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutBankRuleTargetsInput, Prisma.GlAccountUpdateWithoutBankRuleTargetsInput>, Prisma.GlAccountUncheckedUpdateWithoutBankRuleTargetsInput>
+}
+
+export type GlAccountCreateNestedOneWithoutBillLinesInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBillLinesInput, Prisma.GlAccountUncheckedCreateWithoutBillLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBillLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountUpdateOneRequiredWithoutBillLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBillLinesInput, Prisma.GlAccountUncheckedCreateWithoutBillLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBillLinesInput
+  upsert?: Prisma.GlAccountUpsertWithoutBillLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutBillLinesInput, Prisma.GlAccountUpdateWithoutBillLinesInput>, Prisma.GlAccountUncheckedUpdateWithoutBillLinesInput>
+}
+
+export type GlAccountCreateNestedOneWithoutInvoiceLinesInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutInvoiceLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountUpdateOneRequiredWithoutInvoiceLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedCreateWithoutInvoiceLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutInvoiceLinesInput
+  upsert?: Prisma.GlAccountUpsertWithoutInvoiceLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutInvoiceLinesInput, Prisma.GlAccountUpdateWithoutInvoiceLinesInput>, Prisma.GlAccountUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
+export type GlAccountCreateNestedOneWithoutBudgetLinesInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedCreateWithoutBudgetLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBudgetLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+}
+
+export type GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.GlAccountCreateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedCreateWithoutBudgetLinesInput>
+  connectOrCreate?: Prisma.GlAccountCreateOrConnectWithoutBudgetLinesInput
+  upsert?: Prisma.GlAccountUpsertWithoutBudgetLinesInput
+  connect?: Prisma.GlAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GlAccountUpdateToOneWithWhereWithoutBudgetLinesInput, Prisma.GlAccountUpdateWithoutBudgetLinesInput>, Prisma.GlAccountUncheckedUpdateWithoutBudgetLinesInput>
+}
+
+export type GlAccountCreateWithoutChildrenInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutChildrenInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutChildrenInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutChildrenInput, Prisma.GlAccountUncheckedCreateWithoutChildrenInput>
+}
+
+export type GlAccountCreateWithoutParentInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutParentInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutParentInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput>
+}
+
+export type GlAccountCreateManyParentInputEnvelope = {
+  data: Prisma.GlAccountCreateManyParentInput | Prisma.GlAccountCreateManyParentInput[]
+  skipDuplicates?: boolean
+}
+
+export type GlAccountUpsertWithoutChildrenInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutChildrenInput, Prisma.GlAccountUncheckedUpdateWithoutChildrenInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutChildrenInput, Prisma.GlAccountUncheckedCreateWithoutChildrenInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutChildrenInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutChildrenInput, Prisma.GlAccountUncheckedUpdateWithoutChildrenInput>
+}
+
+export type GlAccountUpdateWithoutChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUpsertWithWhereUniqueWithoutParentInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutParentInput, Prisma.GlAccountUncheckedUpdateWithoutParentInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutParentInput, Prisma.GlAccountUncheckedCreateWithoutParentInput>
+}
+
+export type GlAccountUpdateWithWhereUniqueWithoutParentInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutParentInput, Prisma.GlAccountUncheckedUpdateWithoutParentInput>
+}
+
+export type GlAccountUpdateManyWithWhereWithoutParentInput = {
+  where: Prisma.GlAccountScalarWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateManyMutationInput, Prisma.GlAccountUncheckedUpdateManyWithoutParentInput>
+}
+
+export type GlAccountScalarWhereInput = {
+  AND?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
+  OR?: Prisma.GlAccountScalarWhereInput[]
+  NOT?: Prisma.GlAccountScalarWhereInput | Prisma.GlAccountScalarWhereInput[]
+  id?: Prisma.UuidFilter<"GlAccount"> | string
+  accountCode?: Prisma.StringFilter<"GlAccount"> | string
+  name?: Prisma.StringFilter<"GlAccount"> | string
+  accountType?: Prisma.StringFilter<"GlAccount"> | string
+  division?: Prisma.EnumBusinessDivisionFilter<"GlAccount"> | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFilter<"GlAccount"> | boolean
+  parentAccountId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFilter<"GlAccount"> | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFilter<"GlAccount"> | $Enums.CashFlowSection
+  detailType?: Prisma.StringFilter<"GlAccount"> | string
+  description?: Prisma.StringNullableFilter<"GlAccount"> | string | null
+  currency?: Prisma.EnumCurrencyFilter<"GlAccount"> | $Enums.Currency
+  defaultTaxCodeId?: Prisma.UuidNullableFilter<"GlAccount"> | string | null
+  isControlAccount?: Prisma.BoolFilter<"GlAccount"> | boolean
+  isSystemLocked?: Prisma.BoolFilter<"GlAccount"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"GlAccount"> | Date | string
+}
+
 export type GlAccountCreateWithoutLinesInput = {
   id?: string
   accountCode: string
@@ -404,8 +1091,24 @@ export type GlAccountCreateWithoutLinesInput = {
   accountType: string
   division?: $Enums.BusinessDivision
   isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
 }
 
 export type GlAccountUncheckedCreateWithoutLinesInput = {
@@ -415,8 +1118,24 @@ export type GlAccountUncheckedCreateWithoutLinesInput = {
   accountType: string
   division?: $Enums.BusinessDivision
   isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
 }
 
 export type GlAccountCreateOrConnectWithoutLinesInput = {
@@ -442,8 +1161,24 @@ export type GlAccountUpdateWithoutLinesInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
 }
 
 export type GlAccountUncheckedUpdateWithoutLinesInput = {
@@ -453,6 +1188,1030 @@ export type GlAccountUncheckedUpdateWithoutLinesInput = {
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateWithoutTaxCodesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutTaxCodesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutTaxCodesInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutTaxCodesInput, Prisma.GlAccountUncheckedCreateWithoutTaxCodesInput>
+}
+
+export type GlAccountCreateWithoutDefaultTaxCodeInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutDefaultTaxCodeInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutDefaultTaxCodeInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput>
+}
+
+export type GlAccountCreateManyDefaultTaxCodeInputEnvelope = {
+  data: Prisma.GlAccountCreateManyDefaultTaxCodeInput | Prisma.GlAccountCreateManyDefaultTaxCodeInput[]
+  skipDuplicates?: boolean
+}
+
+export type GlAccountUpsertWithoutTaxCodesInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutTaxCodesInput, Prisma.GlAccountUncheckedUpdateWithoutTaxCodesInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutTaxCodesInput, Prisma.GlAccountUncheckedCreateWithoutTaxCodesInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutTaxCodesInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutTaxCodesInput, Prisma.GlAccountUncheckedUpdateWithoutTaxCodesInput>
+}
+
+export type GlAccountUpdateWithoutTaxCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutTaxCodesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUpsertWithWhereUniqueWithoutDefaultTaxCodeInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedUpdateWithoutDefaultTaxCodeInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedCreateWithoutDefaultTaxCodeInput>
+}
+
+export type GlAccountUpdateWithWhereUniqueWithoutDefaultTaxCodeInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutDefaultTaxCodeInput, Prisma.GlAccountUncheckedUpdateWithoutDefaultTaxCodeInput>
+}
+
+export type GlAccountUpdateManyWithWhereWithoutDefaultTaxCodeInput = {
+  where: Prisma.GlAccountScalarWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateManyMutationInput, Prisma.GlAccountUncheckedUpdateManyWithoutDefaultTaxCodeInput>
+}
+
+export type GlAccountCreateWithoutTemplateLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutTemplateLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutTemplateLinesInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedCreateWithoutTemplateLinesInput>
+}
+
+export type GlAccountUpsertWithoutTemplateLinesInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedUpdateWithoutTemplateLinesInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedCreateWithoutTemplateLinesInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutTemplateLinesInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutTemplateLinesInput, Prisma.GlAccountUncheckedUpdateWithoutTemplateLinesInput>
+}
+
+export type GlAccountUpdateWithoutTemplateLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutTemplateLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateWithoutBankRuleTargetsInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutBankRuleTargetsInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutBankRuleTargetsInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedCreateWithoutBankRuleTargetsInput>
+}
+
+export type GlAccountUpsertWithoutBankRuleTargetsInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedUpdateWithoutBankRuleTargetsInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedCreateWithoutBankRuleTargetsInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutBankRuleTargetsInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutBankRuleTargetsInput, Prisma.GlAccountUncheckedUpdateWithoutBankRuleTargetsInput>
+}
+
+export type GlAccountUpdateWithoutBankRuleTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutBankRuleTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateWithoutBillLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutBillLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutBillLinesInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBillLinesInput, Prisma.GlAccountUncheckedCreateWithoutBillLinesInput>
+}
+
+export type GlAccountUpsertWithoutBillLinesInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutBillLinesInput, Prisma.GlAccountUncheckedUpdateWithoutBillLinesInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBillLinesInput, Prisma.GlAccountUncheckedCreateWithoutBillLinesInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutBillLinesInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutBillLinesInput, Prisma.GlAccountUncheckedUpdateWithoutBillLinesInput>
+}
+
+export type GlAccountUpdateWithoutBillLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutBillLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateWithoutInvoiceLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutInvoiceLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutInvoiceLinesInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedCreateWithoutInvoiceLinesInput>
+}
+
+export type GlAccountUpsertWithoutInvoiceLinesInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedUpdateWithoutInvoiceLinesInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedCreateWithoutInvoiceLinesInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutInvoiceLinesInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutInvoiceLinesInput, Prisma.GlAccountUncheckedUpdateWithoutInvoiceLinesInput>
+}
+
+export type GlAccountUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutInvoiceLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateWithoutBudgetLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineCreateNestedManyWithoutGlAccountInput
+  parent?: Prisma.GlAccountCreateNestedOneWithoutChildrenInput
+  children?: Prisma.GlAccountCreateNestedManyWithoutParentInput
+  defaultTaxCode?: Prisma.TaxCodeCreateNestedOneWithoutAccountsDefaultingHereInput
+  taxCodes?: Prisma.TaxCodeCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountUncheckedCreateWithoutBudgetLinesInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutGlAccountInput
+  children?: Prisma.GlAccountUncheckedCreateNestedManyWithoutParentInput
+  taxCodes?: Prisma.TaxCodeUncheckedCreateNestedManyWithoutGlAccountInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTargetAccountInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutGlAccountInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutGlAccountInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutGlAccountInput
+}
+
+export type GlAccountCreateOrConnectWithoutBudgetLinesInput = {
+  where: Prisma.GlAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedCreateWithoutBudgetLinesInput>
+}
+
+export type GlAccountUpsertWithoutBudgetLinesInput = {
+  update: Prisma.XOR<Prisma.GlAccountUpdateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedUpdateWithoutBudgetLinesInput>
+  create: Prisma.XOR<Prisma.GlAccountCreateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedCreateWithoutBudgetLinesInput>
+  where?: Prisma.GlAccountWhereInput
+}
+
+export type GlAccountUpdateToOneWithWhereWithoutBudgetLinesInput = {
+  where?: Prisma.GlAccountWhereInput
+  data: Prisma.XOR<Prisma.GlAccountUpdateWithoutBudgetLinesInput, Prisma.GlAccountUncheckedUpdateWithoutBudgetLinesInput>
+}
+
+export type GlAccountUpdateWithoutBudgetLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutBudgetLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountCreateManyParentInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  defaultTaxCodeId?: string | null
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type GlAccountUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  defaultTaxCode?: Prisma.TaxCodeUpdateOneWithoutAccountsDefaultingHereNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateManyWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  defaultTaxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type GlAccountCreateManyDefaultTaxCodeInput = {
+  id?: string
+  accountCode: string
+  name: string
+  accountType: string
+  division?: $Enums.BusinessDivision
+  isActive?: boolean
+  parentAccountId?: string | null
+  normalBalance?: $Enums.NormalBalanceSide
+  cashFlowSection?: $Enums.CashFlowSection
+  detailType?: string
+  description?: string | null
+  currency?: $Enums.Currency
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type GlAccountUpdateWithoutDefaultTaxCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUpdateManyWithoutGlAccountNestedInput
+  parent?: Prisma.GlAccountUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.GlAccountUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateWithoutDefaultTaxCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  children?: Prisma.GlAccountUncheckedUpdateManyWithoutParentNestedInput
+  taxCodes?: Prisma.TaxCodeUncheckedUpdateManyWithoutGlAccountNestedInput
+  bankRuleTargets?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTargetAccountNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutGlAccountNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutGlAccountNestedInput
+}
+
+export type GlAccountUncheckedUpdateManyWithoutDefaultTaxCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  accountType?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  normalBalance?: Prisma.EnumNormalBalanceSideFieldUpdateOperationsInput | $Enums.NormalBalanceSide
+  cashFlowSection?: Prisma.EnumCashFlowSectionFieldUpdateOperationsInput | $Enums.CashFlowSection
+  detailType?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  isControlAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSystemLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -464,10 +2223,24 @@ export type GlAccountUncheckedUpdateWithoutLinesInput = {
 
 export type GlAccountCountOutputType = {
   lines: number
+  children: number
+  taxCodes: number
+  bankRuleTargets: number
+  billLines: number
+  invoiceLines: number
+  budgetLines: number
+  templateLines: number
 }
 
 export type GlAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | GlAccountCountOutputTypeCountLinesArgs
+  children?: boolean | GlAccountCountOutputTypeCountChildrenArgs
+  taxCodes?: boolean | GlAccountCountOutputTypeCountTaxCodesArgs
+  bankRuleTargets?: boolean | GlAccountCountOutputTypeCountBankRuleTargetsArgs
+  billLines?: boolean | GlAccountCountOutputTypeCountBillLinesArgs
+  invoiceLines?: boolean | GlAccountCountOutputTypeCountInvoiceLinesArgs
+  budgetLines?: boolean | GlAccountCountOutputTypeCountBudgetLinesArgs
+  templateLines?: boolean | GlAccountCountOutputTypeCountTemplateLinesArgs
 }
 
 /**
@@ -487,6 +2260,55 @@ export type GlAccountCountOutputTypeCountLinesArgs<ExtArgs extends runtime.Types
   where?: Prisma.JournalLineWhereInput
 }
 
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountChildrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GlAccountWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountTaxCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaxCodeWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountBankRuleTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedRuleWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountBillLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VendorBillLineWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountingInvoiceLineWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountBudgetLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetLineWhereInput
+}
+
+/**
+ * GlAccountCountOutputType without action
+ */
+export type GlAccountCountOutputTypeCountTemplateLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecurringJournalTemplateLineWhereInput
+}
+
 
 export type GlAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -495,9 +2317,27 @@ export type GlAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   accountType?: boolean
   division?: boolean
   isActive?: boolean
+  parentAccountId?: boolean
+  normalBalance?: boolean
+  cashFlowSection?: boolean
+  detailType?: boolean
+  description?: boolean
+  currency?: boolean
+  defaultTaxCodeId?: boolean
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lines?: boolean | Prisma.GlAccount$linesArgs<ExtArgs>
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  children?: boolean | Prisma.GlAccount$childrenArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
+  taxCodes?: boolean | Prisma.GlAccount$taxCodesArgs<ExtArgs>
+  bankRuleTargets?: boolean | Prisma.GlAccount$bankRuleTargetsArgs<ExtArgs>
+  billLines?: boolean | Prisma.GlAccount$billLinesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.GlAccount$invoiceLinesArgs<ExtArgs>
+  budgetLines?: boolean | Prisma.GlAccount$budgetLinesArgs<ExtArgs>
+  templateLines?: boolean | Prisma.GlAccount$templateLinesArgs<ExtArgs>
   _count?: boolean | Prisma.GlAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["glAccount"]>
 
@@ -508,8 +2348,19 @@ export type GlAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   accountType?: boolean
   division?: boolean
   isActive?: boolean
+  parentAccountId?: boolean
+  normalBalance?: boolean
+  cashFlowSection?: boolean
+  detailType?: boolean
+  description?: boolean
+  currency?: boolean
+  defaultTaxCodeId?: boolean
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
 }, ExtArgs["result"]["glAccount"]>
 
 export type GlAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -519,8 +2370,19 @@ export type GlAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   accountType?: boolean
   division?: boolean
   isActive?: boolean
+  parentAccountId?: boolean
+  normalBalance?: boolean
+  cashFlowSection?: boolean
+  detailType?: boolean
+  description?: boolean
+  currency?: boolean
+  defaultTaxCodeId?: boolean
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
 }, ExtArgs["result"]["glAccount"]>
 
 export type GlAccountSelectScalar = {
@@ -530,22 +2392,55 @@ export type GlAccountSelectScalar = {
   accountType?: boolean
   division?: boolean
   isActive?: boolean
+  parentAccountId?: boolean
+  normalBalance?: boolean
+  cashFlowSection?: boolean
+  detailType?: boolean
+  description?: boolean
+  currency?: boolean
+  defaultTaxCodeId?: boolean
+  isControlAccount?: boolean
+  isSystemLocked?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GlAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountCode" | "name" | "accountType" | "division" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["glAccount"]>
+export type GlAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountCode" | "name" | "accountType" | "division" | "isActive" | "parentAccountId" | "normalBalance" | "cashFlowSection" | "detailType" | "description" | "currency" | "defaultTaxCodeId" | "isControlAccount" | "isSystemLocked" | "createdAt" | "updatedAt", ExtArgs["result"]["glAccount"]>
 export type GlAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | Prisma.GlAccount$linesArgs<ExtArgs>
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  children?: boolean | Prisma.GlAccount$childrenArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
+  taxCodes?: boolean | Prisma.GlAccount$taxCodesArgs<ExtArgs>
+  bankRuleTargets?: boolean | Prisma.GlAccount$bankRuleTargetsArgs<ExtArgs>
+  billLines?: boolean | Prisma.GlAccount$billLinesArgs<ExtArgs>
+  invoiceLines?: boolean | Prisma.GlAccount$invoiceLinesArgs<ExtArgs>
+  budgetLines?: boolean | Prisma.GlAccount$budgetLinesArgs<ExtArgs>
+  templateLines?: boolean | Prisma.GlAccount$templateLinesArgs<ExtArgs>
   _count?: boolean | Prisma.GlAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type GlAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type GlAccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type GlAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
+}
+export type GlAccountIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  parent?: boolean | Prisma.GlAccount$parentArgs<ExtArgs>
+  defaultTaxCode?: boolean | Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>
+}
 
 export type $GlAccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GlAccount"
   objects: {
     lines: Prisma.$JournalLinePayload<ExtArgs>[]
+    parent: Prisma.$GlAccountPayload<ExtArgs> | null
+    children: Prisma.$GlAccountPayload<ExtArgs>[]
+    defaultTaxCode: Prisma.$TaxCodePayload<ExtArgs> | null
+    taxCodes: Prisma.$TaxCodePayload<ExtArgs>[]
+    bankRuleTargets: Prisma.$BankFeedRulePayload<ExtArgs>[]
+    billLines: Prisma.$VendorBillLinePayload<ExtArgs>[]
+    invoiceLines: Prisma.$AccountingInvoiceLinePayload<ExtArgs>[]
+    budgetLines: Prisma.$BudgetLinePayload<ExtArgs>[]
+    templateLines: Prisma.$RecurringJournalTemplateLinePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -554,6 +2449,40 @@ export type $GlAccountPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     accountType: string
     division: $Enums.BusinessDivision
     isActive: boolean
+    /**
+     * Parent account in the chart hierarchy (null for a top-level account).
+     */
+    parentAccountId: string | null
+    /**
+     * Which side the account's balance normally sits on.
+     */
+    normalBalance: $Enums.NormalBalanceSide
+    /**
+     * IAS 7 classification used by the indirect cash-flow statement.
+     */
+    cashFlowSection: $Enums.CashFlowSection
+    /**
+     * QuickBooks-style detail type: "Bank", "Accounts Receivable", "Expense", …
+     */
+    detailType: string
+    description: string | null
+    /**
+     * Functional currency of the account (NGN unless it is a USD bank).
+     */
+    currency: $Enums.Currency
+    /**
+     * Default tax code applied when the account is picked on a bill/invoice.
+     */
+    defaultTaxCodeId: string | null
+    /**
+     * TRUE for a sub-ledger control account (AR/AP/Inventory/Bank/Fixed Asset).
+     * A manual journal line may not post here without a CFO/DIRECTOR override.
+     */
+    isControlAccount: boolean
+    /**
+     * TRUE for a seeded/system account whose code or type may not be edited.
+     */
+    isSystemLocked: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["glAccount"]>
@@ -951,6 +2880,15 @@ readonly fields: GlAccountFieldRefs;
 export interface Prisma__GlAccountClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   lines<T extends Prisma.GlAccount$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  parent<T extends Prisma.GlAccount$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$parentArgs<ExtArgs>>): Prisma.Prisma__GlAccountClient<runtime.Types.Result.GetResult<Prisma.$GlAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  children<T extends Prisma.GlAccount$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GlAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  defaultTaxCode<T extends Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$defaultTaxCodeArgs<ExtArgs>>): Prisma.Prisma__TaxCodeClient<runtime.Types.Result.GetResult<Prisma.$TaxCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  taxCodes<T extends Prisma.GlAccount$taxCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$taxCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaxCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankRuleTargets<T extends Prisma.GlAccount$bankRuleTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$bankRuleTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  billLines<T extends Prisma.GlAccount$billLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$billLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorBillLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceLines<T extends Prisma.GlAccount$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  budgetLines<T extends Prisma.GlAccount$budgetLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$budgetLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  templateLines<T extends Prisma.GlAccount$templateLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccount$templateLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringJournalTemplateLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -986,6 +2924,15 @@ export interface GlAccountFieldRefs {
   readonly accountType: Prisma.FieldRef<"GlAccount", 'String'>
   readonly division: Prisma.FieldRef<"GlAccount", 'BusinessDivision'>
   readonly isActive: Prisma.FieldRef<"GlAccount", 'Boolean'>
+  readonly parentAccountId: Prisma.FieldRef<"GlAccount", 'String'>
+  readonly normalBalance: Prisma.FieldRef<"GlAccount", 'NormalBalanceSide'>
+  readonly cashFlowSection: Prisma.FieldRef<"GlAccount", 'CashFlowSection'>
+  readonly detailType: Prisma.FieldRef<"GlAccount", 'String'>
+  readonly description: Prisma.FieldRef<"GlAccount", 'String'>
+  readonly currency: Prisma.FieldRef<"GlAccount", 'Currency'>
+  readonly defaultTaxCodeId: Prisma.FieldRef<"GlAccount", 'String'>
+  readonly isControlAccount: Prisma.FieldRef<"GlAccount", 'Boolean'>
+  readonly isSystemLocked: Prisma.FieldRef<"GlAccount", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"GlAccount", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GlAccount", 'DateTime'>
 }
@@ -1242,6 +3189,10 @@ export type GlAccountCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.GlAccountCreateManyInput | Prisma.GlAccountCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GlAccountIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1312,6 +3263,10 @@ export type GlAccountUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many GlAccounts to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GlAccountIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1402,6 +3357,212 @@ export type GlAccount$linesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.JournalLineScalarFieldEnum | Prisma.JournalLineScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.parent
+ */
+export type GlAccount$parentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GlAccount
+   */
+  select?: Prisma.GlAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GlAccount
+   */
+  omit?: Prisma.GlAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GlAccountInclude<ExtArgs> | null
+  where?: Prisma.GlAccountWhereInput
+}
+
+/**
+ * GlAccount.children
+ */
+export type GlAccount$childrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GlAccount
+   */
+  select?: Prisma.GlAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GlAccount
+   */
+  omit?: Prisma.GlAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GlAccountInclude<ExtArgs> | null
+  where?: Prisma.GlAccountWhereInput
+  orderBy?: Prisma.GlAccountOrderByWithRelationInput | Prisma.GlAccountOrderByWithRelationInput[]
+  cursor?: Prisma.GlAccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GlAccountScalarFieldEnum | Prisma.GlAccountScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.defaultTaxCode
+ */
+export type GlAccount$defaultTaxCodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaxCode
+   */
+  select?: Prisma.TaxCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaxCode
+   */
+  omit?: Prisma.TaxCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaxCodeInclude<ExtArgs> | null
+  where?: Prisma.TaxCodeWhereInput
+}
+
+/**
+ * GlAccount.taxCodes
+ */
+export type GlAccount$taxCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaxCode
+   */
+  select?: Prisma.TaxCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaxCode
+   */
+  omit?: Prisma.TaxCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaxCodeInclude<ExtArgs> | null
+  where?: Prisma.TaxCodeWhereInput
+  orderBy?: Prisma.TaxCodeOrderByWithRelationInput | Prisma.TaxCodeOrderByWithRelationInput[]
+  cursor?: Prisma.TaxCodeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaxCodeScalarFieldEnum | Prisma.TaxCodeScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.bankRuleTargets
+ */
+export type GlAccount$bankRuleTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedRule
+   */
+  select?: Prisma.BankFeedRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedRule
+   */
+  omit?: Prisma.BankFeedRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedRuleInclude<ExtArgs> | null
+  where?: Prisma.BankFeedRuleWhereInput
+  orderBy?: Prisma.BankFeedRuleOrderByWithRelationInput | Prisma.BankFeedRuleOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedRuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedRuleScalarFieldEnum | Prisma.BankFeedRuleScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.billLines
+ */
+export type GlAccount$billLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VendorBillLine
+   */
+  select?: Prisma.VendorBillLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VendorBillLine
+   */
+  omit?: Prisma.VendorBillLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VendorBillLineInclude<ExtArgs> | null
+  where?: Prisma.VendorBillLineWhereInput
+  orderBy?: Prisma.VendorBillLineOrderByWithRelationInput | Prisma.VendorBillLineOrderByWithRelationInput[]
+  cursor?: Prisma.VendorBillLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VendorBillLineScalarFieldEnum | Prisma.VendorBillLineScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.invoiceLines
+ */
+export type GlAccount$invoiceLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountingInvoiceLine
+   */
+  select?: Prisma.AccountingInvoiceLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountingInvoiceLine
+   */
+  omit?: Prisma.AccountingInvoiceLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountingInvoiceLineInclude<ExtArgs> | null
+  where?: Prisma.AccountingInvoiceLineWhereInput
+  orderBy?: Prisma.AccountingInvoiceLineOrderByWithRelationInput | Prisma.AccountingInvoiceLineOrderByWithRelationInput[]
+  cursor?: Prisma.AccountingInvoiceLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountingInvoiceLineScalarFieldEnum | Prisma.AccountingInvoiceLineScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.budgetLines
+ */
+export type GlAccount$budgetLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetLine
+   */
+  select?: Prisma.BudgetLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetLine
+   */
+  omit?: Prisma.BudgetLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetLineInclude<ExtArgs> | null
+  where?: Prisma.BudgetLineWhereInput
+  orderBy?: Prisma.BudgetLineOrderByWithRelationInput | Prisma.BudgetLineOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetLineScalarFieldEnum | Prisma.BudgetLineScalarFieldEnum[]
+}
+
+/**
+ * GlAccount.templateLines
+ */
+export type GlAccount$templateLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecurringJournalTemplateLine
+   */
+  select?: Prisma.RecurringJournalTemplateLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecurringJournalTemplateLine
+   */
+  omit?: Prisma.RecurringJournalTemplateLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecurringJournalTemplateLineInclude<ExtArgs> | null
+  where?: Prisma.RecurringJournalTemplateLineWhereInput
+  orderBy?: Prisma.RecurringJournalTemplateLineOrderByWithRelationInput | Prisma.RecurringJournalTemplateLineOrderByWithRelationInput[]
+  cursor?: Prisma.RecurringJournalTemplateLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecurringJournalTemplateLineScalarFieldEnum | Prisma.RecurringJournalTemplateLineScalarFieldEnum[]
 }
 
 /**

@@ -50,6 +50,11 @@ export async function getSidebarPendingCounts(allowedHrefs: readonly string[]): 
     // and a farm gate sale. Each is an APPROVAL_STATUS PENDING document, so one
     // count over the five farm document tables is the number on the badge.
     { href: '/finance/farm-house', run: farmHousePendingCount },
+    // Accounting bank-feed review queue. The badge on `Bank Feeds` is the
+    // count of statement lines still FOR_REVIEW — the accountant's to-do.
+    // Requested only when the authorized hrefs include the page, so a role
+    // without `accounting.read` never runs the query.
+    { href: '/accounting/bank-feeds', run: () => db.bankStatementFeedLine.count({ where: { status: 'FOR_REVIEW' } }) },
   ];
   const allowed = queries.filter(query => allowedHrefs.includes(query.href));
   const results = await Promise.allSettled(allowed.map(query => query.run()));

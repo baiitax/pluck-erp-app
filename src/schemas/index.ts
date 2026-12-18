@@ -331,7 +331,7 @@ export const userSchema = z.object({
   fullName: z.string().trim().min(2).max(160),
   email: z.string().trim().email(),
   phone: z.string().trim().max(40).optional().or(z.literal('')),
-  role: z.enum(['DIRECTOR', 'CFO', 'HOD', 'OPERATIONS_STAFF', 'FARM_MANAGER']),
+  role: z.enum(['DIRECTOR', 'CFO', 'ACCOUNTANT', 'HOD', 'OPERATIONS_STAFF', 'FARM_MANAGER']),
   password: z.string().min(8).max(128),
   // Farm Manager profile — required (validated in-action) only when role = FARM_MANAGER.
   primaryFarmSiteId: z.string().uuid().optional().or(z.literal('')),

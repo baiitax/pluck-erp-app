@@ -55,6 +55,7 @@ export default function FarmManagerStaffDrawer({ sites }: { sites: Array<{ id: s
             <Select name="role" value={role} onChange={(e) => setRole(e.target.value)}>
               <option value="DIRECTOR">Director</option>
               <option value="CFO">Chief Financial Officer</option>
+              <option value="ACCOUNTANT">Accountant</option>
               <option value="HOD">Head of Department</option>
               <option value="OPERATIONS_STAFF">Operations Staff</option>
               <option value="FARM_MANAGER">Farm Manager</option>

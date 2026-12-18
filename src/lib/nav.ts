@@ -14,7 +14,9 @@ export type NavIconName =
   | 'payment' | 'dispatch' | 'waybill' | 'export' | 'waste' | 'bank' | 'fx'
   | 'instruction' | 'imprest' | 'investment' | 'asset' | 'expense' | 'payable'
   | 'ticket' | 'users' | 'profile' | 'documents'
-  | 'farm' | 'flock' | 'penlog' | 'eggs' | 'feed' | 'health' | 'farmsale' | 'farmexpense';
+  | 'farm' | 'flock' | 'penlog' | 'eggs' | 'feed' | 'health' | 'farmsale' | 'farmexpense'
+  // Accounting module (0022)
+  | 'gl' | 'journal' | 'bankfeed' | 'recon' | 'bill' | 'invoice' | 'tax' | 'budget' | 'wizard' | 'ledger';
 
 export interface NavItem {
   label: string;
@@ -121,6 +123,22 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     ],
   },
   {
+    id: 'accounting', title: 'Accounting & GL', icon: 'gl',
+    items: [
+      { label: 'Books Health', href: '/accounting', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'gl', permission: 'accounting.read' },
+      { label: 'Chart of Accounts', href: '/accounting/chart-of-accounts', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'ledger', permission: 'accounting.read' },
+      { label: 'Journals', href: '/accounting/journals', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'journal', permission: 'accounting.read' },
+      { label: 'Bank Feeds', href: '/accounting/bank-feeds', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'bankfeed', permission: 'accounting.read', badge: 'pending' },
+      { label: 'Reconciliation', href: '/accounting/reconciliation', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'recon', permission: 'accounting.read' },
+      { label: 'Payables & Bills', href: '/accounting/payables', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'bill', permission: 'accounting.read' },
+      { label: 'Receivables & Invoices', href: '/accounting/receivables', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'invoice', permission: 'accounting.read' },
+      { label: 'VAT & WHT', href: '/accounting/taxes', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'tax', permission: 'accounting.read' },
+      { label: 'Budgets', href: '/accounting/budgets', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'budget', permission: 'accounting.read' },
+      { label: 'Financial Statements', href: '/accounting/reports', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'report', permission: 'accounting.read' },
+      { label: 'Period Close', href: '/accounting/period-close', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'wizard', permission: 'accounting.read' },
+    ],
+  },
+  {
     id: 'documents', title: 'Documents', icon: 'documents',
     items: [
       { label: 'Shareable Documents', href: '/documents', icon: 'documents', permission: 'po.read' },
@@ -133,6 +151,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'finance', title: 'Finance & Governance', icon: 'expense',
     items: [
       { label: 'Farm House Finance', href: '/finance/farm-house', roles: ['DIRECTOR', 'CFO'], icon: 'farm', permission: 'farm.finance.view', badge: 'pending' },
+      { label: 'Fiscal Periods', href: '/finance/periods', roles: ['DIRECTOR', 'CFO'], icon: 'closing', permission: 'reports.view' },
       { label: 'Expenses', href: '/finance/expenses', icon: 'expense', permission: 'expenses.read' },
       { label: 'Payables & Sukuk', href: '/finance/payables', icon: 'payable', permission: 'payables.read' },
       { label: 'Approval Tickets', href: '/governance/tickets', icon: 'ticket', permission: 'tickets.create' },
@@ -156,6 +175,9 @@ export const NAV_SECTIONS: readonly NavSection[] = [
 export function visibleNavigation(role: Role): NavSection[] {
   return NAV_SECTIONS
     .filter((section) => role !== 'FARM_MANAGER' || section.id === 'farm')
+    // The Accountant is an accounting-only role: its sidebar is the Accounting
+    // & GL section and nothing else.
+    .filter((section) => role !== 'ACCOUNTANT' || section.id === 'accounting')
     .map((section) => ({
       ...section,
       items: section.items.filter(

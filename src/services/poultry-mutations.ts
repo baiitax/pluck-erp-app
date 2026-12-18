@@ -38,7 +38,13 @@ import {
   extendWithdrawalWindow,
   henDayProductionPct,
   planLayerAmortization,
+  planMillingBatch,
+  millingRunJournalLegs,
+  avcoAfterMovement,
+  avcoReleaseValue,
+  avcoState,
   round2,
+  roundKg,
   transferEggProductionCost,
   transferToPointOfLay,
   GL,
@@ -57,7 +63,7 @@ export interface PoultryActor {
 /** Lock one row for update and return it. `table` is a fixed identifier from this module. */
 async function lockRow<T>(
   tx: Prisma.TransactionClient,
-  table: 'flock_batches' | 'daily_flock_logs' | 'daily_egg_collections' | 'farm_input_items' | 'farm_input_transactions' | 'farm_sale_orders' | 'egg_room_stocks' | 'poultry_houses',
+  table: 'flock_batches' | 'daily_flock_logs' | 'daily_egg_collections' | 'farm_input_items' | 'farm_input_transactions' | 'farm_sale_orders' | 'egg_room_stocks' | 'poultry_houses' | 'feed_milling_runs',
   id: string,
 ): Promise<T | null> {
   const rows = await tx.$queryRawUnsafe<T[]>(`SELECT * FROM public.${table} WHERE id = $1::uuid FOR UPDATE`, id);
@@ -1241,3 +1247,450 @@ export async function completeVaccination(input: { vaccinationId: string; comple
 }
 
 export { GL };
+
+
+// ===========================================================================
+//  7. FEED MILLING RUNS — approve (issue ingredients + receive finished feed)
+// ===========================================================================
+
+export interface ApproveMillingRunInput {
+  runId: string;
+  justification?: string | null;
+}
+
+export interface MillingRunApprovalResult {
+  runRef: string;
+  status: 'APPROVED';
+  ingredientIssueRefs: string[];
+  finishedFeedTxRef: string;
+  totalBatchCostNgn: string;
+  outputUnitCostNgn: string;
+  journalRef: string | null;
+}
+
+/**
+ * Approve a feed milling run.
+ *
+ * One transaction, everything or nothing:
+ *
+ *   1. `SELECT … FOR UPDATE` the run (so two approvers cannot both approve —
+ *      the second reads a status that is no longer PENDING and is refused) and
+ *      every ingredient item the run consumed, in a stable order;
+ *   2. maker-checker — `assertDualControl` on the run's `createdById`;
+ *   3. the run's own recorded masses and costs are the plan: `planMillingBatch`
+ *      re-derives loss and the unit cost and refuses an impossible batch;
+ *   4. the ingredient lines (already recorded as PENDING `FarmInputTransaction`
+ *      rows linked to this run, `millingRunId`) are approved: each item's
+ *      quantity and carrying value are relieved at its moving average (AVCO);
+ *   5. the finished feed is received as ONE `MILLING_FEED_OUTPUT` transaction
+ *      into the output item at the total absorbed cost — ingredient value at
+ *      AVCO plus the direct milling cost;
+ *   6. the run's own journal posts through `postJournal` (balanced, DB-checked);
+ *   7. every step writes an immutable `AuditLog` row.
+ */
+export async function approveFeedMillingRun(input: ApproveMillingRunInput, actor: PoultryActor): Promise<MillingRunApprovalResult> {
+  return db.$transaction(async (tx) => {
+    await lockRow(tx, 'feed_milling_runs', input.runId);
+    const run = await tx.feedMillingRun.findUnique({ where: { id: input.runId } });
+    if (!run) throw new Error('That feed milling run no longer exists.');
+    if (run.status !== 'PENDING') throw new Error(`Feed milling run ${run.runRef} is already ${run.status}.`);
+
+    // MAKER-CHECKER — the capturer may not also approve.
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: run.createdById,
+      justification: input.justification ?? null,
+    });
+
+    // The ingredient lines this run consumed, in a stable order so the locks
+    // and the AVCO arithmetic are deterministic.
+    const ingredientTxs = await tx.farmInputTransaction.findMany({
+      where: { millingRunId: run.id, txType: 'MILLING_INGREDIENT_ISSUE' },
+      orderBy: [{ itemId: 'asc' }, { id: 'asc' }],
+      include: { item: true },
+    });
+    if (ingredientTxs.length === 0) {
+      throw new Error(`Feed milling run ${run.runRef} has no ingredient issues recorded; nothing to consume.`);
+    }
+    if (ingredientTxs.some((t) => t.status !== 'PENDING')) {
+      throw new Error(`Feed milling run ${run.runRef} has an ingredient issue that is already approved or rejected.`);
+    }
+
+    // Lock every ingredient item (and the output item) BEFORE reading a single
+    // AVCO state, so a concurrent sale or receipt cannot interleave.
+    const itemIds = [...new Set([...ingredientTxs.map((t) => t.itemId), run.outputFeedItemId])].sort();
+    for (const id of itemIds) {
+      const locked = await lockRow<{ id: string }>(tx, 'farm_input_items', id);
+      if (!locked) throw new Error(`Feed milling run ${run.runRef} references a store item that no longer exists.`);
+    }
+
+    // ---- relieve each ingredient at its moving average ---------------------
+    const issueRefs: string[] = [];
+    let ingredientValue = toDecimal(0);
+    for (const t of ingredientTxs) {
+      const item = await tx.farmInputItem.findUniqueOrThrow({ where: { id: t.itemId } });
+      const prev = avcoState(item.currentQty, item.carryingValueNgn);
+      const issueKg = toDecimal(t.qtyDelta).abs();
+      if (issueKg.gt(prev.qty)) {
+        throw new Error(
+          `Only ${prev.qty.toFixed(3)} ${item.unitOfMeasure} of ${item.name} are on hand — the run issues ${issueKg.toFixed(3)}.`,
+        );
+      }
+      const released = avcoReleaseValue(prev.qty, prev.value, issueKg);
+      const next = avcoAfterMovement(prev.qty, prev.value, issueKg.negated(), released.negated());
+      await tx.farmInputItem.update({
+        where: { id: item.id },
+        data: {
+          currentQty: next.qty.toFixed(3),
+          movingAvgUnitCostNgn: next.avgCost.toFixed(4),
+          carryingValueNgn: toMoneyString(next.value),
+        },
+      });
+      await tx.farmInputTransaction.update({
+        where: { id: t.id },
+        data: {
+          status: 'APPROVED',
+          approvedById: actor.userId,
+          approvedAt: new Date(),
+          unitCostNgn: prev.avgCost.toFixed(4),
+          totalCostNgn: toMoneyString(released),
+          qtyDelta: issueKg.negated().toFixed(3),
+        },
+      });
+      ingredientValue = ingredientValue.plus(released);
+      issueRefs.push(t.txRef);
+    }
+
+    // ---- the batch plan from the run's own numbers -------------------------
+    const plan = planMillingBatch({
+      totalInputKg: run.totalInputIngredientsKg,
+      ingredientValueNgn: ingredientValue,
+      directCostNgn: run.directMillingCostNgn,
+      outputKg: run.outputFinishedFeedKg,
+    });
+
+    // ---- receive the finished feed ----------------------------------------
+    const outputItem = await tx.farmInputItem.findUniqueOrThrow({ where: { id: run.outputFeedItemId } });
+    const outPrev = avcoState(outputItem.currentQty, outputItem.carryingValueNgn);
+    const outNext = avcoAfterMovement(outPrev.qty, outPrev.value, plan.outputKg, plan.totalBatchCostNgn);
+    await tx.farmInputItem.update({
+      where: { id: outputItem.id },
+      data: {
+        currentQty: outNext.qty.toFixed(3),
+        movingAvgUnitCostNgn: outNext.avgCost.toFixed(4),
+        carryingValueNgn: toMoneyString(outNext.value),
+      },
+    });
+
+    const outputTxRef = (await nextRef(tx, 'FIT', 'farmInputTransaction')).replace(/^FIT-/, 'FMT-');
+    await tx.farmInputTransaction.create({
+      data: {
+        txRef: outputTxRef,
+        itemId: outputItem.id,
+        txType: 'MILLING_FEED_OUTPUT',
+        txDate: run.millingDate,
+        millingRunId: run.id,
+        qtyDelta: plan.outputKg.toFixed(3),
+        unitCostNgn: plan.outputUnitCostNgn.toFixed(4),
+        totalCostNgn: toMoneyString(plan.totalBatchCostNgn),
+        status: 'APPROVED',
+        createdById: run.createdById,
+        approvedById: actor.userId,
+        approvedAt: new Date(),
+        notes: `Finished feed from milling run ${run.runRef}.`,
+      },
+    });
+
+    // ---- the run's journal ------------------------------------------------
+    const legs = millingRunJournalLegs({
+      runRef: run.runRef,
+      totalBatchCostNgn: plan.totalBatchCostNgn,
+      ingredientValueNgn: plan.ingredientValueNgn,
+      directCostNgn: plan.directCostNgn,
+    });
+    const journal = legs.length > 0
+      ? await postJournal(tx, {
+          entryDate: run.millingDate,
+          sourceType: 'FEED_MILLING_RUN',
+          sourceId: run.id,
+          memo: `Feed milling run ${run.runRef} — ${plan.totalInputKg.toFixed(0)} kg in, ${plan.outputKg.toFixed(0)} kg finished feed out`,
+          legs,
+          postedById: actor.userId,
+        })
+      : null;
+
+    const updated = await tx.feedMillingRun.update({
+      where: { id: run.id },
+      data: {
+        status: 'APPROVED',
+        approvedById: actor.userId,
+        approvedAt: new Date(),
+        totalBatchCostNgn: toMoneyString(plan.totalBatchCostNgn),
+        computedOutputUnitCostNgn: plan.outputUnitCostNgn.toFixed(4),
+        millingLossKg: plan.lossKg.toFixed(3),
+      },
+    });
+
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role,
+      entityType: 'FEED_MILLING_RUN', entityId: run.id, action: 'APPROVE',
+      before: { status: run.status },
+      after: {
+        status: 'APPROVED',
+        runRef: run.runRef,
+        ingredientIssueRefs: issueRefs,
+        finishedFeedTxRef: outputTxRef,
+        ingredientValueNgn: toMoneyString(plan.ingredientValueNgn),
+        directCostNgn: toMoneyString(plan.directCostNgn),
+        totalBatchCostNgn: toMoneyString(plan.totalBatchCostNgn),
+        outputKg: plan.outputKg.toFixed(3),
+        outputUnitCostNgn: plan.outputUnitCostNgn.toFixed(4),
+        journalRef: journal?.entryRef ?? null,
+        ...dualControlAuditFields(dual),
+      },
+    });
+
+    return {
+      runRef: updated.runRef,
+      status: 'APPROVED',
+      ingredientIssueRefs: issueRefs,
+      finishedFeedTxRef: outputTxRef,
+      totalBatchCostNgn: toMoneyString(plan.totalBatchCostNgn),
+      outputUnitCostNgn: plan.outputUnitCostNgn.toFixed(4),
+      journalRef: journal?.entryRef ?? null,
+    };
+  }, { isolationLevel: 'Serializable', timeout: 30_000 });
+}
+
+export interface RejectMillingRunInput {
+  runId: string;
+  reason: string;
+  justification?: string | null;
+}
+
+/**
+ * Reject a feed milling run. Nothing moves: the run is marked REJECTED, its
+ * pending ingredient issues are cancelled (not approved, so no stock is
+ * relieved), the reason is recorded on the run's `notes` AND in the audit row,
+ * and the queue stops showing it. The reason is what `/farm/feed-vet` and the
+ * farm-house queue display, so it is required and non-empty.
+ */
+export async function rejectFeedMillingRun(input: RejectMillingRunInput, actor: PoultryActor) {
+  const reason = input.reason.trim();
+  if (reason.length < 3) throw new Error('A rejection needs a reason of at least 3 characters.');
+
+  return db.$transaction(async (tx) => {
+    await lockRow(tx, 'feed_milling_runs', input.runId);
+    const run = await tx.feedMillingRun.findUnique({ where: { id: input.runId } });
+    if (!run) throw new Error('That feed milling run no longer exists.');
+    if (run.status !== 'PENDING') throw new Error(`Feed milling run ${run.runRef} is already ${run.status}.`);
+
+    const dual = assertDualControl({
+      role: actor.role, actorId: actor.userId, capturedById: run.createdById,
+      justification: input.justification ?? null,
+    });
+
+    const cancelled = await tx.farmInputTransaction.updateMany({
+      where: { millingRunId: run.id, status: 'PENDING' },
+      data: { status: 'CANCELLED' },
+    });
+
+    const updated = await tx.feedMillingRun.update({
+      where: { id: run.id },
+      data: {
+        status: 'REJECTED',
+        approvedById: actor.userId,
+        approvedAt: new Date(),
+        notes: `REJECTED: ${reason}${run.notes ? ` | ${run.notes}` : ''}`,
+      },
+    });
+
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role,
+      entityType: 'FEED_MILLING_RUN', entityId: run.id, action: 'REJECT',
+      before: { status: run.status },
+      after: { status: 'REJECTED', reason, cancelledIngredientIssues: cancelled.count, ...dualControlAuditFields(dual) },
+    });
+
+    return { run: updated, reason, cancelledIngredientIssues: cancelled.count };
+  }, { isolationLevel: 'Serializable', timeout: 30_000 });
+}
+
+// ===========================================================================
+//  8. FEED MILLING RUNS — create (the draft that the approval queue reads)
+// ===========================================================================
+//
+//  `approveFeedMillingRun` relieves the run's ingredient lines from the store
+//  and receives the finished feed. This is the other half: without a writer no
+//  run could ever be raised, so the queue was structurally empty. A run is a
+//  DRAFT of intent — it records the recipe (which ingredients, how much of
+//  each) and the expected yield, and creates one PENDING
+//  `MILLING_INGREDIENT_ISSUE` line per ingredient linked by `millingRunId`.
+//  NOTHING moves in the store or the ledger until approval: the item's AVCO is
+//  only relieved when the approver's transaction runs, so a rejected draft
+//  leaves the store untouched.
+
+export interface CreateMillingRunInput {
+  farmSiteId: string;
+  millingDate: string;
+  outputFeedItemId: string;
+  /** One line per ingredient: the item and the KG issued into the mill. */
+  ingredients: Array<{ itemId: string; qtyKg: string }>;
+  /** KG of finished feed expected out. Must be ≤ the ingredients in. */
+  outputKg: string;
+  directMillingCostNgn?: string;
+  notes?: string | null;
+  runRef?: string;
+}
+
+export interface CreatedMillingRun {
+  id: string;
+  runRef: string;
+  status: 'PENDING';
+  totalInputKg: string;
+  outputKg: string;
+  directCostNgn: string;
+  ingredientTxs: Array<{ id: string; txRef: string; itemId: string; qtyKg: string }>;
+}
+
+export async function createFeedMillingRun(input: CreateMillingRunInput, actor: PoultryActor): Promise<CreatedMillingRun> {
+  const lines = input.ingredients.filter((l) => l.itemId && toDecimal(l.qtyKg).gt(0));
+  if (lines.length === 0) throw new Error('A milling run needs at least one ingredient with a positive weight.');
+  if (lines.length > 12) throw new Error('A milling run may not exceed 12 ingredient lines.');
+
+  const totalInputKg = roundKg(lines.reduce((sum, l) => sum.plus(toDecimal(l.qtyKg)), ZERO_DECIMAL));
+  const outputKg = roundKg(input.outputKg);
+  const directCost = money(input.directMillingCostNgn ?? 0);
+
+  // The same plan function the approver uses — an impossible batch is refused
+  // at capture time, not three days later in the queue.
+  const plan = planMillingBatch({
+    totalInputKg,
+    ingredientValueNgn: '0',
+    directCostNgn: directCost,
+    outputKg,
+  });
+
+  return db.$transaction(async (tx) => {
+    // Every item (ingredients + the finished-feed item) must exist, belong to
+    // the run's site, be active, and be of the right category. Lock ingredients
+    // in a stable order so a concurrent approval cannot interleave.
+    const ingredientIds = [...new Set(lines.map((l) => l.itemId))].sort();
+    for (const id of ingredientIds) {
+      const locked = await lockRow<{ id: string }>(tx, 'farm_input_items', id);
+      if (!locked) throw new Error('One of the ingredient items no longer exists.');
+    }
+    const items = await tx.farmInputItem.findMany({
+      where: { id: { in: [...new Set([...ingredientIds, input.outputFeedItemId])] } },
+      select: { id: true, name: true, category: true, unitOfMeasure: true, isActive: true, farmSiteId: true, currentQty: true, movingAvgUnitCostNgn: true },
+    });
+    const byId = new Map(items.map((i) => [i.id, i]));
+    if (items.length !== new Set([...ingredientIds, input.outputFeedItemId]).size) {
+      throw new Error('A milling run references a store item that does not exist.');
+    }
+    for (const i of items) {
+      if (!i.isActive) throw new Error(`${i.name} is inactive and cannot be milled.`);
+      if (i.farmSiteId !== input.farmSiteId) {
+        throw new Error(`${i.name} belongs to a different farm site from the milling run.`);
+      }
+      if (i.unitOfMeasure.trim().toUpperCase() !== 'KG') {
+        throw new Error(`${i.name} is measured in ${i.unitOfMeasure}; milling weights must be in KG.`);
+      }
+    }
+    const outputItem = byId.get(input.outputFeedItemId)!;
+    if (outputItem.category !== 'FINISHED_FEED') {
+      throw new Error(`${outputItem.name} is not a finished-feed item (its category is ${outputItem.category.replaceAll('_', ' ').toLowerCase()}).`);
+    }
+    for (const l of lines) {
+      if (l.itemId === input.outputFeedItemId) {
+        throw new Error('The finished-feed item cannot also be an ingredient of the same run.');
+      }
+      if (byId.get(l.itemId)!.category === 'FINISHED_FEED') {
+        throw new Error(`${byId.get(l.itemId)!.name} is already finished feed — a run mills raw ingredients.`);
+      }
+    }
+
+    // Same duplicate-ingredient guard as the recipe: consolidate, then verify
+    // there is stock for each line at raise time (a warning-in-advance: the
+    // approver re-checks against the then-current AVCO quantity).
+    const merged = new Map<string, Decimal>();
+    for (const l of lines) merged.set(l.itemId, (merged.get(l.itemId) ?? ZERO_DECIMAL).plus(toDecimal(l.qtyKg)));
+    for (const [itemId, qty] of merged) {
+      const item = byId.get(itemId)!;
+      if (qty.gt(toDecimal(item.currentQty))) {
+        throw new Error(
+          `Only ${toDecimal(item.currentQty).toFixed(3)} KG of ${item.name} are on hand — the run issues ${qty.toFixed(3)}.`,
+        );
+      }
+    }
+
+    const runRef = input.runRef?.trim() || (await nextRef(tx, 'FMT', 'feedMillingRun'));
+    const run = await tx.feedMillingRun.create({
+      data: {
+        runRef,
+        farmSiteId: input.farmSiteId,
+        millingDate: utcDay(input.millingDate),
+        outputFeedItemId: input.outputFeedItemId,
+        totalInputIngredientsKg: plan.totalInputKg.toFixed(3),
+        outputFinishedFeedKg: plan.outputKg.toFixed(3),
+        millingLossKg: plan.lossKg.toFixed(3),
+        directMillingCostNgn: toMoneyString(plan.directCostNgn),
+        // The batch cost can only be known at approval, when the ingredients
+        // are valued at their then-current AVCO. The draft carries the direct
+        // cost only; `approveFeedMillingRun` overwrites all three figures.
+        totalBatchCostNgn: toMoneyString(plan.directCostNgn),
+        computedOutputUnitCostNgn: '0.0000',
+        status: 'PENDING',
+        notes: input.notes?.trim() || null,
+        createdById: actor.userId,
+      },
+    });
+
+    const ingredientTxs: CreatedMillingRun['ingredientTxs'] = [];
+    for (const [itemId, qty] of merged) {
+      const item = byId.get(itemId)!;
+      const txRef = (await nextRef(tx, 'FIT', 'farmInputTransaction')).replace(/^FIT-/, 'FMI-');
+      const created = await tx.farmInputTransaction.create({
+        data: {
+          txRef,
+          itemId,
+          txType: 'MILLING_INGREDIENT_ISSUE',
+          txDate: utcDay(input.millingDate),
+          millingRunId: run.id,
+          // Signed negative (an issue), but valued only at approval: the
+          // unit cost is the item's AVCO at that moment, which is not known
+          // now. The draft carries the current average as an estimate so the
+          // queue can show an indicative value; approval overwrites both
+          // `unitCostNgn` and `totalCostNgn` with the released AVCO.
+          qtyDelta: qty.negated().toFixed(3),
+          unitCostNgn: toRateString(toDecimal(item.movingAvgUnitCostNgn)),
+          totalCostNgn: toMoneyString(money(qty.times(toDecimal(item.movingAvgUnitCostNgn)))),
+          status: 'PENDING',
+          createdById: actor.userId,
+          notes: `Ingredient for milling run ${runRef} (${item.name}).`,
+        },
+      });
+      ingredientTxs.push({ id: created.id, txRef: created.txRef, itemId, qtyKg: qty.toFixed(3) });
+    }
+
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role,
+      entityType: 'FEED_MILLING_RUN', entityId: run.id, action: 'CREATE',
+      after: {
+        runRef, farmSiteId: input.farmSiteId, millingDate: input.millingDate,
+        totalInputKg: plan.totalInputKg.toFixed(3), outputKg: plan.outputKg.toFixed(3),
+        lossKg: plan.lossKg.toFixed(3), directCostNgn: toMoneyString(plan.directCostNgn),
+        ingredientCount: ingredientTxs.length, ingredientTxRefs: ingredientTxs.map((t) => t.txRef),
+      },
+    });
+
+    return {
+      id: run.id,
+      runRef,
+      status: 'PENDING',
+      totalInputKg: plan.totalInputKg.toFixed(3),
+      outputKg: plan.outputKg.toFixed(3),
+      directCostNgn: toMoneyString(plan.directCostNgn),
+      ingredientTxs,
+    };
+  }, { isolationLevel: 'Serializable', timeout: 30_000 });
+}
