@@ -170,29 +170,31 @@ export async function importStatement(
       data: { importRef, bankAccountId: input.bankAccountId, fileName: input.fileName.slice(0, 240), statementFromDate: utcDate(input.fromDate), statementToDate: utcDate(input.toDate), importedById: actor.userId },
     });
 
-    // Track same-day sequences for identical signature rows within THIS upload.
-    const seqBySig = new Map<string, number>();
+    /**
+     * The same-day sequence is a property of the FILE, not of the database:
+     * occurrence 0, 1, 2 … of an identical signature (date|direction|amount|
+     * reference-or-description) within THIS upload. That makes the fingerprint
+     * deterministic — two genuine identical NIP fees in one statement both land
+     * (seq 0 and seq 1), and re-uploading the same statement finds both
+     * fingerprints already present and skips them instead of walking the
+     * sequence past them and creating duplicates.
+     */
+    const occurrences = new Map<string, number>();
     let imported = 0;
     let skipped = 0;
+
     for (const row of input.rows) {
-      const sig = `${row.txDate}|${row.direction}|${row.amount}|${(row.reference ?? row.description).trim().toLowerCase()}`;
-      const used = await tx.bankStatementFeedLine.count({ where: { bankAccountId: input.bankAccountId, txDate: utcDate(row.txDate), direction: row.direction, amount: row.amount } });
-      // If a line with the same signature already exists, bump the sequence.
-      let seq = seqBySig.get(sig) ?? 0;
-      let fingerprint = rowFingerprint({ bankAccountId: input.bankAccountId, txDate: row.txDate, direction: row.direction, amount: row.amount, externalReference: row.reference, description: row.description, sameDaySeq: seq });
-      // Find a free sequence (this upload's same-day duplicates get 1, 2, …).
-      let probe = fingerprint;
-      let probeSeq = seq;
-      // eslint-disable-next-line no-constant-condition
-      while (true) {
-        const exists = await tx.bankStatementFeedLine.findUnique({ where: { rowFingerprint: probe }, select: { id: true } });
-        if (!exists) break;
-        probeSeq += 1;
-        probe = rowFingerprint({ bankAccountId: input.bankAccountId, txDate: row.txDate, direction: row.direction, amount: row.amount, externalReference: row.reference, description: row.description, sameDaySeq: probeSeq });
-        if (probeSeq > used + 50) break; // safety cap
-      }
-      seqBySig.set(sig, probeSeq);
-      fingerprint = probe;
+      const sigKey = `${row.txDate}|${row.direction}|${row.amount}|${(row.reference ?? row.description).trim().toLowerCase().slice(0, 120)}`;
+      const seq = occurrences.get(sigKey) ?? 0;
+      occurrences.set(sigKey, seq + 1);
+
+      const fingerprint = rowFingerprint({
+        bankAccountId: input.bankAccountId, txDate: row.txDate, direction: row.direction,
+        amount: row.amount, externalReference: row.reference, description: row.description, sameDaySeq: seq,
+      });
+      const exists = await tx.bankStatementFeedLine.findUnique({ where: { rowFingerprint: fingerprint }, select: { id: true } });
+      if (exists) { skipped += 1; continue; }
+
       await tx.bankStatementFeedLine.create({
         data: {
           importId: batch.id, bankAccountId: input.bankAccountId, rowFingerprint: fingerprint,
@@ -456,7 +458,188 @@ export async function recordBankTransfer(
           ],
     });
     await tx.bankStatementFeedLine.update({ where: { id: line.id }, data: { status: 'CATEGORIZED', postedJournalEntryId: journal?.id ?? null, processedById: actor.userId, processedAt: new Date() } });
-    await recordAuditLog(tx, { actorId: actor.userId, actorRole: actor.role as Role, entityType: 'BANK_STATEMENT_FEED_LINE', entityId: line.id, action: 'TRANSFER', after: { toBankAccountId: input.toBankAccountId, journalEntryRef: journal?.entryRef } });
+    // The counterparty leg is the matching statement line on the OTHER bank
+    // account (opposite direction, same amount, within ±5 days). Without this
+    // the mirror line stayed open and could be categorised a second time,
+    // double-counting the transfer in the ledger.
+    const inDate = line.txDate.getTime();
+    const mirror = await tx.bankStatementFeedLine.findFirst({
+      where: {
+        bankAccountId: input.toBankAccountId,
+        status: 'FOR_REVIEW',
+        direction: line.direction === 'OUTFLOW' ? 'INFLOW' : 'OUTFLOW',
+        amount: money(line.amount).toFixed(2),
+        txDate: { gte: new Date(inDate - 5 * 86_400_000), lte: new Date(inDate + 5 * 86_400_000) },
+        id: { not: line.id },
+      },
+      orderBy: [{ txDate: 'asc' }],
+    });
+    if (mirror) {
+      await tx.bankStatementFeedLine.update({ where: { id: mirror.id }, data: { status: 'CATEGORIZED', postedJournalEntryId: journal?.id ?? null, processedById: actor.userId, processedAt: new Date() } });
+    }
+    await recordAuditLog(tx, { actorId: actor.userId, actorRole: actor.role as Role, entityType: 'BANK_STATEMENT_FEED_LINE', entityId: line.id, action: 'TRANSFER', after: { toBankAccountId: input.toBankAccountId, journalEntryRef: journal?.entryRef, mirrorFeedLineId: mirror?.id ?? null } });
     return { feedLineId: line.id, journalEntryRef: journal?.entryRef ?? '' };
   }, { isolationLevel: 'Serializable', timeout: 30_000 });
+}
+
+// ===========================================================================
+//  MATCH SUGGESTION — one implementation for the page, the batch accept and
+//  the "suggest" button
+// ---------------------------------------------------------------------------
+//  The previous inline version on the page searched only the 250 most recent
+//  open bank transactions and required an exact Decimal equality on the amount,
+//  so a statement imported for last month routinely got no suggestion at all.
+//  This version:
+//    · scopes the candidate query to the line's own bank account and direction
+//    · brackets the date window to ±7 days in SQL instead of a 250-row scan
+//    · ranks on reference match, amount (to the kobo), date distance and a
+//      description-token overlap — and never suggests a transaction that is
+//      already matched to another feed line or already RECONCILED
+//    · caps the confidence below 100 unless the reference proves identity
+// ===========================================================================
+
+export interface MatchSuggestion {
+  bankTransactionId: string;
+  confidencePct: number;
+  txRef: string;
+  reference: string | null;
+  description: string;
+  txDate: string;
+  amount: string;
+  direction: 'INFLOW' | 'OUTFLOW';
+  reason: string;
+}
+
+/** Significant words in a narration — drops punctuation and bank noise. */
+function tokens(s: string): string[] {
+  const STOP = new Set(['and', 'the', 'for', 'from', 'ltd', 'limited', 'nig', 'nigeria', 'plc', 'payment', 'transfer', 'trf']);
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !STOP.has(w));
+}
+
+function tokenOverlap(a: string, b: string): number {
+  const ta = new Set(tokens(a));
+  const tb = new Set(tokens(b));
+  if (ta.size === 0 || tb.size === 0) return 0;
+  let shared = 0;
+  for (const w of ta) if (tb.has(w)) shared += 1;
+  return shared / Math.min(ta.size, tb.size);
+}
+
+export async function suggestMatchForLine(
+  line: { id?: string; bankAccountId: string; txDate: Date; direction: string; amount: Decimal | string; externalReference: string | null; description: string },
+  client: Db = rootDb,
+  windowDays = 7,
+): Promise<MatchSuggestion | null> {
+  const amount = money(line.amount).toFixed(2);
+  const windowStart = new Date(line.txDate.getTime() - windowDays * 86_400_000);
+  const windowEnd = new Date(line.txDate.getTime() + windowDays * 86_400_000);
+
+  const candidates = await client.bankTransaction.findMany({
+    where: {
+      bankAccountId: line.bankAccountId,
+      direction: line.direction as 'INFLOW' | 'OUTFLOW',
+      amount,
+      txDate: { gte: windowStart, lte: windowEnd },
+      reconcileStatus: { in: ['UNRECONCILED', 'CLEARED'] },
+      // Never suggest a transaction another feed line has already claimed.
+      feedLine: { is: null },
+    },
+    orderBy: { txDate: 'asc' },
+    take: 40,
+  });
+  if (candidates.length === 0) return null;
+
+  const lineRef = (line.externalReference ?? '').trim().toLowerCase();
+  const lineDesc = line.description.trim();
+
+  let best: { s: MatchSuggestion; score: number } | null = null;
+  for (const c of candidates) {
+    const days = Math.abs((c.txDate.getTime() - line.txDate.getTime()) / 86_400_000);
+    const cRef = (c.reference ?? '').trim().toLowerCase();
+    let confidence = 0;
+    let reason = '';
+
+    const refEqual = Boolean(lineRef && cRef && lineRef === cRef);
+    const refPartial = Boolean(lineRef && cRef && !refEqual && (lineRef.includes(cRef) || cRef.includes(lineRef)) && Math.min(lineRef.length, cRef.length) >= 4);
+
+    if (refEqual && days <= windowDays) {
+      // Tier 1 — the reference proves identity. Never 100: a human still checks.
+      confidence = Math.round(96 - Math.min(4, days * 0.6));
+      reason = `Reference ${c.reference} matches exactly, same amount and direction`;
+    } else if (refPartial && days <= windowDays) {
+      confidence = Math.round(88 - Math.min(6, days * 0.8));
+      reason = `Reference ${c.reference} matches the statement reference`;
+    } else if (days <= 3) {
+      // Tier 2 — same amount and direction inside three days.
+      confidence = Math.round(80 - days * 3);
+      reason = 'Same amount and direction within three days';
+    } else if (days <= windowDays) {
+      confidence = Math.round(64 - (days - 3) * 2);
+      reason = 'Same amount and direction within seven days';
+    }
+    if (confidence <= 0) continue;
+
+    // Narration overlap nudges an ambiguous candidate above its peers.
+    const overlap = tokenOverlap(lineDesc, c.description);
+    if (overlap >= 0.5) confidence = Math.min(98, Math.round(confidence + 6 * overlap));
+    else if (overlap > 0) confidence = Math.min(98, Math.round(confidence + 3 * overlap));
+
+    if (confidence >= 30 && (!best || confidence > best.score)) {
+      best = {
+        score: confidence,
+        s: {
+          bankTransactionId: c.id,
+          confidencePct: Math.max(1, Math.min(99, confidence)),
+          txRef: c.txRef,
+          reference: c.reference,
+          description: c.description,
+          txDate: c.txDate.toISOString().slice(0, 10),
+          amount: money(c.amount).toFixed(2),
+          direction: c.direction as 'INFLOW' | 'OUTFLOW',
+          reason,
+        },
+      };
+    }
+  }
+  return best?.s ?? null;
+}
+
+/**
+ * Persist the best suggestion onto FOR_REVIEW lines (the `suggestedBankTxId` /
+ * `matchConfidencePct` columns the batch-accept button reads). Runs for lines
+ * that have not been scored yet, or — with `rescore` — for every open line.
+ */
+export async function refreshLineSuggestions(
+  options: { bankAccountId?: string; rescore?: boolean; limit?: number } = {},
+  client: Db = rootDb,
+): Promise<{ scored: number; withSuggestion: number; highConfidence: number }> {
+  const lines = await client.bankStatementFeedLine.findMany({
+    where: {
+      status: 'FOR_REVIEW',
+      ...(options.bankAccountId ? { bankAccountId: options.bankAccountId } : {}),
+      ...(options.rescore ? {} : { OR: [{ matchConfidencePct: null }, { suggestedBankTxId: null }] }),
+    },
+    orderBy: [{ txDate: 'desc' }],
+    take: options.limit ?? 500,
+  });
+  let withSuggestion = 0;
+  let highConfidence = 0;
+  for (const line of lines) {
+    const s = await suggestMatchForLine(line, client);
+    await client.bankStatementFeedLine.update({
+      where: { id: line.id },
+      data: s
+        ? { suggestedBankTxId: s.bankTransactionId, matchConfidencePct: s.confidencePct }
+        : { suggestedBankTxId: null, matchConfidencePct: null },
+    });
+    if (s) {
+      withSuggestion += 1;
+      if (s.confidencePct >= 90) highConfidence += 1;
+    }
+  }
+  return { scored: lines.length, withSuggestion, highConfidence };
 }

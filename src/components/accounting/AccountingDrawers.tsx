@@ -30,6 +30,7 @@ import {
   recordBankTransferAction,
   recordInvoiceReceiptAction,
   rejectManualJournalAction,
+  rescanBankFeedSuggestionsAction,
   reversePostedJournalAction,
   runAutoReversalsAction,
   runRecurringTemplatesAction,
@@ -399,49 +400,16 @@ export function NewGlAccountDrawer() {
 //  5. BANK FEED — import CSV, categorize, match
 // ---------------------------------------------------------------------------
 
-export function ImportStatementDrawer({ banks }: { banks: Array<{ id: string; label: string }> }) {
-  const [open, setOpen] = useState(false);
-  const [map, setMap] = useState({ date: 'Date', description: 'Description', reference: 'Reference', debit: 'Debit', credit: 'Credit', amount: '', balance: 'Balance' });
+export function RescanSuggestionsButton() {
   return (
-    <>
-      <TriggerButton label="Import statement CSV" onClick={() => setOpen(true)} variant="dark" />
-      <SlideOverDrawer open={open} onClose={() => setOpen(false)} title="Import bank statement CSV" subtitle="Paste the statement CSV (with a header row). Each uploaded file is fingerprinted so a re-upload never double-counts." width="2xl">
-        <FormShell action={importBankStatementAction} onSuccess={() => setOpen(false)} className="space-y-3">
-          <Field label="Bank account">
-            <Select name="bankAccountId" required defaultValue="">
-              <option value="" disabled>Select bank account…</option>
-              {banks.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
-            </Select>
-          </Field>
-          <Field label="File name (for the audit trail)"><TextInput name="fileName" placeholder="zenith-nov-2026.csv" /></Field>
-
-          <div className="rounded-xl border border-slate-200 p-3">
-            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#2C4418]">Column map (header names in your CSV)</h3>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {(['date', 'description', 'reference', 'balance', 'debit', 'credit', 'amount'] as const).map((k) => (
-                <label key={k} className="flex flex-col gap-1">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">{k}</span>
-                  <input
-                    className="h-8 rounded-md border border-slate-200 px-2 text-[12px]"
-                    value={map[k]}
-                    onChange={(e) => setMap((p) => ({ ...p, [k]: e.target.value }))}
-                    placeholder={k === 'amount' ? 'Signed amount' : k}
-                  />
-                </label>
-              ))}
-            </div>
-            <p className="mt-2 text-[11px] text-slate-500">Use either <strong>Debit + Credit</strong> columns or a single signed <strong>Amount</strong> column.</p>
-            <input type="hidden" name="columnMap" value={JSON.stringify({ date: map.date, description: map.description, reference: map.reference || undefined, debit: map.debit || undefined, credit: map.credit || undefined, amount: map.amount || undefined, balance: map.balance || undefined })} />
-          </div>
-
-          <Field label="Statement CSV" hint="Paste in the file contents — first line is the header.">
-            <TextArea name="csvText" required rows={8} placeholder={'Date,Description,Reference,Debit,Credit,Balance\n01/11/2026,NIP CHARGE,FEE001,300.00,0,100000.00'} />
-          </Field>
-
-          <button type="submit" className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#111C09] px-4 text-[13px] font-bold text-white">Import statement</button>
-        </FormShell>
-      </SlideOverDrawer>
-    </>
+    <FormShell action={rescanBankFeedSuggestionsAction}>
+      <button
+        type="submit"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+      >
+        Re-scan suggestions
+      </button>
+    </FormShell>
   );
 }
 

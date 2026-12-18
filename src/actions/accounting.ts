@@ -54,6 +54,8 @@ import {
   matchFeedLine,
   parseStatementCsv,
   recordBankTransfer,
+  refreshLineSuggestions,
+  type ParsedStatementRow,
   undoCategorizeFeedLine,
   type CsvColumnMap,
 } from '@/services/accounting/bank-feed-engine';
@@ -287,19 +289,56 @@ export async function importBankStatementAction(_prev: AccountingActionState, fo
     const bankAccountId = num(form, 'bankAccountId');
     const fileName = num(form, 'fileName') || 'statement.csv';
     const csvText = num(form, 'csvText');
+    const rowsJson = num(form, 'rowsJson');
     const columnMapRaw = num(form, 'columnMap');
     if (!bankAccountId) return { error: 'Choose the bank account this statement belongs to.' };
-    if (!csvText) return { error: 'Paste or upload the statement CSV first.' };
-    let columnMap: CsvColumnMap;
-    try { columnMap = JSON.parse(columnMapRaw) as CsvColumnMap; } catch { return { error: 'The column map is not valid JSON.' }; }
-    if (!columnMap.date || !columnMap.description) return { error: 'The column map must name at least the date and description columns.' };
 
-    const rows = parseStatementCsv(csvText, columnMap);
-    if (rows.length === 0) return { error: 'No statement rows could be read — check the header names in the column map.' };
+    // Preferred path: the reviewed rows the upload drawer showed the accountant.
+    // They were already parsed, de-duplicated and validated from the .xlsx or
+    // CSV by `/api/accounting/bank-feeds/parse`; importing them verbatim means
+    // the ledger receives exactly the rows that were previewed.
+    let rows: ParsedStatementRow[] = [];
+    if (rowsJson) {
+      let parsedRows: unknown;
+      try { parsedRows = JSON.parse(rowsJson); } catch { return { error: 'The reviewed statement rows could not be read. Re-open the import drawer.' }; }
+      if (!Array.isArray(parsedRows) || parsedRows.length === 0) return { error: 'There are no reviewed rows to import. Upload the statement again.' };
+      if (parsedRows.length > 20_000) return { error: 'Too many rows in one import — split the statement by month.' };
+      rows = parsedRows
+        .map((r) => {
+          const o = r as Partial<ParsedStatementRow>;
+          const txDate = String(o.txDate ?? '');
+          const direction = o.direction === 'INFLOW' ? 'INFLOW' : o.direction === 'OUTFLOW' ? 'OUTFLOW' : null;
+          const amount = Number(o.amount);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(txDate) || !direction || !Number.isFinite(amount) || amount <= 0) return null;
+          return {
+            txDate,
+            description: String(o.description ?? '').slice(0, 400) || '(no description)',
+            reference: o.reference ? String(o.reference).slice(0, 120) : null,
+            direction,
+            amount: amount.toFixed(2),
+            runningBalance: o.runningBalance ? Number(o.runningBalance).toFixed(2) : null,
+          } as ParsedStatementRow;
+        })
+        .filter((r): r is ParsedStatementRow => r !== null);
+      if (rows.length === 0) return { error: 'None of the reviewed rows are valid — upload the statement again.' };
+    } else {
+      // Legacy path: a pasted CSV with an explicit column map.
+      if (!csvText) return { error: 'Paste or upload the statement CSV first.' };
+      let columnMap: CsvColumnMap;
+      try { columnMap = JSON.parse(columnMapRaw) as CsvColumnMap; } catch { return { error: 'The column map is not valid JSON.' }; }
+      if (!columnMap.date || !columnMap.description) return { error: 'The column map must name at least the date and description columns.' };
+      rows = parseStatementCsv(csvText, columnMap);
+      if (rows.length === 0) return { error: 'No statement rows could be read — check the header names in the column map.' };
+    }
+
     const dates = rows.map((r) => r.txDate).sort();
     const result = await importStatement({ bankAccountId, fileName, fromDate: dates[0]!, toDate: dates[dates.length - 1]!, rows }, { userId: session.userId, role: session.role });
+    // Score the new lines straight away so the review queue opens with a
+    // suggestion on every row that has a plausible ERP counterpart.
+    const scored = await refreshLineSuggestions({ bankAccountId, rescore: true, limit: 500 });
     revalidatePath('/accounting/bank-feeds');
-    return { ok: true, message: `${result.imported} statement line(s) imported (${result.skipped} duplicate(s) skipped).`, ref: result.importRef };
+    const suggestionNote = scored.withSuggestion > 0 ? ` ${scored.withSuggestion} line(s) have a suggested match (${scored.highConfidence} at ≥90%).` : '';
+    return { ok: true, message: `${result.imported} statement line(s) imported (${result.skipped} duplicate(s) skipped).${suggestionNote}`, ref: result.importRef };
   } catch (e) {
     return { error: describeActionError(e) };
   }
@@ -392,6 +431,9 @@ export async function recordBankTransferAction(_prev: AccountingActionState, for
 export async function batchAcceptSuggestedMatchesAction(_prev: AccountingActionState): Promise<AccountingActionState> {
   try {
     const session = await actingSession('accounting.capture');
+    // Re-score first: a statement imported before the suggestion columns were
+    // populated would otherwise show "No high-confidence matches" forever.
+    await refreshLineSuggestions({ rescore: true, limit: 500 });
     const candidates = await rootDb.bankStatementFeedLine.findMany({
       where: { status: 'FOR_REVIEW', matchConfidencePct: { gte: 90 }, suggestedBankTxId: { not: null } },
       select: { id: true, suggestedBankTxId: true },
@@ -409,6 +451,22 @@ export async function batchAcceptSuggestedMatchesAction(_prev: AccountingActionS
     }
     revalidatePath('/accounting/bank-feeds');
     return { ok: true, message: matched === 0 ? 'No high-confidence matches to accept.' : `${matched} statement line(s) matched.` };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+/** Re-scan every open statement line for an ERP match and persist the scores. */
+export async function rescanBankFeedSuggestionsAction(_prev: AccountingActionState): Promise<AccountingActionState> {
+  try {
+    await actingSession('accounting.capture');
+    const r = await refreshLineSuggestions({ rescore: true, limit: 1000 });
+    revalidatePath('/accounting/bank-feeds');
+    if (r.scored === 0) return { ok: true, message: 'No open lines to scan.' };
+    return {
+      ok: true,
+      message: `Scanned ${r.scored} open line(s) — ${r.withSuggestion} have a suggested match, ${r.highConfidence} at ≥90%.`,
+    };
   } catch (e) {
     return { error: describeActionError(e) };
   }
