@@ -10,6 +10,8 @@ import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
+import { splitSqlStatements } from './split-sql';
+
 process.env.DB_SSL ??= 'require';
 process.env.DB_POOL_MAX ??= '1';
 
@@ -29,13 +31,10 @@ process.env.DB_POOL_MAX ??= '1';
     process.exit(0);
   }
 
-  const statements = sql
-    .split('\n')
-    .filter((l) => !l.trim().startsWith('--'))
-    .join('\n')
-    .split(';')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  // `splitSqlStatements` is dollar-quote / single-quote / comment aware, so a
+  // `$$`-quoted PL/pgSQL body stays ONE statement. The old `split(';')` split a
+  // function body down the middle.
+  const statements = splitSqlStatements(sql);
 
   const startedAt = new Date();
   for (const stmt of statements) {

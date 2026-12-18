@@ -25,3 +25,22 @@ export function contractTotal(qtyKg: string, unitPrice: string, freight: string)
   const freightAmount = toDecimal(freight).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
   return subtotal.plus(freightAmount).toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
 }
+
+/**
+ * The canonical state of a corporate payable, derived from its settlement
+ * total. One rule, used by `settlePayableAction` (which writes it) and by the
+ * reconciliation diagnostic (which checks it), so a stored status can never
+ * drift from the settlements behind it.
+ *
+ * The stored `status` column used to be written only by the settlement action;
+ * rows created by the legacy import carried the source sheet's own wording
+ * ("Unpaid") and were never re-derived when their settlements arrived, so a
+ * facility 80% settled still read OUTSTANDING.
+ */
+export type PayableState = 'OUTSTANDING' | 'PARTIALLY_SETTLED' | 'SETTLED';
+
+export function payableState(settledNgn: Decimal | string, obligationNgn: Decimal | string): PayableState {
+  const settled = toDecimal(settledNgn);
+  const obligation = toDecimal(obligationNgn);
+  return settled.gte(obligation) ? 'SETTLED' : settled.gt(0) ? 'PARTIALLY_SETTLED' : 'OUTSTANDING';
+}

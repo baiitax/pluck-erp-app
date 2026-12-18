@@ -12,6 +12,7 @@
 export const Role = {
   DIRECTOR: 'DIRECTOR',
   CFO: 'CFO',
+  ACCOUNTANT: 'ACCOUNTANT',
   HOD: 'HOD',
   OPERATIONS_STAFF: 'OPERATIONS_STAFF',
   FARM_MANAGER: 'FARM_MANAGER'
@@ -471,3 +472,144 @@ export const FarmReportStatus = {
 } as const
 
 export type FarmReportStatus = (typeof FarmReportStatus)[keyof typeof FarmReportStatus]
+
+
+export const FiscalPeriodStatus = {
+  OPEN: 'OPEN',
+  SOFT_CLOSED: 'SOFT_CLOSED',
+  HARD_LOCKED: 'HARD_LOCKED'
+} as const
+
+export type FiscalPeriodStatus = (typeof FiscalPeriodStatus)[keyof typeof FiscalPeriodStatus]
+
+
+export const NormalBalanceSide = {
+  DEBIT: 'DEBIT',
+  CREDIT: 'CREDIT'
+} as const
+
+export type NormalBalanceSide = (typeof NormalBalanceSide)[keyof typeof NormalBalanceSide]
+
+
+export const CashFlowSection = {
+  OPERATING: 'OPERATING',
+  INVESTING: 'INVESTING',
+  FINANCING: 'FINANCING',
+  CASH_EQUIVALENT: 'CASH_EQUIVALENT'
+} as const
+
+export type CashFlowSection = (typeof CashFlowSection)[keyof typeof CashFlowSection]
+
+
+export const JournalEntryType = {
+  AUTO_SUBLEDGER: 'AUTO_SUBLEDGER',
+  MANUAL_GENERAL: 'MANUAL_GENERAL',
+  ADJUSTING: 'ADJUSTING',
+  REVERSING: 'REVERSING',
+  RECURRING: 'RECURRING',
+  OPENING_BALANCE: 'OPENING_BALANCE',
+  CLOSING_YEAR_END: 'CLOSING_YEAR_END'
+} as const
+
+export type JournalEntryType = (typeof JournalEntryType)[keyof typeof JournalEntryType]
+
+
+export const JournalApprovalStatus = {
+  AUTO_POSTED: 'AUTO_POSTED',
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED_POSTED: 'APPROVED_POSTED',
+  REJECTED: 'REJECTED',
+  REVERSED: 'REVERSED'
+} as const
+
+export type JournalApprovalStatus = (typeof JournalApprovalStatus)[keyof typeof JournalApprovalStatus]
+
+
+export const LineReconcileStatus = {
+  UNRECONCILED: 'UNRECONCILED',
+  CLEARED: 'CLEARED',
+  RECONCILED: 'RECONCILED'
+} as const
+
+export type LineReconcileStatus = (typeof LineReconcileStatus)[keyof typeof LineReconcileStatus]
+
+
+export const BankFeedLineStatus = {
+  FOR_REVIEW: 'FOR_REVIEW',
+  MATCHED: 'MATCHED',
+  CATEGORIZED: 'CATEGORIZED',
+  EXCLUDED: 'EXCLUDED'
+} as const
+
+export type BankFeedLineStatus = (typeof BankFeedLineStatus)[keyof typeof BankFeedLineStatus]
+
+
+export const BankRuleMatchMode = {
+  CONTAINS: 'CONTAINS',
+  STARTS_WITH: 'STARTS_WITH',
+  EXACT: 'EXACT',
+  REGEX: 'REGEX'
+} as const
+
+export type BankRuleMatchMode = (typeof BankRuleMatchMode)[keyof typeof BankRuleMatchMode]
+
+
+export const BankRuleActionType = {
+  CATEGORIZE_EXPENSE_OR_INCOME: 'CATEGORIZE_EXPENSE_OR_INCOME',
+  RECORD_TRANSFER: 'RECORD_TRANSFER',
+  FLAG_FOR_MANUAL_REVIEW: 'FLAG_FOR_MANUAL_REVIEW'
+} as const
+
+export type BankRuleActionType = (typeof BankRuleActionType)[keyof typeof BankRuleActionType]
+
+
+export const TaxKind = {
+  VAT_OUTPUT: 'VAT_OUTPUT',
+  VAT_INPUT: 'VAT_INPUT',
+  VAT_ZERO_RATED: 'VAT_ZERO_RATED',
+  VAT_EXEMPT: 'VAT_EXEMPT',
+  WHT_PAYABLE: 'WHT_PAYABLE',
+  WHT_RECEIVABLE: 'WHT_RECEIVABLE'
+} as const
+
+export type TaxKind = (typeof TaxKind)[keyof typeof TaxKind]
+
+
+export const BillOrInvoiceStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  OPEN: 'OPEN',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  VOIDED: 'VOIDED'
+} as const
+
+export type BillOrInvoiceStatus = (typeof BillOrInvoiceStatus)[keyof typeof BillOrInvoiceStatus]
+
+
+export const RecurringFrequency = {
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  QUARTERLY: 'QUARTERLY',
+  ANNUALLY: 'ANNUALLY'
+} as const
+
+export type RecurringFrequency = (typeof RecurringFrequency)[keyof typeof RecurringFrequency]
+
+
+export const BudgetStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE_APPROVED: 'ACTIVE_APPROVED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type BudgetStatus = (typeof BudgetStatus)[keyof typeof BudgetStatus]
+
+
+export const BankTransactionDirection = {
+  INFLOW: 'INFLOW',
+  OUTFLOW: 'OUTFLOW'
+} as const
+
+export type BankTransactionDirection = (typeof BankTransactionDirection)[keyof typeof BankTransactionDirection]

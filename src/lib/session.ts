@@ -16,7 +16,7 @@ import { redirect } from 'next/navigation';
 
 import { getCurrentUser, type CurrentUser } from '@/lib/auth';
 import { can, type Permission, type Role } from '@/lib/rbac';
-import { FARM_ROLES, ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
+import { ACCOUNTING_ROLES, FARM_ROLES, ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
 
 export type Session = CurrentUser;
 
@@ -86,6 +86,24 @@ export async function requireFarmOrRedirect(): Promise<Session> {
  */
 export async function requireFarmFinanceOrRedirect(): Promise<Session> {
   return requireRoleOrRedirect(['DIRECTOR', 'CFO']);
+}
+
+/**
+ * The accounting module pages (`/accounting/*`): DIRECTOR, CFO and ACCOUNTANT.
+ * The page guard is a role check on top of `accounting.read` so a future grant
+ * of that permission to another role cannot silently open the books.
+ */
+export async function requireAccountingOrRedirect(): Promise<Session> {
+  const user = await requireUserOrRedirect();
+  if (!ACCOUNTING_ROLES.includes(user.role)) redirect(ROLE_LANDING[user.role]);
+  return user;
+}
+
+/** Accounting APPROVER pages may require the checker permission. */
+export async function requireAccountingApproveOrRedirect(): Promise<Session> {
+  const user = await requireAccountingOrRedirect();
+  if (!can(user.role, 'accounting.approve')) redirect('/accounting');
+  return user;
 }
 
 /**

@@ -143,22 +143,30 @@ the architectural zero-row state with a single corrective CTA.
 ## 7. Verification gates
 
 ```
+npx prisma validate                       # OK
 npx tsc --noEmit                          # clean
 npx next build                            # ✓ (fonts resolve at build)
-npx vitest run                            # 225 passed, 6 skipped
-npx tsx scripts/verify-financial-reconciliation.ts
-python3 ../probes/verify_live.py          # 34 routes, 0 problems
+npx vitest run                            # 62 files, 644 passed, 6 skipped, 0 failed
+npx tsx scripts/verify-financial-reconciliation.ts   # exit 0 — 6 PASS, 0 FAIL
 ```
 
-`verify-financial-reconciliation.ts` currently exits **1** on two record-level findings that
-predate the redesign and are not styling regressions:
+`verify-financial-reconciliation.ts` now exits **0** (6 PASS / 0 FAIL):
 
-* **PO contract arithmetic** — 3 of 16 orders where `total_amount ≠ qty × unit price`.
-* **Corporate payable states** — `Inv-2025-0002` (Musaddiq Talle) is stored `OUTSTANDING`
-  while ₦219,725,000 of ₦274,725,000 is settled, so the ledger expects `PARTIALLY_SETTLED`.
+* **PO contract arithmetic** — 16 orders checked; **0 unexplained mismatches**, with the
+  3 legacy anomalies (`0001`, `2026-001`, `2026-002`) classified in the anomaly register
+  (`src/lib/legacy-anomaly.ts`, backed by `audit_logs` rows written by
+  `scripts/reconcile-legacy-anomalies.ts`) rather than silently excused. No amount was moved.
+* **Corporate payable states** — 20 facilities, 0 mismatches. `Inv-2025-0002` was corrected
+  from `OUTSTANDING` to `PARTIALLY_SETTLED` (₦219,725,000 of ₦274,725,000 settled) by the ETL
+  reconciliation `reconcilePayableStatuses()`.
 
-Both need a business decision, not a code change. The payable status label is a safe
-correction (no amount moves) and is awaiting sign-off.
+Sign-off remains **not granted**: an exit-0 diagnostic is not an independent reconciliation.
+
+`Pill` now carries two closed states the close register uses: `SOFT_CLOSED` → amber
+(`jewel jewel-warn`, label "Soft Closed") and `HARD_LOCKED` → rose (`jewel jewel-danger`,
+label "Hard Locked"). The Topbar period chip reads the `fiscal_periods` register through
+`fiscalPeriodPill()` and falls back to the date-derived `periodStatus()` when a date sits
+outside the seeded calendar.
 
 ## 8. Outstanding module work
 

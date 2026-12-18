@@ -13,6 +13,7 @@ import {
   assertFlockAccess,
   assertInputItemAccess,
   assertInputTxAccess,
+  assertMillingRunAccess,
   assertPenLogAccess,
 } from '@/lib/farm-action-scope';
 import {
@@ -26,10 +27,14 @@ import {
   createEggCollection,
   createFarmInputTransaction,
   createFarmSaleOrder,
+  approveFeedMillingRun,
+  createFeedMillingRun,
   createFlockBatch,
   postMonthlyLayerAmortization,
+  rejectFeedMillingRun,
   transferFlockToPointOfLay,
 } from '@/services/poultry-mutations';
+import { reclassifyUnassignedFarmExpenses } from '@/services/farm-expense-reclass';
 
 export interface FarmActionState {
   error?: string;
@@ -478,4 +483,140 @@ export async function createFarmExpenseAction(_prev: FarmActionState, formData: 
   }
   revalidatePath('/farm/expenses');
   return { ok: true, message: overLimit ? 'Farm expense submitted — it exceeds your daily limit and is flagged for CFO approval.' : 'Farm expense submitted for approval.' };
+}
+
+
+// ---------------------------------------------------------------------------
+//  Feed milling runs — approve (consume ingredients, receive finished feed)
+// ---------------------------------------------------------------------------
+
+export async function approveFeedMillingRunAction(formData: FormData): Promise<FarmActionState> {
+  const actor = await guard('farm.approve', ['/finance/farm-house', '/farm/feed-vet']);
+  if (isState(actor)) return actor;
+  const id = String(formData.get('id') ?? '');
+  if (!id) return { error: 'Missing feed milling run.' };
+  try {
+    await assertMillingRunAccess(actor, id);
+    const result = await approveFeedMillingRun({ runId: id, justification: readJustification(formData) }, actor);
+    revalidatePath('/finance/farm-house');
+    revalidatePath('/farm/feed-vet');
+    revalidatePath('/farm');
+    return {
+      ok: true,
+      message: `Milling run ${result.runRef} approved: ingredients issued (${result.ingredientIssueRefs.length} line(s)), finished feed ${result.finishedFeedTxRef} received at ₦${result.outputUnitCostNgn}/kg.`,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+export async function rejectFeedMillingRunAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
+  const actor = await guard('farm.approve', ['/finance/farm-house', '/farm/feed-vet']);
+  if (isState(actor)) return actor;
+  const id = String(formData.get('id') ?? '');
+  if (!id) return { error: 'Missing feed milling run.' };
+  const reason = String(formData.get('reason') ?? formData.get('rejectionReason') ?? '').trim();
+  if (!reason) return { error: 'A rejection reason is required.' };
+  try {
+    await assertMillingRunAccess(actor, id);
+    const result = await rejectFeedMillingRun(
+      { runId: id, reason, justification: readJustification(formData) },
+      actor,
+    );
+    revalidatePath('/finance/farm-house');
+    revalidatePath('/farm/feed-vet');
+    revalidatePath('/farm');
+    return { ok: true, message: `Milling run ${result.run.runRef} rejected.` };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  Farm expense site reclassification (the unassigned-expense alert cure)
+// ---------------------------------------------------------------------------
+
+export async function reclassifyFarmExpensesAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
+  let session;
+  try {
+    session = await requireActionSession();
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+  if (session.role !== 'DIRECTOR' && session.role !== 'CFO') {
+    return { error: describeActionError(new Error('FORBIDDEN: Only the Director or CFO may reclassify a farm expense to a site.')) };
+  }
+  const farmSiteId = String(formData.get('farmSiteId') ?? '').trim();
+  const ids = formData.getAll('expenseId').map((v) => String(v)).filter(Boolean);
+  if (!farmSiteId) return { error: 'Choose the farm site to assign.' };
+  if (ids.length === 0) return { error: 'Select at least one unassigned expense.' };
+  try {
+    const result = await reclassifyUnassignedFarmExpenses({
+      expenseIds: ids,
+      farmSiteId,
+      actor: { userId: session.userId, role: session.role },
+    });
+    revalidatePath('/finance/expenses');
+    revalidatePath('/farm/expenses');
+    revalidatePath('/farm/daily-report');
+    return {
+      ok: true,
+      message: `${result.reclassified} expense(s) totalling ₦${result.totalNgn} assigned to ${result.farmSiteCode}.`,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  Feed milling run — capture (the draft the approval queue reads)
+// ---------------------------------------------------------------------------
+
+export async function createMillingRunAction(_prev: FarmActionState, formData: FormData): Promise<FarmActionState> {
+  const actor = await guard('farm.capture', ['/farm/feed-vet']);
+  if (isState(actor)) return actor;
+  try {
+    const farmSiteId = String(formData.get('farmSiteId') ?? '').trim();
+    if (!farmSiteId) return { error: 'Choose the farm site for this milling run.' };
+    await assertFarmSiteAccess(actor, farmSiteId);
+
+    const outputFeedItemId = String(formData.get('outputFeedItemId') ?? '').trim();
+    if (!outputFeedItemId) return { error: 'Choose the finished-feed item the run produces.' };
+    await assertInputItemAccess(actor, outputFeedItemId);
+
+    // Ingredient lines come as parallel `ingredientItemId` / `ingredientQtyKg`
+    // arrays from the drawer; drop the blank rows the form always renders.
+    const itemIds = formData.getAll('ingredientItemId').map((v) => String(v));
+    const qtys = formData.getAll('ingredientQtyKg').map((v) => String(v));
+    const ingredients: Array<{ itemId: string; qtyKg: string }> = [];
+    for (let i = 0; i < Math.max(itemIds.length, qtys.length); i += 1) {
+      const itemId = (itemIds[i] ?? '').trim();
+      const qtyKg = (qtys[i] ?? '').trim();
+      if (!itemId || !qtyKg) continue;
+      ingredients.push({ itemId, qtyKg });
+    }
+    if (ingredients.length === 0) return { error: 'Add at least one ingredient and its weight in KG.' };
+    for (const line of ingredients) await assertInputItemAccess(actor, line.itemId);
+
+    const created = await createFeedMillingRun(
+      {
+        farmSiteId,
+        millingDate: String(formData.get('millingDate') ?? ''),
+        outputFeedItemId,
+        ingredients,
+        outputKg: String(formData.get('outputKg') ?? ''),
+        directMillingCostNgn: String(formData.get('directMillingCostNgn') ?? '0'),
+        notes: String(formData.get('notes') ?? '').trim() || null,
+      },
+      actor,
+    );
+    revalidatePath('/farm/feed-vet');
+    revalidatePath('/finance/farm-house');
+    return {
+      ok: true,
+      message: `Milling run ${created.runRef} queued for approval: ${created.totalInputKg} kg in → ${created.outputKg} kg out.`,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
 }

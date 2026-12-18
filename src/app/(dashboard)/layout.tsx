@@ -10,6 +10,7 @@ import { ROLE_LABEL } from '@/lib/rbac';
 import { readSidebarRail } from '@/lib/sidebar-preference';
 import { getSidebarPendingCounts } from '@/lib/sidebar-pending';
 import { defaultYearFor, parseSeason, periodStatus, resolvePeriod } from '@/lib/period';
+import { currentFiscalPeriod, fiscalPeriodPill } from '@/services/fiscal-period';
 
 export const metadata: Metadata = {
   title: { default: 'Pluck Agro Allied Limited — Executive ERP', template: '%s · Pluck Agro ERP' },
@@ -43,7 +44,13 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // now resolved from the canonical period windows, the same source `/dashboard`
   // uses, so the chrome and the dashboard cannot disagree.
   const season = parseSeason(undefined);
-  const periodInfo = periodStatus(resolvePeriod(season, defaultYearFor(season)));
+  const dateDerived = periodStatus(resolvePeriod(season, defaultYearFor(season)));
+  // The close register (`fiscal_periods`) is the authority now: the pill shows
+  // the real OPEN / SOFT-CLOSED / HARD-LOCKED state of the month the date sits
+  // in, and only falls back to the date-derived window when the register has no
+  // row for today.
+  const registerPeriod = await currentFiscalPeriod().catch(() => null);
+  const periodInfo = fiscalPeriodPill(registerPeriod) ?? dateDerived;
 
   return (
     <DashboardShell

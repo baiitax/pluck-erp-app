@@ -10,9 +10,10 @@ import PageHeader from '@/components/ui/PageHeader';
 import PdfLink from '@/components/ui/PdfLink';
 import FarmDocPreview from '@/components/farm/FarmDocPreview';
 import PeriodFilter from '@/components/ui/PeriodFilter';
-import { postAmortizationAction } from '@/actions/farm';
+import { postAmortizationAction, reclassifyFarmExpensesAction } from '@/actions/farm';
 import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
 import { getFarmHousePack } from '@/lib/queries/farm-house';
+import { listUnassignedFarmExpenses } from '@/services/farm-expense-reclass';
 import { requireFarmFinanceOrRedirect } from '@/lib/session';
 import { moneyNGN } from '@/lib/money';
 
@@ -34,6 +35,9 @@ export default async function FarmHousePage({ searchParams }: { searchParams: Pr
   const pack = await getFarmHousePack({ start: period.start, end: period.end, label: period.label }, siteFilter);
   const approvalCount = Object.values(pack.approvalQueues).reduce((a, b) => a + b, 0);
   const monthValue = new Date().toISOString().slice(0, 7);
+  // POULTRY_FARM expenses with no farm site — the rows the single-site daily
+  // report excludes and names in its alert. The CFO/Director can assign them.
+  const unassigned = await listUnassignedFarmExpenses();
 
   return (
     <div className="space-y-5 text-[#14200D]">
@@ -77,6 +81,49 @@ export default async function FarmHousePage({ searchParams }: { searchParams: Pr
           <SubmitButton>Post amortization</SubmitButton>
         </FormShell>
       </div>
+
+      {unassigned.length > 0 && (
+        <section className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+          <h2 className="text-[13px] font-bold text-amber-900">
+            {unassigned.length} farm expense(s) are not attributed to any site
+          </h2>
+          <p className="mt-1 text-[11.5px] text-amber-800">
+            A single-site daily report excludes these costs and names them in its alert. Assign them to a site to
+            include them — every assignment is audited with the before/after row state.
+          </p>
+          <FormShell action={reclassifyFarmExpensesAction} className="mt-3 space-y-2">
+            <div className="max-h-56 overflow-y-auto overflow-x-auto print:overflow-visible rounded border border-amber-200 bg-white">
+              <table className="cfo-table">
+                <thead>
+                  <tr><th>&nbsp;</th><th>Ref</th><th>Date</th><th>Description</th><th className="text-right">Amount ₦</th></tr>
+                </thead>
+                <tbody>
+                  {unassigned.map((x) => (
+                    <tr key={x.id}>
+                      <td><input type="checkbox" name="expenseId" value={x.id} aria-label={`Select ${x.expenseRef}`} /></td>
+                      <td className="font-mono text-[11px]">{x.expenseRef}</td>
+                      <td className="text-[11.5px]">{x.expenseDate}</td>
+                      <td className="text-[11.5px]">{x.description}</td>
+                      <td className="cfo-num">{moneyNGN(x.amountNgn, { code: false })}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex items-end gap-2">
+              <Field label="Assign to site">
+                <Select name="farmSiteId" required>
+                  <option value="">Choose a site…</option>
+                  {pack.sites.map((st) => (
+                    <option key={st.id} value={st.id}>{st.siteCode} — {st.name}</option>
+                  ))}
+                </Select>
+              </Field>
+              <SubmitButton>Assign selected expenses</SubmitButton>
+            </div>
+          </FormShell>
+        </section>
+      )}
 
       <FarmHouseTabs
         approvalCount={approvalCount}

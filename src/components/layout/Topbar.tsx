@@ -5,6 +5,7 @@ import { BsBell, BsBoxArrowLeft, BsList, BsSearch } from 'react-icons/bs';
 
 import { logoutAction } from '@/actions/auth-actions';
 import { NAV_SECTIONS } from '@/lib/nav';
+import QuickAccountingEntryMenu from '@/components/accounting/QuickAccountingEntryMenu';
 
 /** Resolve the section + item label for the current route (breadcrumb). */
 function useBreadcrumb(): { section: string; page: string } {
@@ -28,6 +29,7 @@ export default function Topbar({
   periodStatus?: { status: 'OPEN' | 'CLOSED' | 'UPCOMING'; label: string; windowLabel?: string };
 }) {
   const { section, page } = useBreadcrumb();
+  const isAccountingRoute = (usePathname() ?? '').startsWith('/accounting');
 
   return (
     <header
@@ -103,6 +105,7 @@ export default function Topbar({
             <span className="hidden lg:inline">pending</span>
           </span>
         )}
+        {isAccountingRoute && <QuickAccountingEntryMenu />}
         <form action={logoutAction}>
           <button type="submit" className="cfo-actions inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-600 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900" title="Sign out">
             <BsBoxArrowLeft size={14} aria-hidden /><span className="hidden sm:inline">Sign out</span>

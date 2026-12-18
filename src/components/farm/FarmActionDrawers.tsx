@@ -13,6 +13,7 @@ import {
   createFlockBatchAction,
   createInputTxAction,
   createFarmSaleAction,
+  createMillingRunAction,
   type FarmActionState,
 } from '@/actions/farm';
 
@@ -330,6 +331,114 @@ export function NewInputTxDrawer({ items }: { items: Array<{ id: string; itemCod
           </Field>
           <div className="sm:col-span-2 flex justify-end">
             <SubmitButton>Record input</SubmitButton>
+          </div>
+        </FormShell>
+      </SlideOverDrawer>
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+//  New feed milling run (a draft — nothing moves until approval)
+// ---------------------------------------------------------------------------
+
+export function NewMillingRunDrawer({
+  sites,
+  items,
+}: {
+  sites: Array<{ id: string; siteCode: string; name: string }>;
+  items: Array<{ id: string; itemCode: string; name: string; category: string; unitOfMeasure: string; farmSiteId: string; currentQty: string }>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [siteId, setSiteId] = useState(sites[0]?.id ?? '');
+  const [rows, setRows] = useState<Array<{ itemId: string; qtyKg: string }>>([{ itemId: '', qtyKg: '' }]);
+  const siteItems = items.filter((i) => i.farmSiteId === siteId && i.unitOfMeasure.trim().toUpperCase() === 'KG');
+  const ingredients = siteItems.filter((i) => i.category !== 'FINISHED_FEED');
+  const outputs = siteItems.filter((i) => i.category === 'FINISHED_FEED');
+  const totalIn = rows.reduce((a, r) => a + (Number(r.qtyKg) || 0), 0);
+  const close = () => { setOpen(false); setRows([{ itemId: '', qtyKg: '' }]); };
+
+  return (
+    <>
+      <AddButton label="New Milling Run" onClick={() => setOpen(true)} />
+      <SlideOverDrawer open={open} onClose={close} title="New Feed Milling Run" subtitle="Raw ingredients issued into finished mash. Nothing leaves the store until the CFO or Director approves the run." width="xl">
+        <FormShell action={createMillingRunAction} onSuccess={close} className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field label="Farm site">
+              <Select name="farmSiteId" required value={siteId} onChange={(e) => { setSiteId(e.target.value); setRows([{ itemId: '', qtyKg: '' }]); }}>
+                {sites.map((s) => <option key={s.id} value={s.id}>{s.siteCode} — {s.name}</option>)}
+              </Select>
+            </Field>
+            <Field label="Milling date">
+              <TextInput name="millingDate" type="date" required defaultValue={today()} />
+            </Field>
+            <Field label="Finished-feed item produced">
+              <Select name="outputFeedItemId" required defaultValue="">
+                <option value="" disabled>Select finished feed…</option>
+                {outputs.map((i) => <option key={i.id} value={i.id}>{i.itemCode} — {i.name} (on hand {Number(i.currentQty).toFixed(0)} kg)</option>)}
+              </Select>
+            </Field>
+            <Field label="Direct milling cost (₦)">
+              <TextInput name="directMillingCostNgn" type="number" min={0} step="0.01" defaultValue="0" />
+            </Field>
+          </div>
+
+          <div>
+            <p className="mb-1.5 text-[11.5px] font-bold text-[#3B4A32]">Ingredients issued into the mill</p>
+            <div className="space-y-2">
+              {rows.map((row, idx) => (
+                <div key={idx} className="grid grid-cols-[1fr_7rem_auto] items-end gap-2">
+                  <Field label={idx === 0 ? 'Ingredient' : ''}>
+                    <Select
+                      name="ingredientItemId"
+                      value={row.itemId}
+                      onChange={(e) => setRows((rs) => rs.map((r, i) => (i === idx ? { ...r, itemId: e.target.value } : r)))}
+                    >
+                      <option value="">— select —</option>
+                      {ingredients.map((i) => <option key={i.id} value={i.id}>{i.itemCode} — {i.name} (on hand {Number(i.currentQty).toFixed(0)} kg)</option>)}
+                    </Select>
+                  </Field>
+                  <Field label={idx === 0 ? 'Qty (kg)' : ''}>
+                    <TextInput
+                      name="ingredientQtyKg"
+                      type="number"
+                      min={0}
+                      step="0.001"
+                      value={row.qtyKg}
+                      onChange={(e) => setRows((rs) => rs.map((r, i) => (i === idx ? { ...r, qtyKg: e.target.value } : r)))}
+                    />
+                  </Field>
+                  <button
+                    type="button"
+                    onClick={() => setRows((rs) => (rs.length > 1 ? rs.filter((_, i) => i !== idx) : rs))}
+                    className="mb-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-[#8A2B1F] hover:bg-[#FBEDEA]"
+                    aria-label={`Remove ingredient line ${idx + 1}`}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setRows((rs) => [...rs, { itemId: '', qtyKg: '' }])}
+              className="mt-2 rounded-lg px-2.5 py-1 text-[11.5px] font-bold text-[#2C4418] ring-1 ring-[#C9D2C0] hover:bg-[#EFF3ED]"
+            >
+              + Add ingredient
+            </button>
+            <p className="mt-2 text-[11px] text-[#5F6B57]">Total ingredients in: <span className="font-mono font-semibold">{totalIn.toFixed(3)} kg</span></p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Field label="Expected finished feed out (kg)">
+              <TextInput name="outputKg" type="number" min={0} step="0.001" required placeholder="e.g. 950.000" />
+            </Field>
+            <Field label="Notes">
+              <TextArea name="notes" rows={2} placeholder="Optional — recipe or reason" />
+            </Field>
+          </div>
+          <div className="flex justify-end">
+            <SubmitButton>Queue milling run</SubmitButton>
           </div>
         </FormShell>
       </SlideOverDrawer>

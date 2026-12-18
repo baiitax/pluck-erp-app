@@ -266,6 +266,9 @@ export type CustomerWhereInput = {
   dispatches?: Prisma.DispatchListRelationFilter
   exportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
   farmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  journalLines?: Prisma.JournalLineListRelationFilter
+  accountingInvoices?: Prisma.AccountingInvoiceListRelationFilter
+  customerCreditNotes?: Prisma.CustomerCreditNoteListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -288,6 +291,9 @@ export type CustomerOrderByWithRelationInput = {
   dispatches?: Prisma.DispatchOrderByRelationAggregateInput
   exportLedgerEntries?: Prisma.ExportLedgerOrderByRelationAggregateInput
   farmSaleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
+  journalLines?: Prisma.JournalLineOrderByRelationAggregateInput
+  accountingInvoices?: Prisma.AccountingInvoiceOrderByRelationAggregateInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +319,9 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   dispatches?: Prisma.DispatchListRelationFilter
   exportLedgerEntries?: Prisma.ExportLedgerListRelationFilter
   farmSaleOrders?: Prisma.FarmSaleOrderListRelationFilter
+  journalLines?: Prisma.JournalLineListRelationFilter
+  accountingInvoices?: Prisma.AccountingInvoiceListRelationFilter
+  customerCreditNotes?: Prisma.CustomerCreditNoteListRelationFilter
 }, "id" | "legacyCustomerCode">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -377,6 +386,9 @@ export type CustomerCreateInput = {
   dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -399,6 +411,9 @@ export type CustomerUncheckedCreateInput = {
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -421,6 +436,9 @@ export type CustomerUpdateInput = {
   dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -443,6 +461,9 @@ export type CustomerUncheckedUpdateInput = {
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -621,6 +642,50 @@ export type CustomerUpdateOneWithoutFarmSaleOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutFarmSaleOrdersInput, Prisma.CustomerUpdateWithoutFarmSaleOrdersInput>, Prisma.CustomerUncheckedUpdateWithoutFarmSaleOrdersInput>
 }
 
+export type CustomerCreateNestedOneWithoutJournalLinesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutJournalLinesInput, Prisma.CustomerUncheckedCreateWithoutJournalLinesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutJournalLinesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutJournalLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutJournalLinesInput, Prisma.CustomerUncheckedCreateWithoutJournalLinesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutJournalLinesInput
+  upsert?: Prisma.CustomerUpsertWithoutJournalLinesInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutJournalLinesInput, Prisma.CustomerUpdateWithoutJournalLinesInput>, Prisma.CustomerUncheckedUpdateWithoutJournalLinesInput>
+}
+
+export type CustomerCreateNestedOneWithoutAccountingInvoicesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedCreateWithoutAccountingInvoicesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAccountingInvoicesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutAccountingInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedCreateWithoutAccountingInvoicesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAccountingInvoicesInput
+  upsert?: Prisma.CustomerUpsertWithoutAccountingInvoicesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutAccountingInvoicesInput, Prisma.CustomerUpdateWithoutAccountingInvoicesInput>, Prisma.CustomerUncheckedUpdateWithoutAccountingInvoicesInput>
+}
+
+export type CustomerCreateNestedOneWithoutCustomerCreditNotesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCustomerCreditNotesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCustomerCreditNotesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCustomerCreditNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCustomerCreditNotesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCustomerCreditNotesInput
+  upsert?: Prisma.CustomerUpsertWithoutCustomerCreditNotesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCustomerCreditNotesInput, Prisma.CustomerUpdateWithoutCustomerCreditNotesInput>, Prisma.CustomerUncheckedUpdateWithoutCustomerCreditNotesInput>
+}
+
 export type CustomerCreateWithoutPurchaseOrdersInput = {
   id?: string
   legacyCustomerCode?: string | null
@@ -640,6 +705,9 @@ export type CustomerCreateWithoutPurchaseOrdersInput = {
   dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutPurchaseOrdersInput = {
@@ -661,6 +729,9 @@ export type CustomerUncheckedCreateWithoutPurchaseOrdersInput = {
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutPurchaseOrdersInput = {
@@ -698,6 +769,9 @@ export type CustomerUpdateWithoutPurchaseOrdersInput = {
   dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutPurchaseOrdersInput = {
@@ -719,6 +793,9 @@ export type CustomerUncheckedUpdateWithoutPurchaseOrdersInput = {
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutDispatchesInput = {
@@ -740,6 +817,9 @@ export type CustomerCreateWithoutDispatchesInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutDispatchesInput = {
@@ -761,6 +841,9 @@ export type CustomerUncheckedCreateWithoutDispatchesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutDispatchesInput = {
@@ -798,6 +881,9 @@ export type CustomerUpdateWithoutDispatchesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutDispatchesInput = {
@@ -819,6 +905,9 @@ export type CustomerUncheckedUpdateWithoutDispatchesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutExportLedgerEntriesInput = {
@@ -840,6 +929,9 @@ export type CustomerCreateWithoutExportLedgerEntriesInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutExportLedgerEntriesInput = {
@@ -861,6 +953,9 @@ export type CustomerUncheckedCreateWithoutExportLedgerEntriesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutExportLedgerEntriesInput = {
@@ -898,6 +993,9 @@ export type CustomerUpdateWithoutExportLedgerEntriesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutExportLedgerEntriesInput = {
@@ -919,6 +1017,9 @@ export type CustomerUncheckedUpdateWithoutExportLedgerEntriesInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
   farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutFarmSaleOrdersInput = {
@@ -940,6 +1041,9 @@ export type CustomerCreateWithoutFarmSaleOrdersInput = {
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
   dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutFarmSaleOrdersInput = {
@@ -961,6 +1065,9 @@ export type CustomerUncheckedCreateWithoutFarmSaleOrdersInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
   dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutFarmSaleOrdersInput = {
@@ -998,6 +1105,9 @@ export type CustomerUpdateWithoutFarmSaleOrdersInput = {
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
   dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutFarmSaleOrdersInput = {
@@ -1019,6 +1129,345 @@ export type CustomerUncheckedUpdateWithoutFarmSaleOrdersInput = {
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
   dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
   exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutJournalLinesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutJournalLinesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutJournalLinesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutJournalLinesInput, Prisma.CustomerUncheckedCreateWithoutJournalLinesInput>
+}
+
+export type CustomerUpsertWithoutJournalLinesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutJournalLinesInput, Prisma.CustomerUncheckedUpdateWithoutJournalLinesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutJournalLinesInput, Prisma.CustomerUncheckedCreateWithoutJournalLinesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutJournalLinesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutJournalLinesInput, Prisma.CustomerUncheckedUpdateWithoutJournalLinesInput>
+}
+
+export type CustomerUpdateWithoutJournalLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutJournalLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutAccountingInvoicesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutAccountingInvoicesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutAccountingInvoicesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedCreateWithoutAccountingInvoicesInput>
+}
+
+export type CustomerUpsertWithoutAccountingInvoicesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedUpdateWithoutAccountingInvoicesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedCreateWithoutAccountingInvoicesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutAccountingInvoicesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutAccountingInvoicesInput, Prisma.CustomerUncheckedUpdateWithoutAccountingInvoicesInput>
+}
+
+export type CustomerUpdateWithoutAccountingInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutAccountingInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCustomerCreditNotesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCustomerCreditNotesInput = {
+  id?: string
+  legacyCustomerCode?: string | null
+  buyerName: string
+  companyName?: string | null
+  email?: string | null
+  phone?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCustomerInput
+  dispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCustomerInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCustomerInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCustomerInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutCustomerInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCustomerCreditNotesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCustomerCreditNotesInput>
+}
+
+export type CustomerUpsertWithoutCustomerCreditNotesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedUpdateWithoutCustomerCreditNotesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedCreateWithoutCustomerCreditNotesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCustomerCreditNotesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCustomerCreditNotesInput, Prisma.CustomerUncheckedUpdateWithoutCustomerCreditNotesInput>
+}
+
+export type CustomerUpdateWithoutCustomerCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCustomerCreditNotesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacyCustomerCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerName?: Prisma.StringFieldUpdateOperationsInput | string
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  dispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCustomerNestedInput
+  exportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCustomerNestedInput
+  farmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCustomerNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutCustomerNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -1031,6 +1480,9 @@ export type CustomerCountOutputType = {
   dispatches: number
   exportLedgerEntries: number
   farmSaleOrders: number
+  journalLines: number
+  accountingInvoices: number
+  customerCreditNotes: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1038,6 +1490,9 @@ export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   dispatches?: boolean | CustomerCountOutputTypeCountDispatchesArgs
   exportLedgerEntries?: boolean | CustomerCountOutputTypeCountExportLedgerEntriesArgs
   farmSaleOrders?: boolean | CustomerCountOutputTypeCountFarmSaleOrdersArgs
+  journalLines?: boolean | CustomerCountOutputTypeCountJournalLinesArgs
+  accountingInvoices?: boolean | CustomerCountOutputTypeCountAccountingInvoicesArgs
+  customerCreditNotes?: boolean | CustomerCountOutputTypeCountCustomerCreditNotesArgs
 }
 
 /**
@@ -1078,6 +1533,27 @@ export type CustomerCountOutputTypeCountFarmSaleOrdersArgs<ExtArgs extends runti
   where?: Prisma.FarmSaleOrderWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountJournalLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JournalLineWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountAccountingInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountingInvoiceWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountCustomerCreditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCreditNoteWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1099,6 +1575,9 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   dispatches?: boolean | Prisma.Customer$dispatchesArgs<ExtArgs>
   exportLedgerEntries?: boolean | Prisma.Customer$exportLedgerEntriesArgs<ExtArgs>
   farmSaleOrders?: boolean | Prisma.Customer$farmSaleOrdersArgs<ExtArgs>
+  journalLines?: boolean | Prisma.Customer$journalLinesArgs<ExtArgs>
+  accountingInvoices?: boolean | Prisma.Customer$accountingInvoicesArgs<ExtArgs>
+  customerCreditNotes?: boolean | Prisma.Customer$customerCreditNotesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1162,6 +1641,9 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   dispatches?: boolean | Prisma.Customer$dispatchesArgs<ExtArgs>
   exportLedgerEntries?: boolean | Prisma.Customer$exportLedgerEntriesArgs<ExtArgs>
   farmSaleOrders?: boolean | Prisma.Customer$farmSaleOrdersArgs<ExtArgs>
+  journalLines?: boolean | Prisma.Customer$journalLinesArgs<ExtArgs>
+  accountingInvoices?: boolean | Prisma.Customer$accountingInvoicesArgs<ExtArgs>
+  customerCreditNotes?: boolean | Prisma.Customer$customerCreditNotesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1174,6 +1656,9 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     dispatches: Prisma.$DispatchPayload<ExtArgs>[]
     exportLedgerEntries: Prisma.$ExportLedgerPayload<ExtArgs>[]
     farmSaleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
+    journalLines: Prisma.$JournalLinePayload<ExtArgs>[]
+    accountingInvoices: Prisma.$AccountingInvoicePayload<ExtArgs>[]
+    customerCreditNotes: Prisma.$CustomerCreditNotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1589,6 +2074,9 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   dispatches<T extends Prisma.Customer$dispatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$dispatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exportLedgerEntries<T extends Prisma.Customer$exportLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$exportLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   farmSaleOrders<T extends Prisma.Customer$farmSaleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$farmSaleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  journalLines<T extends Prisma.Customer$journalLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$journalLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accountingInvoices<T extends Prisma.Customer$accountingInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$accountingInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customerCreditNotes<T extends Prisma.Customer$customerCreditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$customerCreditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2119,6 +2607,78 @@ export type Customer$farmSaleOrdersArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.FarmSaleOrderScalarFieldEnum | Prisma.FarmSaleOrderScalarFieldEnum[]
+}
+
+/**
+ * Customer.journalLines
+ */
+export type Customer$journalLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JournalLine
+   */
+  select?: Prisma.JournalLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JournalLine
+   */
+  omit?: Prisma.JournalLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalLineInclude<ExtArgs> | null
+  where?: Prisma.JournalLineWhereInput
+  orderBy?: Prisma.JournalLineOrderByWithRelationInput | Prisma.JournalLineOrderByWithRelationInput[]
+  cursor?: Prisma.JournalLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JournalLineScalarFieldEnum | Prisma.JournalLineScalarFieldEnum[]
+}
+
+/**
+ * Customer.accountingInvoices
+ */
+export type Customer$accountingInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountingInvoice
+   */
+  select?: Prisma.AccountingInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountingInvoice
+   */
+  omit?: Prisma.AccountingInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountingInvoiceInclude<ExtArgs> | null
+  where?: Prisma.AccountingInvoiceWhereInput
+  orderBy?: Prisma.AccountingInvoiceOrderByWithRelationInput | Prisma.AccountingInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.AccountingInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountingInvoiceScalarFieldEnum | Prisma.AccountingInvoiceScalarFieldEnum[]
+}
+
+/**
+ * Customer.customerCreditNotes
+ */
+export type Customer$customerCreditNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCreditNote
+   */
+  select?: Prisma.CustomerCreditNoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCreditNote
+   */
+  omit?: Prisma.CustomerCreditNoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCreditNoteInclude<ExtArgs> | null
+  where?: Prisma.CustomerCreditNoteWhereInput
+  orderBy?: Prisma.CustomerCreditNoteOrderByWithRelationInput | Prisma.CustomerCreditNoteOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCreditNoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCreditNoteScalarFieldEnum | Prisma.CustomerCreditNoteScalarFieldEnum[]
 }
 
 /**

@@ -822,3 +822,148 @@ export function layingFlockRunLegs(input: {
 
 export const moneyStr = (v: Decimal | string | number): string => toMoneyString(v);
 export const rateStr = (v: Decimal | string | number): string => toRateString(v);
+
+// ---------------------------------------------------------------------------
+//  FEED MILLING — moving-average (AVCO) movement maths
+// ---------------------------------------------------------------------------
+//  Pure functions, no Prisma: the feed-milling-run approval applies the SAME
+//  arithmetic the farm-input-transaction approval applies, so a store item's
+//  quantity and carrying value depend only on its movements and not on which
+//  workflow issued them. The route through a milling run is:
+//
+//    ingredients issued  → each at the ingredient's AVCO (qty −, value −)
+//    finished feed made  → one receipt at the total absorbed cost (qty +, value +)
+//
+//  so the mill converts value INSIDE the store: what the ingredients were
+//  worth at AVCO, plus the direct milling cost, is what the finished feed is
+//  carried at.
+
+export interface AvcoState {
+  qty: Decimal;
+  value: Decimal;
+  avgCost: Decimal;
+}
+
+/** The moving-average state of a store item as it currently stands. */
+export function avcoState(currentQty: Decimal | string, carryingValueNgn: Decimal | string): AvcoState {
+  const qty = toDecimal(currentQty);
+  const value = money(carryingValueNgn);
+  const avgCost = qty.gt(0) ? roundTo(value.div(qty), 4) : toDecimal(0);
+  return { qty, value, avgCost };
+}
+
+/**
+ * Value a release of `qty` KG at the item's moving average. Rounded to kobo.
+ * The release may not drive the store negative — the caller checks that.
+ */
+export function avcoReleaseValue(prevQty: Decimal | string, prevValue: Decimal | string, qtyAbs: Decimal | string): Decimal {
+  const q = toDecimal(prevQty);
+  const v = money(prevValue);
+  const rel = toDecimal(qtyAbs);
+  return money(rel.times(q.gt(0) ? v.div(q) : toDecimal(0)));
+}
+
+/** The new (qty, value, avg) after a movement: `qtyDelta` may be negative. */
+export function avcoAfterMovement(
+  prevQty: Decimal | string,
+  prevValue: Decimal | string,
+  qtyDelta: Decimal | string,
+  valueDelta: Decimal | string,
+): AvcoState {
+  const qty = toDecimal(prevQty).plus(toDecimal(qtyDelta));
+  const value = money(Decimal.max(0, money(prevValue).plus(toDecimal(valueDelta))));
+  const avgCost = qty.gt(0) ? roundTo(value.div(qty), 4) : toDecimal(0);
+  return { qty, value, avgCost };
+}
+
+export interface MillingBatchPlan {
+  /** Total ingredient KG absorbed (the sum of the issued lines). */
+  totalInputKg: Decimal;
+  /** Total ingredient value absorbed at AVCO. */
+  ingredientValueNgn: Decimal;
+  /** Direct milling cost (power, labour, bags). */
+  directCostNgn: Decimal;
+  /** Total cost carried by the finished feed. */
+  totalBatchCostNgn: Decimal;
+  /** KG of finished feed produced. */
+  outputKg: Decimal;
+  /** Milling loss KG (input − output). */
+  lossKg: Decimal;
+  /** Unit cost of the finished feed (4-dp). */
+  outputUnitCostNgn: Decimal;
+}
+
+/**
+ * Plan a milling batch: what the finished feed costs.
+ *
+ *   totalBatchCost = sum(ingredient release values at AVCO) + directMillingCost
+ *   lossKg         = totalInputKg − outputKg          (the DB CHECK pins this)
+ *   outputUnitCost = totalBatchCost ÷ outputKg        (4-dp)
+ *
+ * Throws when the input/output masses are impossible so a bad run is refused
+ * before a single row is written.
+ */
+export function planMillingBatch(input: {
+  totalInputKg: Decimal | string;
+  ingredientValueNgn: Decimal | string;
+  directCostNgn: Decimal | string;
+  outputKg: Decimal | string;
+}): MillingBatchPlan {
+  const totalInputKg = roundKg(input.totalInputKg);
+  const outputKg = roundKg(input.outputKg);
+  const ingredientValue = money(input.ingredientValueNgn);
+  const directCost = money(input.directCostNgn);
+
+  if (totalInputKg.lte(0)) throw new Error('A milling run needs a positive input mass.');
+  if (outputKg.lte(0)) throw new Error('A milling run needs a positive finished-feed output.');
+  if (outputKg.gt(totalInputKg)) {
+    throw new Error(`Finished feed (${outputKg.toFixed(3)} kg) cannot exceed the ingredients issued (${totalInputKg.toFixed(3)} kg).`);
+  }
+  const totalBatchCost = money(ingredientValue.plus(directCost));
+  return {
+    totalInputKg,
+    ingredientValueNgn: ingredientValue,
+    directCostNgn: directCost,
+    totalBatchCostNgn: totalBatchCost,
+    outputKg,
+    lossKg: roundKg(totalInputKg.minus(outputKg)),
+    outputUnitCostNgn: roundTo(totalBatchCost.div(outputKg), 4),
+  };
+}
+
+/**
+ * The balanced journal for an approved milling run.
+ *
+ * The value moves between two GL codes inside the feed store:
+ *
+ *    Dr 1440  Finished feed received into the store   (total batch cost)
+ *    Cr 1440  Raw ingredients consumed by the mill    (ingredient value at AVCO)
+ *    Cr 1110  Direct milling cost paid in cash         (when > 0)
+ *
+ * — the conversion nets to nothing on the cost line and the feed store
+ * carries the finished bags. The finished-feed receipt also posts this same
+ * net leg, so the run's journal and the store's AVCO cannot drift.
+ */
+export function millingRunJournalLegs(input: {
+  runRef: string;
+  totalBatchCostNgn: Decimal | string;
+  ingredientValueNgn: Decimal | string;
+  directCostNgn: Decimal | string;
+}): JournalLeg[] {
+  const total = money(input.totalBatchCostNgn);
+  const ingredient = money(input.ingredientValueNgn);
+  const direct = money(input.directCostNgn);
+  const legs: JournalLeg[] = [
+    { glCode: GL.FEED_STORE, side: 'DEBIT', amountNgn: toMoneyString(total), memo: `Finished feed received from milling run ${input.runRef}` },
+    { glCode: GL.FEED_STORE, side: 'CREDIT', amountNgn: toMoneyString(ingredient), memo: `Raw ingredients consumed — ${input.runRef}` },
+  ];
+  if (direct.gt(0)) {
+    legs.push({
+      glCode: GL.FARM_CASH,
+      side: 'CREDIT',
+      amountNgn: toMoneyString(direct),
+      memo: `Direct milling cost — ${input.runRef}`,
+    });
+  }
+  return legs;
+}

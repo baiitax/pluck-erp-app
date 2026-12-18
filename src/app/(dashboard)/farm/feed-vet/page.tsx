@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { FarmHero, FarmStat, FarmSubnav } from '@/components/farm/FarmNav';
-import { NewInputTxDrawer } from '@/components/farm/FarmActionDrawers';
+import { NewInputTxDrawer, NewMillingRunDrawer } from '@/components/farm/FarmActionDrawers';
 import { approveInputTxAction } from '@/actions/farm';
 import DataTable, { type Column } from '@/components/ui/DataTable';
 import Pill from '@/components/ui/Pill';
@@ -34,7 +34,7 @@ export default async function FeedVetPage() {
   const canApprove = sessionCan(session, 'farm.approve');
   const siteWhere = scope.allSites ? {} : { farmSiteId: { in: scope.siteIds } };
 
-  const [items, txs, consumption] = await Promise.all([
+  const [items, txs, consumption, millingRuns, sites] = await Promise.all([
     db.farmInputItem.findMany({ where: { ...siteWhere, isActive: true }, orderBy: [{ category: 'asc' }, { name: 'asc' }] }),
     db.farmInputTransaction.findMany({
       where: { item: siteWhere },
@@ -43,6 +43,22 @@ export default async function FeedVetPage() {
       take: 200,
     }),
     db.dailyFlockLog.aggregate({ _sum: { feedConsumedKg: true } }),
+    // Feed milling runs for the caller's sites — the PENDING queue and the
+    // REJECTED rows, whose reason the manager needs to see to fix and resubmit.
+    db.feedMillingRun.findMany({
+      where: { ...siteWhere, status: { in: ['PENDING', 'REJECTED'] } },
+      include: {
+        farmSite: { select: { siteCode: true } },
+        outputItem: { select: { name: true } },
+      },
+      orderBy: { millingDate: 'desc' },
+      take: 50,
+    }),
+    db.farmSite.findMany({
+      where: scope.allSites ? { isActive: true } : { id: { in: scope.siteIds }, isActive: true },
+      select: { id: true, siteCode: true, name: true },
+      orderBy: { siteCode: 'asc' },
+    }),
   ]);
 
   const rows: Row[] = txs.map((t) => ({
@@ -81,7 +97,18 @@ export default async function FeedVetPage() {
       <FarmHero
         title="Feed & Vet Store"
         subtitle="Feed, grain, vaccine, medication and packaging at moving-average cost. Feed issues credit 1440; veterinary issues credit 1450; both capitalise into 1550 while the flock is growing."
-        actions={canCapture ? <NewInputTxDrawer items={items.map((i) => ({ id: i.id, itemCode: i.itemCode, name: i.name, category: String(i.category), unitOfMeasure: i.unitOfMeasure }))} /> : undefined}
+        actions={canCapture ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <NewInputTxDrawer items={items.map((i) => ({ id: i.id, itemCode: i.itemCode, name: i.name, category: String(i.category), unitOfMeasure: i.unitOfMeasure }))} />
+            <NewMillingRunDrawer
+              sites={sites}
+              items={items.map((i) => ({
+                id: i.id, itemCode: i.itemCode, name: i.name, category: String(i.category),
+                unitOfMeasure: i.unitOfMeasure, farmSiteId: i.farmSiteId, currentQty: String(i.currentQty),
+              }))}
+            />
+          </div>
+        ) : undefined}
       >
         <div className="border-t border-white/10 px-5 py-3 sm:px-6"><FarmSubnav current="/farm/feed-vet" /></div>
       </FarmHero>
@@ -116,6 +143,40 @@ export default async function FeedVetPage() {
           </div>
         )}
       </section>
+
+      {/* Feed milling runs — the queue with rejection reasons */}
+      {millingRuns.length > 0 && (
+        <section className="overflow-hidden rounded-xl border border-[#DDE3DA] bg-white">
+          <header className="border-b border-[#DDE3DA] px-4 py-2.5">
+            <h2 className="text-[13px] font-bold">Feed milling runs awaiting approval</h2>
+          </header>
+          <div className="overflow-x-auto print:overflow-visible">
+            <table className="cfo-table">
+              <thead>
+                <tr><th>Run</th><th>Site</th><th>Date</th><th className="text-right">In</th><th className="text-right">Out</th><th>Status</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                {millingRuns.map((r) => {
+                  const rejected = String(r.status) === 'REJECTED';
+                  // The reason is stored on the run's notes as `REJECTED: <reason>`.
+                  const reason = rejected ? (r.notes ?? '').replace(/^REJECTED:\s*/i, '').split(' | ')[0] : '';
+                  return (
+                    <tr key={r.id}>
+                      <td className="font-mono text-[11px] font-semibold">{r.runRef}</td>
+                      <td>{r.farmSite.siteCode}</td>
+                      <td>{r.millingDate.toLocaleDateString('en-GB')}</td>
+                      <td className="cfo-num">{toDecimal(r.totalInputIngredientsKg).toFixed(0)} kg</td>
+                      <td className="cfo-num">{toDecimal(r.outputFinishedFeedKg).toFixed(0)} kg → {r.outputItem.name}</td>
+                      <td><Pill status={String(r.status)} /></td>
+                      <td className="text-[11.5px] text-rose-700">{reason || '—'}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {canApprove && txs.some((t) => String(t.status) === 'PENDING') && (
         <section className="overflow-hidden rounded-xl border border-[#DDE3DA] bg-white">

@@ -12,6 +12,8 @@ import {
   BsBoxes, BsJournalText, BsFileEarmarkRichtext, BsPeople, BsCheck2Circle, BsTicketPerforated,
   BsCashStack, BsBuilding, BsChevronLeft, BsChevronRight, BsBoxArrowLeft,
   BsFileEarmarkPdf, BsEggFried, BsShieldCheck, BsHouseDoor, BsCartCheck, BsPen,
+  BsBook, BsJournalBookmark, BsBank2, BsCheck2Square, BsReceiptCutoff, BsFileEarmarkSpreadsheet,
+  BsPercent, BsBarChartSteps, BsMagic, BsListNested,
 } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
 import { logoutAction } from '@/actions/auth-actions';
@@ -34,6 +36,10 @@ const ICONS: Record<NavIconName, IconType> = {
   // a glance: hub, flock, pen log, eggs, feed store, health, gate sales, cash.
   farm: BsHouseDoor, flock: BsEggFried, penlog: BsPen, eggs: BsEggFried,
   feed: BsBoxSeam, health: BsShieldCheck, farmsale: BsCartCheck, farmexpense: BsCashStack,
+  // Accounting module (0022)
+  gl: BsBook, ledger: BsListNested, journal: BsJournalBookmark, bankfeed: BsBank2,
+  recon: BsCheck2Square, bill: BsReceiptCutoff, invoice: BsFileEarmarkSpreadsheet,
+  tax: BsPercent, budget: BsBarChartSteps, wizard: BsMagic,
 };
 
 interface SidebarProps {

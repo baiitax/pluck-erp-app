@@ -260,6 +260,7 @@ export type ImprestAccountWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ImprestAccount"> | Date | string
   custodian?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   transactions?: Prisma.ImprestTransactionListRelationFilter
+  vendorBillPayments?: Prisma.VendorBillPaymentListRelationFilter
 }
 
 export type ImprestAccountOrderByWithRelationInput = {
@@ -275,6 +276,7 @@ export type ImprestAccountOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   custodian?: Prisma.UserOrderByWithRelationInput
   transactions?: Prisma.ImprestTransactionOrderByRelationAggregateInput
+  vendorBillPayments?: Prisma.VendorBillPaymentOrderByRelationAggregateInput
 }
 
 export type ImprestAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -293,6 +295,7 @@ export type ImprestAccountWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"ImprestAccount"> | Date | string
   custodian?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   transactions?: Prisma.ImprestTransactionListRelationFilter
+  vendorBillPayments?: Prisma.VendorBillPaymentListRelationFilter
 }, "id" | "accountCode">
 
 export type ImprestAccountOrderByWithAggregationInput = {
@@ -341,6 +344,7 @@ export type ImprestAccountCreateInput = {
   updatedAt?: Date | string
   custodian?: Prisma.UserCreateNestedOneWithoutImprestAccountsInput
   transactions?: Prisma.ImprestTransactionCreateNestedManyWithoutImprestAccountInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountUncheckedCreateInput = {
@@ -355,6 +359,7 @@ export type ImprestAccountUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutImprestAccountInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountUpdateInput = {
@@ -369,6 +374,7 @@ export type ImprestAccountUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   custodian?: Prisma.UserUpdateOneWithoutImprestAccountsNestedInput
   transactions?: Prisma.ImprestTransactionUpdateManyWithoutImprestAccountNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountUncheckedUpdateInput = {
@@ -383,6 +389,7 @@ export type ImprestAccountUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutImprestAccountNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountCreateManyInput = {
@@ -547,6 +554,22 @@ export type EnumImprestAccountStatusFieldUpdateOperationsInput = {
   set?: $Enums.ImprestAccountStatus
 }
 
+export type ImprestAccountCreateNestedOneWithoutVendorBillPaymentsInput = {
+  create?: Prisma.XOR<Prisma.ImprestAccountCreateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedCreateWithoutVendorBillPaymentsInput>
+  connectOrCreate?: Prisma.ImprestAccountCreateOrConnectWithoutVendorBillPaymentsInput
+  connect?: Prisma.ImprestAccountWhereUniqueInput
+}
+
+export type ImprestAccountUpdateOneWithoutVendorBillPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ImprestAccountCreateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedCreateWithoutVendorBillPaymentsInput>
+  connectOrCreate?: Prisma.ImprestAccountCreateOrConnectWithoutVendorBillPaymentsInput
+  upsert?: Prisma.ImprestAccountUpsertWithoutVendorBillPaymentsInput
+  disconnect?: Prisma.ImprestAccountWhereInput | boolean
+  delete?: Prisma.ImprestAccountWhereInput | boolean
+  connect?: Prisma.ImprestAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImprestAccountUpdateToOneWithWhereWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUpdateWithoutVendorBillPaymentsInput>, Prisma.ImprestAccountUncheckedUpdateWithoutVendorBillPaymentsInput>
+}
+
 export type ImprestAccountCreateWithoutCustodianInput = {
   id?: string
   accountCode: string
@@ -558,6 +581,7 @@ export type ImprestAccountCreateWithoutCustodianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.ImprestTransactionCreateNestedManyWithoutImprestAccountInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountUncheckedCreateWithoutCustodianInput = {
@@ -571,6 +595,7 @@ export type ImprestAccountUncheckedCreateWithoutCustodianInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutImprestAccountInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountCreateOrConnectWithoutCustodianInput = {
@@ -626,6 +651,7 @@ export type ImprestAccountCreateWithoutTransactionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   custodian?: Prisma.UserCreateNestedOneWithoutImprestAccountsInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountUncheckedCreateWithoutTransactionsInput = {
@@ -639,6 +665,7 @@ export type ImprestAccountUncheckedCreateWithoutTransactionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutImprestAccountInput
 }
 
 export type ImprestAccountCreateOrConnectWithoutTransactionsInput = {
@@ -668,6 +695,7 @@ export type ImprestAccountUpdateWithoutTransactionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   custodian?: Prisma.UserUpdateOneWithoutImprestAccountsNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountUncheckedUpdateWithoutTransactionsInput = {
@@ -681,6 +709,79 @@ export type ImprestAccountUncheckedUpdateWithoutTransactionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutImprestAccountNestedInput
+}
+
+export type ImprestAccountCreateWithoutVendorBillPaymentsInput = {
+  id?: string
+  accountCode: string
+  custodianName: string
+  location?: string
+  floatCeilingNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.ImprestAccountStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  custodian?: Prisma.UserCreateNestedOneWithoutImprestAccountsInput
+  transactions?: Prisma.ImprestTransactionCreateNestedManyWithoutImprestAccountInput
+}
+
+export type ImprestAccountUncheckedCreateWithoutVendorBillPaymentsInput = {
+  id?: string
+  accountCode: string
+  custodianName: string
+  location?: string
+  floatCeilingNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.ImprestAccountStatus
+  custodianId?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutImprestAccountInput
+}
+
+export type ImprestAccountCreateOrConnectWithoutVendorBillPaymentsInput = {
+  where: Prisma.ImprestAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImprestAccountCreateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedCreateWithoutVendorBillPaymentsInput>
+}
+
+export type ImprestAccountUpsertWithoutVendorBillPaymentsInput = {
+  update: Prisma.XOR<Prisma.ImprestAccountUpdateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedUpdateWithoutVendorBillPaymentsInput>
+  create: Prisma.XOR<Prisma.ImprestAccountCreateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedCreateWithoutVendorBillPaymentsInput>
+  where?: Prisma.ImprestAccountWhereInput
+}
+
+export type ImprestAccountUpdateToOneWithWhereWithoutVendorBillPaymentsInput = {
+  where?: Prisma.ImprestAccountWhereInput
+  data: Prisma.XOR<Prisma.ImprestAccountUpdateWithoutVendorBillPaymentsInput, Prisma.ImprestAccountUncheckedUpdateWithoutVendorBillPaymentsInput>
+}
+
+export type ImprestAccountUpdateWithoutVendorBillPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  custodianName?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  floatCeilingNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumImprestAccountStatusFieldUpdateOperationsInput | $Enums.ImprestAccountStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  custodian?: Prisma.UserUpdateOneWithoutImprestAccountsNestedInput
+  transactions?: Prisma.ImprestTransactionUpdateManyWithoutImprestAccountNestedInput
+}
+
+export type ImprestAccountUncheckedUpdateWithoutVendorBillPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountCode?: Prisma.StringFieldUpdateOperationsInput | string
+  custodianName?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  floatCeilingNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumImprestAccountStatusFieldUpdateOperationsInput | $Enums.ImprestAccountStatus
+  custodianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountCreateManyCustodianInput = {
@@ -706,6 +807,7 @@ export type ImprestAccountUpdateWithoutCustodianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.ImprestTransactionUpdateManyWithoutImprestAccountNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountUncheckedUpdateWithoutCustodianInput = {
@@ -719,6 +821,7 @@ export type ImprestAccountUncheckedUpdateWithoutCustodianInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutImprestAccountNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutImprestAccountNestedInput
 }
 
 export type ImprestAccountUncheckedUpdateManyWithoutCustodianInput = {
@@ -740,10 +843,12 @@ export type ImprestAccountUncheckedUpdateManyWithoutCustodianInput = {
 
 export type ImprestAccountCountOutputType = {
   transactions: number
+  vendorBillPayments: number
 }
 
 export type ImprestAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | ImprestAccountCountOutputTypeCountTransactionsArgs
+  vendorBillPayments?: boolean | ImprestAccountCountOutputTypeCountVendorBillPaymentsArgs
 }
 
 /**
@@ -763,6 +868,13 @@ export type ImprestAccountCountOutputTypeCountTransactionsArgs<ExtArgs extends r
   where?: Prisma.ImprestTransactionWhereInput
 }
 
+/**
+ * ImprestAccountCountOutputType without action
+ */
+export type ImprestAccountCountOutputTypeCountVendorBillPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VendorBillPaymentWhereInput
+}
+
 
 export type ImprestAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -777,6 +889,7 @@ export type ImprestAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   updatedAt?: boolean
   custodian?: boolean | Prisma.ImprestAccount$custodianArgs<ExtArgs>
   transactions?: boolean | Prisma.ImprestAccount$transactionsArgs<ExtArgs>
+  vendorBillPayments?: boolean | Prisma.ImprestAccount$vendorBillPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ImprestAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["imprestAccount"]>
 
@@ -825,6 +938,7 @@ export type ImprestAccountOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type ImprestAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   custodian?: boolean | Prisma.ImprestAccount$custodianArgs<ExtArgs>
   transactions?: boolean | Prisma.ImprestAccount$transactionsArgs<ExtArgs>
+  vendorBillPayments?: boolean | Prisma.ImprestAccount$vendorBillPaymentsArgs<ExtArgs>
   _count?: boolean | Prisma.ImprestAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ImprestAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -839,6 +953,7 @@ export type $ImprestAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     custodian: Prisma.$UserPayload<ExtArgs> | null
     transactions: Prisma.$ImprestTransactionPayload<ExtArgs>[]
+    vendorBillPayments: Prisma.$VendorBillPaymentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1247,6 +1362,7 @@ export interface Prisma__ImprestAccountClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   custodian<T extends Prisma.ImprestAccount$custodianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImprestAccount$custodianArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   transactions<T extends Prisma.ImprestAccount$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImprestAccount$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImprestTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  vendorBillPayments<T extends Prisma.ImprestAccount$vendorBillPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImprestAccount$vendorBillPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorBillPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1727,6 +1843,30 @@ export type ImprestAccount$transactionsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ImprestTransactionScalarFieldEnum | Prisma.ImprestTransactionScalarFieldEnum[]
+}
+
+/**
+ * ImprestAccount.vendorBillPayments
+ */
+export type ImprestAccount$vendorBillPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VendorBillPayment
+   */
+  select?: Prisma.VendorBillPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VendorBillPayment
+   */
+  omit?: Prisma.VendorBillPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VendorBillPaymentInclude<ExtArgs> | null
+  where?: Prisma.VendorBillPaymentWhereInput
+  orderBy?: Prisma.VendorBillPaymentOrderByWithRelationInput | Prisma.VendorBillPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.VendorBillPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VendorBillPaymentScalarFieldEnum | Prisma.VendorBillPaymentScalarFieldEnum[]
 }
 
 /**

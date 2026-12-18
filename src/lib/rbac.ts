@@ -14,11 +14,12 @@
  * ============================================================================
  */
 
-export type Role = 'DIRECTOR' | 'CFO' | 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER';
+export type Role = 'DIRECTOR' | 'CFO' | 'ACCOUNTANT' | 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER';
 
 export const ROLES: readonly Role[] = [
   'DIRECTOR',
   'CFO',
+  'ACCOUNTANT',
   'HOD',
   'OPERATIONS_STAFF',
   'FARM_MANAGER',
@@ -98,7 +99,14 @@ export type Permission =
   // The consolidated farm-house financial pack at `/finance/farm-house`.
   // DIRECTOR and CFO only — the Farm Manager sees the operational pages,
   // never the group's financial statements.
-  | 'farm.finance.view';
+  | 'farm.finance.view'
+  // ---- Accounting module (company-wide GL, /accounting/*) ----
+  // `accounting.read`  — view the books; every accounting role holds it.
+  // `accounting.capture` — the maker: raise journals/bills/invoices/feeds.
+  // `accounting.approve` — the checker: approve journals/bills, lock periods.
+  | 'accounting.read'
+  | 'accounting.capture'
+  | 'accounting.approve';
 
 /**
  * Permission matrix.
@@ -174,6 +182,9 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'farm.approve',
     'farm.manage',
     'farm.finance.view',
+    'accounting.read',
+    'accounting.capture',
+    'accounting.approve',
   ],
   CFO: [
     'master.read',
@@ -233,6 +244,22 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'farm.approve',
     'farm.manage',
     'farm.finance.view',
+    'accounting.read',
+    'accounting.capture',
+    'accounting.approve',
+  ],
+  ACCOUNTANT: [
+    // The bookkeeper: the maker on every accounting sub-ledger, but not the
+    // approver. `accounting.approve` is deliberately ABSENT — the maker-checker
+    // rule forbids an ACCOUNTANT self-approving a manual adjusting journal, a
+    // vendor-bill payment release, a credit note or a period lock.
+    'accounting.read',
+    'accounting.capture',
+    'master.read',
+    'suppliers.write',
+    'customers.write',
+    'reports.view',
+    'reports.audit_view',
   ],
   HOD: [
     'master.read',
@@ -353,6 +380,7 @@ export function requirePermission(role: Role | null | undefined, permission: Per
 export const ROLE_LABEL: Record<Role, string> = {
   DIRECTOR: 'Director',
   CFO: 'Chief Financial Officer',
+  ACCOUNTANT: 'Accountant',
   HOD: 'Head of Department',
   OPERATIONS_STAFF: 'Operations Staff',
   FARM_MANAGER: 'Farm Manager',

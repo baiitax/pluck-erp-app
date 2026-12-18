@@ -23,6 +23,22 @@ All six use a USD GTBank account. The first receipt on each PO equals the stored
 
 The seed also generated total using an unrounded random unit price while persisting a four-place unit price. All 15 existing seed POs fail stored-field arithmetic; the mismatch is independent of the extra synthetic receipts.
 
+**Current status of the arithmetic anomaly.** The rebuilt baseline's 16 PO contracts all pass
+stored-field arithmetic within the rounded contract formula, so the 15 seed mismatches are
+gone with the erased synthetic snapshot. Three **legacy** orders still differ from the
+contract formula by a few cents/dollars and are **classified, not silently excused**:
+
+| PO | Stored total (USD) | `contractTotal()` (USD) |
+|---|---|---|
+| `0001` | 17,801.00 | 17,792.04 |
+| `2026-001` | 8,451.00 | 8,451.44 |
+| `2026-002` | 21,713.00 | 21,713.25 |
+
+Each is written to `audit_logs` as a `LEGACY_ANOMALY_CLASSIFIED` row (register:
+`src/lib/legacy-anomaly.ts`; writer: `scripts/reconcile-legacy-anomalies.ts --apply`), and
+`scripts/verify-financial-reconciliation.ts` excuses **only** an exact classified pair. No
+amount was moved: the legacy source and `payment_records` agree with the stored figures.
+
 ## Changes and limitations
 
 - Future seed follow-ups only apply to partial first receipts and are capped at the remaining balance after cent rounding, using `src/services/seed-receipts.ts`.
@@ -36,6 +52,20 @@ The seed also generated total using an unrounded random unit price while persist
 
 `scripts/verify-financial-reconciliation.ts 2026-12-14`: exit **1**, 15 contract arithmetic mismatches, 3 overpaid POs. Inventory engine identities and EV residual passed, but neither is an independent source reconciliation. One corporate payable is overdue (derived). No go-live sign-off.
 
+*Superseded (current run, 2026-12-16):* exit **0**, 6 PASS / 0 FAIL — roll-forward identities
+(4 products × 3 stages), negative stock 0, `Assets − payables − EV` NGN 0.00, PO arithmetic
+16 orders / 0 unexplained mismatches / 3 classified legacy anomalies, PO payment states
+16 orders / 0 mismatches, corporate payable states 20 facilities / 0 mismatches.
+**Sign-off is still NOT GRANTED** — the verifier states this itself; a clean diagnostic does
+not replace independent reconciliation, security review or Phases 4–6.
+
 ## Rebuilt local baseline (2026-12-14)
 
 The read-only verifier exits 0: 15 PO contracts and their payment states have no mismatches or excess; inventory roll-forward identities, negative stock, EV bridge, and four payable states pass (one payable is derived overdue). These are not independent source reconciliations and do not constitute go-live approval.
+
+**Correction applied (2026-12-16).** One corporate payable was stored `OUTSTANDING` while
+₦219,725,000 of ₦274,725,000 was settled. `Inv-2025-0002`
+(`6bf01016-a185-4d6d-8663-9d6f54ccde2b`) was corrected to `PARTIALLY_SETTLED` — the status
+label only, **no amount moved** — by `reconcilePayableStatuses()` in
+`scripts/etl-empty-tables.ts`. `src/services/commercial-controls.ts` now derives payable
+state through `payableState()` so the label cannot drift from the settlement rows again.
