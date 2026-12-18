@@ -253,6 +253,9 @@ export interface ValuationPayload {
     feedVetStoreNgn: Decimal;
     farmInventoriesNgn: Decimal;
     farmValuationNgn: Decimal;
+    /** TRUE when the farm ledgers could not be read; the UI must say so. */
+    unavailable: boolean;
+    unavailableReason?: string;
   };
   bridge: ValuationBridgeStep[];
   bridgeCheck: ValuationBridgeCheck;
@@ -290,10 +293,25 @@ export async function readFarmValuation(): Promise<{
   feedVetStoreNgn: Decimal;
   farmInventoriesNgn: Decimal;
   farmValuationNgn: Decimal;
+  /**
+   * TRUE when the three farm ledgers could not be read. The caller must then
+   * show the figure as UNAVAILABLE rather than render ₦0.00.
+   *
+   * `catch {}` used to swallow every error and return three zeros, so a
+   * transient failure of the farm tables produced a farm valuation of exactly
+   * ₦0.00 — indistinguishable from "the farm holds nothing" — and that zero was
+   * added into total assets and the enterprise-value bridge. The `unavailable`
+   * flag the dashboards already honour was only ever set when the whole
+   * farm-house pack failed, never when this narrower read did.
+   */
+  unavailable: boolean;
+  unavailableReason?: string;
 }> {
   let biologicalAssetsNgn = money('0');
   let eggRoomStockNgn = money('0');
   let feedVetStoreNgn = money('0');
+  let unavailable = false;
+  let unavailableReason: string | undefined;
   try {
     const { db } = await import('@/lib/db');
     const [bioSum, eggSum, storeSum] = await Promise.all([
@@ -304,8 +322,11 @@ export async function readFarmValuation(): Promise<{
     biologicalAssetsNgn = money(bioSum?._sum?.carryingBiologicalValueNgn?.toString() ?? '0');
     eggRoomStockNgn = money(eggSum?._sum?.carryingValueNgn?.toString() ?? '0');
     feedVetStoreNgn = money(storeSum?._sum?.carryingValueNgn?.toString() ?? '0');
-  } catch {
-    // farm valuation tables unavailable — leave the three at zero
+  } catch (error) {
+    // Tables missing in a narrowed environment value at zero, but the caller is
+    // TOLD, so it can show "could not be read" instead of a confident ₦0.00.
+    unavailable = true;
+    unavailableReason = error instanceof Error ? error.message.slice(0, 200) : 'Farm valuation ledgers could not be read.';
   }
   const farmInventoriesNgn = money(eggRoomStockNgn.plus(feedVetStoreNgn));
   return {
@@ -314,6 +335,8 @@ export async function readFarmValuation(): Promise<{
     feedVetStoreNgn,
     farmInventoriesNgn,
     farmValuationNgn: money(biologicalAssetsNgn.plus(farmInventoriesNgn)),
+    unavailable,
+    unavailableReason,
   };
 }
 

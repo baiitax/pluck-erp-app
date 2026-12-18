@@ -9,6 +9,7 @@ import { visibleNavigation } from '@/lib/nav';
 import { ROLE_LABEL } from '@/lib/rbac';
 import { readSidebarRail } from '@/lib/sidebar-preference';
 import { getSidebarPendingCounts } from '@/lib/sidebar-pending';
+import { defaultYearFor, parseSeason, periodStatus, resolvePeriod } from '@/lib/period';
 
 export const metadata: Metadata = {
   title: { default: 'Pluck Agro Allied Limited — Executive ERP', template: '%s · Pluck Agro ERP' },
@@ -37,6 +38,13 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     .findFirst({ orderBy: { effectiveDate: 'desc' }, select: { rateNgnPerUsd: true, effectiveDate: true } })
     .catch(() => null);
 
+  // The header used to print a hard-coded "Period OPEN" chip on every page — it
+  // said the same thing about a season that closed on 31 October. The status is
+  // now resolved from the canonical period windows, the same source `/dashboard`
+  // uses, so the chrome and the dashboard cannot disagree.
+  const season = parseSeason(undefined);
+  const periodInfo = periodStatus(resolvePeriod(season, defaultYearFor(season)));
+
   return (
     <DashboardShell
       userName={user.fullName}
@@ -47,6 +55,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       pendingCounts={pendingCounts}
       fx={fx ? { rate: Number(fx.rateNgnPerUsd).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), asOf: fx.effectiveDate.toISOString().slice(0, 10) } : null}
       pendingApprovals={Object.values(pendingCounts).reduce<number>((sum, value) => sum + (value ?? 0), 0)}
+      periodStatus={periodInfo}
     >
       {children}
     </DashboardShell>

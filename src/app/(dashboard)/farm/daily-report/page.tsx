@@ -11,7 +11,7 @@ import { generateFarmDailyReportAction } from '@/actions/farm-report';
 import { db } from '@/lib/db';
 import { moneyNGN } from '@/lib/money';
 import { requireFarmOrRedirect, sessionCan } from '@/lib/session';
-import { resolveFarmScope, siteScopeWhere } from '@/lib/farm-scope';
+import { resolveFarmScope } from '@/lib/farm-scope';
 import { getFarmDailyReport, getFarmDailyReports, previewFarmDayReport, todayIso } from '@/lib/queries/farm-daily-report';
 
 export const metadata: Metadata = { title: 'Farm Daily Report' };
@@ -35,15 +35,19 @@ export default async function FarmDailyReportPage({
   const session = await requireFarmOrRedirect();
   const params = await searchParams;
   const scope = await resolveFarmScope(session);
-  const siteWhere = siteScopeWhere(scope);
   const canCapture = sessionCan(session, 'farm.capture');
   const today = todayIso();
   const date = /^\d{4}-\d{2}-\d{2}$/.test(params.date ?? '') ? (params.date as string) : today;
   const siteFilter = params.site && params.site !== 'ALL' ? params.site : null;
 
+  // The archive is SCOPED: a manager assigned to Kano must not read Abuja's
+  // frozen reports. `siteWhere` was previously computed and then `void`ed, so
+  // the scope was thrown away and `getFarmDailyReports(60)` returned every
+  // site's archive to every reader.
+  const archiveScope = scope.allSites ? null : scope.siteIds;
   const [report, reports, sites, dayPreview] = await Promise.all([
-    params.report ? getFarmDailyReport(params.report) : Promise.resolve(null),
-    getFarmDailyReports(60),
+    params.report ? getFarmDailyReport(params.report, archiveScope) : Promise.resolve(null),
+    getFarmDailyReports(60, archiveScope),
     db.farmSite.findMany({
       where: scope.allSites ? { isActive: true } : { id: { in: scope.siteIds } },
       select: { id: true, siteCode: true, name: true },
@@ -52,7 +56,6 @@ export default async function FarmDailyReportPage({
     // Preview the selected day (or show the archived report when one is open).
     params.report ? Promise.resolve(null) : previewFarmDayReport(date, siteFilter),
   ]);
-  void siteWhere;
 
   const visible = reports; // the archive, newest first
 

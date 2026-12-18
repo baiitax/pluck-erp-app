@@ -102,10 +102,22 @@ export default function DataTableShell({
   }
 
   function exportCsv() {
-    const escape = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+    // Same formula-injection guard the seven server-side exports use (see
+    // lib/database-export-format.ts `csvCell`): a cell that opens with = + - @
+    // (or a tab/CR/LF before one) is executed by Excel/Sheets on open, so it
+    // is prefixed with an apostrophe and always quoted. Without this, a
+    // supplier name like `=HYPERLINK(...)` typed into a free-text field ran as
+    // a formula when a director exported the table.
+    const escape = (value: string) => {
+      const normalised = value.replace(/\s+/g, ' ').trim();
+      const guarded = /^[\s\u0000-\u001f]*[=+\-@]/.test(normalised) || /^[\t\r\n]/.test(normalised)
+        ? `'${normalised}`
+        : normalised;
+      return `"${guarded.replace(/"/g, '""')}"`;
+    };
     const header = columns.map((c) => escape(c.header)).join(',');
-    const body = filtered.map((r) => r.text.map((t) => escape(t.replace(/\s+/g, ' ').trim())).join(','));
-    const blob = new Blob([[header, ...body].join('\n')], { type: 'text/csv;charset=utf-8' });
+    const body = filtered.map((r) => r.text.map((t) => escape(String(t))).join(','));
+    const blob = new Blob([[header, ...body].join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

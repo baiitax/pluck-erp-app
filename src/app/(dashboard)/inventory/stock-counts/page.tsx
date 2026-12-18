@@ -12,6 +12,7 @@ import SubmitButton from '@/components/forms/SubmitButton';
 import DecisionForm from '@/components/forms/DecisionForm';
 import { createStockCountAction, verifyStockCountAction } from '@/actions/factory';
 import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
+import { operationsBalanceVisibility } from '@/services/operations-blind-count';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { WASTE_GRADES } from '@/services/stock-reconciliation-engine';
@@ -25,7 +26,21 @@ export default async function StockCountsPage() {
   const session = await requirePermissionOrRedirect('reconciliation.read');
   const canCapture = sessionCan(session, 'stock.capture');
   const canVerify = sessionCan(session, 'stock.approve');
-  const isBlind = session.role === 'OPERATIONS_STAFF';
+
+  // BLIND COUNT — a STATE, not a role.
+  //
+  // This page used `session.role === 'OPERATIONS_STAFF'` as its blind flag,
+  // which is a property of the person, not of the count. A blind count is only
+  // blind while an unfinished count exists. On a day with no open count the
+  // floor staff need the running balance to do their work; on a day WITH an
+  // open count the system figure and the variance must not be shown at all.
+  // The other two count surfaces (`/dashboard/stock`, `/inventory/reconciliation`)
+  // already used the shared, fail-closed check; this one did not, so the same
+  // role saw a hidden balance on one page and the system kg + variance on
+  // another. `unavailable` — the check could not be established — is treated
+  // exactly like `blind`.
+  const visibility = await operationsBalanceVisibility(session.role);
+  const balancesHidden = visibility !== 'visible';
 
   const res = await runQuery(async () => {
     const [counts, products] = await Promise.all([
@@ -64,9 +79,9 @@ export default async function StockCountsPage() {
               { key: 'product', header: 'Product', render: (c) => `${c.product.legacyCode} · ${c.product.name}` },
               { key: 'stage', header: 'Stage', render: (c) => <span className="cfo-pill cfo-pill-slate">{c.stage}</span> },
               { key: 'section', header: 'Warehouse', render: (c) => c.warehouseSection.replaceAll('_', ' ') },
-              { key: 'system', header: 'System kg', num: true, render: (c) => isBlind || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : kgFormat(c.systemQtyKg) },
+              { key: 'system', header: 'System kg', num: true, render: (c) => balancesHidden || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : kgFormat(c.systemQtyKg) },
               { key: 'counted', header: 'Counted kg', num: true, render: (c) => kgFormat(c.countedQtyKg) },
-              { key: 'var', header: 'Variance kg', num: true, render: (c) => isBlind || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : <span className={c.varianceKg.lt(0) ? 'cfo-variance-neg font-semibold' : c.varianceKg.gt(0) ? 'cfo-variance-pos font-semibold' : ''}>{kgFormat(c.varianceKg)}</span> },
+              { key: 'var', header: 'Variance kg', num: true, render: (c) => balancesHidden || !['SUBMITTED', 'VERIFIED', 'APPROVED'].includes(c.status) ? '—' : <span className={c.varianceKg.lt(0) ? 'cfo-variance-neg font-semibold' : c.varianceKg.gt(0) ? 'cfo-variance-pos font-semibold' : ''}>{kgFormat(c.varianceKg)}</span> },
               { key: 'status', header: 'Status', render: (c) => <Pill status={c.status} /> },
               { key: 'rec', header: 'Reconciliation', render: (c) => c.reconciliation ? <Pill status={c.reconciliation.status} /> : '—' },
               { key: 'action', header: '', render: (c) => c.status === 'SUBMITTED' && canVerify

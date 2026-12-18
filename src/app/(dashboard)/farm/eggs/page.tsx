@@ -137,9 +137,14 @@ export default async function EggsPage() {
                       <td className="font-mono text-[11px]">{c.flockBatch.batchRef}</td>
                       <td className="cfo-num">{c.goodSalableEggs.toLocaleString()}</td>
                       <td>
-                        <FormShell action={approveEggCollectionAction} className="flex items-end gap-2">
+                        <FormShell action={approveEggCollectionAction} className="flex flex-wrap items-end gap-2">
                           <input type="hidden" name="id" value={c.id} />
                           <Field label="Laying cost ₦"><TextInput name="dailyLayingCostNgn" type="number" min={0} step="0.01" defaultValue="0.00" className="w-28" /></Field>
+                          {c.recordedById === session.userId && (
+                            <Field label="Self-approval justification (director only)">
+                              <TextInput name="selfApprovalReason" minLength={12} placeholder="Why no second approver" className="w-48" />
+                            </Field>
+                          )}
                           <SubmitButton>Approve &amp; transfer</SubmitButton>
                         </FormShell>
                       </td>

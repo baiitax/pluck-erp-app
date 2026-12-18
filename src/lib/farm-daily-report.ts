@@ -21,7 +21,7 @@
  * ============================================================================
  */
 
-import { Decimal, moneyNGN, toDecimal } from '@/lib/money';
+import { Decimal, moneyNGN, roundTo, toDecimal } from '@/lib/money';
 import { eggsToCrates } from '@/services/poultry-engine';
 
 /** The sections that make up a frozen report body. */
@@ -147,6 +147,12 @@ export interface DailyEggInput {
   crackedEggs: number;
   brokenSpoiledEggs: number;
   henDayProductionPct: string;
+  /**
+   * The flock's live hen count at the collection. Optional so an existing
+   * caller or a stored payload keeps working; when present the day's hen-day is
+   * computed from the TOTAL eggs over the hens rather than from the last row.
+   */
+  openingLiveHens?: number;
 }
 
 export interface DailyIntakeInput {
@@ -193,12 +199,21 @@ export function buildDailyReportPayload(input: {
   pendingSalesNgn: string;
   pendingSalesCount: number;
   abnormalThresholdPct: string;
+  /** Farm expenses for the day that carry no farm site (single-site reports). */
+  unattributedExpensesNgn?: string;
+  unattributedExpenseCount?: number;
 }): DailyReportPayload {
   const sumDec = (values: string[]) => values.reduce((a, v) => a.plus(toDecimal(v)), new Decimal(0));
   const scaled = (v: Decimal) => moneyNGN(v.toFixed(2), { code: false }).replace('NGN', '').trim();
 
   // ---- Per-flock line ----
   const flockRows = new Map<string, DailyReportPayload['flocks'][number]>();
+  // Hen-day is a RATIO, so it cannot be "last row wins" when a batch has more
+  // than one egg collection on the same date (a morning shift and an evening
+  // shift each write a row). Keeping the two halves lets the flock line report
+  // total eggs ÷ opening hens for the day, and lets the report's own average
+  // be weighted the same way instead of an average-of-averages.
+  const henDayParts = new Map<string, { eggs: number; hens: number }>();
   for (const l of input.logs) {
     const existing = flockRows.get(l.batchRef);
     const mortalityPct = l.openingBirds > 0
@@ -244,6 +259,10 @@ export function buildDailyReportPayload(input: {
   // ---- Eggs, folded into the flock line ----
   for (const e of input.eggs) {
     const row = flockRows.get(e.batchRef);
+    const acc = henDayParts.get(e.batchRef) ?? { eggs: 0, hens: 0 };
+    acc.eggs += e.totalEggsCollected;
+    acc.hens = Math.max(acc.hens, e.openingLiveHens ?? 0);
+    henDayParts.set(e.batchRef, acc);
     if (row) {
       row.eggsCollected += e.totalEggsCollected;
       row.goodSalableEggs += e.goodSalableEggs;
@@ -279,6 +298,18 @@ export function buildDailyReportPayload(input: {
         henDayPct: '0.00', notes: '',
       });
     }
+  }
+
+  // A batch can have more than one collection on the same date; the flock line
+  // previously showed whichever row was folded last. Where the hen count is
+  // known, report the day's hen-day as TOTAL eggs ÷ opening hens, which is what
+  // hen-day means: a morning shift of 1,000 eggs from 5,000 hens and an evening
+  // shift of 1,100 from the same 5,000 is 42.00%, not the 22.00% the second row
+  // alone said. Falls back to the row's own figure when the hen count is absent.
+  for (const [batchRef, acc] of henDayParts) {
+    const row = flockRows.get(batchRef);
+    if (!row || acc.hens <= 0) continue;
+    row.henDayPct = roundTo(new Decimal(acc.eggs).div(acc.hens).times(100), 2).toFixed(2);
   }
 
   const flocks = [...flockRows.values()].sort((a, b) => a.batchRef.localeCompare(b.batchRef));
@@ -343,6 +374,16 @@ export function buildDailyReportPayload(input: {
       message: `${input.pendingSalesCount} gate sale(s) worth ${scaled(toDecimal(input.pendingSalesNgn))} are still awaiting approval and are NOT counted in the day's cash.`,
     });
   }
+  // A single-site report only counts its own site's expenses. Rows with no farm
+  // site (raised before the column existed, or by someone with no farm-manager
+  // record) are excluded — say so, with the figure, so the reader knows the
+  // day's spend line is incomplete rather than believing it is whole.
+  if ((input.unattributedExpenseCount ?? 0) > 0) {
+    alerts.push({
+      level: 'WARNING',
+      message: `${input.unattributedExpenseCount} farm expense(s) worth ${scaled(toDecimal(input.unattributedExpensesNgn ?? '0'))} are not attributed to any farm site and are EXCLUDED from this site's figure. Assign them a site to include them.`,
+    });
+  }
   const unapprovedEggs = input.eggs.filter((e) => e.totalEggsCollected > 0).length - input.eggs.filter((e) => e.goodSalableEggs > 0).length;
   if (unapprovedEggs > 0 && broken + cracked > 0) {
     alerts.push({ level: 'INFO', message: `${broken + cracked} egg(s) were cracked or broken in collection and never reached the egg room.` });
@@ -375,9 +416,20 @@ export function buildDailyReportPayload(input: {
       cracked,
       broken,
       crateDisplay: `${crates.crates} crate${crates.crates === 1 ? '' : 's'}${crates.loose ? ` + ${crates.loose} loose` : ''}`,
-      avgHenDayPct: input.eggs.length > 0
-        ? input.eggs.reduce((a, e) => a.plus(toDecimal(e.henDayProductionPct)), new Decimal(0)).div(input.eggs.length).toFixed(2)
-        : '0.00',
+      // Weighted across collections, not an average of percentages: a 5,000-hen
+      // house and a 200-hen house must not count equally just because each has
+      // one row. Weight is the hen count where known, else the eggs collected.
+      avgHenDayPct: (() => {
+        if (input.eggs.length === 0) return '0.00';
+        let weighted = new Decimal(0);
+        let weight = new Decimal(0);
+        for (const e of input.eggs) {
+          const w = e.openingLiveHens && e.openingLiveHens > 0 ? e.openingLiveHens : e.totalEggsCollected;
+          weighted = weighted.plus(toDecimal(e.henDayProductionPct).times(w));
+          weight = weight.plus(w);
+        }
+        return weight.gt(0) ? weighted.div(weight).toFixed(2) : '0.00';
+      })(),
       rows: input.eggs.map((e) => ({
         collectionRef: e.collectionRef,
         batchRef: e.batchRef,

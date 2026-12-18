@@ -26,6 +26,13 @@ export interface SessionPayload {
   staffCode: string;
   /** Signed mirror of `users.must_change_password` at the time of sign-in. */
   mustChangePassword?: boolean;
+  /**
+   * `users.session_version` at the time of sign-in. Password rotation bumps the
+   * column, so a cookie minted before the rotation no longer matches and is
+   * refused by `getCurrentUser()` — the stolen-cookie window is the rotation
+   * itself, not the remaining TTL.
+   */
+  sessionVersion?: number;
   iat: number;
   exp: number;
 }

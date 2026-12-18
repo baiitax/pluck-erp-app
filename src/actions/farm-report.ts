@@ -8,6 +8,7 @@ import { alertCount, reportRef } from '@/lib/farm-daily-report';
 import { loadFarmDayInput } from '@/lib/queries/farm-daily-report';
 import { buildDailyReportPayload } from '@/lib/farm-daily-report';
 import { recordAuditLog } from '@/services/audit-service';
+import { resolveFarmScope, scopeIncludes } from '@/lib/farm-scope';
 
 export interface FarmReportState {
   error?: string;
@@ -44,6 +45,35 @@ export async function generateFarmDailyReportAction(_prev: FarmReportState, form
   }
   const siteId = String(formData.get('farmSiteId') ?? '').trim() || null;
   const notes = String(formData.get('notes') ?? '').trim() || null;
+
+  // SITE SCOPE, enforced server-side.
+  //
+  // This action accepts `farmSiteId` from the form and only checked
+  // `farm.read`, so a manager assigned to Kano could generate — and freeze into
+  // the archive — a report for Abuja simply by changing the hidden field. The
+  // download route already scopes; the WRITE must scope too, or an unauthorised
+  // manager can plant a frozen (immutable) report in another site's archive.
+  try {
+    const scope = await resolveFarmScope(session);
+    if (!scope.allSites) {
+      if (!siteId) {
+        // A scoped manager may still run the consolidated view, but only across
+        // the sites they are actually assigned — never "all sites".
+        return { error: 'Choose one of your assigned farm sites — a consolidated report is not available to your account.' };
+      }
+      if (!scopeIncludes(scope, siteId)) {
+        return { error: 'That farm site is not one of your assigned sites.' };
+      }
+    }
+    // The site must exist and be active: a drafted id would otherwise create a
+    // report bound to a non-existent site.
+    if (siteId) {
+      const site = await db.farmSite.findUnique({ where: { id: siteId }, select: { id: true, isActive: true } });
+      if (!site || !site.isActive) return { error: 'That farm site does not exist or is no longer active.' };
+    }
+  } catch (e) {
+    return { error: (e as Error).message.slice(0, 200) };
+  }
 
   try {
     const input = await loadFarmDayInput(reportDate, siteId);

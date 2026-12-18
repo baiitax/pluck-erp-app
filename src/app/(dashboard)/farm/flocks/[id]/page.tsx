@@ -104,6 +104,7 @@ export default async function FlockDetailPage({ params }: { params: Promise<{ id
                   <ActionButton
                     action={approveFlockIntakeAction}
                     id={flock.id}
+                    selfCaptured={flock.createdById === session.userId}
                     label={`Approve intake and capitalise ${flock.batchRef}`}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C8838] px-3.5 py-2 text-[12px] font-bold text-white hover:bg-[#0A6B2C] disabled:opacity-60"
                     pendingLabel="Capitalising…"

@@ -193,3 +193,40 @@ export function monthsBetween(start: Date, end: Date): Array<{ key: string; labe
 export function formatDay(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
+
+/**
+ * Where the selected period stands relative to the real date.
+ *
+ * The Topbar used to print a hard-coded "Period OPEN" chip on every page — it
+ * said the same thing about a season that had ended six weeks earlier, and it
+ * contradicted the truthful jewel on `/`. One function now answers the
+ * question for both, so the chrome and the dashboard cannot disagree.
+ */
+export interface PeriodStatusInfo {
+  status: 'OPEN' | 'CLOSED' | 'UPCOMING';
+  label: string;
+  /** ISO window, e.g. `2026-11-01 → 2027-10-31`, for the pill's tooltip. */
+  windowLabel: string;
+  /** True when the period has not started yet. */
+  upcoming: boolean;
+  /** Whole days since the period closed (only when CLOSED). */
+  daysSinceClose: number | null;
+}
+
+export function periodStatus(
+  period: Pick<PeriodBounds, 'start' | 'end'>,
+  today: Date = new Date(),
+): PeriodStatusInfo {
+  const todayUtc = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  // `end` is exclusive; the inclusive final day is one day earlier.
+  const lastDay = new Date(period.end.getTime() - 86_400_000);
+  const windowLabel = `${period.start.toISOString().slice(0, 10)} → ${lastDay.toISOString().slice(0, 10)}`;
+  if (todayUtc >= period.end) {
+    const days = Math.round((todayUtc.getTime() - period.end.getTime()) / 86_400_000);
+    return { status: 'CLOSED', label: `Period CLOSED · ${days}d ago`, windowLabel, upcoming: false, daysSinceClose: days };
+  }
+  if (todayUtc < period.start) {
+    return { status: 'UPCOMING', label: 'Period NOT STARTED', windowLabel, upcoming: true, daysSinceClose: null };
+  }
+  return { status: 'OPEN', label: 'Period OPEN', windowLabel, upcoming: false, daysSinceClose: null };
+}

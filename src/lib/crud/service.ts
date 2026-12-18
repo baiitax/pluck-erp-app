@@ -18,13 +18,29 @@
 
 import { db } from '@/lib/db';
 import { Decimal, money, toDecimal } from '@/lib/money';
-import type { Permission } from '@/lib/rbac';
+import { can, type Permission } from '@/lib/rbac';
 import { recordAuditLog } from '@/services/audit-service';
 import { CRUD_SPECS, type CrudEntity, type FieldSpec, editableFields } from './spec';
 
 export type CrudActionState = { error?: string; ok?: boolean; message?: string };
 
 type Session = { userId: string; role: string };
+
+/**
+ * Re-check the permission inside the service, not only in `actions/crud.ts`.
+ *
+ * The action is the only caller today, and it does check — but the check lived
+ * one layer up, so any future caller (a cron job, another Server Action, a test
+ * helper) could reach `updateRecord`/`retireRecord` with a session that lacks
+ * the right. The service is the thing that writes, so the service carries the
+ * check.
+ */
+function assertPermission(entity: CrudEntity, session: Session): void {
+  const permission = PERMISSION[entity];
+  if (!can(session.role as never, permission)) {
+    throw new Error(`FORBIDDEN: ${permission}`);
+  }
+}
 
 const PERMISSION: Record<CrudEntity, Permission> = {
   supplier: 'suppliers.write',
@@ -110,13 +126,23 @@ const REVALIDATE: Record<CrudEntity, string[]> = {
   farmSaleOrder: ['/farm/records', '/farm/sales', '/farm/daily-report', '/farm', '/dashboard/executive', '/'],
 };
 
-/** Delegate access is necessarily dynamic; the name comes from a closed map. */
+/**
+ * Delegate access is necessarily dynamic; the name comes from a closed map.
+ * There is no standalone `delegateFor` any more — every read and write happens
+ * inside the transaction, on the transaction's own delegate.
+ */
 type AnyDelegate = {
   findUniqueOrThrow: (args: { where: { id: string } }) => Promise<Record<string, unknown>>;
   update: (args: { where: { id: string }; data: Record<string, unknown> }) => Promise<unknown>;
 };
-const delegateFor = (entity: CrudEntity): AnyDelegate =>
-  (db as unknown as Record<string, AnyDelegate>)[MODEL[entity].delegate]!;
+
+/** A refusal that should reach the operator word for word, not as a rollback. */
+class CrudRefusal extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'CrudRefusal';
+  }
+}
 
 const BOOLEAN_FIELDS = new Set(['isActive']);
 
@@ -239,49 +265,63 @@ export async function updateRecord(
   formData: FormData,
   session: Session,
 ): Promise<CrudActionState> {
+  assertPermission(entity, session);
   const spec = CRUD_SPECS[entity];
-  const record = await delegateFor(entity).findUniqueOrThrow({ where: { id } });
-  const status = statusOf(entity, record);
 
-  const permitted = editableFields(entity, status);
-  const submitted = spec.fields.filter((field) => formData.has(field.name));
-  const refused = submitted.filter((field) => !permitted.includes(field));
-
-  const changed: Record<string, unknown> = {};
-  for (const field of submitted) {
-    if (!permitted.includes(field)) continue;
-    const next = coerce(field, String(formData.get(field.name) ?? ''));
-    if (!sameValue(record[field.name], next)) changed[field.name] = next;
-  }
-
-  if (refused.length > 0 && Object.keys(changed).length === 0) {
-    throw new Error(
-      `Locked in ${status}: ${refused.map((field) => field.label).join(', ')} can no longer be edited. Reverse the document instead.`,
-    );
-  }
-  if (Object.keys(changed).length === 0) {
-    return { ok: true, message: 'No changes to save.' };
-  }
-
-  // A disposed asset must carry the evidence.
-  const merged = { ...record, ...changed };
-  if (entity === 'fixedAsset' && merged.status === 'DISPOSED' && !merged.disposalDate) {
-    throw new Error('A disposal needs a disposal date and the proceeds received.');
-  }
-
-  recompute(entity, merged, changed);
-
-  const before: Record<string, unknown> = {};
-  const after: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(changed)) {
-    before[key] = record[key] instanceof Date ? (record[key] as Date).toISOString() : String(record[key] ?? '');
-    after[key] = value instanceof Date ? value.toISOString() : String(value ?? '');
-  }
-
-  await db.$transaction(async (tx) => {
+  // READ INSIDE THE LOCK.
+  //
+  // The row used to be read before the transaction opened, then locked, then
+  // written — a check-then-act with a window in the middle. Two editors (or an
+  // editor and an approver) could both read `status = PENDING`, both compute a
+  // permitted-field set against it, and the second would write fields that the
+  // first had already frozen by moving the record to POSTED. Every decision
+  // that depends on the row — its status, its editable fields, the before
+  // image, the recomputed totals — is now taken against the row as it stands
+  // under `FOR UPDATE`, inside the same transaction as the write.
+  const outcome = await db.$transaction(async (tx) => {
     const table = MODEL[entity].table;
     await tx.$queryRawUnsafe(`SELECT id FROM public.${table} WHERE id = $1::uuid FOR UPDATE`, id);
-    const delegate = (tx as unknown as Record<string, { update: AnyDelegate['update'] }>)[MODEL[entity].delegate]!;
+    const delegate = (tx as unknown as Record<string, { findUniqueOrThrow: AnyDelegate['findUniqueOrThrow']; update: AnyDelegate['update'] }>)[MODEL[entity].delegate]!;
+    const record = await delegate.findUniqueOrThrow({ where: { id } });
+    const status = statusOf(entity, record);
+
+    const permitted = editableFields(entity, status);
+    const submitted = spec.fields.filter((field) => formData.has(field.name));
+    const refused = submitted.filter((field) => !permitted.includes(field));
+
+    const changed: Record<string, unknown> = {};
+    for (const field of submitted) {
+      if (!permitted.includes(field)) continue;
+      const next = coerce(field, String(formData.get(field.name) ?? ''));
+      if (!sameValue(record[field.name], next)) changed[field.name] = next;
+    }
+
+    if (refused.length > 0 && Object.keys(changed).length === 0) {
+      // Thrown so the transaction rolls back rather than committing a no-op
+      // write, and so the operator gets the sentence word for word.
+      throw new CrudRefusal(
+        `Locked in ${status}: ${refused.map((field) => field.label).join(', ')} can no longer be edited. Reverse the document instead.`,
+      );
+    }
+    if (Object.keys(changed).length === 0) {
+      return 0;
+    }
+
+    // A disposed asset must carry the evidence.
+    const merged = { ...record, ...changed };
+    if (entity === 'fixedAsset' && merged.status === 'DISPOSED' && !merged.disposalDate) {
+      throw new CrudRefusal('A disposal needs a disposal date and the proceeds received.');
+    }
+
+    recompute(entity, merged, changed);
+
+    const before: Record<string, unknown> = {};
+    const after: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(changed)) {
+      before[key] = record[key] instanceof Date ? (record[key] as Date).toISOString() : String(record[key] ?? '');
+      after[key] = value instanceof Date ? value.toISOString() : String(value ?? '');
+    }
+
     await delegate.update({ where: { id }, data: changed });
     await recordAuditLog(tx, {
       actorId: session.userId,
@@ -292,12 +332,15 @@ export async function updateRecord(
       before,
       after,
     });
+    return Object.keys(changed).length;
   });
+
+  if (outcome === 0) return { ok: true, message: 'No changes to save.' };
 
   const { revalidatePath } = await import('next/cache');
   for (const path of REVALIDATE[entity]) revalidatePath(path);
 
-  return { ok: true, message: `${spec.label} updated — ${Object.keys(changed).length} field(s) logged to the audit trail.` };
+  return { ok: true, message: `${spec.label} updated — ${outcome} field(s) logged to the audit trail.` };
 }
 
 export async function retireRecord(
@@ -306,37 +349,43 @@ export async function retireRecord(
   direction: 'deactivate' | 'reactivate',
   session: Session,
 ): Promise<CrudActionState> {
+  assertPermission(entity, session);
   const spec = CRUD_SPECS[entity];
   const retirement = spec.retirement;
   if (retirement.kind === 'none') return { error: retirement.reason };
 
-  const record = await delegateFor(entity).findUniqueOrThrow({ where: { id } });
-  const data: Record<string, unknown> = {};
-  let action: string;
-
-  if (retirement.kind === 'flag') {
-    if (direction === 'reactivate') {
-      data[retirement.off === 'reactivate' ? 'isActive' : 'isActive'] = true;
-      action = 'REACTIVATE';
-    } else {
-      data.isActive = false;
-      action = 'DEACTIVATE';
-    }
-  } else {
-    const status = String(record[retirement.field] ?? '');
-    if (!retirement.from.includes(status)) {
-      return {
-        error: `${spec.label} is ${status} — only ${retirement.from.join(', ')} records can be cancelled. Posted records must be reversed, not removed.`,
-      };
-    }
-    data[retirement.field] = retirement.value;
-    action = 'CANCEL';
-  }
-
+  // Same lock-then-read discipline as `updateRecord`: the status the retirement
+  // rule is tested against must be the status under `FOR UPDATE`, or an
+  // approval landing between the read and the write would let a POSTED (and
+  // irreversible) document be cancelled.
   await db.$transaction(async (tx) => {
     const table = MODEL[entity].table;
     await tx.$queryRawUnsafe(`SELECT id FROM public.${table} WHERE id = $1::uuid FOR UPDATE`, id);
-    const delegate = (tx as unknown as Record<string, { update: AnyDelegate['update'] }>)[MODEL[entity].delegate]!;
+    const delegate = (tx as unknown as Record<string, { findUniqueOrThrow: AnyDelegate['findUniqueOrThrow']; update: AnyDelegate['update'] }>)[MODEL[entity].delegate]!;
+    const record = await delegate.findUniqueOrThrow({ where: { id } });
+
+    const data: Record<string, unknown> = {};
+    let action: string;
+
+    if (retirement.kind === 'flag') {
+      if (direction === 'reactivate') {
+        data.isActive = true;
+        action = 'REACTIVATE';
+      } else {
+        data.isActive = false;
+        action = 'DEACTIVATE';
+      }
+    } else {
+      const status = String(record[retirement.field] ?? '');
+      if (!retirement.from.includes(status)) {
+        throw new CrudRefusal(
+          `${spec.label} is ${status} — only ${retirement.from.join(', ')} records can be cancelled. Posted records must be reversed, not removed.`,
+        );
+      }
+      data[retirement.field] = retirement.value;
+      action = 'CANCEL';
+    }
+
     await delegate.update({ where: { id }, data });
     await recordAuditLog(tx, {
       actorId: session.userId,

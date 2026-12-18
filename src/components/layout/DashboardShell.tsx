@@ -9,13 +9,21 @@ import CommandPalette from '@/components/ui/CommandPalette';
 import ToastViewport from '@/components/ui/ToastViewport';
 import { isSidebarShortcut, sidebarCookie } from '@/lib/sidebar-preference';
 
+export interface PeriodStatusProp {
+  status: 'OPEN' | 'CLOSED' | 'UPCOMING';
+  label: string;
+  windowLabel?: string;
+}
+
 export default function DashboardShell({
-  userName, userRole, roleKey, allowedHrefs, initialRail, pendingCounts, fx, pendingApprovals, children,
+  userName, userRole, roleKey, allowedHrefs, initialRail, pendingCounts, fx, pendingApprovals, periodStatus, children,
 }: {
   userName: string; userRole: string; roleKey: string; allowedHrefs: string[]; initialRail: boolean;
   pendingCounts: Record<string, number | null>;
   fx?: { rate: string; asOf: string } | null;
   pendingApprovals?: number;
+  /** Real state of the reporting period, resolved server-side (lib/period.ts). */
+  periodStatus?: PeriodStatusProp;
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,7 +58,7 @@ export default function DashboardShell({
     <div className="min-h-screen bg-cfo-bg">
       <Sidebar userName={userName} userRole={userRole} roleKey={roleKey} allowedHrefs={allowedHrefs} pendingCounts={pendingCounts} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} rail={rail} onToggleRail={toggleRail} />
       <div className={`flex min-h-screen flex-col transition-[padding] duration-200 ease-out print:!pl-0 ${rail ? 'lg:pl-[72px]' : 'lg:pl-[264px]'}`}>
-        <Topbar onOpenMobile={() => setMobileOpen(true)} fx={fx} pendingApprovals={pendingApprovals} />
+        <Topbar onOpenMobile={() => setMobileOpen(true)} fx={fx} pendingApprovals={pendingApprovals} periodStatus={periodStatus} />
         <main data-cfo-main="true" className={`min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-9 lg:py-8 ${showDock || showFarmDock ? 'pb-24 lg:pb-10' : ''}`}>
           <div className="mx-auto w-full max-w-[1440px]">{children}</div>
         </main>

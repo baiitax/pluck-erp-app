@@ -314,11 +314,15 @@ function LiquidityBody({ data }: { data: LiquidityData }) {
                     <td className="font-mono text-[10.5px] font-semibold">{p.ref}</td>
                     <td className="min-w-[140px] text-[12px]">{p.creditor}</td>
                     <td className="text-[11px] tabular">{p.dueDate ?? '—'}</td>
+                    {/* `daysToDue` is due date MINUS as-of: NEGATIVE is already
+                        overdue. The colour logic previously read the sign the
+                        other way round, so a payable due next week showed in red
+                        and one 45 days past its due date showed in plain grey. */}
                     <td
                       className={`cfo-num ${
-                        p.daysToDue !== null && p.daysToDue > 0
+                        p.daysToDue !== null && p.daysToDue < 0
                           ? 'font-bold text-cfo-red'
-                          : p.daysToDue !== null && p.daysToDue >= -30
+                          : p.daysToDue !== null && p.daysToDue <= 30
                             ? 'font-bold text-cfo-orange'
                             : ''
                       }`}

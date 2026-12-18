@@ -8,6 +8,7 @@ import { recordAuditLog } from '@/services/audit-service';
 import { requireActionSession } from '@/lib/session';
 import { assertDualControl, dualControlAuditFields, readJustification } from '@/lib/dual-control';
 import { checkInstructionTransition, type InstructionStatusValue } from '@/lib/instruction-state';
+import { allocateRef } from '@/lib/ref-sequence';
 import { money, toDecimal, toMoneyString, toRateString, usdToNgn } from '@/lib/money';
 import {
   fxRateSchema, bankClosingSchema, bankInstructionSchema, imprestSchema,
@@ -15,10 +16,6 @@ import {
 } from '@/schemas';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
-
-async function refOf(prefix: string, count: number): Promise<string> {
-  return `${prefix}-${new Date().getUTCFullYear()}-${String(count + 1).padStart(4, '0')}`;
-}
 
 export async function createFxRateAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   let session;
@@ -87,17 +84,20 @@ export async function createBankInstructionAction(_prev: ActionState, formData: 
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
   if (d.currency === 'USD' && d.fxRate && toDecimal(d.fxRate).lte(1)) return { error: 'FX rate must be greater than 1 for USD instructions.' };
-  const instructionRef = await refOf('INST', await db.bankInstruction.count());
-  await db.$transaction(async (tx) => {
+  // Allocated inside the transaction (see lib/ref-sequence.ts) — a reference
+  // drawn from `count() + 1` outside it collided under concurrent entry.
+  const instructionRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'INST', table: 'bank_instructions', column: 'instruction_ref' });
     const i = await tx.bankInstruction.create({
       data: {
-        instructionRef, sourceBankId: d.sourceBankId, instructionType: d.instructionType,
+        instructionRef: ref, sourceBankId: d.sourceBankId, instructionType: d.instructionType,
         beneficiaryName: d.beneficiaryName, beneficiaryAccount: d.beneficiaryAccount || null, beneficiaryBank: d.beneficiaryBank || null,
         amount: toMoneyString(d.amount), currency: d.currency, fxRate: d.fxRate ? toRateString(d.fxRate) : null,
         purpose: d.purpose || null, status: 'PENDING', createdById: session.userId,
       },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'BANK_INSTRUCTION', entityId: i.id, action: 'CREATE', after: { instructionRef } });
+    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'BANK_INSTRUCTION', entityId: i.id, action: 'CREATE', after: { instructionRef: ref } });
+    return ref;
   });
   revalidatePath('/treasury/bank-instructions');
   return { ok: true, message: `Instruction ${instructionRef} created (PENDING).` };
@@ -198,12 +198,13 @@ export async function createImprestAction(_prev: ActionState, formData: FormData
   const parsed = imprestSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
-  const ref = await refOf('IMPR', await db.imprestTransaction.count());
-  await db.$transaction(async (tx) => {
+  const ref = await db.$transaction(async (tx) => {
+    const transactionRef = await allocateRef(tx, { prefix: 'IMPR', table: 'imprest_transactions', column: 'transaction_ref' });
     const t = await tx.imprestTransaction.create({
-      data: { transactionRef: ref, entryType: d.entryType, amountNgn: toMoneyString(d.amountNgn), transactionDate: new Date(d.transactionDate), bankAccountId: d.bankAccountId || null, imprestAccountId: d.imprestAccountId, description: d.description || null, recordedById: session.userId },
+      data: { transactionRef, entryType: d.entryType, amountNgn: toMoneyString(d.amountNgn), transactionDate: new Date(d.transactionDate), bankAccountId: d.bankAccountId || null, imprestAccountId: d.imprestAccountId, description: d.description || null, recordedById: session.userId },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'IMPREST_TRANSACTION', entityId: t.id, action: 'CREATE', after: { transactionRef: ref, amountNgn: toMoneyString(d.amountNgn) } });
+    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'IMPREST_TRANSACTION', entityId: t.id, action: 'CREATE', after: { transactionRef, amountNgn: toMoneyString(d.amountNgn) } });
+    return transactionRef;
   });
   revalidatePath('/treasury/imprest');
   return { ok: true, message: `Imprest entry ${ref} recorded.` };
@@ -301,11 +302,11 @@ export async function createPayableAction(_prev: ActionState, formData: FormData
   const parsed = payableSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Invalid input' };
   const d = parsed.data;
-  const payableRef = await refOf('PAY', await db.corporatePayable.count());
-  await db.$transaction(async (tx) => {
+  const payableRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'PAY', table: 'corporate_payables', column: 'payable_ref' });
     const p = await tx.corporatePayable.create({
       data: {
-        payableRef,
+        payableRef: ref,
         creditorName: d.creditorName,
         description: d.description || null,
         principalNgn: toMoneyString(d.principalNgn),
@@ -319,7 +320,8 @@ export async function createPayableAction(_prev: ActionState, formData: FormData
         approvedAt: null,
       },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CORPORATE_PAYABLE', entityId: p.id, action: 'CREATE', after: { payableRef, principalNgn: toMoneyString(d.principalNgn) } });
+    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'CORPORATE_PAYABLE', entityId: p.id, action: 'CREATE', after: { payableRef: ref, principalNgn: toMoneyString(d.principalNgn) } });
+    return ref;
   });
   revalidatePath('/finance/payables'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
   revalidatePath('/dashboard/executive');
@@ -367,12 +369,13 @@ export async function createExpenseAction(_prev: ActionState, formData: FormData
   const d = parsed.data;
   const category = await db.expenseCategory.findUnique({ where: { id: d.categoryId } });
   if (!category) return { error: 'Expense category not found.' };
-  const expenseRef = await refOf('EXP', await db.expense.count());
-  await db.$transaction(async (tx) => {
+  const expenseRef = await db.$transaction(async (tx) => {
+    const ref = await allocateRef(tx, { prefix: 'EXP', table: 'expenses', column: 'expense_ref' });
     const e = await tx.expense.create({
-      data: { expenseRef, categoryId: d.categoryId, costBucket: category.costBucket, description: d.description, amountNgn: toMoneyString(d.amountNgn), expenseDate: new Date(d.expenseDate), vendorName: d.vendorName || null, truckNo: d.truckNo || null, status: 'PENDING', expenseById: session.userId },
+      data: { expenseRef: ref, categoryId: d.categoryId, costBucket: category.costBucket, description: d.description, amountNgn: toMoneyString(d.amountNgn), expenseDate: new Date(d.expenseDate), vendorName: d.vendorName || null, truckNo: d.truckNo || null, status: 'PENDING', expenseById: session.userId },
     });
-    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE', entityId: e.id, action: 'CREATE', after: { expenseRef, amountNgn: toMoneyString(d.amountNgn), costBucket: category.costBucket } });
+    await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE', entityId: e.id, action: 'CREATE', after: { expenseRef: ref, amountNgn: toMoneyString(d.amountNgn), costBucket: category.costBucket } });
+    return ref;
   });
   revalidatePath('/finance/expenses');
   return { ok: true, message: `Expense ${expenseRef} submitted for approval.` };

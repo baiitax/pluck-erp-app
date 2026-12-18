@@ -114,6 +114,7 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
     role: user.role,
     staffCode: user.staffCode,
     mustChangePassword: check.mustChangePassword,
+    sessionVersion: check.sessionVersion,
   });
   await setSessionCookie(token);
 
@@ -205,12 +206,17 @@ export async function updateProfileAction(prev: ActionState, formData: FormData)
     passwordHash = await hashPassword(parsed.data.newPassword);
   }
 
+  // Rotating the password also revokes every other signed session for the
+  // account: `session_version` is bumped in the same write, so any cookie
+  // minted under the old password stops resolving on its next request.
+  const nextSessionVersion = passwordHash ? (user.sessionVersion ?? 0) + 1 : (user.sessionVersion ?? 0);
+
   await db.$transaction(async (tx) => {
     await tx.user.update({
       where: { id: user.id },
       data: {
         phone: parsed.data.phone || null,
-        ...(passwordHash ? { passwordHash, mustChangePassword: false } : {}),
+        ...(passwordHash ? { passwordHash, mustChangePassword: false, sessionVersion: nextSessionVersion } : {}),
       },
     });
     await recordAuditLog(tx, {
@@ -225,10 +231,12 @@ export async function updateProfileAction(prev: ActionState, formData: FormData)
   });
 
   if (passwordHash) {
-    // Refresh the signed cookie so the cleared flag is reflected immediately.
+    // Refresh the signed cookie so the cleared flag is reflected immediately,
+    // and so the current device keeps its own session under the new version.
     const token = createSessionToken({
       userId: user.id, email: user.email, fullName: user.fullName,
       role: user.role, staffCode: user.staffCode, mustChangePassword: false,
+      sessionVersion: nextSessionVersion,
     });
     await setSessionCookie(token);
   }
@@ -261,10 +269,11 @@ export async function changePasswordAction(prev: ActionState, formData: FormData
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
 
+  const nextSessionVersion = (user.sessionVersion ?? 0) + 1;
   await db.$transaction(async (tx) => {
     await tx.user.update({
       where: { id: user.id },
-      data: { passwordHash, mustChangePassword: false },
+      data: { passwordHash, mustChangePassword: false, sessionVersion: nextSessionVersion },
     });
     await recordAuditLog(tx, {
       actorId: user.id,
@@ -279,6 +288,7 @@ export async function changePasswordAction(prev: ActionState, formData: FormData
   const token = createSessionToken({
     userId: user.id, email: user.email, fullName: user.fullName,
     role: user.role, staffCode: user.staffCode, mustChangePassword: false,
+    sessionVersion: nextSessionVersion,
   });
   await setSessionCookie(token);
 

@@ -8,6 +8,7 @@ import { requireActionSession } from '@/lib/session';
 import { hashPassword } from '@/lib/password';
 import { resolvePrimaryFarmSite } from '@/lib/farm-manager-appointment';
 import { strongPasswordSchema, userSchema } from '@/schemas';
+import { allocateRef } from '@/lib/ref-sequence';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
 
@@ -49,12 +50,15 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
   }
 
   const passwordHash = await hashPassword(d.password);
-  await db.$transaction(async tx => {
+  try {
+    await db.$transaction(async tx => {
     const u = await tx.user.create({ data: { staffCode: d.staffCode, fullName: d.fullName, email: d.email.toLowerCase(), phone: d.phone || null, passwordHash, role: d.role, mustChangePassword: true } });
     await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'USER', entityId: u.id, action: 'CREATE', after: { email: u.email, role: u.role, isActive: u.isActive, mustChangePassword: u.mustChangePassword } });
     if (farmProfile) {
-      const count = await tx.farmManager.count();
-      const managerCode = `FM-${new Date().getUTCFullYear()}-${String(count + 1).padStart(3, '0')}`;
+      // Allocated under the family lock inside the transaction: `count() + 1`
+      // handed two managers appointed in the same minute the same code and the
+      // second appointment failed on the unique index.
+      const managerCode = await allocateRef(tx, { prefix: 'FM', table: 'farm_managers', column: 'manager_code', width: 3 });
       await tx.farmManager.create({ data: {
         managerCode, userId: u.id, primaryFarmSiteId: farmProfile.primarySiteId,
         assignedSiteIds: farmProfile.siteIds, canViewAllSites: false,
@@ -64,7 +68,17 @@ export async function createUserAction(_prev: ActionState, formData: FormData): 
       } });
       await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'FARM_MANAGER', entityId: u.id, action: 'APPOINT', after: { managerCode, role: 'FARM_MANAGER', primaryFarmSiteId: farmProfile.primarySiteId, siteCount: farmProfile.siteIds.length } });
     }
-  });
+    });
+  } catch (e) {
+    // The duplicate check above is a courtesy; the unique index is the control.
+    // Two admins creating the same person at once used to surface the raw
+    // P2002 as an unhandled error instead of a sentence an operator can act on.
+    const code = typeof e === 'object' && e !== null && 'code' in e ? (e as { code?: string }).code : undefined;
+    if (code === 'P2002') {
+      return { error: 'A user with that email or staff code already exists.' };
+    }
+    return { error: 'The user could not be created. Nothing was saved.' };
+  }
   revalidatePath('/settings/users'); revalidatePath('/'); revalidatePath('/dashboard/liquidity');
   revalidatePath('/dashboard/executive');
   return { ok: true, message: `User ${d.fullName} created (${d.role}).` };

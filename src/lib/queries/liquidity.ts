@@ -124,13 +124,24 @@ interface BankRow {
 
 type LadderWindow = LiquidityData['ladder'][number]['window'];
 
+/**
+ * Bucket a payable by how many days remain before its due date.
+ *
+ * `daysToDue` is DUE DATE MINUS AS-OF: positive means it falls due that many
+ * days in the FUTURE, negative means it is ALREADY OVERDUE.
+ *
+ * The previous implementation had this backwards — it treated a positive value
+ * as overdue ("due immediately") and negated it before comparing, so a payable
+ * due in 5 days was bucketed using ahead = −5 and a payable 45 days overdue was
+ * treated as 45 days AHEAD. Every obligation landed in the wrong maturity
+ * bucket, and the ladder summed to the right total under the wrong headings.
+ */
 function windowOf(daysToDue: number | null): LadderWindow {
   if (daysToDue === null) return '90+ days';
-  if (daysToDue > 0) return '0–30 days'; // overdue obligations are due immediately
-  const ahead = -daysToDue;
-  if (ahead <= 30) return '0–30 days';
-  if (ahead <= 60) return '31–60 days';
-  if (ahead <= 90) return '61–90 days';
+  if (daysToDue <= 0) return '0–30 days'; // already overdue — due immediately
+  if (daysToDue <= 30) return '0–30 days';
+  if (daysToDue <= 60) return '31–60 days';
+  if (daysToDue <= 90) return '61–90 days';
   return '90+ days';
 }
 
@@ -226,9 +237,18 @@ export async function getLiquidityData(asOfInput = new Date()): Promise<Liquidit
   const nwc = currentAssets.minus(currentLiabilities);
 
   // ---------------- Burn & runway ----------------
+  // The lookback is a FIXED six-month window (`trailingStart` = the 1st of the
+  // month five months back, so `asOf` is the sixth month). Dividing by
+  // `burnRows.length` — the number of months that HAPPENED to record an expense
+  // — divided by the smallest possible denominator. A company that spent in only
+  // two of the last six months had its monthly burn computed as half of one
+  // month's spend plus one month's, and its runway (cash ÷ burn) came out
+  // overstated by up to 3x. The divisor is the window, and the months actually
+  // observed are still reported so the reader can see the coverage.
   const monthsObserved = burnRows.length;
+  const windowMonths = 6;
   const burnTotal = burnRows.reduce((acc, r) => acc.plus(toDecimal(r.total)), new Decimal(0));
-  const avgMonthlyOpex = monthsObserved > 0 ? burnTotal.div(monthsObserved) : new Decimal(0);
+  const avgMonthlyOpex = burnTotal.gt(0) ? burnTotal.div(windowMonths) : new Decimal(0);
   const runway = avgMonthlyOpex.gt(0) ? totalCashNgn.div(avgMonthlyOpex) : new Decimal(0);
   const runwayMonths = runway.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1);
   const runwayStatus: LiquidityData['burn']['runwayStatus'] =

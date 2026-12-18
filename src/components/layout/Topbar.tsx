@@ -18,12 +18,14 @@ function useBreadcrumb(): { section: string; page: string } {
 }
 
 export default function Topbar({
-  onOpenMobile, fx, pendingApprovals,
+  onOpenMobile, fx, pendingApprovals, periodStatus,
 }: {
   onOpenMobile?: () => void;
   /** Closing FX, read from the fx_rates ledger by the dashboard layout. */
   fx?: { rate: string; asOf: string } | null;
   pendingApprovals?: number;
+  /** Real state of the reporting period, resolved server-side by the layout. */
+  periodStatus?: { status: 'OPEN' | 'CLOSED' | 'UPCOMING'; label: string; windowLabel?: string };
 }) {
   const { section, page } = useBreadcrumb();
 
@@ -71,10 +73,26 @@ export default function Topbar({
             <span className="num text-slate-900">₦{fx.rate}</span>
           </span>
         )}
-        <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 lg:inline-flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00BC60]" aria-hidden />
-          Period OPEN
-        </span>
+        {periodStatus && (
+          <span
+            className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold lg:inline-flex ${
+              periodStatus.status === 'OPEN'
+                ? 'border-slate-200 bg-white text-slate-600'
+                : periodStatus.status === 'CLOSED'
+                  ? 'border-slate-200 bg-slate-50 text-slate-500'
+                  : 'border-amber-200 bg-amber-50 text-amber-800'
+            }`}
+            title={`Reporting period ${periodStatus.windowLabel ?? periodStatus.label}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                periodStatus.status === 'OPEN' ? 'bg-[#00BC60]' : periodStatus.status === 'CLOSED' ? 'bg-slate-400' : 'bg-amber-500'
+              }`}
+              aria-hidden
+            />
+            {periodStatus.label}
+          </span>
+        )}
         {typeof pendingApprovals === 'number' && pendingApprovals > 0 && (
           <span
             className="hidden items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 sm:inline-flex"

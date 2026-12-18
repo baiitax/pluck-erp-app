@@ -37,6 +37,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'control-center', title: 'Executive Analytics', icon: 'dashboard',
     items: [
       { label: 'Executive Dashboard', href: '/dashboard/executive', roles: ['DIRECTOR', 'CFO'], icon: 'dashboard', permission: 'reports.view' },
+      // The Director's CRUD console for the poultry division. It existed at this
+      // route and was guarded (`requireFinanceOrRedirect`) but appeared in no nav
+      // section, so the only way to reach it was to type the URL.
+      { label: 'Farm Records', href: '/dashboard/executive/farm-records', roles: ['DIRECTOR', 'CFO'], icon: 'farm', permission: 'reports.view' },
       { label: 'CFO Control Center', href: '/', roles: ['DIRECTOR', 'CFO'], icon: 'dashboard', permission: 'reports.view' },
       { label: 'Stock & Milling', href: '/dashboard/stock', icon: 'milling', permission: 'stock.read' },
       { label: 'Liquidity', href: '/dashboard/liquidity', roles: ['DIRECTOR', 'CFO'], icon: 'liquidity', permission: 'reports.view' },

@@ -61,10 +61,18 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     where: { id: session.userId },
     select: {
       id: true, email: true, fullName: true, role: true, staffCode: true,
-      phone: true, isActive: true, mustChangePassword: true,
+      phone: true, isActive: true, mustChangePassword: true, sessionVersion: true,
     },
   });
   if (!user || !user.isActive) return null;
+
+  // Session revocation. A cookie minted before a password rotation carries an
+  // older `sessionVersion`; the row is the authority, so the cookie is dead the
+  // moment the password changes — every other device is signed out with it.
+  // `undefined` (a cookie from before the column existed) is treated as 0 so an
+  // already-open session is not logged out by the deploy itself.
+  const cookieVersion = session.sessionVersion ?? 0;
+  if (cookieVersion !== (user.sessionVersion ?? 0)) return null;
 
   return {
     ...session,
@@ -98,6 +106,8 @@ export interface CredentialCheck {
   /** TRUE when the password was verified against a legacy bcrypt hash. */
   upgradedFromLegacy: boolean;
   mustChangePassword: boolean;
+  /** `users.session_version` at sign-in; stamped into the signed cookie. */
+  sessionVersion: number;
 }
 
 /**
@@ -177,13 +187,21 @@ export async function authenticateUser(identifier: string, password: string): Pr
     user: { id: user.id, email: user.email, fullName: user.fullName, role: user.role as Role, staffCode: user.staffCode },
     upgradedFromLegacy,
     mustChangePassword,
+    sessionVersion: user.sessionVersion ?? 0,
   };
 }
 
-/** Set a brand-new password and clear the force-change flag (atomic). */
+/**
+ * Set a brand-new password and clear the force-change flag (atomic).
+ * Bumps `session_version` so every session minted under the old password is
+ * refused at its next request.
+ */
 export async function setUserPassword(userId: string, newPassword: string): Promise<void> {
   const passwordHash = await hashPassword(newPassword);
-  await db.user.update({ where: { id: userId }, data: { passwordHash, mustChangePassword: false } });
+  await db.user.update({
+    where: { id: userId },
+    data: { passwordHash, mustChangePassword: false, sessionVersion: { increment: 1 } },
+  });
 }
 
 export async function requireSession(): Promise<SessionPayload> {
