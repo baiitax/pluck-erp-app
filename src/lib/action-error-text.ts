@@ -19,17 +19,21 @@
 /**
  * The codes this application raises ON PURPOSE, as `CODE: sentence`.
  *
- * This is an ALLOWLIST, not a pattern. A loose `^[A-Z_]+: (.+)$` also matches a
+ * This is an ALLOWLIST, not a pattern: a loose `^[A-Z_]+: (.+)$` also matches a
  * PostgreSQL driver error such as `ERROR: relation "public.flock_batches" does
  * not exist`, and would have echoed a schema detail to the browser.
+ *
+ * Every entry below is raised somewhere in `src/` — keep it that way. (Verified
+ * set: FORBIDDEN, HOUSE_CODE_TAKEN, ITEM_CODE_TAKEN, SITE_CODE_TAKEN,
+ * WITHDRAWAL_LOCK, SELF_APPROVAL_NOT_PERMITTED, JUSTIFICATION_REQUIRED.)
  */
 const KNOWN_CODES = new Set([
   'SELF_APPROVAL_NOT_PERMITTED',
   'JUSTIFICATION_REQUIRED',
   'WITHDRAWAL_LOCK',
-  'FISCAL_PERIOD_CLOSED',
-  'INSUFFICIENT_STOCK',
-  'VALIDATION',
+  'HOUSE_CODE_TAKEN',
+  'ITEM_CODE_TAKEN',
+  'SITE_CODE_TAKEN',
 ]);
 
 /** Next prefixes server-action failures with a `Digest:` line in production. */
@@ -66,6 +70,7 @@ export function describeActionError(error: unknown): string {
   if (/^(SELF_APPROVAL_NOT_PERMITTED|JUSTIFICATION_REQUIRED|WITHDRAWAL_LOCK)/.test(message)) {
     return message.slice(0, 240);
   }
+  if (KNOWN_CODES.has(coded?.[1] ?? '')) return coded![2]!.slice(0, 240);
 
   // A constraint/trigger message that names the rule (a closed fiscal period,
   // a stock shortfall) is still actionable; a connection/driver error is not.

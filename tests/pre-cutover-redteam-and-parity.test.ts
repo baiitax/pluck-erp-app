@@ -412,6 +412,15 @@ describe('operator-facing error text (audit 1.5)', () => {
   it('maps an expired session to a plain sentence', () => {
     expect(describeActionError(new Error('UNAUTHENTICATED'))).toContain('session has expired');
   });
+
+  it('unwraps every code the application actually raises', () => {
+    for (const code of [
+      'SELF_APPROVAL_NOT_PERMITTED', 'JUSTIFICATION_REQUIRED', 'WITHDRAWAL_LOCK',
+      'HOUSE_CODE_TAKEN', 'ITEM_CODE_TAKEN', 'SITE_CODE_TAKEN',
+    ]) {
+      expect(describeActionError(new Error(`${code}: the sentence`)), code).toBe('the sentence');
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------
