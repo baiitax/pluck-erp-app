@@ -169,6 +169,30 @@ export async function runBooksReview(
     items: negativeCash.map((c) => ({ label: `${c.code} · ${c.name}`, href: `/accounting/chart-of-accounts?account=${c.code}`, amount: `₦${c.balance.toFixed(2)}` })),
   });
 
+  // 9. Statement-centric checks: running-balance continuity must foot and no
+  //    line may still be carrying a balance break in the period. A statement
+  //    that does not foot means a row was misread or is missing — closing on
+  //    it would freeze an error into the ledger.
+  const breaks = await client.bankStatementFeedLine.findMany({
+    where: { txDate: { gte: start, lte: end }, balanceCheckDelta: { not: '0' } },
+    select: { id: true, traceCode: true, txDate: true, description: true, balanceCheckDelta: true },
+    orderBy: [{ txDate: 'asc' }],
+    take: 50,
+  });
+  points.push({
+    key: 'STATEMENT_BALANCE_CONTINUITY', title: 'Statement running balances foot',
+    severity: breaks.length === 0 ? 'OK' : 'FAIL',
+    count: breaks.length,
+    message: breaks.length === 0
+      ? 'No imported statement line in the period breaks the running-balance continuity chain.'
+      : `${breaks.length} statement line(s) do not follow from the previous running balance — the statement does not foot.`,
+    items: breaks.map((b) => ({
+      label: `${b.traceCode ?? b.txDate.toISOString().slice(0, 10)} · ${b.description.slice(0, 60)}`,
+      href: `/accounting/bank-feeds?status=FOR_REVIEW&line=${b.id}&filter=breaks`,
+      amount: `Δ ₦${money(b.balanceCheckDelta).toFixed(2)}`,
+    })),
+  });
+
   const hasFail = points.some((p) => p.severity === 'FAIL');
   const hasWarn = points.some((p) => p.severity === 'WARN');
   const overallSeverity: ReviewSeverity = hasFail ? 'FAIL' : hasWarn ? 'WARN' : 'OK';

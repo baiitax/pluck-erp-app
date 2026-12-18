@@ -589,6 +589,15 @@ export function NewBankRuleDrawer({ accounts, taxCodes }: { accounts: GlAccountO
             <Select name="taxCodeId" defaultValue=""><option value="">None</option>{taxCodes.map((t) => <option key={t.id} value={t.id}>{t.code} — {t.name}</option>)}</Select>
           </Field>
           <div className="sm:col-span-2">
+            <label className="flex w-full items-start gap-2 rounded-xl border border-cfo-line bg-cfo-surface-2/60 px-3 py-2 text-[11px] text-cfo-muted">
+              <input type="checkbox" name="autoConfirm" value="1" className="mt-0.5 h-3.5 w-3.5 accent-[#0C8838]" />
+              <span>
+                <strong className="text-cfo-ink">Auto-categorise on import</strong> — when a statement is imported, code any line this rule matches straight away
+                (journal posted through the normal locked workflow). Leave unticked and the rule only appears as a one-click suggestion.
+              </span>
+            </label>
+          </div>
+          <div className="sm:col-span-2">
             <button type="submit" className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#111C09] px-4 text-[13px] font-bold text-white">Save rule</button>
           </div>
         </FormShell>
@@ -602,19 +611,26 @@ export function NewBankRuleDrawer({ accounts, taxCodes }: { accounts: GlAccountO
 // ---------------------------------------------------------------------------
 
 export function NewReconciliationDrawer({
-  banks, transactions,
+  banks, transactions, prefill,
 }: {
   banks: Array<{ id: string; label: string }>;
   transactions: Array<{ id: string; bankAccountId: string; label: string; amount: string; direction: string; date: string }>;
+  /** Carried from a statement trace: the account, period and closing balance the statement proved. */
+  prefill?: { bankAccountId?: string; statementEndingBalance?: string; statementStartDate?: string; statementEndDate?: string };
 }) {
   const [open, setOpen] = useState(false);
-  const [bankId, setBankId] = useState('');
+  const [bankId, setBankId] = useState(prefill?.bankAccountId ?? '');
   const visible = transactions.filter((t) => t.bankAccountId === bankId);
   return (
     <>
-      <TriggerButton label="New reconciliation" onClick={() => setOpen(true)} variant="dark" />
+      <TriggerButton label={prefill?.statementEndingBalance ? 'New reconciliation (prefilled)' : 'New reconciliation'} onClick={() => setOpen(true)} variant="dark" />
       <SlideOverDrawer open={open} onClose={() => setOpen(false)} title="New bank reconciliation" subtitle="Enter the statement ending balance, tick every cleared transaction, then save the draft." width="2xl">
         <FormShell action={saveBankReconciliationAction} onSuccess={() => setOpen(false)} className="space-y-3.5">
+          {prefill?.statementEndingBalance && (
+            <p className="rounded-lg border border-cfo-green/30 bg-cfo-green-soft px-3 py-2 text-[11.5px] text-cfo-green">
+              Prefilled from the imported statement — ending balance, period and account came from the statement file itself, not from typing.
+            </p>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Bank account">
               <Select name="bankAccountId" required value={bankId} onChange={(e) => setBankId(e.target.value)}>
@@ -622,9 +638,9 @@ export function NewReconciliationDrawer({
                 {banks.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
               </Select>
             </Field>
-            <Field label="Statement ending balance (₦)"><TextInput name="statementEndingBalance" type="number" step="0.01" required placeholder="From the bank statement" /></Field>
-            <Field label="Statement start date"><TextInput name="statementStartDate" type="date" required defaultValue={today().slice(0, 8) + '01'} /></Field>
-            <Field label="Statement end date"><TextInput name="statementEndDate" type="date" required defaultValue={today()} /></Field>
+            <Field label="Statement ending balance (₦)"><TextInput name="statementEndingBalance" type="number" step="0.01" required placeholder="From the bank statement" defaultValue={prefill?.statementEndingBalance ?? ''} /></Field>
+            <Field label="Statement start date"><TextInput name="statementStartDate" type="date" required defaultValue={prefill?.statementStartDate || (today().slice(0, 8) + '01')} /></Field>
+            <Field label="Statement end date"><TextInput name="statementEndDate" type="date" required defaultValue={prefill?.statementEndDate || today()} /></Field>
           </div>
 
           {bankId && (

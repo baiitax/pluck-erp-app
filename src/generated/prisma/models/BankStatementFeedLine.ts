@@ -30,12 +30,20 @@ export type BankStatementFeedLineAvgAggregateOutputType = {
   amount: runtime.Decimal | null
   runningStatementBalance: runtime.Decimal | null
   matchConfidencePct: number | null
+  excelRowNumber: number | null
+  debitAmount: runtime.Decimal | null
+  creditAmount: runtime.Decimal | null
+  balanceCheckDelta: runtime.Decimal | null
 }
 
 export type BankStatementFeedLineSumAggregateOutputType = {
   amount: runtime.Decimal | null
   runningStatementBalance: runtime.Decimal | null
   matchConfidencePct: number | null
+  excelRowNumber: number | null
+  debitAmount: runtime.Decimal | null
+  creditAmount: runtime.Decimal | null
+  balanceCheckDelta: runtime.Decimal | null
 }
 
 export type BankStatementFeedLineMinAggregateOutputType = {
@@ -60,6 +68,15 @@ export type BankStatementFeedLineMinAggregateOutputType = {
   processedById: string | null
   processedAt: Date | null
   createdAt: Date | null
+  traceCode: string | null
+  excelRowNumber: number | null
+  rawDateText: string | null
+  rawNarration: string | null
+  debitAmount: runtime.Decimal | null
+  creditAmount: runtime.Decimal | null
+  balanceCheckDelta: runtime.Decimal | null
+  resolutionMode: string | null
+  pairedTransferFeedLineId: string | null
 }
 
 export type BankStatementFeedLineMaxAggregateOutputType = {
@@ -84,6 +101,15 @@ export type BankStatementFeedLineMaxAggregateOutputType = {
   processedById: string | null
   processedAt: Date | null
   createdAt: Date | null
+  traceCode: string | null
+  excelRowNumber: number | null
+  rawDateText: string | null
+  rawNarration: string | null
+  debitAmount: runtime.Decimal | null
+  creditAmount: runtime.Decimal | null
+  balanceCheckDelta: runtime.Decimal | null
+  resolutionMode: string | null
+  pairedTransferFeedLineId: string | null
 }
 
 export type BankStatementFeedLineCountAggregateOutputType = {
@@ -108,6 +134,15 @@ export type BankStatementFeedLineCountAggregateOutputType = {
   processedById: number
   processedAt: number
   createdAt: number
+  traceCode: number
+  excelRowNumber: number
+  rawDateText: number
+  rawNarration: number
+  debitAmount: number
+  creditAmount: number
+  balanceCheckDelta: number
+  resolutionMode: number
+  pairedTransferFeedLineId: number
   _all: number
 }
 
@@ -116,12 +151,20 @@ export type BankStatementFeedLineAvgAggregateInputType = {
   amount?: true
   runningStatementBalance?: true
   matchConfidencePct?: true
+  excelRowNumber?: true
+  debitAmount?: true
+  creditAmount?: true
+  balanceCheckDelta?: true
 }
 
 export type BankStatementFeedLineSumAggregateInputType = {
   amount?: true
   runningStatementBalance?: true
   matchConfidencePct?: true
+  excelRowNumber?: true
+  debitAmount?: true
+  creditAmount?: true
+  balanceCheckDelta?: true
 }
 
 export type BankStatementFeedLineMinAggregateInputType = {
@@ -146,6 +189,15 @@ export type BankStatementFeedLineMinAggregateInputType = {
   processedById?: true
   processedAt?: true
   createdAt?: true
+  traceCode?: true
+  excelRowNumber?: true
+  rawDateText?: true
+  rawNarration?: true
+  debitAmount?: true
+  creditAmount?: true
+  balanceCheckDelta?: true
+  resolutionMode?: true
+  pairedTransferFeedLineId?: true
 }
 
 export type BankStatementFeedLineMaxAggregateInputType = {
@@ -170,6 +222,15 @@ export type BankStatementFeedLineMaxAggregateInputType = {
   processedById?: true
   processedAt?: true
   createdAt?: true
+  traceCode?: true
+  excelRowNumber?: true
+  rawDateText?: true
+  rawNarration?: true
+  debitAmount?: true
+  creditAmount?: true
+  balanceCheckDelta?: true
+  resolutionMode?: true
+  pairedTransferFeedLineId?: true
 }
 
 export type BankStatementFeedLineCountAggregateInputType = {
@@ -194,6 +255,15 @@ export type BankStatementFeedLineCountAggregateInputType = {
   processedById?: true
   processedAt?: true
   createdAt?: true
+  traceCode?: true
+  excelRowNumber?: true
+  rawDateText?: true
+  rawNarration?: true
+  debitAmount?: true
+  creditAmount?: true
+  balanceCheckDelta?: true
+  resolutionMode?: true
+  pairedTransferFeedLineId?: true
   _all?: true
 }
 
@@ -305,6 +375,15 @@ export type BankStatementFeedLineGroupByOutputType = {
   processedById: string | null
   processedAt: Date | null
   createdAt: Date
+  traceCode: string | null
+  excelRowNumber: number
+  rawDateText: string | null
+  rawNarration: string
+  debitAmount: runtime.Decimal
+  creditAmount: runtime.Decimal
+  balanceCheckDelta: runtime.Decimal
+  resolutionMode: string | null
+  pairedTransferFeedLineId: string | null
   _count: BankStatementFeedLineCountAggregateOutputType | null
   _avg: BankStatementFeedLineAvgAggregateOutputType | null
   _sum: BankStatementFeedLineSumAggregateOutputType | null
@@ -352,12 +431,24 @@ export type BankStatementFeedLineWhereInput = {
   processedById?: Prisma.UuidNullableFilter<"BankStatementFeedLine"> | string | null
   processedAt?: Prisma.DateTimeNullableFilter<"BankStatementFeedLine"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BankStatementFeedLine"> | Date | string
+  traceCode?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  excelRowNumber?: Prisma.IntFilter<"BankStatementFeedLine"> | number
+  rawDateText?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  rawNarration?: Prisma.StringFilter<"BankStatementFeedLine"> | string
+  debitAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  pairedTransferFeedLineId?: Prisma.UuidNullableFilter<"BankStatementFeedLine"> | string | null
   importBatch?: Prisma.XOR<Prisma.BankStatementImportScalarRelationFilter, Prisma.BankStatementImportWhereInput>
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   appliedRule?: Prisma.XOR<Prisma.BankFeedRuleNullableScalarRelationFilter, Prisma.BankFeedRuleWhereInput> | null
   matchedBankTx?: Prisma.XOR<Prisma.BankTransactionNullableScalarRelationFilter, Prisma.BankTransactionWhereInput> | null
   postedJournalEntry?: Prisma.XOR<Prisma.JournalEntryNullableScalarRelationFilter, Prisma.JournalEntryWhereInput> | null
   processedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  allocations?: Prisma.BankFeedAllocationListRelationFilter
+  spawnedBankTransactions?: Prisma.BankTransactionListRelationFilter
+  spawnedJournalEntries?: Prisma.JournalEntryListRelationFilter
 }
 
 export type BankStatementFeedLineOrderByWithRelationInput = {
@@ -382,18 +473,32 @@ export type BankStatementFeedLineOrderByWithRelationInput = {
   processedById?: Prisma.SortOrderInput | Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  traceCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  rawDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawNarration?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
+  resolutionMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairedTransferFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
   importBatch?: Prisma.BankStatementImportOrderByWithRelationInput
   bankAccount?: Prisma.BankAccountOrderByWithRelationInput
   appliedRule?: Prisma.BankFeedRuleOrderByWithRelationInput
   matchedBankTx?: Prisma.BankTransactionOrderByWithRelationInput
   postedJournalEntry?: Prisma.JournalEntryOrderByWithRelationInput
   processedBy?: Prisma.UserOrderByWithRelationInput
+  allocations?: Prisma.BankFeedAllocationOrderByRelationAggregateInput
+  spawnedBankTransactions?: Prisma.BankTransactionOrderByRelationAggregateInput
+  spawnedJournalEntries?: Prisma.JournalEntryOrderByRelationAggregateInput
 }
 
 export type BankStatementFeedLineWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   rowFingerprint?: string
   matchedBankTransactionId?: string
+  traceCode?: string
+  pairedTransferFeedLineId?: string
   AND?: Prisma.BankStatementFeedLineWhereInput | Prisma.BankStatementFeedLineWhereInput[]
   OR?: Prisma.BankStatementFeedLineWhereInput[]
   NOT?: Prisma.BankStatementFeedLineWhereInput | Prisma.BankStatementFeedLineWhereInput[]
@@ -415,13 +520,23 @@ export type BankStatementFeedLineWhereUniqueInput = Prisma.AtLeast<{
   processedById?: Prisma.UuidNullableFilter<"BankStatementFeedLine"> | string | null
   processedAt?: Prisma.DateTimeNullableFilter<"BankStatementFeedLine"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BankStatementFeedLine"> | Date | string
+  excelRowNumber?: Prisma.IntFilter<"BankStatementFeedLine"> | number
+  rawDateText?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  rawNarration?: Prisma.StringFilter<"BankStatementFeedLine"> | string
+  debitAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
   importBatch?: Prisma.XOR<Prisma.BankStatementImportScalarRelationFilter, Prisma.BankStatementImportWhereInput>
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   appliedRule?: Prisma.XOR<Prisma.BankFeedRuleNullableScalarRelationFilter, Prisma.BankFeedRuleWhereInput> | null
   matchedBankTx?: Prisma.XOR<Prisma.BankTransactionNullableScalarRelationFilter, Prisma.BankTransactionWhereInput> | null
   postedJournalEntry?: Prisma.XOR<Prisma.JournalEntryNullableScalarRelationFilter, Prisma.JournalEntryWhereInput> | null
   processedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "rowFingerprint" | "matchedBankTransactionId">
+  allocations?: Prisma.BankFeedAllocationListRelationFilter
+  spawnedBankTransactions?: Prisma.BankTransactionListRelationFilter
+  spawnedJournalEntries?: Prisma.JournalEntryListRelationFilter
+}, "id" | "rowFingerprint" | "matchedBankTransactionId" | "traceCode" | "pairedTransferFeedLineId">
 
 export type BankStatementFeedLineOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -445,6 +560,15 @@ export type BankStatementFeedLineOrderByWithAggregationInput = {
   processedById?: Prisma.SortOrderInput | Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  traceCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  rawDateText?: Prisma.SortOrderInput | Prisma.SortOrder
+  rawNarration?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
+  resolutionMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairedTransferFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BankStatementFeedLineCountOrderByAggregateInput
   _avg?: Prisma.BankStatementFeedLineAvgOrderByAggregateInput
   _max?: Prisma.BankStatementFeedLineMaxOrderByAggregateInput
@@ -477,6 +601,15 @@ export type BankStatementFeedLineScalarWhereWithAggregatesInput = {
   processedById?: Prisma.UuidNullableWithAggregatesFilter<"BankStatementFeedLine"> | string | null
   processedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BankStatementFeedLine"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankStatementFeedLine"> | Date | string
+  traceCode?: Prisma.StringNullableWithAggregatesFilter<"BankStatementFeedLine"> | string | null
+  excelRowNumber?: Prisma.IntWithAggregatesFilter<"BankStatementFeedLine"> | number
+  rawDateText?: Prisma.StringNullableWithAggregatesFilter<"BankStatementFeedLine"> | string | null
+  rawNarration?: Prisma.StringWithAggregatesFilter<"BankStatementFeedLine"> | string
+  debitAmount?: Prisma.DecimalWithAggregatesFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalWithAggregatesFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalWithAggregatesFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.StringNullableWithAggregatesFilter<"BankStatementFeedLine"> | string | null
+  pairedTransferFeedLineId?: Prisma.UuidNullableWithAggregatesFilter<"BankStatementFeedLine"> | string | null
 }
 
 export type BankStatementFeedLineCreateInput = {
@@ -495,12 +628,24 @@ export type BankStatementFeedLineCreateInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateInput = {
@@ -525,6 +670,18 @@ export type BankStatementFeedLineUncheckedCreateInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUpdateInput = {
@@ -543,12 +700,24 @@ export type BankStatementFeedLineUpdateInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateInput = {
@@ -573,6 +742,18 @@ export type BankStatementFeedLineUncheckedUpdateInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineCreateManyInput = {
@@ -597,6 +778,15 @@ export type BankStatementFeedLineCreateManyInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateManyMutationInput = {
@@ -615,6 +805,15 @@ export type BankStatementFeedLineUpdateManyMutationInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyInput = {
@@ -639,6 +838,15 @@ export type BankStatementFeedLineUncheckedUpdateManyInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineListRelationFilter = {
@@ -649,6 +857,11 @@ export type BankStatementFeedLineListRelationFilter = {
 
 export type BankStatementFeedLineOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BankStatementFeedLineNullableScalarRelationFilter = {
+  is?: Prisma.BankStatementFeedLineWhereInput | null
+  isNot?: Prisma.BankStatementFeedLineWhereInput | null
 }
 
 export type BankStatementFeedLineCountOrderByAggregateInput = {
@@ -673,12 +886,25 @@ export type BankStatementFeedLineCountOrderByAggregateInput = {
   processedById?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  traceCode?: Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  rawDateText?: Prisma.SortOrder
+  rawNarration?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
+  resolutionMode?: Prisma.SortOrder
+  pairedTransferFeedLineId?: Prisma.SortOrder
 }
 
 export type BankStatementFeedLineAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   runningStatementBalance?: Prisma.SortOrder
   matchConfidencePct?: Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
 }
 
 export type BankStatementFeedLineMaxOrderByAggregateInput = {
@@ -703,6 +929,15 @@ export type BankStatementFeedLineMaxOrderByAggregateInput = {
   processedById?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  traceCode?: Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  rawDateText?: Prisma.SortOrder
+  rawNarration?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
+  resolutionMode?: Prisma.SortOrder
+  pairedTransferFeedLineId?: Prisma.SortOrder
 }
 
 export type BankStatementFeedLineMinOrderByAggregateInput = {
@@ -727,17 +962,30 @@ export type BankStatementFeedLineMinOrderByAggregateInput = {
   processedById?: Prisma.SortOrder
   processedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  traceCode?: Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  rawDateText?: Prisma.SortOrder
+  rawNarration?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
+  resolutionMode?: Prisma.SortOrder
+  pairedTransferFeedLineId?: Prisma.SortOrder
 }
 
 export type BankStatementFeedLineSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   runningStatementBalance?: Prisma.SortOrder
   matchConfidencePct?: Prisma.SortOrder
+  excelRowNumber?: Prisma.SortOrder
+  debitAmount?: Prisma.SortOrder
+  creditAmount?: Prisma.SortOrder
+  balanceCheckDelta?: Prisma.SortOrder
 }
 
-export type BankStatementFeedLineNullableScalarRelationFilter = {
-  is?: Prisma.BankStatementFeedLineWhereInput | null
-  isNot?: Prisma.BankStatementFeedLineWhereInput | null
+export type BankStatementFeedLineScalarRelationFilter = {
+  is?: Prisma.BankStatementFeedLineWhereInput
+  isNot?: Prisma.BankStatementFeedLineWhereInput
 }
 
 export type BankStatementFeedLineCreateNestedManyWithoutProcessedByInput = {
@@ -824,6 +1072,12 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutBankAccountNestedInpu
   deleteMany?: Prisma.BankStatementFeedLineScalarWhereInput | Prisma.BankStatementFeedLineScalarWhereInput[]
 }
 
+export type BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedJournalEntriesInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutSpawnedJournalEntriesInput
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+}
+
 export type BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput = {
   create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutPostedJournalEntryInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutPostedJournalEntryInput> | Prisma.BankStatementFeedLineCreateWithoutPostedJournalEntryInput[] | Prisma.BankStatementFeedLineUncheckedCreateWithoutPostedJournalEntryInput[]
   connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput | Prisma.BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput[]
@@ -836,6 +1090,16 @@ export type BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEn
   connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput | Prisma.BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput[]
   createMany?: Prisma.BankStatementFeedLineCreateManyPostedJournalEntryInputEnvelope
   connect?: Prisma.BankStatementFeedLineWhereUniqueInput | Prisma.BankStatementFeedLineWhereUniqueInput[]
+}
+
+export type BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedJournalEntriesInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutSpawnedJournalEntriesInput
+  upsert?: Prisma.BankStatementFeedLineUpsertWithoutSpawnedJournalEntriesInput
+  disconnect?: Prisma.BankStatementFeedLineWhereInput | boolean
+  delete?: Prisma.BankStatementFeedLineWhereInput | boolean
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankStatementFeedLineUpdateToOneWithWhereWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUpdateWithoutSpawnedJournalEntriesInput>, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedJournalEntriesInput>
 }
 
 export type BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput = {
@@ -916,6 +1180,20 @@ export type EnumBankFeedLineStatusFieldUpdateOperationsInput = {
   set?: $Enums.BankFeedLineStatus
 }
 
+export type BankStatementFeedLineCreateNestedOneWithoutAllocationsInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutAllocationsInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutAllocationsInput
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+}
+
+export type BankStatementFeedLineUpdateOneRequiredWithoutAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutAllocationsInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutAllocationsInput
+  upsert?: Prisma.BankStatementFeedLineUpsertWithoutAllocationsInput
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankStatementFeedLineUpdateToOneWithWhereWithoutAllocationsInput, Prisma.BankStatementFeedLineUpdateWithoutAllocationsInput>, Prisma.BankStatementFeedLineUncheckedUpdateWithoutAllocationsInput>
+}
+
 export type BankStatementFeedLineCreateNestedManyWithoutAppliedRuleInput = {
   create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutAppliedRuleInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutAppliedRuleInput> | Prisma.BankStatementFeedLineCreateWithoutAppliedRuleInput[] | Prisma.BankStatementFeedLineUncheckedCreateWithoutAppliedRuleInput[]
   connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutAppliedRuleInput | Prisma.BankStatementFeedLineCreateOrConnectWithoutAppliedRuleInput[]
@@ -958,6 +1236,12 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutAppliedRuleNestedInpu
   deleteMany?: Prisma.BankStatementFeedLineScalarWhereInput | Prisma.BankStatementFeedLineScalarWhereInput[]
 }
 
+export type BankStatementFeedLineCreateNestedOneWithoutSpawnedBankTransactionsInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedBankTransactionsInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutSpawnedBankTransactionsInput
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+}
+
 export type BankStatementFeedLineCreateNestedOneWithoutMatchedBankTxInput = {
   create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutMatchedBankTxInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutMatchedBankTxInput>
   connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutMatchedBankTxInput
@@ -968,6 +1252,16 @@ export type BankStatementFeedLineUncheckedCreateNestedOneWithoutMatchedBankTxInp
   create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutMatchedBankTxInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutMatchedBankTxInput>
   connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutMatchedBankTxInput
   connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+}
+
+export type BankStatementFeedLineUpdateOneWithoutSpawnedBankTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedBankTransactionsInput>
+  connectOrCreate?: Prisma.BankStatementFeedLineCreateOrConnectWithoutSpawnedBankTransactionsInput
+  upsert?: Prisma.BankStatementFeedLineUpsertWithoutSpawnedBankTransactionsInput
+  disconnect?: Prisma.BankStatementFeedLineWhereInput | boolean
+  delete?: Prisma.BankStatementFeedLineWhereInput | boolean
+  connect?: Prisma.BankStatementFeedLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankStatementFeedLineUpdateToOneWithWhereWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUpdateWithoutSpawnedBankTransactionsInput>, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedBankTransactionsInput>
 }
 
 export type BankStatementFeedLineUpdateOneWithoutMatchedBankTxNestedInput = {
@@ -1006,11 +1300,23 @@ export type BankStatementFeedLineCreateWithoutProcessedByInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutProcessedByInput = {
@@ -1034,6 +1340,18 @@ export type BankStatementFeedLineUncheckedCreateWithoutProcessedByInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutProcessedByInput = {
@@ -1087,6 +1405,15 @@ export type BankStatementFeedLineScalarWhereInput = {
   processedById?: Prisma.UuidNullableFilter<"BankStatementFeedLine"> | string | null
   processedAt?: Prisma.DateTimeNullableFilter<"BankStatementFeedLine"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BankStatementFeedLine"> | Date | string
+  traceCode?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  excelRowNumber?: Prisma.IntFilter<"BankStatementFeedLine"> | number
+  rawDateText?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  rawNarration?: Prisma.StringFilter<"BankStatementFeedLine"> | string
+  debitAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFilter<"BankStatementFeedLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.StringNullableFilter<"BankStatementFeedLine"> | string | null
+  pairedTransferFeedLineId?: Prisma.UuidNullableFilter<"BankStatementFeedLine"> | string | null
 }
 
 export type BankStatementFeedLineCreateWithoutBankAccountInput = {
@@ -1105,11 +1432,23 @@ export type BankStatementFeedLineCreateWithoutBankAccountInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutBankAccountInput = {
@@ -1133,6 +1472,18 @@ export type BankStatementFeedLineUncheckedCreateWithoutBankAccountInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutBankAccountInput = {
@@ -1161,6 +1512,81 @@ export type BankStatementFeedLineUpdateManyWithWhereWithoutBankAccountInput = {
   data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateManyMutationInput, Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutBankAccountInput>
 }
 
+export type BankStatementFeedLineCreateWithoutSpawnedJournalEntriesInput = {
+  id?: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  excludedReason?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
+  bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
+  appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
+  matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
+  postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
+  processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineUncheckedCreateWithoutSpawnedJournalEntriesInput = {
+  id?: string
+  importId: string
+  bankAccountId: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  matchedBankTransactionId?: string | null
+  postedJournalEntryId?: string | null
+  appliedRuleId?: string | null
+  excludedReason?: string | null
+  processedById?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineCreateOrConnectWithoutSpawnedJournalEntriesInput = {
+  where: Prisma.BankStatementFeedLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedJournalEntriesInput>
+}
+
 export type BankStatementFeedLineCreateWithoutPostedJournalEntryInput = {
   id?: string
   rowFingerprint: string
@@ -1177,11 +1603,23 @@ export type BankStatementFeedLineCreateWithoutPostedJournalEntryInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutPostedJournalEntryInput = {
@@ -1205,6 +1643,18 @@ export type BankStatementFeedLineUncheckedCreateWithoutPostedJournalEntryInput =
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput = {
@@ -1215,6 +1665,87 @@ export type BankStatementFeedLineCreateOrConnectWithoutPostedJournalEntryInput =
 export type BankStatementFeedLineCreateManyPostedJournalEntryInputEnvelope = {
   data: Prisma.BankStatementFeedLineCreateManyPostedJournalEntryInput | Prisma.BankStatementFeedLineCreateManyPostedJournalEntryInput[]
   skipDuplicates?: boolean
+}
+
+export type BankStatementFeedLineUpsertWithoutSpawnedJournalEntriesInput = {
+  update: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedJournalEntriesInput>
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedJournalEntriesInput>
+  where?: Prisma.BankStatementFeedLineWhereInput
+}
+
+export type BankStatementFeedLineUpdateToOneWithWhereWithoutSpawnedJournalEntriesInput = {
+  where?: Prisma.BankStatementFeedLineWhereInput
+  data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutSpawnedJournalEntriesInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedJournalEntriesInput>
+}
+
+export type BankStatementFeedLineUpdateWithoutSpawnedJournalEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
+  appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
+  matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
+  postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
+  processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+}
+
+export type BankStatementFeedLineUncheckedUpdateWithoutSpawnedJournalEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  importId?: Prisma.StringFieldUpdateOperationsInput | string
+  bankAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  matchedBankTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedJournalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appliedRuleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUpsertWithWhereUniqueWithoutPostedJournalEntryInput = {
@@ -1249,11 +1780,23 @@ export type BankStatementFeedLineCreateWithoutImportBatchInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutImportBatchInput = {
@@ -1277,6 +1820,18 @@ export type BankStatementFeedLineUncheckedCreateWithoutImportBatchInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutImportBatchInput = {
@@ -1305,6 +1860,162 @@ export type BankStatementFeedLineUpdateManyWithWhereWithoutImportBatchInput = {
   data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateManyMutationInput, Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchInput>
 }
 
+export type BankStatementFeedLineCreateWithoutAllocationsInput = {
+  id?: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  excludedReason?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
+  bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
+  appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
+  matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
+  postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
+  processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineUncheckedCreateWithoutAllocationsInput = {
+  id?: string
+  importId: string
+  bankAccountId: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  matchedBankTransactionId?: string | null
+  postedJournalEntryId?: string | null
+  appliedRuleId?: string | null
+  excludedReason?: string | null
+  processedById?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineCreateOrConnectWithoutAllocationsInput = {
+  where: Prisma.BankStatementFeedLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutAllocationsInput>
+}
+
+export type BankStatementFeedLineUpsertWithoutAllocationsInput = {
+  update: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutAllocationsInput>
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutAllocationsInput>
+  where?: Prisma.BankStatementFeedLineWhereInput
+}
+
+export type BankStatementFeedLineUpdateToOneWithWhereWithoutAllocationsInput = {
+  where?: Prisma.BankStatementFeedLineWhereInput
+  data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutAllocationsInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutAllocationsInput>
+}
+
+export type BankStatementFeedLineUpdateWithoutAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
+  appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
+  matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
+  postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
+  processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
+}
+
+export type BankStatementFeedLineUncheckedUpdateWithoutAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  importId?: Prisma.StringFieldUpdateOperationsInput | string
+  bankAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  matchedBankTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedJournalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appliedRuleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+}
+
 export type BankStatementFeedLineCreateWithoutAppliedRuleInput = {
   id?: string
   rowFingerprint: string
@@ -1321,11 +2032,23 @@ export type BankStatementFeedLineCreateWithoutAppliedRuleInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutAppliedRuleInput = {
@@ -1349,6 +2072,18 @@ export type BankStatementFeedLineUncheckedCreateWithoutAppliedRuleInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutAppliedRuleInput = {
@@ -1377,6 +2112,81 @@ export type BankStatementFeedLineUpdateManyWithWhereWithoutAppliedRuleInput = {
   data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateManyMutationInput, Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutAppliedRuleInput>
 }
 
+export type BankStatementFeedLineCreateWithoutSpawnedBankTransactionsInput = {
+  id?: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  excludedReason?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
+  bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
+  appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
+  matchedBankTx?: Prisma.BankTransactionCreateNestedOneWithoutFeedLineInput
+  postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
+  processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineUncheckedCreateWithoutSpawnedBankTransactionsInput = {
+  id?: string
+  importId: string
+  bankAccountId: string
+  rowFingerprint: string
+  txDate: Date | string
+  valueDate?: Date | string | null
+  description: string
+  externalReference?: string | null
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.BankFeedLineStatus
+  suggestedBankTxId?: string | null
+  matchConfidencePct?: number | null
+  matchedBankTransactionId?: string | null
+  postedJournalEntryId?: string | null
+  appliedRuleId?: string | null
+  excludedReason?: string | null
+  processedById?: string | null
+  processedAt?: Date | string | null
+  createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
+}
+
+export type BankStatementFeedLineCreateOrConnectWithoutSpawnedBankTransactionsInput = {
+  where: Prisma.BankStatementFeedLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedBankTransactionsInput>
+}
+
 export type BankStatementFeedLineCreateWithoutMatchedBankTxInput = {
   id?: string
   rowFingerprint: string
@@ -1393,11 +2203,23 @@ export type BankStatementFeedLineCreateWithoutMatchedBankTxInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
   importBatch: Prisma.BankStatementImportCreateNestedOneWithoutFeedLinesInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutFeedLinesInput
   appliedRule?: Prisma.BankFeedRuleCreateNestedOneWithoutFeedLinesInput
   postedJournalEntry?: Prisma.JournalEntryCreateNestedOneWithoutBankFeedLinesInput
   processedBy?: Prisma.UserCreateNestedOneWithoutProcessedBankFeedLinesInput
+  allocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineUncheckedCreateWithoutMatchedBankTxInput = {
@@ -1421,11 +2243,104 @@ export type BankStatementFeedLineUncheckedCreateWithoutMatchedBankTxInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFeedLineInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput
 }
 
 export type BankStatementFeedLineCreateOrConnectWithoutMatchedBankTxInput = {
   where: Prisma.BankStatementFeedLineWhereUniqueInput
   create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutMatchedBankTxInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutMatchedBankTxInput>
+}
+
+export type BankStatementFeedLineUpsertWithoutSpawnedBankTransactionsInput = {
+  update: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedBankTransactionsInput>
+  create: Prisma.XOR<Prisma.BankStatementFeedLineCreateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedCreateWithoutSpawnedBankTransactionsInput>
+  where?: Prisma.BankStatementFeedLineWhereInput
+}
+
+export type BankStatementFeedLineUpdateToOneWithWhereWithoutSpawnedBankTransactionsInput = {
+  where?: Prisma.BankStatementFeedLineWhereInput
+  data: Prisma.XOR<Prisma.BankStatementFeedLineUpdateWithoutSpawnedBankTransactionsInput, Prisma.BankStatementFeedLineUncheckedUpdateWithoutSpawnedBankTransactionsInput>
+}
+
+export type BankStatementFeedLineUpdateWithoutSpawnedBankTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
+  bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
+  appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
+  matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
+  postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
+  processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
+}
+
+export type BankStatementFeedLineUncheckedUpdateWithoutSpawnedBankTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  importId?: Prisma.StringFieldUpdateOperationsInput | string
+  bankAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowFingerprint?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  runningStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumBankFeedLineStatusFieldUpdateOperationsInput | $Enums.BankFeedLineStatus
+  suggestedBankTxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchConfidencePct?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  matchedBankTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedJournalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appliedRuleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUpsertWithoutMatchedBankTxInput = {
@@ -1455,11 +2370,23 @@ export type BankStatementFeedLineUpdateWithoutMatchedBankTxInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutMatchedBankTxInput = {
@@ -1483,6 +2410,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutMatchedBankTxInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineCreateManyProcessedByInput = {
@@ -1506,6 +2445,15 @@ export type BankStatementFeedLineCreateManyProcessedByInput = {
   excludedReason?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateWithoutProcessedByInput = {
@@ -1524,11 +2472,23 @@ export type BankStatementFeedLineUpdateWithoutProcessedByInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutProcessedByInput = {
@@ -1552,6 +2512,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutProcessedByInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyWithoutProcessedByInput = {
@@ -1575,6 +2547,15 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutProcessedByInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineCreateManyBankAccountInput = {
@@ -1598,6 +2579,15 @@ export type BankStatementFeedLineCreateManyBankAccountInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateWithoutBankAccountInput = {
@@ -1616,11 +2606,23 @@ export type BankStatementFeedLineUpdateWithoutBankAccountInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutBankAccountInput = {
@@ -1644,6 +2646,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutBankAccountInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyWithoutBankAccountInput = {
@@ -1667,6 +2681,15 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutBankAccountInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineCreateManyPostedJournalEntryInput = {
@@ -1690,6 +2713,15 @@ export type BankStatementFeedLineCreateManyPostedJournalEntryInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateWithoutPostedJournalEntryInput = {
@@ -1708,11 +2740,23 @@ export type BankStatementFeedLineUpdateWithoutPostedJournalEntryInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutPostedJournalEntryInput = {
@@ -1736,6 +2780,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutPostedJournalEntryInput =
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryInput = {
@@ -1759,6 +2815,15 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryInp
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineCreateManyImportBatchInput = {
@@ -1782,6 +2847,15 @@ export type BankStatementFeedLineCreateManyImportBatchInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateWithoutImportBatchInput = {
@@ -1800,11 +2874,23 @@ export type BankStatementFeedLineUpdateWithoutImportBatchInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   appliedRule?: Prisma.BankFeedRuleUpdateOneWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutImportBatchInput = {
@@ -1828,6 +2914,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutImportBatchInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchInput = {
@@ -1851,6 +2949,15 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankStatementFeedLineCreateManyAppliedRuleInput = {
@@ -1874,6 +2981,15 @@ export type BankStatementFeedLineCreateManyAppliedRuleInput = {
   processedById?: string | null
   processedAt?: Date | string | null
   createdAt?: Date | string
+  traceCode?: string | null
+  excelRowNumber?: number
+  rawDateText?: string | null
+  rawNarration?: string
+  debitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: string | null
+  pairedTransferFeedLineId?: string | null
 }
 
 export type BankStatementFeedLineUpdateWithoutAppliedRuleInput = {
@@ -1892,11 +3008,23 @@ export type BankStatementFeedLineUpdateWithoutAppliedRuleInput = {
   excludedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importBatch?: Prisma.BankStatementImportUpdateOneRequiredWithoutFeedLinesNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutFeedLinesNestedInput
   matchedBankTx?: Prisma.BankTransactionUpdateOneWithoutFeedLineNestedInput
   postedJournalEntry?: Prisma.JournalEntryUpdateOneWithoutBankFeedLinesNestedInput
   processedBy?: Prisma.UserUpdateOneWithoutProcessedBankFeedLinesNestedInput
+  allocations?: Prisma.BankFeedAllocationUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateWithoutAppliedRuleInput = {
@@ -1920,6 +3048,18 @@ export type BankStatementFeedLineUncheckedUpdateWithoutAppliedRuleInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFeedLineNestedInput
+  spawnedBankTransactions?: Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput
+  spawnedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput
 }
 
 export type BankStatementFeedLineUncheckedUpdateManyWithoutAppliedRuleInput = {
@@ -1943,8 +3083,64 @@ export type BankStatementFeedLineUncheckedUpdateManyWithoutAppliedRuleInput = {
   processedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  traceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excelRowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  rawDateText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawNarration?: Prisma.StringFieldUpdateOperationsInput | string
+  debitAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceCheckDelta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  resolutionMode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairedTransferFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type BankStatementFeedLineCountOutputType
+ */
+
+export type BankStatementFeedLineCountOutputType = {
+  allocations: number
+  spawnedBankTransactions: number
+  spawnedJournalEntries: number
+}
+
+export type BankStatementFeedLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  allocations?: boolean | BankStatementFeedLineCountOutputTypeCountAllocationsArgs
+  spawnedBankTransactions?: boolean | BankStatementFeedLineCountOutputTypeCountSpawnedBankTransactionsArgs
+  spawnedJournalEntries?: boolean | BankStatementFeedLineCountOutputTypeCountSpawnedJournalEntriesArgs
+}
+
+/**
+ * BankStatementFeedLineCountOutputType without action
+ */
+export type BankStatementFeedLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankStatementFeedLineCountOutputType
+   */
+  select?: Prisma.BankStatementFeedLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BankStatementFeedLineCountOutputType without action
+ */
+export type BankStatementFeedLineCountOutputTypeCountAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedAllocationWhereInput
+}
+
+/**
+ * BankStatementFeedLineCountOutputType without action
+ */
+export type BankStatementFeedLineCountOutputTypeCountSpawnedBankTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankTransactionWhereInput
+}
+
+/**
+ * BankStatementFeedLineCountOutputType without action
+ */
+export type BankStatementFeedLineCountOutputTypeCountSpawnedJournalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JournalEntryWhereInput
+}
 
 
 export type BankStatementFeedLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1969,12 +3165,25 @@ export type BankStatementFeedLineSelect<ExtArgs extends runtime.Types.Extensions
   processedById?: boolean
   processedAt?: boolean
   createdAt?: boolean
+  traceCode?: boolean
+  excelRowNumber?: boolean
+  rawDateText?: boolean
+  rawNarration?: boolean
+  debitAmount?: boolean
+  creditAmount?: boolean
+  balanceCheckDelta?: boolean
+  resolutionMode?: boolean
+  pairedTransferFeedLineId?: boolean
   importBatch?: boolean | Prisma.BankStatementImportDefaultArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   appliedRule?: boolean | Prisma.BankStatementFeedLine$appliedRuleArgs<ExtArgs>
   matchedBankTx?: boolean | Prisma.BankStatementFeedLine$matchedBankTxArgs<ExtArgs>
   postedJournalEntry?: boolean | Prisma.BankStatementFeedLine$postedJournalEntryArgs<ExtArgs>
   processedBy?: boolean | Prisma.BankStatementFeedLine$processedByArgs<ExtArgs>
+  allocations?: boolean | Prisma.BankStatementFeedLine$allocationsArgs<ExtArgs>
+  spawnedBankTransactions?: boolean | Prisma.BankStatementFeedLine$spawnedBankTransactionsArgs<ExtArgs>
+  spawnedJournalEntries?: boolean | Prisma.BankStatementFeedLine$spawnedJournalEntriesArgs<ExtArgs>
+  _count?: boolean | Prisma.BankStatementFeedLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bankStatementFeedLine"]>
 
 export type BankStatementFeedLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1999,6 +3208,15 @@ export type BankStatementFeedLineSelectCreateManyAndReturn<ExtArgs extends runti
   processedById?: boolean
   processedAt?: boolean
   createdAt?: boolean
+  traceCode?: boolean
+  excelRowNumber?: boolean
+  rawDateText?: boolean
+  rawNarration?: boolean
+  debitAmount?: boolean
+  creditAmount?: boolean
+  balanceCheckDelta?: boolean
+  resolutionMode?: boolean
+  pairedTransferFeedLineId?: boolean
   importBatch?: boolean | Prisma.BankStatementImportDefaultArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   appliedRule?: boolean | Prisma.BankStatementFeedLine$appliedRuleArgs<ExtArgs>
@@ -2029,6 +3247,15 @@ export type BankStatementFeedLineSelectUpdateManyAndReturn<ExtArgs extends runti
   processedById?: boolean
   processedAt?: boolean
   createdAt?: boolean
+  traceCode?: boolean
+  excelRowNumber?: boolean
+  rawDateText?: boolean
+  rawNarration?: boolean
+  debitAmount?: boolean
+  creditAmount?: boolean
+  balanceCheckDelta?: boolean
+  resolutionMode?: boolean
+  pairedTransferFeedLineId?: boolean
   importBatch?: boolean | Prisma.BankStatementImportDefaultArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   appliedRule?: boolean | Prisma.BankStatementFeedLine$appliedRuleArgs<ExtArgs>
@@ -2059,9 +3286,18 @@ export type BankStatementFeedLineSelectScalar = {
   processedById?: boolean
   processedAt?: boolean
   createdAt?: boolean
+  traceCode?: boolean
+  excelRowNumber?: boolean
+  rawDateText?: boolean
+  rawNarration?: boolean
+  debitAmount?: boolean
+  creditAmount?: boolean
+  balanceCheckDelta?: boolean
+  resolutionMode?: boolean
+  pairedTransferFeedLineId?: boolean
 }
 
-export type BankStatementFeedLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "importId" | "bankAccountId" | "rowFingerprint" | "txDate" | "valueDate" | "description" | "externalReference" | "direction" | "amount" | "runningStatementBalance" | "status" | "suggestedBankTxId" | "matchConfidencePct" | "matchedBankTransactionId" | "postedJournalEntryId" | "appliedRuleId" | "excludedReason" | "processedById" | "processedAt" | "createdAt", ExtArgs["result"]["bankStatementFeedLine"]>
+export type BankStatementFeedLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "importId" | "bankAccountId" | "rowFingerprint" | "txDate" | "valueDate" | "description" | "externalReference" | "direction" | "amount" | "runningStatementBalance" | "status" | "suggestedBankTxId" | "matchConfidencePct" | "matchedBankTransactionId" | "postedJournalEntryId" | "appliedRuleId" | "excludedReason" | "processedById" | "processedAt" | "createdAt" | "traceCode" | "excelRowNumber" | "rawDateText" | "rawNarration" | "debitAmount" | "creditAmount" | "balanceCheckDelta" | "resolutionMode" | "pairedTransferFeedLineId", ExtArgs["result"]["bankStatementFeedLine"]>
 export type BankStatementFeedLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   importBatch?: boolean | Prisma.BankStatementImportDefaultArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
@@ -2069,6 +3305,10 @@ export type BankStatementFeedLineInclude<ExtArgs extends runtime.Types.Extension
   matchedBankTx?: boolean | Prisma.BankStatementFeedLine$matchedBankTxArgs<ExtArgs>
   postedJournalEntry?: boolean | Prisma.BankStatementFeedLine$postedJournalEntryArgs<ExtArgs>
   processedBy?: boolean | Prisma.BankStatementFeedLine$processedByArgs<ExtArgs>
+  allocations?: boolean | Prisma.BankStatementFeedLine$allocationsArgs<ExtArgs>
+  spawnedBankTransactions?: boolean | Prisma.BankStatementFeedLine$spawnedBankTransactionsArgs<ExtArgs>
+  spawnedJournalEntries?: boolean | Prisma.BankStatementFeedLine$spawnedJournalEntriesArgs<ExtArgs>
+  _count?: boolean | Prisma.BankStatementFeedLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BankStatementFeedLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   importBatch?: boolean | Prisma.BankStatementImportDefaultArgs<ExtArgs>
@@ -2096,6 +3336,9 @@ export type $BankStatementFeedLinePayload<ExtArgs extends runtime.Types.Extensio
     matchedBankTx: Prisma.$BankTransactionPayload<ExtArgs> | null
     postedJournalEntry: Prisma.$JournalEntryPayload<ExtArgs> | null
     processedBy: Prisma.$UserPayload<ExtArgs> | null
+    allocations: Prisma.$BankFeedAllocationPayload<ExtArgs>[]
+    spawnedBankTransactions: Prisma.$BankTransactionPayload<ExtArgs>[]
+    spawnedJournalEntries: Prisma.$JournalEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2124,6 +3367,36 @@ export type $BankStatementFeedLinePayload<ExtArgs extends runtime.Types.Extensio
     processedById: string | null
     processedAt: Date | null
     createdAt: Date
+    /**
+     * Deterministic human-readable trace ref: STM-YYMM-<bank4>-<importSeq>-<rowSeq>
+     */
+    traceCode: string | null
+    /**
+     * 1-based Excel row number this line was read from.
+     */
+    excelRowNumber: number
+    /**
+     * The date cell exactly as it appeared in the spreadsheet (for audit).
+     */
+    rawDateText: string | null
+    /**
+     * The bank narration verbatim, before any truncation.
+     */
+    rawNarration: string
+    debitAmount: runtime.Decimal
+    creditAmount: runtime.Decimal
+    /**
+     * actual running balance minus the expected balance (0.00 = reconciles).
+     */
+    balanceCheckDelta: runtime.Decimal
+    /**
+     * DIRECT_CATEGORIZE | SPLIT_CATEGORIZE | SUBLEDGER_MATCH | INTERBANK_TRANSFER | IMPREST_TRANSFER | RULE_AUTO
+     */
+    resolutionMode: string | null
+    /**
+     * The sister feed line of an inter-bank transfer (closed when either side resolves).
+     */
+    pairedTransferFeedLineId: string | null
   }, ExtArgs["result"]["bankStatementFeedLine"]>
   composites: {}
 }
@@ -2524,6 +3797,9 @@ export interface Prisma__BankStatementFeedLineClient<T, Null = never, ExtArgs ex
   matchedBankTx<T extends Prisma.BankStatementFeedLine$matchedBankTxArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$matchedBankTxArgs<ExtArgs>>): Prisma.Prisma__BankTransactionClient<runtime.Types.Result.GetResult<Prisma.$BankTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   postedJournalEntry<T extends Prisma.BankStatementFeedLine$postedJournalEntryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$postedJournalEntryArgs<ExtArgs>>): Prisma.Prisma__JournalEntryClient<runtime.Types.Result.GetResult<Prisma.$JournalEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   processedBy<T extends Prisma.BankStatementFeedLine$processedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$processedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  allocations<T extends Prisma.BankStatementFeedLine$allocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  spawnedBankTransactions<T extends Prisma.BankStatementFeedLine$spawnedBankTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$spawnedBankTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  spawnedJournalEntries<T extends Prisma.BankStatementFeedLine$spawnedJournalEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankStatementFeedLine$spawnedJournalEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2574,6 +3850,15 @@ export interface BankStatementFeedLineFieldRefs {
   readonly processedById: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
   readonly processedAt: Prisma.FieldRef<"BankStatementFeedLine", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"BankStatementFeedLine", 'DateTime'>
+  readonly traceCode: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
+  readonly excelRowNumber: Prisma.FieldRef<"BankStatementFeedLine", 'Int'>
+  readonly rawDateText: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
+  readonly rawNarration: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
+  readonly debitAmount: Prisma.FieldRef<"BankStatementFeedLine", 'Decimal'>
+  readonly creditAmount: Prisma.FieldRef<"BankStatementFeedLine", 'Decimal'>
+  readonly balanceCheckDelta: Prisma.FieldRef<"BankStatementFeedLine", 'Decimal'>
+  readonly resolutionMode: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
+  readonly pairedTransferFeedLineId: Prisma.FieldRef<"BankStatementFeedLine", 'String'>
 }
     
 
@@ -3048,6 +4333,78 @@ export type BankStatementFeedLine$processedByArgs<ExtArgs extends runtime.Types.
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * BankStatementFeedLine.allocations
+ */
+export type BankStatementFeedLine$allocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedAllocation
+   */
+  select?: Prisma.BankFeedAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedAllocation
+   */
+  omit?: Prisma.BankFeedAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedAllocationInclude<ExtArgs> | null
+  where?: Prisma.BankFeedAllocationWhereInput
+  orderBy?: Prisma.BankFeedAllocationOrderByWithRelationInput | Prisma.BankFeedAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedAllocationScalarFieldEnum | Prisma.BankFeedAllocationScalarFieldEnum[]
+}
+
+/**
+ * BankStatementFeedLine.spawnedBankTransactions
+ */
+export type BankStatementFeedLine$spawnedBankTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankTransaction
+   */
+  select?: Prisma.BankTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankTransaction
+   */
+  omit?: Prisma.BankTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankTransactionInclude<ExtArgs> | null
+  where?: Prisma.BankTransactionWhereInput
+  orderBy?: Prisma.BankTransactionOrderByWithRelationInput | Prisma.BankTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.BankTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankTransactionScalarFieldEnum | Prisma.BankTransactionScalarFieldEnum[]
+}
+
+/**
+ * BankStatementFeedLine.spawnedJournalEntries
+ */
+export type BankStatementFeedLine$spawnedJournalEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JournalEntry
+   */
+  select?: Prisma.JournalEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JournalEntry
+   */
+  omit?: Prisma.JournalEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JournalEntryInclude<ExtArgs> | null
+  where?: Prisma.JournalEntryWhereInput
+  orderBy?: Prisma.JournalEntryOrderByWithRelationInput | Prisma.JournalEntryOrderByWithRelationInput[]
+  cursor?: Prisma.JournalEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JournalEntryScalarFieldEnum | Prisma.JournalEntryScalarFieldEnum[]
 }
 
 /**

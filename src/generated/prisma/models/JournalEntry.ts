@@ -46,6 +46,7 @@ export type JournalEntryMinAggregateOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   controlOverrideReason: string | null
+  statementFeedLineId: string | null
 }
 
 export type JournalEntryMaxAggregateOutputType = {
@@ -70,6 +71,7 @@ export type JournalEntryMaxAggregateOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   controlOverrideReason: string | null
+  statementFeedLineId: string | null
 }
 
 export type JournalEntryCountAggregateOutputType = {
@@ -94,6 +96,7 @@ export type JournalEntryCountAggregateOutputType = {
   approvedById: number
   approvedAt: number
   controlOverrideReason: number
+  statementFeedLineId: number
   _all: number
 }
 
@@ -120,6 +123,7 @@ export type JournalEntryMinAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   controlOverrideReason?: true
+  statementFeedLineId?: true
 }
 
 export type JournalEntryMaxAggregateInputType = {
@@ -144,6 +148,7 @@ export type JournalEntryMaxAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   controlOverrideReason?: true
+  statementFeedLineId?: true
 }
 
 export type JournalEntryCountAggregateInputType = {
@@ -168,6 +173,7 @@ export type JournalEntryCountAggregateInputType = {
   approvedById?: true
   approvedAt?: true
   controlOverrideReason?: true
+  statementFeedLineId?: true
   _all?: true
 }
 
@@ -265,6 +271,7 @@ export type JournalEntryGroupByOutputType = {
   approvedById: string | null
   approvedAt: Date | null
   controlOverrideReason: string | null
+  statementFeedLineId: string | null
   _count: JournalEntryCountAggregateOutputType | null
   _min: JournalEntryMinAggregateOutputType | null
   _max: JournalEntryMaxAggregateOutputType | null
@@ -310,6 +317,8 @@ export type JournalEntryWhereInput = {
   approvedById?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"JournalEntry"> | Date | string | null
   controlOverrideReason?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
+  statementFeedLineId?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
+  statementFeedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
   postedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -345,6 +354,8 @@ export type JournalEntryOrderByWithRelationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   controlOverrideReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementFeedLine?: Prisma.BankStatementFeedLineOrderByWithRelationInput
   postedBy?: Prisma.UserOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
@@ -383,6 +394,8 @@ export type JournalEntryWhereUniqueInput = Prisma.AtLeast<{
   approvedById?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"JournalEntry"> | Date | string | null
   controlOverrideReason?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
+  statementFeedLineId?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
+  statementFeedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
   postedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -418,6 +431,7 @@ export type JournalEntryOrderByWithAggregationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   controlOverrideReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.JournalEntryCountOrderByAggregateInput
   _max?: Prisma.JournalEntryMaxOrderByAggregateInput
   _min?: Prisma.JournalEntryMinOrderByAggregateInput
@@ -448,6 +462,7 @@ export type JournalEntryScalarWhereWithAggregatesInput = {
   approvedById?: Prisma.UuidNullableWithAggregatesFilter<"JournalEntry"> | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"JournalEntry"> | Date | string | null
   controlOverrideReason?: Prisma.StringNullableWithAggregatesFilter<"JournalEntry"> | string | null
+  statementFeedLineId?: Prisma.UuidNullableWithAggregatesFilter<"JournalEntry"> | string | null
 }
 
 export type JournalEntryCreateInput = {
@@ -468,6 +483,7 @@ export type JournalEntryCreateInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -503,6 +519,7 @@ export type JournalEntryUncheckedCreateInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -530,6 +547,7 @@ export type JournalEntryUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -565,6 +583,7 @@ export type JournalEntryUncheckedUpdateInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -596,6 +615,7 @@ export type JournalEntryCreateManyInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
 }
 
 export type JournalEntryUpdateManyMutationInput = {
@@ -640,6 +660,7 @@ export type JournalEntryUncheckedUpdateManyInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JournalEntryListRelationFilter = {
@@ -674,6 +695,7 @@ export type JournalEntryCountOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   controlOverrideReason?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type JournalEntryMaxOrderByAggregateInput = {
@@ -698,6 +720,7 @@ export type JournalEntryMaxOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   controlOverrideReason?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type JournalEntryMinOrderByAggregateInput = {
@@ -722,6 +745,7 @@ export type JournalEntryMinOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   controlOverrideReason?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type JournalEntryScalarRelationFilter = {
@@ -930,6 +954,20 @@ export type JournalEntryCreateNestedOneWithoutBankFeedLinesInput = {
   connect?: Prisma.JournalEntryWhereUniqueInput
 }
 
+export type JournalEntryCreateNestedManyWithoutStatementFeedLineInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput> | Prisma.JournalEntryCreateWithoutStatementFeedLineInput[] | Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput | Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput[]
+  createMany?: Prisma.JournalEntryCreateManyStatementFeedLineInputEnvelope
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+}
+
+export type JournalEntryUncheckedCreateNestedManyWithoutStatementFeedLineInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput> | Prisma.JournalEntryCreateWithoutStatementFeedLineInput[] | Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput | Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput[]
+  createMany?: Prisma.JournalEntryCreateManyStatementFeedLineInputEnvelope
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+}
+
 export type JournalEntryUpdateOneWithoutBankFeedLinesNestedInput = {
   create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutBankFeedLinesInput, Prisma.JournalEntryUncheckedCreateWithoutBankFeedLinesInput>
   connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutBankFeedLinesInput
@@ -938,6 +976,34 @@ export type JournalEntryUpdateOneWithoutBankFeedLinesNestedInput = {
   delete?: Prisma.JournalEntryWhereInput | boolean
   connect?: Prisma.JournalEntryWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutBankFeedLinesInput, Prisma.JournalEntryUpdateWithoutBankFeedLinesInput>, Prisma.JournalEntryUncheckedUpdateWithoutBankFeedLinesInput>
+}
+
+export type JournalEntryUpdateManyWithoutStatementFeedLineNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput> | Prisma.JournalEntryCreateWithoutStatementFeedLineInput[] | Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput | Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput[]
+  upsert?: Prisma.JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput | Prisma.JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput[]
+  createMany?: Prisma.JournalEntryCreateManyStatementFeedLineInputEnvelope
+  set?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  disconnect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  delete?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  update?: Prisma.JournalEntryUpdateWithWhereUniqueWithoutStatementFeedLineInput | Prisma.JournalEntryUpdateWithWhereUniqueWithoutStatementFeedLineInput[]
+  updateMany?: Prisma.JournalEntryUpdateManyWithWhereWithoutStatementFeedLineInput | Prisma.JournalEntryUpdateManyWithWhereWithoutStatementFeedLineInput[]
+  deleteMany?: Prisma.JournalEntryScalarWhereInput | Prisma.JournalEntryScalarWhereInput[]
+}
+
+export type JournalEntryUncheckedUpdateManyWithoutStatementFeedLineNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput> | Prisma.JournalEntryCreateWithoutStatementFeedLineInput[] | Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput | Prisma.JournalEntryCreateOrConnectWithoutStatementFeedLineInput[]
+  upsert?: Prisma.JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput | Prisma.JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput[]
+  createMany?: Prisma.JournalEntryCreateManyStatementFeedLineInputEnvelope
+  set?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  disconnect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  delete?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  connect?: Prisma.JournalEntryWhereUniqueInput | Prisma.JournalEntryWhereUniqueInput[]
+  update?: Prisma.JournalEntryUpdateWithWhereUniqueWithoutStatementFeedLineInput | Prisma.JournalEntryUpdateWithWhereUniqueWithoutStatementFeedLineInput[]
+  updateMany?: Prisma.JournalEntryUpdateManyWithWhereWithoutStatementFeedLineInput | Prisma.JournalEntryUpdateManyWithWhereWithoutStatementFeedLineInput[]
+  deleteMany?: Prisma.JournalEntryScalarWhereInput | Prisma.JournalEntryScalarWhereInput[]
 }
 
 export type JournalEntryCreateNestedOneWithoutVendorBillsInput = {
@@ -1038,6 +1104,7 @@ export type JournalEntryCreateWithoutPostedByInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
   recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
@@ -1071,6 +1138,7 @@ export type JournalEntryUncheckedCreateWithoutPostedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1108,6 +1176,7 @@ export type JournalEntryCreateWithoutCreatedByInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
   recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
@@ -1141,6 +1210,7 @@ export type JournalEntryUncheckedCreateWithoutCreatedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1178,6 +1248,7 @@ export type JournalEntryCreateWithoutApprovedByInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
@@ -1211,6 +1282,7 @@ export type JournalEntryUncheckedCreateWithoutApprovedByInput = {
   createdById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1271,6 +1343,7 @@ export type JournalEntryScalarWhereInput = {
   approvedById?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"JournalEntry"> | Date | string | null
   controlOverrideReason?: Prisma.StringNullableFilter<"JournalEntry"> | string | null
+  statementFeedLineId?: Prisma.UuidNullableFilter<"JournalEntry"> | string | null
 }
 
 export type JournalEntryUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -1323,6 +1396,7 @@ export type JournalEntryCreateWithoutLinesInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1357,6 +1431,7 @@ export type JournalEntryUncheckedCreateWithoutLinesInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1399,6 +1474,7 @@ export type JournalEntryUpdateWithoutLinesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -1433,6 +1509,7 @@ export type JournalEntryUncheckedUpdateWithoutLinesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -1459,6 +1536,7 @@ export type JournalEntryCreateWithoutRecurringTemplateInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1492,6 +1570,7 @@ export type JournalEntryUncheckedCreateWithoutRecurringTemplateInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1545,6 +1624,7 @@ export type JournalEntryCreateWithoutBankFeedLinesInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1579,6 +1659,7 @@ export type JournalEntryUncheckedCreateWithoutBankFeedLinesInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1590,6 +1671,78 @@ export type JournalEntryUncheckedCreateWithoutBankFeedLinesInput = {
 export type JournalEntryCreateOrConnectWithoutBankFeedLinesInput = {
   where: Prisma.JournalEntryWhereUniqueInput
   create: Prisma.XOR<Prisma.JournalEntryCreateWithoutBankFeedLinesInput, Prisma.JournalEntryUncheckedCreateWithoutBankFeedLinesInput>
+}
+
+export type JournalEntryCreateWithoutStatementFeedLineInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutStatementFeedLineInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutStatementFeedLineInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput>
+}
+
+export type JournalEntryCreateManyStatementFeedLineInputEnvelope = {
+  data: Prisma.JournalEntryCreateManyStatementFeedLineInput | Prisma.JournalEntryCreateManyStatementFeedLineInput[]
+  skipDuplicates?: boolean
 }
 
 export type JournalEntryUpsertWithoutBankFeedLinesInput = {
@@ -1621,6 +1774,7 @@ export type JournalEntryUpdateWithoutBankFeedLinesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -1655,12 +1809,29 @@ export type JournalEntryUncheckedUpdateWithoutBankFeedLinesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedUpdateWithoutStatementFeedLineInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedCreateWithoutStatementFeedLineInput>
+}
+
+export type JournalEntryUpdateWithWhereUniqueWithoutStatementFeedLineInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutStatementFeedLineInput, Prisma.JournalEntryUncheckedUpdateWithoutStatementFeedLineInput>
+}
+
+export type JournalEntryUpdateManyWithWhereWithoutStatementFeedLineInput = {
+  where: Prisma.JournalEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateManyMutationInput, Prisma.JournalEntryUncheckedUpdateManyWithoutStatementFeedLineInput>
 }
 
 export type JournalEntryCreateWithoutVendorBillsInput = {
@@ -1681,6 +1852,7 @@ export type JournalEntryCreateWithoutVendorBillsInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1715,6 +1887,7 @@ export type JournalEntryUncheckedCreateWithoutVendorBillsInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1757,6 +1930,7 @@ export type JournalEntryUpdateWithoutVendorBillsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -1791,6 +1965,7 @@ export type JournalEntryUncheckedUpdateWithoutVendorBillsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -1817,6 +1992,7 @@ export type JournalEntryCreateWithoutVendorBillPaymentsInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1851,6 +2027,7 @@ export type JournalEntryUncheckedCreateWithoutVendorBillPaymentsInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -1893,6 +2070,7 @@ export type JournalEntryUpdateWithoutVendorBillPaymentsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -1927,6 +2105,7 @@ export type JournalEntryUncheckedUpdateWithoutVendorBillPaymentsInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -1953,6 +2132,7 @@ export type JournalEntryCreateWithoutVendorCreditNotesInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -1987,6 +2167,7 @@ export type JournalEntryUncheckedCreateWithoutVendorCreditNotesInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -2029,6 +2210,7 @@ export type JournalEntryUpdateWithoutVendorCreditNotesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -2063,6 +2245,7 @@ export type JournalEntryUncheckedUpdateWithoutVendorCreditNotesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2089,6 +2272,7 @@ export type JournalEntryCreateWithoutAccountingInvoicesInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -2123,6 +2307,7 @@ export type JournalEntryUncheckedCreateWithoutAccountingInvoicesInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -2165,6 +2350,7 @@ export type JournalEntryUpdateWithoutAccountingInvoicesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -2199,6 +2385,7 @@ export type JournalEntryUncheckedUpdateWithoutAccountingInvoicesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2225,6 +2412,7 @@ export type JournalEntryCreateWithoutCustomerCreditNotesInput = {
   rejectionReason?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
   postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
@@ -2259,6 +2447,7 @@ export type JournalEntryUncheckedCreateWithoutCustomerCreditNotesInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
   lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
@@ -2301,6 +2490,7 @@ export type JournalEntryUpdateWithoutCustomerCreditNotesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -2335,6 +2525,7 @@ export type JournalEntryUncheckedUpdateWithoutCustomerCreditNotesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2364,6 +2555,7 @@ export type JournalEntryCreateManyPostedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
 }
 
 export type JournalEntryCreateManyCreatedByInput = {
@@ -2387,6 +2579,7 @@ export type JournalEntryCreateManyCreatedByInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
 }
 
 export type JournalEntryCreateManyApprovedByInput = {
@@ -2410,6 +2603,7 @@ export type JournalEntryCreateManyApprovedByInput = {
   createdById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
 }
 
 export type JournalEntryUpdateWithoutPostedByInput = {
@@ -2430,6 +2624,7 @@ export type JournalEntryUpdateWithoutPostedByInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
   recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
@@ -2463,6 +2658,7 @@ export type JournalEntryUncheckedUpdateWithoutPostedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2493,6 +2689,7 @@ export type JournalEntryUncheckedUpdateManyWithoutPostedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JournalEntryUpdateWithoutCreatedByInput = {
@@ -2513,6 +2710,7 @@ export type JournalEntryUpdateWithoutCreatedByInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
   recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
@@ -2546,6 +2744,7 @@ export type JournalEntryUncheckedUpdateWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2576,6 +2775,7 @@ export type JournalEntryUncheckedUpdateManyWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JournalEntryUpdateWithoutApprovedByInput = {
@@ -2596,6 +2796,7 @@ export type JournalEntryUpdateWithoutApprovedByInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
@@ -2629,6 +2830,7 @@ export type JournalEntryUncheckedUpdateWithoutApprovedByInput = {
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2659,6 +2861,7 @@ export type JournalEntryUncheckedUpdateManyWithoutApprovedByInput = {
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type JournalEntryCreateManyRecurringTemplateInput = {
@@ -2682,6 +2885,7 @@ export type JournalEntryCreateManyRecurringTemplateInput = {
   approvedById?: string | null
   approvedAt?: Date | string | null
   controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
 }
 
 export type JournalEntryUpdateWithoutRecurringTemplateInput = {
@@ -2702,6 +2906,7 @@ export type JournalEntryUpdateWithoutRecurringTemplateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
   postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
@@ -2735,6 +2940,7 @@ export type JournalEntryUncheckedUpdateWithoutRecurringTemplateInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
@@ -2759,6 +2965,117 @@ export type JournalEntryUncheckedUpdateManyWithoutRecurringTemplateInput = {
   referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type JournalEntryCreateManyStatementFeedLineInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+}
+
+export type JournalEntryUpdateWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateManyWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2874,6 +3191,8 @@ export type JournalEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   approvedById?: boolean
   approvedAt?: boolean
   controlOverrideReason?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
@@ -2910,6 +3229,8 @@ export type JournalEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   approvedById?: boolean
   approvedAt?: boolean
   controlOverrideReason?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
@@ -2938,6 +3259,8 @@ export type JournalEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   approvedById?: boolean
   approvedAt?: boolean
   controlOverrideReason?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
@@ -2966,10 +3289,12 @@ export type JournalEntrySelectScalar = {
   approvedById?: boolean
   approvedAt?: boolean
   controlOverrideReason?: boolean
+  statementFeedLineId?: boolean
 }
 
-export type JournalEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryRef" | "entryDate" | "division" | "sourceType" | "sourceId" | "memo" | "postedById" | "createdAt" | "journalType" | "approvalStatus" | "referenceNo" | "isAutoReversing" | "autoReverseDate" | "recurringTemplateId" | "attachmentUrl" | "rejectionReason" | "createdById" | "approvedById" | "approvedAt" | "controlOverrideReason", ExtArgs["result"]["journalEntry"]>
+export type JournalEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryRef" | "entryDate" | "division" | "sourceType" | "sourceId" | "memo" | "postedById" | "createdAt" | "journalType" | "approvalStatus" | "referenceNo" | "isAutoReversing" | "autoReverseDate" | "recurringTemplateId" | "attachmentUrl" | "rejectionReason" | "createdById" | "approvedById" | "approvedAt" | "controlOverrideReason" | "statementFeedLineId", ExtArgs["result"]["journalEntry"]>
 export type JournalEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
@@ -2984,12 +3309,14 @@ export type JournalEntryInclude<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.JournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
   recurringTemplate?: boolean | Prisma.JournalEntry$recurringTemplateArgs<ExtArgs>
 }
 export type JournalEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>
   postedBy?: boolean | Prisma.JournalEntry$postedByArgs<ExtArgs>
   createdBy?: boolean | Prisma.JournalEntry$createdByArgs<ExtArgs>
   approvedBy?: boolean | Prisma.JournalEntry$approvedByArgs<ExtArgs>
@@ -2999,6 +3326,7 @@ export type JournalEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $JournalEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "JournalEntry"
   objects: {
+    statementFeedLine: Prisma.$BankStatementFeedLinePayload<ExtArgs> | null
     postedBy: Prisma.$UserPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
@@ -3046,6 +3374,10 @@ export type $JournalEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
      * CFO/DIRECTOR override (also copied to audit_logs).
      */
     controlOverrideReason: string | null
+    /**
+     * The uploaded Excel statement row that produced this journal entry.
+     */
+    statementFeedLineId: string | null
   }, ExtArgs["result"]["journalEntry"]>
   composites: {}
 }
@@ -3440,6 +3772,7 @@ readonly fields: JournalEntryFieldRefs;
  */
 export interface Prisma__JournalEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  statementFeedLine<T extends Prisma.JournalEntry$statementFeedLineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$statementFeedLineArgs<ExtArgs>>): Prisma.Prisma__BankStatementFeedLineClient<runtime.Types.Result.GetResult<Prisma.$BankStatementFeedLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   postedBy<T extends Prisma.JournalEntry$postedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$postedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.JournalEntry$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.JournalEntry$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3501,6 +3834,7 @@ export interface JournalEntryFieldRefs {
   readonly approvedById: Prisma.FieldRef<"JournalEntry", 'String'>
   readonly approvedAt: Prisma.FieldRef<"JournalEntry", 'DateTime'>
   readonly controlOverrideReason: Prisma.FieldRef<"JournalEntry", 'String'>
+  readonly statementFeedLineId: Prisma.FieldRef<"JournalEntry", 'String'>
 }
     
 
@@ -3899,6 +4233,25 @@ export type JournalEntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many JournalEntries to delete.
    */
   limit?: number
+}
+
+/**
+ * JournalEntry.statementFeedLine
+ */
+export type JournalEntry$statementFeedLineArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankStatementFeedLine
+   */
+  select?: Prisma.BankStatementFeedLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankStatementFeedLine
+   */
+  omit?: Prisma.BankStatementFeedLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankStatementFeedLineInclude<ExtArgs> | null
+  where?: Prisma.BankStatementFeedLineWhereInput
 }
 
 /**

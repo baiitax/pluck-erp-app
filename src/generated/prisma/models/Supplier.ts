@@ -299,6 +299,7 @@ export type SupplierWhereInput = {
   flockBatches?: Prisma.FlockBatchListRelationFilter
   farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
   vendorBills?: Prisma.VendorBillListRelationFilter
   vendorPayments?: Prisma.VendorBillPaymentListRelationFilter
   vendorCreditNotes?: Prisma.VendorCreditNoteListRelationFilter
@@ -329,6 +330,7 @@ export type SupplierOrderByWithRelationInput = {
   flockBatches?: Prisma.FlockBatchOrderByRelationAggregateInput
   farmInputTxs?: Prisma.FarmInputTransactionOrderByRelationAggregateInput
   journalLines?: Prisma.JournalLineOrderByRelationAggregateInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationOrderByRelationAggregateInput
   vendorBills?: Prisma.VendorBillOrderByRelationAggregateInput
   vendorPayments?: Prisma.VendorBillPaymentOrderByRelationAggregateInput
   vendorCreditNotes?: Prisma.VendorCreditNoteOrderByRelationAggregateInput
@@ -362,6 +364,7 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   flockBatches?: Prisma.FlockBatchListRelationFilter
   farmInputTxs?: Prisma.FarmInputTransactionListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
   vendorBills?: Prisma.VendorBillListRelationFilter
   vendorPayments?: Prisma.VendorBillPaymentListRelationFilter
   vendorCreditNotes?: Prisma.VendorCreditNoteListRelationFilter
@@ -442,6 +445,7 @@ export type SupplierCreateInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -472,6 +476,7 @@ export type SupplierUncheckedCreateInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -502,6 +507,7 @@ export type SupplierUpdateInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -532,6 +538,7 @@ export type SupplierUncheckedUpdateInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -757,6 +764,22 @@ export type SupplierUpdateOneWithoutJournalLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutJournalLinesInput, Prisma.SupplierUpdateWithoutJournalLinesInput>, Prisma.SupplierUncheckedUpdateWithoutJournalLinesInput>
 }
 
+export type SupplierCreateNestedOneWithoutBankFeedAllocationsInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutBankFeedAllocationsInput
+  connect?: Prisma.SupplierWhereUniqueInput
+}
+
+export type SupplierUpdateOneWithoutBankFeedAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierCreateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutBankFeedAllocationsInput
+  upsert?: Prisma.SupplierUpsertWithoutBankFeedAllocationsInput
+  disconnect?: Prisma.SupplierWhereInput | boolean
+  delete?: Prisma.SupplierWhereInput | boolean
+  connect?: Prisma.SupplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutBankFeedAllocationsInput, Prisma.SupplierUpdateWithoutBankFeedAllocationsInput>, Prisma.SupplierUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
 export type SupplierCreateNestedOneWithoutVendorBillsInput = {
   create?: Prisma.XOR<Prisma.SupplierCreateWithoutVendorBillsInput, Prisma.SupplierUncheckedCreateWithoutVendorBillsInput>
   connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutVendorBillsInput
@@ -823,6 +846,7 @@ export type SupplierCreateWithoutStockPurchasesInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -852,6 +876,7 @@ export type SupplierUncheckedCreateWithoutStockPurchasesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -897,6 +922,7 @@ export type SupplierUpdateWithoutStockPurchasesInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -926,6 +952,7 @@ export type SupplierUncheckedUpdateWithoutStockPurchasesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -955,6 +982,7 @@ export type SupplierCreateWithoutSupplierAdvancesInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -984,6 +1012,7 @@ export type SupplierUncheckedCreateWithoutSupplierAdvancesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -1029,6 +1058,7 @@ export type SupplierUpdateWithoutSupplierAdvancesInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -1058,6 +1088,7 @@ export type SupplierUncheckedUpdateWithoutSupplierAdvancesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -1087,6 +1118,7 @@ export type SupplierCreateWithoutFlockBatchesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -1116,6 +1148,7 @@ export type SupplierUncheckedCreateWithoutFlockBatchesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -1161,6 +1194,7 @@ export type SupplierUpdateWithoutFlockBatchesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -1190,6 +1224,7 @@ export type SupplierUncheckedUpdateWithoutFlockBatchesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -1219,6 +1254,7 @@ export type SupplierCreateWithoutFarmInputTxsInput = {
   supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -1248,6 +1284,7 @@ export type SupplierUncheckedCreateWithoutFarmInputTxsInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -1293,6 +1330,7 @@ export type SupplierUpdateWithoutFarmInputTxsInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -1322,6 +1360,7 @@ export type SupplierUncheckedUpdateWithoutFarmInputTxsInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -1351,6 +1390,7 @@ export type SupplierCreateWithoutJournalLinesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
@@ -1380,6 +1420,7 @@ export type SupplierUncheckedCreateWithoutJournalLinesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
@@ -1425,6 +1466,7 @@ export type SupplierUpdateWithoutJournalLinesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
@@ -1454,6 +1496,143 @@ export type SupplierUncheckedUpdateWithoutJournalLinesInput = {
   supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
+  vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
+  vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierUncheckedCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  legacySupplierCode?: string | null
+  name: string
+  contactName?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string
+  bankName?: string | null
+  bankAccountName?: string | null
+  bankAccountNumber?: string | null
+  bankSortCode?: string | null
+  isActive?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutSupplierInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutSupplierInput
+  flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
+  vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
+}
+
+export type SupplierCreateOrConnectWithoutBankFeedAllocationsInput = {
+  where: Prisma.SupplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedCreateWithoutBankFeedAllocationsInput>
+}
+
+export type SupplierUpsertWithoutBankFeedAllocationsInput = {
+  update: Prisma.XOR<Prisma.SupplierUpdateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedUpdateWithoutBankFeedAllocationsInput>
+  create: Prisma.XOR<Prisma.SupplierCreateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedCreateWithoutBankFeedAllocationsInput>
+  where?: Prisma.SupplierWhereInput
+}
+
+export type SupplierUpdateToOneWithWhereWithoutBankFeedAllocationsInput = {
+  where?: Prisma.SupplierWhereInput
+  data: Prisma.XOR<Prisma.SupplierUpdateWithoutBankFeedAllocationsInput, Prisma.SupplierUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
+export type SupplierUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
+  vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
+}
+
+export type SupplierUncheckedUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legacySupplierCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankAccountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankSortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutSupplierNestedInput
+  supplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutSupplierNestedInput
+  flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
+  farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
@@ -1484,6 +1663,7 @@ export type SupplierCreateWithoutVendorBillsInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
 }
@@ -1513,6 +1693,7 @@ export type SupplierUncheckedCreateWithoutVendorBillsInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
 }
@@ -1558,6 +1739,7 @@ export type SupplierUpdateWithoutVendorBillsInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
 }
@@ -1587,6 +1769,7 @@ export type SupplierUncheckedUpdateWithoutVendorBillsInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
 }
@@ -1616,6 +1799,7 @@ export type SupplierCreateWithoutVendorPaymentsInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutSupplierInput
 }
@@ -1645,6 +1829,7 @@ export type SupplierUncheckedCreateWithoutVendorPaymentsInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutSupplierInput
 }
@@ -1690,6 +1875,7 @@ export type SupplierUpdateWithoutVendorPaymentsInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutSupplierNestedInput
 }
@@ -1719,6 +1905,7 @@ export type SupplierUncheckedUpdateWithoutVendorPaymentsInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutSupplierNestedInput
 }
@@ -1748,6 +1935,7 @@ export type SupplierCreateWithoutVendorCreditNotesInput = {
   flockBatches?: Prisma.FlockBatchCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutSupplierInput
 }
@@ -1777,6 +1965,7 @@ export type SupplierUncheckedCreateWithoutVendorCreditNotesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutSupplierInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutSupplierInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutSupplierInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutSupplierInput
   vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutSupplierInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutSupplierInput
 }
@@ -1822,6 +2011,7 @@ export type SupplierUpdateWithoutVendorCreditNotesInput = {
   flockBatches?: Prisma.FlockBatchUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutSupplierNestedInput
 }
@@ -1851,6 +2041,7 @@ export type SupplierUncheckedUpdateWithoutVendorCreditNotesInput = {
   flockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutSupplierNestedInput
   farmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutSupplierNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutSupplierNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutSupplierNestedInput
   vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutSupplierNestedInput
   vendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutSupplierNestedInput
 }
@@ -1866,6 +2057,7 @@ export type SupplierCountOutputType = {
   flockBatches: number
   farmInputTxs: number
   journalLines: number
+  bankFeedAllocations: number
   vendorBills: number
   vendorPayments: number
   vendorCreditNotes: number
@@ -1877,6 +2069,7 @@ export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   flockBatches?: boolean | SupplierCountOutputTypeCountFlockBatchesArgs
   farmInputTxs?: boolean | SupplierCountOutputTypeCountFarmInputTxsArgs
   journalLines?: boolean | SupplierCountOutputTypeCountJournalLinesArgs
+  bankFeedAllocations?: boolean | SupplierCountOutputTypeCountBankFeedAllocationsArgs
   vendorBills?: boolean | SupplierCountOutputTypeCountVendorBillsArgs
   vendorPayments?: boolean | SupplierCountOutputTypeCountVendorPaymentsArgs
   vendorCreditNotes?: boolean | SupplierCountOutputTypeCountVendorCreditNotesArgs
@@ -1930,6 +2123,13 @@ export type SupplierCountOutputTypeCountJournalLinesArgs<ExtArgs extends runtime
 /**
  * SupplierCountOutputType without action
  */
+export type SupplierCountOutputTypeCountBankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedAllocationWhereInput
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
 export type SupplierCountOutputTypeCountVendorBillsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.VendorBillWhereInput
 }
@@ -1974,6 +2174,7 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   flockBatches?: boolean | Prisma.Supplier$flockBatchesArgs<ExtArgs>
   farmInputTxs?: boolean | Prisma.Supplier$farmInputTxsArgs<ExtArgs>
   journalLines?: boolean | Prisma.Supplier$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.Supplier$bankFeedAllocationsArgs<ExtArgs>
   vendorBills?: boolean | Prisma.Supplier$vendorBillsArgs<ExtArgs>
   vendorPayments?: boolean | Prisma.Supplier$vendorPaymentsArgs<ExtArgs>
   vendorCreditNotes?: boolean | Prisma.Supplier$vendorCreditNotesArgs<ExtArgs>
@@ -2053,6 +2254,7 @@ export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   flockBatches?: boolean | Prisma.Supplier$flockBatchesArgs<ExtArgs>
   farmInputTxs?: boolean | Prisma.Supplier$farmInputTxsArgs<ExtArgs>
   journalLines?: boolean | Prisma.Supplier$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.Supplier$bankFeedAllocationsArgs<ExtArgs>
   vendorBills?: boolean | Prisma.Supplier$vendorBillsArgs<ExtArgs>
   vendorPayments?: boolean | Prisma.Supplier$vendorPaymentsArgs<ExtArgs>
   vendorCreditNotes?: boolean | Prisma.Supplier$vendorCreditNotesArgs<ExtArgs>
@@ -2069,6 +2271,7 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     flockBatches: Prisma.$FlockBatchPayload<ExtArgs>[]
     farmInputTxs: Prisma.$FarmInputTransactionPayload<ExtArgs>[]
     journalLines: Prisma.$JournalLinePayload<ExtArgs>[]
+    bankFeedAllocations: Prisma.$BankFeedAllocationPayload<ExtArgs>[]
     vendorBills: Prisma.$VendorBillPayload<ExtArgs>[]
     vendorPayments: Prisma.$VendorBillPaymentPayload<ExtArgs>[]
     vendorCreditNotes: Prisma.$VendorCreditNotePayload<ExtArgs>[]
@@ -2492,6 +2695,7 @@ export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends runtime
   flockBatches<T extends Prisma.Supplier$flockBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$flockBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlockBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   farmInputTxs<T extends Prisma.Supplier$farmInputTxsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$farmInputTxsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmInputTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journalLines<T extends Prisma.Supplier$journalLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$journalLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankFeedAllocations<T extends Prisma.Supplier$bankFeedAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$bankFeedAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vendorBills<T extends Prisma.Supplier$vendorBillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$vendorBillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorBillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vendorPayments<T extends Prisma.Supplier$vendorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$vendorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorBillPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vendorCreditNotes<T extends Prisma.Supplier$vendorCreditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$vendorCreditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3053,6 +3257,30 @@ export type Supplier$journalLinesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.JournalLineScalarFieldEnum | Prisma.JournalLineScalarFieldEnum[]
+}
+
+/**
+ * Supplier.bankFeedAllocations
+ */
+export type Supplier$bankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedAllocation
+   */
+  select?: Prisma.BankFeedAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedAllocation
+   */
+  omit?: Prisma.BankFeedAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedAllocationInclude<ExtArgs> | null
+  where?: Prisma.BankFeedAllocationWhereInput
+  orderBy?: Prisma.BankFeedAllocationOrderByWithRelationInput | Prisma.BankFeedAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedAllocationScalarFieldEnum | Prisma.BankFeedAllocationScalarFieldEnum[]
 }
 
 /**

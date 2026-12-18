@@ -1365,7 +1365,8 @@ export type $FarmDailyReportPayload<ExtArgs extends runtime.Types.Extensions.Int
     eggRoomValueNgn: runtime.Decimal
     alertCount: number
     /**
-     * * The frozen, complete report body — sections, tables, alerts and sources.
+     * *
+     *    * The frozen, complete report body — sections, tables, alerts and sources.
      */
     payload: runtime.JsonValue
     preparedByName: string | null

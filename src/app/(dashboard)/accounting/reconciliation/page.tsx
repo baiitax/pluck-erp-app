@@ -17,8 +17,21 @@ export const metadata: Metadata = { title: 'Bank Reconciliation' };
  * transaction as RECONCILED — when the Difference is exactly ₦0.00. The
  * certificate PDF is issued from the completed reconciliation.
  */
-export default async function ReconciliationPage() {
+export default async function ReconciliationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ bankAccountId?: string; statementEndingBalance?: string; statementStartDate?: string; statementEndDate?: string; from?: string }>;
+}) {
   await requireAccountingOrRedirect();
+  const sp = await searchParams;
+  // A statement trace carries its account, period and closing balance here so
+  // the drawer opens already filled with numbers the statement proved.
+  const prefill = {
+    bankAccountId: (sp.bankAccountId ?? '').slice(0, 60),
+    statementEndingBalance: (sp.statementEndingBalance ?? '').slice(0, 30),
+    statementStartDate: (sp.statementStartDate ?? '').slice(0, 10),
+    statementEndDate: (sp.statementEndDate ?? '').slice(0, 10),
+  };
 
   const [banks, txs, reconciliations] = await Promise.all([
     db.bankAccount.findMany({ where: { isActive: true }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountName: true, accountNumber: true } }),
@@ -46,12 +59,12 @@ export default async function ReconciliationPage() {
   const completed = reconciliations.filter((r) => r.status !== 'DRAFT');
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-prefill-from={sp.from ?? undefined}>
       <PageHeader
         eyebrow="Accounting & GL · Banking"
         title="Bank Reconciliation"
         description="Reconcile every bank account to its statement. A reconciliation locks only when the difference is exactly ₦0.00; each completed reconciliation issues a letterhead certificate."
-        primaryAction={<NewReconciliationDrawer banks={bankOptions} transactions={txOptions} />}
+        primaryAction={<NewReconciliationDrawer banks={bankOptions} transactions={txOptions} prefill={prefill} />}
       />
 
       <section className="space-y-3">

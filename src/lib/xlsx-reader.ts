@@ -214,9 +214,15 @@ function parseSheet(xml: string, shared: string[], dateStyleIds: Set<number>, st
   const rowRe = /<row\b([^>]*)>([\s\S]*?)<\/row>|<row\b([^>]*)\/>/g;
   let rm: RegExpExecArray | null;
   const cellRe = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  let lastRowIndex = 0;
   while ((rm = rowRe.exec(xml))) {
     const body = rm[2] ?? '';
-    if (!body) continue;
+    // The `r` attribute is the 1-based spreadsheet row. A gap between rows (a
+    // blank line in the bank export) must be preserved so that "Excel row N"
+    // reported to the accountant is the row they see in the spreadsheet.
+    const rowAttr = /\br="(\d+)"/.exec(rm[1] ?? rm[3] ?? '')?.[1];
+    const rowNumber = rowAttr ? Number(rowAttr) : lastRowIndex + 1;
+    if (!body) { lastRowIndex = rowNumber; continue; }
     const cells: string[] = [];
     let cm: RegExpExecArray | null;
     cellRe.lastIndex = 0;
@@ -254,8 +260,15 @@ function parseSheet(xml: string, shared: string[], dateStyleIds: Set<number>, st
       while (cells.length < col) cells.push('');
       cells[col] = value;
     }
-    // Drop completely blank rows — statement exports often trail blanks.
-    if (cells.some((c) => c.trim() !== '')) rows.push(cells);
+    // Keep blank rows that sit BETWEEN data (so row indexes stay true to the
+    // spreadsheet); drop leading and trailing blanks.
+    if (cells.some((c) => c.trim() !== '')) {
+      while (lastRowIndex + 1 < rowNumber) { rows.push([]); lastRowIndex += 1; }
+      rows.push(cells);
+      lastRowIndex = rowNumber;
+    } else {
+      lastRowIndex = rowNumber;
+    }
   }
   const width = rows.reduce((m, r) => Math.max(m, r.length), 0);
   for (const r of rows) while (r.length < width) r.push('');

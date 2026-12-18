@@ -29,11 +29,21 @@ export type AggregateBankStatementImport = {
 export type BankStatementImportAvgAggregateOutputType = {
   totalRowsImported: number | null
   duplicateRowsSkipped: number | null
+  detectedHeaderRow: number | null
+  openingStatementBalance: runtime.Decimal | null
+  closingStatementBalance: runtime.Decimal | null
+  totalDebitsImported: runtime.Decimal | null
+  totalCreditsImported: runtime.Decimal | null
 }
 
 export type BankStatementImportSumAggregateOutputType = {
   totalRowsImported: number | null
   duplicateRowsSkipped: number | null
+  detectedHeaderRow: number | null
+  openingStatementBalance: runtime.Decimal | null
+  closingStatementBalance: runtime.Decimal | null
+  totalDebitsImported: runtime.Decimal | null
+  totalCreditsImported: runtime.Decimal | null
 }
 
 export type BankStatementImportMinAggregateOutputType = {
@@ -47,6 +57,17 @@ export type BankStatementImportMinAggregateOutputType = {
   duplicateRowsSkipped: number | null
   importedById: string | null
   createdAt: Date | null
+  fileSha256: string | null
+  fileFormat: string | null
+  sheetName: string | null
+  detectedHeaderRow: number | null
+  dateFormatUsed: string | null
+  openingStatementBalance: runtime.Decimal | null
+  closingStatementBalance: runtime.Decimal | null
+  totalDebitsImported: runtime.Decimal | null
+  totalCreditsImported: runtime.Decimal | null
+  balanceContinuityPassed: boolean | null
+  continuityWarningNotes: string | null
 }
 
 export type BankStatementImportMaxAggregateOutputType = {
@@ -60,6 +81,17 @@ export type BankStatementImportMaxAggregateOutputType = {
   duplicateRowsSkipped: number | null
   importedById: string | null
   createdAt: Date | null
+  fileSha256: string | null
+  fileFormat: string | null
+  sheetName: string | null
+  detectedHeaderRow: number | null
+  dateFormatUsed: string | null
+  openingStatementBalance: runtime.Decimal | null
+  closingStatementBalance: runtime.Decimal | null
+  totalDebitsImported: runtime.Decimal | null
+  totalCreditsImported: runtime.Decimal | null
+  balanceContinuityPassed: boolean | null
+  continuityWarningNotes: string | null
 }
 
 export type BankStatementImportCountAggregateOutputType = {
@@ -73,6 +105,18 @@ export type BankStatementImportCountAggregateOutputType = {
   duplicateRowsSkipped: number
   importedById: number
   createdAt: number
+  fileSha256: number
+  fileFormat: number
+  sheetName: number
+  detectedHeaderRow: number
+  dateFormatUsed: number
+  openingStatementBalance: number
+  closingStatementBalance: number
+  totalDebitsImported: number
+  totalCreditsImported: number
+  balanceContinuityPassed: number
+  continuityWarningNotes: number
+  columnMappingSnapshot: number
   _all: number
 }
 
@@ -80,11 +124,21 @@ export type BankStatementImportCountAggregateOutputType = {
 export type BankStatementImportAvgAggregateInputType = {
   totalRowsImported?: true
   duplicateRowsSkipped?: true
+  detectedHeaderRow?: true
+  openingStatementBalance?: true
+  closingStatementBalance?: true
+  totalDebitsImported?: true
+  totalCreditsImported?: true
 }
 
 export type BankStatementImportSumAggregateInputType = {
   totalRowsImported?: true
   duplicateRowsSkipped?: true
+  detectedHeaderRow?: true
+  openingStatementBalance?: true
+  closingStatementBalance?: true
+  totalDebitsImported?: true
+  totalCreditsImported?: true
 }
 
 export type BankStatementImportMinAggregateInputType = {
@@ -98,6 +152,17 @@ export type BankStatementImportMinAggregateInputType = {
   duplicateRowsSkipped?: true
   importedById?: true
   createdAt?: true
+  fileSha256?: true
+  fileFormat?: true
+  sheetName?: true
+  detectedHeaderRow?: true
+  dateFormatUsed?: true
+  openingStatementBalance?: true
+  closingStatementBalance?: true
+  totalDebitsImported?: true
+  totalCreditsImported?: true
+  balanceContinuityPassed?: true
+  continuityWarningNotes?: true
 }
 
 export type BankStatementImportMaxAggregateInputType = {
@@ -111,6 +176,17 @@ export type BankStatementImportMaxAggregateInputType = {
   duplicateRowsSkipped?: true
   importedById?: true
   createdAt?: true
+  fileSha256?: true
+  fileFormat?: true
+  sheetName?: true
+  detectedHeaderRow?: true
+  dateFormatUsed?: true
+  openingStatementBalance?: true
+  closingStatementBalance?: true
+  totalDebitsImported?: true
+  totalCreditsImported?: true
+  balanceContinuityPassed?: true
+  continuityWarningNotes?: true
 }
 
 export type BankStatementImportCountAggregateInputType = {
@@ -124,6 +200,18 @@ export type BankStatementImportCountAggregateInputType = {
   duplicateRowsSkipped?: true
   importedById?: true
   createdAt?: true
+  fileSha256?: true
+  fileFormat?: true
+  sheetName?: true
+  detectedHeaderRow?: true
+  dateFormatUsed?: true
+  openingStatementBalance?: true
+  closingStatementBalance?: true
+  totalDebitsImported?: true
+  totalCreditsImported?: true
+  balanceContinuityPassed?: true
+  continuityWarningNotes?: true
+  columnMappingSnapshot?: true
   _all?: true
 }
 
@@ -224,6 +312,18 @@ export type BankStatementImportGroupByOutputType = {
   duplicateRowsSkipped: number
   importedById: string
   createdAt: Date
+  fileSha256: string
+  fileFormat: string
+  sheetName: string | null
+  detectedHeaderRow: number
+  dateFormatUsed: string
+  openingStatementBalance: runtime.Decimal | null
+  closingStatementBalance: runtime.Decimal | null
+  totalDebitsImported: runtime.Decimal
+  totalCreditsImported: runtime.Decimal
+  balanceContinuityPassed: boolean
+  continuityWarningNotes: string | null
+  columnMappingSnapshot: runtime.JsonValue
   _count: BankStatementImportCountAggregateOutputType | null
   _avg: BankStatementImportAvgAggregateOutputType | null
   _sum: BankStatementImportSumAggregateOutputType | null
@@ -260,6 +360,18 @@ export type BankStatementImportWhereInput = {
   duplicateRowsSkipped?: Prisma.IntFilter<"BankStatementImport"> | number
   importedById?: Prisma.UuidFilter<"BankStatementImport"> | string
   createdAt?: Prisma.DateTimeFilter<"BankStatementImport"> | Date | string
+  fileSha256?: Prisma.StringFilter<"BankStatementImport"> | string
+  fileFormat?: Prisma.StringFilter<"BankStatementImport"> | string
+  sheetName?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  detectedHeaderRow?: Prisma.IntFilter<"BankStatementImport"> | number
+  dateFormatUsed?: Prisma.StringFilter<"BankStatementImport"> | string
+  openingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFilter<"BankStatementImport"> | boolean
+  continuityWarningNotes?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  columnMappingSnapshot?: Prisma.JsonFilter<"BankStatementImport">
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   importedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   feedLines?: Prisma.BankStatementFeedLineListRelationFilter
@@ -276,6 +388,18 @@ export type BankStatementImportOrderByWithRelationInput = {
   duplicateRowsSkipped?: Prisma.SortOrder
   importedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  fileSha256?: Prisma.SortOrder
+  fileFormat?: Prisma.SortOrder
+  sheetName?: Prisma.SortOrderInput | Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  dateFormatUsed?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
+  balanceContinuityPassed?: Prisma.SortOrder
+  continuityWarningNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  columnMappingSnapshot?: Prisma.SortOrder
   bankAccount?: Prisma.BankAccountOrderByWithRelationInput
   importedBy?: Prisma.UserOrderByWithRelationInput
   feedLines?: Prisma.BankStatementFeedLineOrderByRelationAggregateInput
@@ -295,6 +419,18 @@ export type BankStatementImportWhereUniqueInput = Prisma.AtLeast<{
   duplicateRowsSkipped?: Prisma.IntFilter<"BankStatementImport"> | number
   importedById?: Prisma.UuidFilter<"BankStatementImport"> | string
   createdAt?: Prisma.DateTimeFilter<"BankStatementImport"> | Date | string
+  fileSha256?: Prisma.StringFilter<"BankStatementImport"> | string
+  fileFormat?: Prisma.StringFilter<"BankStatementImport"> | string
+  sheetName?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  detectedHeaderRow?: Prisma.IntFilter<"BankStatementImport"> | number
+  dateFormatUsed?: Prisma.StringFilter<"BankStatementImport"> | string
+  openingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFilter<"BankStatementImport"> | boolean
+  continuityWarningNotes?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  columnMappingSnapshot?: Prisma.JsonFilter<"BankStatementImport">
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   importedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   feedLines?: Prisma.BankStatementFeedLineListRelationFilter
@@ -311,6 +447,18 @@ export type BankStatementImportOrderByWithAggregationInput = {
   duplicateRowsSkipped?: Prisma.SortOrder
   importedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  fileSha256?: Prisma.SortOrder
+  fileFormat?: Prisma.SortOrder
+  sheetName?: Prisma.SortOrderInput | Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  dateFormatUsed?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
+  balanceContinuityPassed?: Prisma.SortOrder
+  continuityWarningNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  columnMappingSnapshot?: Prisma.SortOrder
   _count?: Prisma.BankStatementImportCountOrderByAggregateInput
   _avg?: Prisma.BankStatementImportAvgOrderByAggregateInput
   _max?: Prisma.BankStatementImportMaxOrderByAggregateInput
@@ -332,6 +480,18 @@ export type BankStatementImportScalarWhereWithAggregatesInput = {
   duplicateRowsSkipped?: Prisma.IntWithAggregatesFilter<"BankStatementImport"> | number
   importedById?: Prisma.UuidWithAggregatesFilter<"BankStatementImport"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankStatementImport"> | Date | string
+  fileSha256?: Prisma.StringWithAggregatesFilter<"BankStatementImport"> | string
+  fileFormat?: Prisma.StringWithAggregatesFilter<"BankStatementImport"> | string
+  sheetName?: Prisma.StringNullableWithAggregatesFilter<"BankStatementImport"> | string | null
+  detectedHeaderRow?: Prisma.IntWithAggregatesFilter<"BankStatementImport"> | number
+  dateFormatUsed?: Prisma.StringWithAggregatesFilter<"BankStatementImport"> | string
+  openingStatementBalance?: Prisma.DecimalNullableWithAggregatesFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.DecimalNullableWithAggregatesFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalWithAggregatesFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalWithAggregatesFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolWithAggregatesFilter<"BankStatementImport"> | boolean
+  continuityWarningNotes?: Prisma.StringNullableWithAggregatesFilter<"BankStatementImport"> | string | null
+  columnMappingSnapshot?: Prisma.JsonWithAggregatesFilter<"BankStatementImport">
 }
 
 export type BankStatementImportCreateInput = {
@@ -343,6 +503,18 @@ export type BankStatementImportCreateInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutStatementImportsInput
   importedBy: Prisma.UserCreateNestedOneWithoutBankStatementImportsInput
   feedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutImportBatchInput
@@ -359,6 +531,18 @@ export type BankStatementImportUncheckedCreateInput = {
   duplicateRowsSkipped?: number
   importedById: string
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutImportBatchInput
 }
 
@@ -371,6 +555,18 @@ export type BankStatementImportUpdateInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutStatementImportsNestedInput
   importedBy?: Prisma.UserUpdateOneRequiredWithoutBankStatementImportsNestedInput
   feedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutImportBatchNestedInput
@@ -387,6 +583,18 @@ export type BankStatementImportUncheckedUpdateInput = {
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   importedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchNestedInput
 }
 
@@ -401,6 +609,18 @@ export type BankStatementImportCreateManyInput = {
   duplicateRowsSkipped?: number
   importedById: string
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportUpdateManyMutationInput = {
@@ -412,6 +632,18 @@ export type BankStatementImportUpdateManyMutationInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportUncheckedUpdateManyInput = {
@@ -425,6 +657,18 @@ export type BankStatementImportUncheckedUpdateManyInput = {
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   importedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportListRelationFilter = {
@@ -448,11 +692,28 @@ export type BankStatementImportCountOrderByAggregateInput = {
   duplicateRowsSkipped?: Prisma.SortOrder
   importedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  fileSha256?: Prisma.SortOrder
+  fileFormat?: Prisma.SortOrder
+  sheetName?: Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  dateFormatUsed?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
+  balanceContinuityPassed?: Prisma.SortOrder
+  continuityWarningNotes?: Prisma.SortOrder
+  columnMappingSnapshot?: Prisma.SortOrder
 }
 
 export type BankStatementImportAvgOrderByAggregateInput = {
   totalRowsImported?: Prisma.SortOrder
   duplicateRowsSkipped?: Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
 }
 
 export type BankStatementImportMaxOrderByAggregateInput = {
@@ -466,6 +727,17 @@ export type BankStatementImportMaxOrderByAggregateInput = {
   duplicateRowsSkipped?: Prisma.SortOrder
   importedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  fileSha256?: Prisma.SortOrder
+  fileFormat?: Prisma.SortOrder
+  sheetName?: Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  dateFormatUsed?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
+  balanceContinuityPassed?: Prisma.SortOrder
+  continuityWarningNotes?: Prisma.SortOrder
 }
 
 export type BankStatementImportMinOrderByAggregateInput = {
@@ -479,11 +751,27 @@ export type BankStatementImportMinOrderByAggregateInput = {
   duplicateRowsSkipped?: Prisma.SortOrder
   importedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  fileSha256?: Prisma.SortOrder
+  fileFormat?: Prisma.SortOrder
+  sheetName?: Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  dateFormatUsed?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
+  balanceContinuityPassed?: Prisma.SortOrder
+  continuityWarningNotes?: Prisma.SortOrder
 }
 
 export type BankStatementImportSumOrderByAggregateInput = {
   totalRowsImported?: Prisma.SortOrder
   duplicateRowsSkipped?: Prisma.SortOrder
+  detectedHeaderRow?: Prisma.SortOrder
+  openingStatementBalance?: Prisma.SortOrder
+  closingStatementBalance?: Prisma.SortOrder
+  totalDebitsImported?: Prisma.SortOrder
+  totalCreditsImported?: Prisma.SortOrder
 }
 
 export type BankStatementImportScalarRelationFilter = {
@@ -598,6 +886,18 @@ export type BankStatementImportCreateWithoutImportedByInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutStatementImportsInput
   feedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutImportBatchInput
 }
@@ -612,6 +912,18 @@ export type BankStatementImportUncheckedCreateWithoutImportedByInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutImportBatchInput
 }
 
@@ -655,6 +967,18 @@ export type BankStatementImportScalarWhereInput = {
   duplicateRowsSkipped?: Prisma.IntFilter<"BankStatementImport"> | number
   importedById?: Prisma.UuidFilter<"BankStatementImport"> | string
   createdAt?: Prisma.DateTimeFilter<"BankStatementImport"> | Date | string
+  fileSha256?: Prisma.StringFilter<"BankStatementImport"> | string
+  fileFormat?: Prisma.StringFilter<"BankStatementImport"> | string
+  sheetName?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  detectedHeaderRow?: Prisma.IntFilter<"BankStatementImport"> | number
+  dateFormatUsed?: Prisma.StringFilter<"BankStatementImport"> | string
+  openingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.DecimalNullableFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFilter<"BankStatementImport"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFilter<"BankStatementImport"> | boolean
+  continuityWarningNotes?: Prisma.StringNullableFilter<"BankStatementImport"> | string | null
+  columnMappingSnapshot?: Prisma.JsonFilter<"BankStatementImport">
 }
 
 export type BankStatementImportCreateWithoutBankAccountInput = {
@@ -666,6 +990,18 @@ export type BankStatementImportCreateWithoutBankAccountInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   importedBy: Prisma.UserCreateNestedOneWithoutBankStatementImportsInput
   feedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutImportBatchInput
 }
@@ -680,6 +1016,18 @@ export type BankStatementImportUncheckedCreateWithoutBankAccountInput = {
   duplicateRowsSkipped?: number
   importedById: string
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutImportBatchInput
 }
 
@@ -718,6 +1066,18 @@ export type BankStatementImportCreateWithoutFeedLinesInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutStatementImportsInput
   importedBy: Prisma.UserCreateNestedOneWithoutBankStatementImportsInput
 }
@@ -733,6 +1093,18 @@ export type BankStatementImportUncheckedCreateWithoutFeedLinesInput = {
   duplicateRowsSkipped?: number
   importedById: string
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportCreateOrConnectWithoutFeedLinesInput = {
@@ -760,6 +1132,18 @@ export type BankStatementImportUpdateWithoutFeedLinesInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutStatementImportsNestedInput
   importedBy?: Prisma.UserUpdateOneRequiredWithoutBankStatementImportsNestedInput
 }
@@ -775,6 +1159,18 @@ export type BankStatementImportUncheckedUpdateWithoutFeedLinesInput = {
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   importedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportCreateManyImportedByInput = {
@@ -787,6 +1183,18 @@ export type BankStatementImportCreateManyImportedByInput = {
   totalRowsImported?: number
   duplicateRowsSkipped?: number
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportUpdateWithoutImportedByInput = {
@@ -798,6 +1206,18 @@ export type BankStatementImportUpdateWithoutImportedByInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutStatementImportsNestedInput
   feedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutImportBatchNestedInput
 }
@@ -812,6 +1232,18 @@ export type BankStatementImportUncheckedUpdateWithoutImportedByInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchNestedInput
 }
 
@@ -825,6 +1257,18 @@ export type BankStatementImportUncheckedUpdateManyWithoutImportedByInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportCreateManyBankAccountInput = {
@@ -837,6 +1281,18 @@ export type BankStatementImportCreateManyBankAccountInput = {
   duplicateRowsSkipped?: number
   importedById: string
   createdAt?: Date | string
+  fileSha256?: string
+  fileFormat?: string
+  sheetName?: string | null
+  detectedHeaderRow?: number
+  dateFormatUsed?: string
+  openingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 export type BankStatementImportUpdateWithoutBankAccountInput = {
@@ -848,6 +1304,18 @@ export type BankStatementImportUpdateWithoutBankAccountInput = {
   totalRowsImported?: Prisma.IntFieldUpdateOperationsInput | number
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   importedBy?: Prisma.UserUpdateOneRequiredWithoutBankStatementImportsNestedInput
   feedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutImportBatchNestedInput
 }
@@ -862,6 +1330,18 @@ export type BankStatementImportUncheckedUpdateWithoutBankAccountInput = {
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   importedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   feedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutImportBatchNestedInput
 }
 
@@ -875,6 +1355,18 @@ export type BankStatementImportUncheckedUpdateManyWithoutBankAccountInput = {
   duplicateRowsSkipped?: Prisma.IntFieldUpdateOperationsInput | number
   importedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string
+  fileFormat?: Prisma.StringFieldUpdateOperationsInput | string
+  sheetName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detectedHeaderRow?: Prisma.IntFieldUpdateOperationsInput | number
+  dateFormatUsed?: Prisma.StringFieldUpdateOperationsInput | string
+  openingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  closingStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalDebitsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalCreditsImported?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceContinuityPassed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  continuityWarningNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  columnMappingSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -919,6 +1411,18 @@ export type BankStatementImportSelect<ExtArgs extends runtime.Types.Extensions.I
   duplicateRowsSkipped?: boolean
   importedById?: boolean
   createdAt?: boolean
+  fileSha256?: boolean
+  fileFormat?: boolean
+  sheetName?: boolean
+  detectedHeaderRow?: boolean
+  dateFormatUsed?: boolean
+  openingStatementBalance?: boolean
+  closingStatementBalance?: boolean
+  totalDebitsImported?: boolean
+  totalCreditsImported?: boolean
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: boolean
+  columnMappingSnapshot?: boolean
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   importedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   feedLines?: boolean | Prisma.BankStatementImport$feedLinesArgs<ExtArgs>
@@ -936,6 +1440,18 @@ export type BankStatementImportSelectCreateManyAndReturn<ExtArgs extends runtime
   duplicateRowsSkipped?: boolean
   importedById?: boolean
   createdAt?: boolean
+  fileSha256?: boolean
+  fileFormat?: boolean
+  sheetName?: boolean
+  detectedHeaderRow?: boolean
+  dateFormatUsed?: boolean
+  openingStatementBalance?: boolean
+  closingStatementBalance?: boolean
+  totalDebitsImported?: boolean
+  totalCreditsImported?: boolean
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: boolean
+  columnMappingSnapshot?: boolean
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   importedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bankStatementImport"]>
@@ -951,6 +1467,18 @@ export type BankStatementImportSelectUpdateManyAndReturn<ExtArgs extends runtime
   duplicateRowsSkipped?: boolean
   importedById?: boolean
   createdAt?: boolean
+  fileSha256?: boolean
+  fileFormat?: boolean
+  sheetName?: boolean
+  detectedHeaderRow?: boolean
+  dateFormatUsed?: boolean
+  openingStatementBalance?: boolean
+  closingStatementBalance?: boolean
+  totalDebitsImported?: boolean
+  totalCreditsImported?: boolean
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: boolean
+  columnMappingSnapshot?: boolean
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   importedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bankStatementImport"]>
@@ -966,9 +1494,21 @@ export type BankStatementImportSelectScalar = {
   duplicateRowsSkipped?: boolean
   importedById?: boolean
   createdAt?: boolean
+  fileSha256?: boolean
+  fileFormat?: boolean
+  sheetName?: boolean
+  detectedHeaderRow?: boolean
+  dateFormatUsed?: boolean
+  openingStatementBalance?: boolean
+  closingStatementBalance?: boolean
+  totalDebitsImported?: boolean
+  totalCreditsImported?: boolean
+  balanceContinuityPassed?: boolean
+  continuityWarningNotes?: boolean
+  columnMappingSnapshot?: boolean
 }
 
-export type BankStatementImportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "importRef" | "bankAccountId" | "fileName" | "statementFromDate" | "statementToDate" | "totalRowsImported" | "duplicateRowsSkipped" | "importedById" | "createdAt", ExtArgs["result"]["bankStatementImport"]>
+export type BankStatementImportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "importRef" | "bankAccountId" | "fileName" | "statementFromDate" | "statementToDate" | "totalRowsImported" | "duplicateRowsSkipped" | "importedById" | "createdAt" | "fileSha256" | "fileFormat" | "sheetName" | "detectedHeaderRow" | "dateFormatUsed" | "openingStatementBalance" | "closingStatementBalance" | "totalDebitsImported" | "totalCreditsImported" | "balanceContinuityPassed" | "continuityWarningNotes" | "columnMappingSnapshot", ExtArgs["result"]["bankStatementImport"]>
 export type BankStatementImportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   importedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1002,6 +1542,33 @@ export type $BankStatementImportPayload<ExtArgs extends runtime.Types.Extensions
     duplicateRowsSkipped: number
     importedById: string
     createdAt: Date
+    /**
+     * SHA-256 of the uploaded workbook, so the same file is recognised on re-upload.
+     */
+    fileSha256: string
+    /**
+     * XLSX | XLS | CSV | PASTE
+     */
+    fileFormat: string
+    /**
+     * Worksheet the rows were read from.
+     */
+    sheetName: string | null
+    /**
+     * 1-based Excel row the header was found on.
+     */
+    detectedHeaderRow: number
+    /**
+     * Date order the file was read with: DD/MM/YYYY | YYYY-MM-DD | MM/DD/YYYY
+     */
+    dateFormatUsed: string
+    openingStatementBalance: runtime.Decimal | null
+    closingStatementBalance: runtime.Decimal | null
+    totalDebitsImported: runtime.Decimal
+    totalCreditsImported: runtime.Decimal
+    balanceContinuityPassed: boolean
+    continuityWarningNotes: string | null
+    columnMappingSnapshot: runtime.JsonValue
   }, ExtArgs["result"]["bankStatementImport"]>
   composites: {}
 }
@@ -1438,6 +2005,18 @@ export interface BankStatementImportFieldRefs {
   readonly duplicateRowsSkipped: Prisma.FieldRef<"BankStatementImport", 'Int'>
   readonly importedById: Prisma.FieldRef<"BankStatementImport", 'String'>
   readonly createdAt: Prisma.FieldRef<"BankStatementImport", 'DateTime'>
+  readonly fileSha256: Prisma.FieldRef<"BankStatementImport", 'String'>
+  readonly fileFormat: Prisma.FieldRef<"BankStatementImport", 'String'>
+  readonly sheetName: Prisma.FieldRef<"BankStatementImport", 'String'>
+  readonly detectedHeaderRow: Prisma.FieldRef<"BankStatementImport", 'Int'>
+  readonly dateFormatUsed: Prisma.FieldRef<"BankStatementImport", 'String'>
+  readonly openingStatementBalance: Prisma.FieldRef<"BankStatementImport", 'Decimal'>
+  readonly closingStatementBalance: Prisma.FieldRef<"BankStatementImport", 'Decimal'>
+  readonly totalDebitsImported: Prisma.FieldRef<"BankStatementImport", 'Decimal'>
+  readonly totalCreditsImported: Prisma.FieldRef<"BankStatementImport", 'Decimal'>
+  readonly balanceContinuityPassed: Prisma.FieldRef<"BankStatementImport", 'Boolean'>
+  readonly continuityWarningNotes: Prisma.FieldRef<"BankStatementImport", 'String'>
+  readonly columnMappingSnapshot: Prisma.FieldRef<"BankStatementImport", 'Json'>
 }
     
 

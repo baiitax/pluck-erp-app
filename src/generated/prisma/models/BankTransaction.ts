@@ -53,6 +53,7 @@ export type BankTransactionMinAggregateOutputType = {
   bankReconciliationId: string | null
   createdById: string | null
   createdAt: Date | null
+  statementFeedLineId: string | null
 }
 
 export type BankTransactionMaxAggregateOutputType = {
@@ -73,6 +74,7 @@ export type BankTransactionMaxAggregateOutputType = {
   bankReconciliationId: string | null
   createdById: string | null
   createdAt: Date | null
+  statementFeedLineId: string | null
 }
 
 export type BankTransactionCountAggregateOutputType = {
@@ -93,6 +95,7 @@ export type BankTransactionCountAggregateOutputType = {
   bankReconciliationId: number
   createdById: number
   createdAt: number
+  statementFeedLineId: number
   _all: number
 }
 
@@ -123,6 +126,7 @@ export type BankTransactionMinAggregateInputType = {
   bankReconciliationId?: true
   createdById?: true
   createdAt?: true
+  statementFeedLineId?: true
 }
 
 export type BankTransactionMaxAggregateInputType = {
@@ -143,6 +147,7 @@ export type BankTransactionMaxAggregateInputType = {
   bankReconciliationId?: true
   createdById?: true
   createdAt?: true
+  statementFeedLineId?: true
 }
 
 export type BankTransactionCountAggregateInputType = {
@@ -163,6 +168,7 @@ export type BankTransactionCountAggregateInputType = {
   bankReconciliationId?: true
   createdById?: true
   createdAt?: true
+  statementFeedLineId?: true
   _all?: true
 }
 
@@ -270,6 +276,7 @@ export type BankTransactionGroupByOutputType = {
   bankReconciliationId: string | null
   createdById: string | null
   createdAt: Date
+  statementFeedLineId: string | null
   _count: BankTransactionCountAggregateOutputType | null
   _avg: BankTransactionAvgAggregateOutputType | null
   _sum: BankTransactionSumAggregateOutputType | null
@@ -313,6 +320,8 @@ export type BankTransactionWhereInput = {
   bankReconciliationId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdById?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankTransaction"> | Date | string
+  statementFeedLineId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
+  statementFeedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   bankReconciliation?: Prisma.XOR<Prisma.BankReconciliationNullableScalarRelationFilter, Prisma.BankReconciliationWhereInput> | null
   feedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
@@ -336,6 +345,8 @@ export type BankTransactionOrderByWithRelationInput = {
   bankReconciliationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementFeedLine?: Prisma.BankStatementFeedLineOrderByWithRelationInput
   bankAccount?: Prisma.BankAccountOrderByWithRelationInput
   bankReconciliation?: Prisma.BankReconciliationOrderByWithRelationInput
   feedLine?: Prisma.BankStatementFeedLineOrderByWithRelationInput
@@ -362,6 +373,8 @@ export type BankTransactionWhereUniqueInput = Prisma.AtLeast<{
   bankReconciliationId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdById?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankTransaction"> | Date | string
+  statementFeedLineId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
+  statementFeedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
   bankAccount?: Prisma.XOR<Prisma.BankAccountScalarRelationFilter, Prisma.BankAccountWhereInput>
   bankReconciliation?: Prisma.XOR<Prisma.BankReconciliationNullableScalarRelationFilter, Prisma.BankReconciliationWhereInput> | null
   feedLine?: Prisma.XOR<Prisma.BankStatementFeedLineNullableScalarRelationFilter, Prisma.BankStatementFeedLineWhereInput> | null
@@ -385,6 +398,7 @@ export type BankTransactionOrderByWithAggregationInput = {
   bankReconciliationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BankTransactionCountOrderByAggregateInput
   _avg?: Prisma.BankTransactionAvgOrderByAggregateInput
   _max?: Prisma.BankTransactionMaxOrderByAggregateInput
@@ -413,6 +427,7 @@ export type BankTransactionScalarWhereWithAggregatesInput = {
   bankReconciliationId?: Prisma.UuidNullableWithAggregatesFilter<"BankTransaction"> | string | null
   createdById?: Prisma.UuidNullableWithAggregatesFilter<"BankTransaction"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankTransaction"> | Date | string
+  statementFeedLineId?: Prisma.UuidNullableWithAggregatesFilter<"BankTransaction"> | string | null
 }
 
 export type BankTransactionCreateInput = {
@@ -431,6 +446,7 @@ export type BankTransactionCreateInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedBankTransactionsInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutBankTransactionsInput
   bankReconciliation?: Prisma.BankReconciliationCreateNestedOneWithoutTransactionsInput
   feedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutMatchedBankTxInput
@@ -454,6 +470,7 @@ export type BankTransactionUncheckedCreateInput = {
   bankReconciliationId?: string | null
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedCreateNestedOneWithoutMatchedBankTxInput
 }
 
@@ -473,6 +490,7 @@ export type BankTransactionUpdateInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedBankTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutBankTransactionsNestedInput
   bankReconciliation?: Prisma.BankReconciliationUpdateOneWithoutTransactionsNestedInput
   feedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutMatchedBankTxNestedInput
@@ -496,6 +514,7 @@ export type BankTransactionUncheckedUpdateInput = {
   bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedUpdateOneWithoutMatchedBankTxNestedInput
 }
 
@@ -517,6 +536,7 @@ export type BankTransactionCreateManyInput = {
   bankReconciliationId?: string | null
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
 }
 
 export type BankTransactionUpdateManyMutationInput = {
@@ -555,6 +575,7 @@ export type BankTransactionUncheckedUpdateManyInput = {
   bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BankTransactionListRelationFilter = {
@@ -590,6 +611,7 @@ export type BankTransactionCountOrderByAggregateInput = {
   bankReconciliationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type BankTransactionAvgOrderByAggregateInput = {
@@ -614,6 +636,7 @@ export type BankTransactionMaxOrderByAggregateInput = {
   bankReconciliationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type BankTransactionMinOrderByAggregateInput = {
@@ -634,6 +657,7 @@ export type BankTransactionMinOrderByAggregateInput = {
   bankReconciliationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  statementFeedLineId?: Prisma.SortOrder
 }
 
 export type BankTransactionSumOrderByAggregateInput = {
@@ -688,6 +712,20 @@ export type BankTransactionCreateNestedOneWithoutFeedLineInput = {
   connect?: Prisma.BankTransactionWhereUniqueInput
 }
 
+export type BankTransactionCreateNestedManyWithoutStatementFeedLineInput = {
+  create?: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput> | Prisma.BankTransactionCreateWithoutStatementFeedLineInput[] | Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput | Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput[]
+  createMany?: Prisma.BankTransactionCreateManyStatementFeedLineInputEnvelope
+  connect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+}
+
+export type BankTransactionUncheckedCreateNestedManyWithoutStatementFeedLineInput = {
+  create?: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput> | Prisma.BankTransactionCreateWithoutStatementFeedLineInput[] | Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput | Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput[]
+  createMany?: Prisma.BankTransactionCreateManyStatementFeedLineInputEnvelope
+  connect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+}
+
 export type BankTransactionUpdateOneWithoutFeedLineNestedInput = {
   create?: Prisma.XOR<Prisma.BankTransactionCreateWithoutFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutFeedLineInput>
   connectOrCreate?: Prisma.BankTransactionCreateOrConnectWithoutFeedLineInput
@@ -696,6 +734,34 @@ export type BankTransactionUpdateOneWithoutFeedLineNestedInput = {
   delete?: Prisma.BankTransactionWhereInput | boolean
   connect?: Prisma.BankTransactionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BankTransactionUpdateToOneWithWhereWithoutFeedLineInput, Prisma.BankTransactionUpdateWithoutFeedLineInput>, Prisma.BankTransactionUncheckedUpdateWithoutFeedLineInput>
+}
+
+export type BankTransactionUpdateManyWithoutStatementFeedLineNestedInput = {
+  create?: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput> | Prisma.BankTransactionCreateWithoutStatementFeedLineInput[] | Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput | Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput[]
+  upsert?: Prisma.BankTransactionUpsertWithWhereUniqueWithoutStatementFeedLineInput | Prisma.BankTransactionUpsertWithWhereUniqueWithoutStatementFeedLineInput[]
+  createMany?: Prisma.BankTransactionCreateManyStatementFeedLineInputEnvelope
+  set?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  disconnect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  delete?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  connect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  update?: Prisma.BankTransactionUpdateWithWhereUniqueWithoutStatementFeedLineInput | Prisma.BankTransactionUpdateWithWhereUniqueWithoutStatementFeedLineInput[]
+  updateMany?: Prisma.BankTransactionUpdateManyWithWhereWithoutStatementFeedLineInput | Prisma.BankTransactionUpdateManyWithWhereWithoutStatementFeedLineInput[]
+  deleteMany?: Prisma.BankTransactionScalarWhereInput | Prisma.BankTransactionScalarWhereInput[]
+}
+
+export type BankTransactionUncheckedUpdateManyWithoutStatementFeedLineNestedInput = {
+  create?: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput> | Prisma.BankTransactionCreateWithoutStatementFeedLineInput[] | Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput[]
+  connectOrCreate?: Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput | Prisma.BankTransactionCreateOrConnectWithoutStatementFeedLineInput[]
+  upsert?: Prisma.BankTransactionUpsertWithWhereUniqueWithoutStatementFeedLineInput | Prisma.BankTransactionUpsertWithWhereUniqueWithoutStatementFeedLineInput[]
+  createMany?: Prisma.BankTransactionCreateManyStatementFeedLineInputEnvelope
+  set?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  disconnect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  delete?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  connect?: Prisma.BankTransactionWhereUniqueInput | Prisma.BankTransactionWhereUniqueInput[]
+  update?: Prisma.BankTransactionUpdateWithWhereUniqueWithoutStatementFeedLineInput | Prisma.BankTransactionUpdateWithWhereUniqueWithoutStatementFeedLineInput[]
+  updateMany?: Prisma.BankTransactionUpdateManyWithWhereWithoutStatementFeedLineInput | Prisma.BankTransactionUpdateManyWithWhereWithoutStatementFeedLineInput[]
+  deleteMany?: Prisma.BankTransactionScalarWhereInput | Prisma.BankTransactionScalarWhereInput[]
 }
 
 export type BankTransactionCreateNestedManyWithoutBankReconciliationInput = {
@@ -756,6 +822,7 @@ export type BankTransactionCreateWithoutBankAccountInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedBankTransactionsInput
   bankReconciliation?: Prisma.BankReconciliationCreateNestedOneWithoutTransactionsInput
   feedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutMatchedBankTxInput
 }
@@ -777,6 +844,7 @@ export type BankTransactionUncheckedCreateWithoutBankAccountInput = {
   bankReconciliationId?: string | null
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedCreateNestedOneWithoutMatchedBankTxInput
 }
 
@@ -827,6 +895,7 @@ export type BankTransactionScalarWhereInput = {
   bankReconciliationId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdById?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankTransaction"> | Date | string
+  statementFeedLineId?: Prisma.UuidNullableFilter<"BankTransaction"> | string | null
 }
 
 export type BankTransactionCreateWithoutFeedLineInput = {
@@ -845,6 +914,7 @@ export type BankTransactionCreateWithoutFeedLineInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedBankTransactionsInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutBankTransactionsInput
   bankReconciliation?: Prisma.BankReconciliationCreateNestedOneWithoutTransactionsInput
 }
@@ -867,11 +937,64 @@ export type BankTransactionUncheckedCreateWithoutFeedLineInput = {
   bankReconciliationId?: string | null
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
 }
 
 export type BankTransactionCreateOrConnectWithoutFeedLineInput = {
   where: Prisma.BankTransactionWhereUniqueInput
   create: Prisma.XOR<Prisma.BankTransactionCreateWithoutFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutFeedLineInput>
+}
+
+export type BankTransactionCreateWithoutStatementFeedLineInput = {
+  id?: string
+  txRef: string
+  txDate: Date | string
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  description: string
+  reference?: string | null
+  counterparty?: string | null
+  sourceType: string
+  sourceId?: string | null
+  journalEntryId?: string | null
+  reconcileStatus?: $Enums.LineReconcileStatus
+  createdById?: string | null
+  createdAt?: Date | string
+  bankAccount: Prisma.BankAccountCreateNestedOneWithoutBankTransactionsInput
+  bankReconciliation?: Prisma.BankReconciliationCreateNestedOneWithoutTransactionsInput
+  feedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutMatchedBankTxInput
+}
+
+export type BankTransactionUncheckedCreateWithoutStatementFeedLineInput = {
+  id?: string
+  txRef: string
+  bankAccountId: string
+  txDate: Date | string
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  description: string
+  reference?: string | null
+  counterparty?: string | null
+  sourceType: string
+  sourceId?: string | null
+  journalEntryId?: string | null
+  reconcileStatus?: $Enums.LineReconcileStatus
+  bankReconciliationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  feedLine?: Prisma.BankStatementFeedLineUncheckedCreateNestedOneWithoutMatchedBankTxInput
+}
+
+export type BankTransactionCreateOrConnectWithoutStatementFeedLineInput = {
+  where: Prisma.BankTransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput>
+}
+
+export type BankTransactionCreateManyStatementFeedLineInputEnvelope = {
+  data: Prisma.BankTransactionCreateManyStatementFeedLineInput | Prisma.BankTransactionCreateManyStatementFeedLineInput[]
+  skipDuplicates?: boolean
 }
 
 export type BankTransactionUpsertWithoutFeedLineInput = {
@@ -901,6 +1024,7 @@ export type BankTransactionUpdateWithoutFeedLineInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedBankTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutBankTransactionsNestedInput
   bankReconciliation?: Prisma.BankReconciliationUpdateOneWithoutTransactionsNestedInput
 }
@@ -923,6 +1047,23 @@ export type BankTransactionUncheckedUpdateWithoutFeedLineInput = {
   bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type BankTransactionUpsertWithWhereUniqueWithoutStatementFeedLineInput = {
+  where: Prisma.BankTransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.BankTransactionUpdateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedUpdateWithoutStatementFeedLineInput>
+  create: Prisma.XOR<Prisma.BankTransactionCreateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedCreateWithoutStatementFeedLineInput>
+}
+
+export type BankTransactionUpdateWithWhereUniqueWithoutStatementFeedLineInput = {
+  where: Prisma.BankTransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.BankTransactionUpdateWithoutStatementFeedLineInput, Prisma.BankTransactionUncheckedUpdateWithoutStatementFeedLineInput>
+}
+
+export type BankTransactionUpdateManyWithWhereWithoutStatementFeedLineInput = {
+  where: Prisma.BankTransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.BankTransactionUpdateManyMutationInput, Prisma.BankTransactionUncheckedUpdateManyWithoutStatementFeedLineInput>
 }
 
 export type BankTransactionCreateWithoutBankReconciliationInput = {
@@ -941,6 +1082,7 @@ export type BankTransactionCreateWithoutBankReconciliationInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedBankTransactionsInput
   bankAccount: Prisma.BankAccountCreateNestedOneWithoutBankTransactionsInput
   feedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutMatchedBankTxInput
 }
@@ -962,6 +1104,7 @@ export type BankTransactionUncheckedCreateWithoutBankReconciliationInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedCreateNestedOneWithoutMatchedBankTxInput
 }
 
@@ -1008,6 +1151,7 @@ export type BankTransactionCreateManyBankAccountInput = {
   bankReconciliationId?: string | null
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
 }
 
 export type BankTransactionUpdateWithoutBankAccountInput = {
@@ -1026,6 +1170,7 @@ export type BankTransactionUpdateWithoutBankAccountInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedBankTransactionsNestedInput
   bankReconciliation?: Prisma.BankReconciliationUpdateOneWithoutTransactionsNestedInput
   feedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutMatchedBankTxNestedInput
 }
@@ -1047,12 +1192,96 @@ export type BankTransactionUncheckedUpdateWithoutBankAccountInput = {
   bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedUpdateOneWithoutMatchedBankTxNestedInput
 }
 
 export type BankTransactionUncheckedUpdateManyWithoutBankAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   txRef?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type BankTransactionCreateManyStatementFeedLineInput = {
+  id?: string
+  txRef: string
+  bankAccountId: string
+  txDate: Date | string
+  direction: $Enums.BankTransactionDirection
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: $Enums.Currency
+  description: string
+  reference?: string | null
+  counterparty?: string | null
+  sourceType: string
+  sourceId?: string | null
+  journalEntryId?: string | null
+  reconcileStatus?: $Enums.LineReconcileStatus
+  bankReconciliationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+}
+
+export type BankTransactionUpdateWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  txRef?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutBankTransactionsNestedInput
+  bankReconciliation?: Prisma.BankReconciliationUpdateOneWithoutTransactionsNestedInput
+  feedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutMatchedBankTxNestedInput
+}
+
+export type BankTransactionUncheckedUpdateWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  txRef?: Prisma.StringFieldUpdateOperationsInput | string
+  bankAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  counterparty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankReconciliationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  feedLine?: Prisma.BankStatementFeedLineUncheckedUpdateOneWithoutMatchedBankTxNestedInput
+}
+
+export type BankTransactionUncheckedUpdateManyWithoutStatementFeedLineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  txRef?: Prisma.StringFieldUpdateOperationsInput | string
+  bankAccountId?: Prisma.StringFieldUpdateOperationsInput | string
   txDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   direction?: Prisma.EnumBankTransactionDirectionFieldUpdateOperationsInput | $Enums.BankTransactionDirection
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1086,6 +1315,7 @@ export type BankTransactionCreateManyBankReconciliationInput = {
   reconcileStatus?: $Enums.LineReconcileStatus
   createdById?: string | null
   createdAt?: Date | string
+  statementFeedLineId?: string | null
 }
 
 export type BankTransactionUpdateWithoutBankReconciliationInput = {
@@ -1104,6 +1334,7 @@ export type BankTransactionUpdateWithoutBankReconciliationInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedBankTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneRequiredWithoutBankTransactionsNestedInput
   feedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutMatchedBankTxNestedInput
 }
@@ -1125,6 +1356,7 @@ export type BankTransactionUncheckedUpdateWithoutBankReconciliationInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feedLine?: Prisma.BankStatementFeedLineUncheckedUpdateOneWithoutMatchedBankTxNestedInput
 }
 
@@ -1145,6 +1377,7 @@ export type BankTransactionUncheckedUpdateManyWithoutBankReconciliationInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1167,6 +1400,8 @@ export type BankTransactionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   bankReconciliationId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
   feedLine?: boolean | Prisma.BankTransaction$feedLineArgs<ExtArgs>
@@ -1190,6 +1425,8 @@ export type BankTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   bankReconciliationId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
 }, ExtArgs["result"]["bankTransaction"]>
@@ -1212,6 +1449,8 @@ export type BankTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   bankReconciliationId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  statementFeedLineId?: boolean
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
 }, ExtArgs["result"]["bankTransaction"]>
@@ -1234,19 +1473,23 @@ export type BankTransactionSelectScalar = {
   bankReconciliationId?: boolean
   createdById?: boolean
   createdAt?: boolean
+  statementFeedLineId?: boolean
 }
 
-export type BankTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "txRef" | "bankAccountId" | "txDate" | "direction" | "amount" | "currency" | "description" | "reference" | "counterparty" | "sourceType" | "sourceId" | "journalEntryId" | "reconcileStatus" | "bankReconciliationId" | "createdById" | "createdAt", ExtArgs["result"]["bankTransaction"]>
+export type BankTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "txRef" | "bankAccountId" | "txDate" | "direction" | "amount" | "currency" | "description" | "reference" | "counterparty" | "sourceType" | "sourceId" | "journalEntryId" | "reconcileStatus" | "bankReconciliationId" | "createdById" | "createdAt" | "statementFeedLineId", ExtArgs["result"]["bankTransaction"]>
 export type BankTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
   feedLine?: boolean | Prisma.BankTransaction$feedLineArgs<ExtArgs>
 }
 export type BankTransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
 }
 export type BankTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  statementFeedLine?: boolean | Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
   bankReconciliation?: boolean | Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>
 }
@@ -1254,6 +1497,7 @@ export type BankTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $BankTransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BankTransaction"
   objects: {
+    statementFeedLine: Prisma.$BankStatementFeedLinePayload<ExtArgs> | null
     bankAccount: Prisma.$BankAccountPayload<ExtArgs>
     bankReconciliation: Prisma.$BankReconciliationPayload<ExtArgs> | null
     feedLine: Prisma.$BankStatementFeedLinePayload<ExtArgs> | null
@@ -1284,6 +1528,10 @@ export type $BankTransactionPayload<ExtArgs extends runtime.Types.Extensions.Int
     bankReconciliationId: string | null
     createdById: string | null
     createdAt: Date
+    /**
+     * The uploaded Excel statement row that produced this bank transaction.
+     */
+    statementFeedLineId: string | null
   }, ExtArgs["result"]["bankTransaction"]>
   composites: {}
 }
@@ -1678,6 +1926,7 @@ readonly fields: BankTransactionFieldRefs;
  */
 export interface Prisma__BankTransactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  statementFeedLine<T extends Prisma.BankTransaction$statementFeedLineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankTransaction$statementFeedLineArgs<ExtArgs>>): Prisma.Prisma__BankStatementFeedLineClient<runtime.Types.Result.GetResult<Prisma.$BankStatementFeedLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bankAccount<T extends Prisma.BankAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__BankAccountClient<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   bankReconciliation<T extends Prisma.BankTransaction$bankReconciliationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankTransaction$bankReconciliationArgs<ExtArgs>>): Prisma.Prisma__BankReconciliationClient<runtime.Types.Result.GetResult<Prisma.$BankReconciliationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   feedLine<T extends Prisma.BankTransaction$feedLineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BankTransaction$feedLineArgs<ExtArgs>>): Prisma.Prisma__BankStatementFeedLineClient<runtime.Types.Result.GetResult<Prisma.$BankStatementFeedLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1727,6 +1976,7 @@ export interface BankTransactionFieldRefs {
   readonly bankReconciliationId: Prisma.FieldRef<"BankTransaction", 'String'>
   readonly createdById: Prisma.FieldRef<"BankTransaction", 'String'>
   readonly createdAt: Prisma.FieldRef<"BankTransaction", 'DateTime'>
+  readonly statementFeedLineId: Prisma.FieldRef<"BankTransaction", 'String'>
 }
     
 
@@ -2125,6 +2375,25 @@ export type BankTransactionDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many BankTransactions to delete.
    */
   limit?: number
+}
+
+/**
+ * BankTransaction.statementFeedLine
+ */
+export type BankTransaction$statementFeedLineArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankStatementFeedLine
+   */
+  select?: Prisma.BankStatementFeedLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankStatementFeedLine
+   */
+  omit?: Prisma.BankStatementFeedLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankStatementFeedLineInclude<ExtArgs> | null
+  where?: Prisma.BankStatementFeedLineWhereInput
 }
 
 /**

@@ -261,6 +261,7 @@ export type FarmSiteWhereInput = {
   saleOrders?: Prisma.FarmSaleOrderListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
   templateLines?: Prisma.RecurringJournalTemplateLineListRelationFilter
   billLines?: Prisma.VendorBillLineListRelationFilter
   invoiceLines?: Prisma.AccountingInvoiceLineListRelationFilter
@@ -287,6 +288,7 @@ export type FarmSiteOrderByWithRelationInput = {
   saleOrders?: Prisma.FarmSaleOrderOrderByRelationAggregateInput
   expenses?: Prisma.ExpenseOrderByRelationAggregateInput
   journalLines?: Prisma.JournalLineOrderByRelationAggregateInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationOrderByRelationAggregateInput
   templateLines?: Prisma.RecurringJournalTemplateLineOrderByRelationAggregateInput
   billLines?: Prisma.VendorBillLineOrderByRelationAggregateInput
   invoiceLines?: Prisma.AccountingInvoiceLineOrderByRelationAggregateInput
@@ -316,6 +318,7 @@ export type FarmSiteWhereUniqueInput = Prisma.AtLeast<{
   saleOrders?: Prisma.FarmSaleOrderListRelationFilter
   expenses?: Prisma.ExpenseListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
   templateLines?: Prisma.RecurringJournalTemplateLineListRelationFilter
   billLines?: Prisma.VendorBillLineListRelationFilter
   invoiceLines?: Prisma.AccountingInvoiceLineListRelationFilter
@@ -373,6 +376,7 @@ export type FarmSiteCreateInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -398,6 +402,7 @@ export type FarmSiteUncheckedCreateInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -423,6 +428,7 @@ export type FarmSiteUpdateInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -448,6 +454,7 @@ export type FarmSiteUncheckedUpdateInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -754,6 +761,22 @@ export type FarmSiteUpdateOneWithoutTemplateLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FarmSiteUpdateToOneWithWhereWithoutTemplateLinesInput, Prisma.FarmSiteUpdateWithoutTemplateLinesInput>, Prisma.FarmSiteUncheckedUpdateWithoutTemplateLinesInput>
 }
 
+export type FarmSiteCreateNestedOneWithoutBankFeedAllocationsInput = {
+  create?: Prisma.XOR<Prisma.FarmSiteCreateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.FarmSiteCreateOrConnectWithoutBankFeedAllocationsInput
+  connect?: Prisma.FarmSiteWhereUniqueInput
+}
+
+export type FarmSiteUpdateOneWithoutBankFeedAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.FarmSiteCreateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.FarmSiteCreateOrConnectWithoutBankFeedAllocationsInput
+  upsert?: Prisma.FarmSiteUpsertWithoutBankFeedAllocationsInput
+  disconnect?: Prisma.FarmSiteWhereInput | boolean
+  delete?: Prisma.FarmSiteWhereInput | boolean
+  connect?: Prisma.FarmSiteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FarmSiteUpdateToOneWithWhereWithoutBankFeedAllocationsInput, Prisma.FarmSiteUpdateWithoutBankFeedAllocationsInput>, Prisma.FarmSiteUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
 export type FarmSiteCreateNestedOneWithoutBillLinesInput = {
   create?: Prisma.XOR<Prisma.FarmSiteCreateWithoutBillLinesInput, Prisma.FarmSiteUncheckedCreateWithoutBillLinesInput>
   connectOrCreate?: Prisma.FarmSiteCreateOrConnectWithoutBillLinesInput
@@ -805,6 +828,7 @@ export type FarmSiteCreateWithoutExpensesInput = {
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -829,6 +853,7 @@ export type FarmSiteUncheckedCreateWithoutExpensesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -869,6 +894,7 @@ export type FarmSiteUpdateWithoutExpensesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -893,6 +919,7 @@ export type FarmSiteUncheckedUpdateWithoutExpensesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -917,6 +944,7 @@ export type FarmSiteCreateWithoutLinkedFixedAssetInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -941,6 +969,7 @@ export type FarmSiteUncheckedCreateWithoutLinkedFixedAssetInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1006,6 +1035,7 @@ export type FarmSiteCreateWithoutManagersInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1030,6 +1060,7 @@ export type FarmSiteUncheckedCreateWithoutManagersInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1070,6 +1101,7 @@ export type FarmSiteUpdateWithoutManagersInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1094,6 +1126,7 @@ export type FarmSiteUncheckedUpdateWithoutManagersInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1118,6 +1151,7 @@ export type FarmSiteCreateWithoutHousesInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1142,6 +1176,7 @@ export type FarmSiteUncheckedCreateWithoutHousesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1182,6 +1217,7 @@ export type FarmSiteUpdateWithoutHousesInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1206,6 +1242,7 @@ export type FarmSiteUncheckedUpdateWithoutHousesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1230,6 +1267,7 @@ export type FarmSiteCreateWithoutFlocksInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1254,6 +1292,7 @@ export type FarmSiteUncheckedCreateWithoutFlocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1294,6 +1333,7 @@ export type FarmSiteUpdateWithoutFlocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1318,6 +1358,7 @@ export type FarmSiteUncheckedUpdateWithoutFlocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1342,6 +1383,7 @@ export type FarmSiteCreateWithoutInputItemsInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1366,6 +1408,7 @@ export type FarmSiteUncheckedCreateWithoutInputItemsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1406,6 +1449,7 @@ export type FarmSiteUpdateWithoutInputItemsInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1430,6 +1474,7 @@ export type FarmSiteUncheckedUpdateWithoutInputItemsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1454,6 +1499,7 @@ export type FarmSiteCreateWithoutMillingRunsInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1478,6 +1524,7 @@ export type FarmSiteUncheckedCreateWithoutMillingRunsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1518,6 +1565,7 @@ export type FarmSiteUpdateWithoutMillingRunsInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1542,6 +1590,7 @@ export type FarmSiteUncheckedUpdateWithoutMillingRunsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1566,6 +1615,7 @@ export type FarmSiteCreateWithoutEggCollectionsInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1590,6 +1640,7 @@ export type FarmSiteUncheckedCreateWithoutEggCollectionsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1630,6 +1681,7 @@ export type FarmSiteUpdateWithoutEggCollectionsInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1654,6 +1706,7 @@ export type FarmSiteUncheckedUpdateWithoutEggCollectionsInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1678,6 +1731,7 @@ export type FarmSiteCreateWithoutEggRoomStocksInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1702,6 +1756,7 @@ export type FarmSiteUncheckedCreateWithoutEggRoomStocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1742,6 +1797,7 @@ export type FarmSiteUpdateWithoutEggRoomStocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1766,6 +1822,7 @@ export type FarmSiteUncheckedUpdateWithoutEggRoomStocksInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1790,6 +1847,7 @@ export type FarmSiteCreateWithoutSaleOrdersInput = {
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1814,6 +1872,7 @@ export type FarmSiteUncheckedCreateWithoutSaleOrdersInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1854,6 +1913,7 @@ export type FarmSiteUpdateWithoutSaleOrdersInput = {
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1878,6 +1938,7 @@ export type FarmSiteUncheckedUpdateWithoutSaleOrdersInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -1902,6 +1963,7 @@ export type FarmSiteCreateWithoutJournalLinesInput = {
   eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
@@ -1926,6 +1988,7 @@ export type FarmSiteUncheckedCreateWithoutJournalLinesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
@@ -1966,6 +2029,7 @@ export type FarmSiteUpdateWithoutJournalLinesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -1990,6 +2054,7 @@ export type FarmSiteUncheckedUpdateWithoutJournalLinesInput = {
   eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -2015,6 +2080,7 @@ export type FarmSiteCreateWithoutTemplateLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
 }
@@ -2039,6 +2105,7 @@ export type FarmSiteUncheckedCreateWithoutTemplateLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
 }
@@ -2079,6 +2146,7 @@ export type FarmSiteUpdateWithoutTemplateLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2103,6 +2171,123 @@ export type FarmSiteUncheckedUpdateWithoutTemplateLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
+  billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+}
+
+export type FarmSiteCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  siteCode: string
+  name: string
+  location: string
+  imprestFloatLimitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedFixedAsset?: Prisma.FixedAssetCreateNestedOneWithoutFarmSitesInput
+  managers?: Prisma.FarmManagerCreateNestedManyWithoutPrimarySiteInput
+  houses?: Prisma.PoultryHouseCreateNestedManyWithoutFarmSiteInput
+  flocks?: Prisma.FlockBatchCreateNestedManyWithoutFarmSiteInput
+  inputItems?: Prisma.FarmInputItemCreateNestedManyWithoutFarmSiteInput
+  millingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutFarmSiteInput
+  eggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutFarmSiteInput
+  eggRoomStocks?: Prisma.EggRoomStockCreateNestedManyWithoutFarmSiteInput
+  saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
+  billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
+  invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
+}
+
+export type FarmSiteUncheckedCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  siteCode: string
+  name: string
+  location: string
+  linkedFixedAssetId?: string | null
+  imprestFloatLimitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutPrimarySiteInput
+  houses?: Prisma.PoultryHouseUncheckedCreateNestedManyWithoutFarmSiteInput
+  flocks?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutFarmSiteInput
+  inputItems?: Prisma.FarmInputItemUncheckedCreateNestedManyWithoutFarmSiteInput
+  millingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutFarmSiteInput
+  eggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutFarmSiteInput
+  eggRoomStocks?: Prisma.EggRoomStockUncheckedCreateNestedManyWithoutFarmSiteInput
+  saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
+}
+
+export type FarmSiteCreateOrConnectWithoutBankFeedAllocationsInput = {
+  where: Prisma.FarmSiteWhereUniqueInput
+  create: Prisma.XOR<Prisma.FarmSiteCreateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedCreateWithoutBankFeedAllocationsInput>
+}
+
+export type FarmSiteUpsertWithoutBankFeedAllocationsInput = {
+  update: Prisma.XOR<Prisma.FarmSiteUpdateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedUpdateWithoutBankFeedAllocationsInput>
+  create: Prisma.XOR<Prisma.FarmSiteCreateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedCreateWithoutBankFeedAllocationsInput>
+  where?: Prisma.FarmSiteWhereInput
+}
+
+export type FarmSiteUpdateToOneWithWhereWithoutBankFeedAllocationsInput = {
+  where?: Prisma.FarmSiteWhereInput
+  data: Prisma.XOR<Prisma.FarmSiteUpdateWithoutBankFeedAllocationsInput, Prisma.FarmSiteUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
+export type FarmSiteUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  siteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  imprestFloatLimitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedFixedAsset?: Prisma.FixedAssetUpdateOneWithoutFarmSitesNestedInput
+  managers?: Prisma.FarmManagerUpdateManyWithoutPrimarySiteNestedInput
+  houses?: Prisma.PoultryHouseUpdateManyWithoutFarmSiteNestedInput
+  flocks?: Prisma.FlockBatchUpdateManyWithoutFarmSiteNestedInput
+  inputItems?: Prisma.FarmInputItemUpdateManyWithoutFarmSiteNestedInput
+  millingRuns?: Prisma.FeedMillingRunUpdateManyWithoutFarmSiteNestedInput
+  eggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutFarmSiteNestedInput
+  eggRoomStocks?: Prisma.EggRoomStockUpdateManyWithoutFarmSiteNestedInput
+  saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
+  billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
+  invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
+}
+
+export type FarmSiteUncheckedUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  siteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  linkedFixedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imprestFloatLimitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managers?: Prisma.FarmManagerUncheckedUpdateManyWithoutPrimarySiteNestedInput
+  houses?: Prisma.PoultryHouseUncheckedUpdateManyWithoutFarmSiteNestedInput
+  flocks?: Prisma.FlockBatchUncheckedUpdateManyWithoutFarmSiteNestedInput
+  inputItems?: Prisma.FarmInputItemUncheckedUpdateManyWithoutFarmSiteNestedInput
+  millingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutFarmSiteNestedInput
+  eggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutFarmSiteNestedInput
+  eggRoomStocks?: Prisma.EggRoomStockUncheckedUpdateManyWithoutFarmSiteNestedInput
+  saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2127,6 +2312,7 @@ export type FarmSiteCreateWithoutBillLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutFarmSiteInput
 }
@@ -2151,6 +2337,7 @@ export type FarmSiteUncheckedCreateWithoutBillLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutFarmSiteInput
 }
@@ -2191,6 +2378,7 @@ export type FarmSiteUpdateWithoutBillLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2215,6 +2403,7 @@ export type FarmSiteUncheckedUpdateWithoutBillLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2239,6 +2428,7 @@ export type FarmSiteCreateWithoutInvoiceLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineCreateNestedManyWithoutFarmSiteInput
 }
@@ -2263,6 +2453,7 @@ export type FarmSiteUncheckedCreateWithoutInvoiceLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutFarmSiteInput
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutFarmSiteInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutFarmSiteInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutFarmSiteInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedCreateNestedManyWithoutFarmSiteInput
   billLines?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutFarmSiteInput
 }
@@ -2303,6 +2494,7 @@ export type FarmSiteUpdateWithoutInvoiceLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2327,6 +2519,7 @@ export type FarmSiteUncheckedUpdateWithoutInvoiceLinesInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
 }
@@ -2361,6 +2554,7 @@ export type FarmSiteUpdateWithoutLinkedFixedAssetInput = {
   saleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUpdateManyWithoutFarmSiteNestedInput
@@ -2385,6 +2579,7 @@ export type FarmSiteUncheckedUpdateWithoutLinkedFixedAssetInput = {
   saleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutFarmSiteNestedInput
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutFarmSiteNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutFarmSiteNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutFarmSiteNestedInput
   templateLines?: Prisma.RecurringJournalTemplateLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   billLines?: Prisma.VendorBillLineUncheckedUpdateManyWithoutFarmSiteNestedInput
   invoiceLines?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutFarmSiteNestedInput
@@ -2417,6 +2612,7 @@ export type FarmSiteCountOutputType = {
   saleOrders: number
   expenses: number
   journalLines: number
+  bankFeedAllocations: number
   templateLines: number
   billLines: number
   invoiceLines: number
@@ -2433,6 +2629,7 @@ export type FarmSiteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   saleOrders?: boolean | FarmSiteCountOutputTypeCountSaleOrdersArgs
   expenses?: boolean | FarmSiteCountOutputTypeCountExpensesArgs
   journalLines?: boolean | FarmSiteCountOutputTypeCountJournalLinesArgs
+  bankFeedAllocations?: boolean | FarmSiteCountOutputTypeCountBankFeedAllocationsArgs
   templateLines?: boolean | FarmSiteCountOutputTypeCountTemplateLinesArgs
   billLines?: boolean | FarmSiteCountOutputTypeCountBillLinesArgs
   invoiceLines?: boolean | FarmSiteCountOutputTypeCountInvoiceLinesArgs
@@ -2521,6 +2718,13 @@ export type FarmSiteCountOutputTypeCountJournalLinesArgs<ExtArgs extends runtime
 /**
  * FarmSiteCountOutputType without action
  */
+export type FarmSiteCountOutputTypeCountBankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedAllocationWhereInput
+}
+
+/**
+ * FarmSiteCountOutputType without action
+ */
 export type FarmSiteCountOutputTypeCountTemplateLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RecurringJournalTemplateLineWhereInput
 }
@@ -2561,6 +2765,7 @@ export type FarmSiteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   saleOrders?: boolean | Prisma.FarmSite$saleOrdersArgs<ExtArgs>
   expenses?: boolean | Prisma.FarmSite$expensesArgs<ExtArgs>
   journalLines?: boolean | Prisma.FarmSite$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.FarmSite$bankFeedAllocationsArgs<ExtArgs>
   templateLines?: boolean | Prisma.FarmSite$templateLinesArgs<ExtArgs>
   billLines?: boolean | Prisma.FarmSite$billLinesArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.FarmSite$invoiceLinesArgs<ExtArgs>
@@ -2618,6 +2823,7 @@ export type FarmSiteInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   saleOrders?: boolean | Prisma.FarmSite$saleOrdersArgs<ExtArgs>
   expenses?: boolean | Prisma.FarmSite$expensesArgs<ExtArgs>
   journalLines?: boolean | Prisma.FarmSite$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.FarmSite$bankFeedAllocationsArgs<ExtArgs>
   templateLines?: boolean | Prisma.FarmSite$templateLinesArgs<ExtArgs>
   billLines?: boolean | Prisma.FarmSite$billLinesArgs<ExtArgs>
   invoiceLines?: boolean | Prisma.FarmSite$invoiceLinesArgs<ExtArgs>
@@ -2644,6 +2850,7 @@ export type $FarmSitePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     saleOrders: Prisma.$FarmSaleOrderPayload<ExtArgs>[]
     expenses: Prisma.$ExpensePayload<ExtArgs>[]
     journalLines: Prisma.$JournalLinePayload<ExtArgs>[]
+    bankFeedAllocations: Prisma.$BankFeedAllocationPayload<ExtArgs>[]
     templateLines: Prisma.$RecurringJournalTemplateLinePayload<ExtArgs>[]
     billLines: Prisma.$VendorBillLinePayload<ExtArgs>[]
     invoiceLines: Prisma.$AccountingInvoiceLinePayload<ExtArgs>[]
@@ -3063,6 +3270,7 @@ export interface Prisma__FarmSiteClient<T, Null = never, ExtArgs extends runtime
   saleOrders<T extends Prisma.FarmSite$saleOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$saleOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmSaleOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   expenses<T extends Prisma.FarmSite$expensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journalLines<T extends Prisma.FarmSite$journalLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$journalLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankFeedAllocations<T extends Prisma.FarmSite$bankFeedAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$bankFeedAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   templateLines<T extends Prisma.FarmSite$templateLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$templateLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurringJournalTemplateLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billLines<T extends Prisma.FarmSite$billLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$billLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorBillLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceLines<T extends Prisma.FarmSite$invoiceLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FarmSite$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3761,6 +3969,30 @@ export type FarmSite$journalLinesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.JournalLineScalarFieldEnum | Prisma.JournalLineScalarFieldEnum[]
+}
+
+/**
+ * FarmSite.bankFeedAllocations
+ */
+export type FarmSite$bankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedAllocation
+   */
+  select?: Prisma.BankFeedAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedAllocation
+   */
+  omit?: Prisma.BankFeedAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedAllocationInclude<ExtArgs> | null
+  where?: Prisma.BankFeedAllocationWhereInput
+  orderBy?: Prisma.BankFeedAllocationOrderByWithRelationInput | Prisma.BankFeedAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedAllocationScalarFieldEnum | Prisma.BankFeedAllocationScalarFieldEnum[]
 }
 
 /**

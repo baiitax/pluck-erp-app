@@ -265,6 +265,7 @@ export type TaxCodeWhereInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineListRelationFilter
   bankRules?: Prisma.BankFeedRuleListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
 }
 
 export type TaxCodeOrderByWithRelationInput = {
@@ -286,6 +287,7 @@ export type TaxCodeOrderByWithRelationInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineOrderByRelationAggregateInput
   bankRules?: Prisma.BankFeedRuleOrderByRelationAggregateInput
   journalLines?: Prisma.JournalLineOrderByRelationAggregateInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationOrderByRelationAggregateInput
 }
 
 export type TaxCodeWhereUniqueInput = Prisma.AtLeast<{
@@ -310,6 +312,7 @@ export type TaxCodeWhereUniqueInput = Prisma.AtLeast<{
   invoiceLinesWht?: Prisma.AccountingInvoiceLineListRelationFilter
   bankRules?: Prisma.BankFeedRuleListRelationFilter
   journalLines?: Prisma.JournalLineListRelationFilter
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
 }, "id" | "code">
 
 export type TaxCodeOrderByWithAggregationInput = {
@@ -364,6 +367,7 @@ export type TaxCodeCreateInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateInput = {
@@ -384,6 +388,7 @@ export type TaxCodeUncheckedCreateInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUpdateInput = {
@@ -404,6 +409,7 @@ export type TaxCodeUpdateInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateInput = {
@@ -424,6 +430,7 @@ export type TaxCodeUncheckedUpdateInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeCreateManyInput = {
@@ -604,6 +611,22 @@ export type EnumTaxKindFieldUpdateOperationsInput = {
   set?: $Enums.TaxKind
 }
 
+export type TaxCodeCreateNestedOneWithoutBankFeedAllocationsInput = {
+  create?: Prisma.XOR<Prisma.TaxCodeCreateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.TaxCodeCreateOrConnectWithoutBankFeedAllocationsInput
+  connect?: Prisma.TaxCodeWhereUniqueInput
+}
+
+export type TaxCodeUpdateOneWithoutBankFeedAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TaxCodeCreateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.TaxCodeCreateOrConnectWithoutBankFeedAllocationsInput
+  upsert?: Prisma.TaxCodeUpsertWithoutBankFeedAllocationsInput
+  disconnect?: Prisma.TaxCodeWhereInput | boolean
+  delete?: Prisma.TaxCodeWhereInput | boolean
+  connect?: Prisma.TaxCodeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaxCodeUpdateToOneWithWhereWithoutBankFeedAllocationsInput, Prisma.TaxCodeUpdateWithoutBankFeedAllocationsInput>, Prisma.TaxCodeUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
 export type TaxCodeCreateNestedOneWithoutBankRulesInput = {
   create?: Prisma.XOR<Prisma.TaxCodeCreateWithoutBankRulesInput, Prisma.TaxCodeUncheckedCreateWithoutBankRulesInput>
   connectOrCreate?: Prisma.TaxCodeCreateOrConnectWithoutBankRulesInput
@@ -701,6 +724,7 @@ export type TaxCodeCreateWithoutAccountsDefaultingHereInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutAccountsDefaultingHereInput = {
@@ -720,6 +744,7 @@ export type TaxCodeUncheckedCreateWithoutAccountsDefaultingHereInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutAccountsDefaultingHereInput = {
@@ -744,6 +769,7 @@ export type TaxCodeCreateWithoutGlAccountInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutGlAccountInput = {
@@ -763,6 +789,7 @@ export type TaxCodeUncheckedCreateWithoutGlAccountInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutGlAccountInput = {
@@ -803,6 +830,7 @@ export type TaxCodeUpdateWithoutAccountsDefaultingHereInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutAccountsDefaultingHereInput = {
@@ -822,6 +850,7 @@ export type TaxCodeUncheckedUpdateWithoutAccountsDefaultingHereInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUpsertWithWhereUniqueWithoutGlAccountInput = {
@@ -873,6 +902,7 @@ export type TaxCodeCreateWithoutJournalLinesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutVatTaxCodeInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutJournalLinesInput = {
@@ -892,6 +922,7 @@ export type TaxCodeUncheckedCreateWithoutJournalLinesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutVatTaxCodeInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutJournalLinesInput = {
@@ -927,6 +958,7 @@ export type TaxCodeUpdateWithoutJournalLinesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUpdateManyWithoutVatTaxCodeNestedInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutJournalLinesInput = {
@@ -946,6 +978,103 @@ export type TaxCodeUncheckedUpdateWithoutJournalLinesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutVatTaxCodeNestedInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
+}
+
+export type TaxCodeCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  code: string
+  name: string
+  taxKind: $Enums.TaxKind
+  ratePct: runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  glAccount: Prisma.GlAccountCreateNestedOneWithoutTaxCodesInput
+  accountsDefaultingHere?: Prisma.GlAccountCreateNestedManyWithoutDefaultTaxCodeInput
+  billLinesVat?: Prisma.VendorBillLineCreateNestedManyWithoutVatTaxCodeInput
+  billLinesWht?: Prisma.VendorBillLineCreateNestedManyWithoutWhtTaxCodeInput
+  invoiceLinesVat?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutVatTaxCodeInput
+  invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
+  bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
+  journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+}
+
+export type TaxCodeUncheckedCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  code: string
+  name: string
+  taxKind: $Enums.TaxKind
+  ratePct: runtime.Decimal | runtime.DecimalJsLike | number | string
+  glAccountId: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountsDefaultingHere?: Prisma.GlAccountUncheckedCreateNestedManyWithoutDefaultTaxCodeInput
+  billLinesVat?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutVatTaxCodeInput
+  billLinesWht?: Prisma.VendorBillLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
+  invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutVatTaxCodeInput
+  invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
+  bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
+  journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+}
+
+export type TaxCodeCreateOrConnectWithoutBankFeedAllocationsInput = {
+  where: Prisma.TaxCodeWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaxCodeCreateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedCreateWithoutBankFeedAllocationsInput>
+}
+
+export type TaxCodeUpsertWithoutBankFeedAllocationsInput = {
+  update: Prisma.XOR<Prisma.TaxCodeUpdateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedUpdateWithoutBankFeedAllocationsInput>
+  create: Prisma.XOR<Prisma.TaxCodeCreateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedCreateWithoutBankFeedAllocationsInput>
+  where?: Prisma.TaxCodeWhereInput
+}
+
+export type TaxCodeUpdateToOneWithWhereWithoutBankFeedAllocationsInput = {
+  where?: Prisma.TaxCodeWhereInput
+  data: Prisma.XOR<Prisma.TaxCodeUpdateWithoutBankFeedAllocationsInput, Prisma.TaxCodeUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
+export type TaxCodeUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxKind?: Prisma.EnumTaxKindFieldUpdateOperationsInput | $Enums.TaxKind
+  ratePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutTaxCodesNestedInput
+  accountsDefaultingHere?: Prisma.GlAccountUpdateManyWithoutDefaultTaxCodeNestedInput
+  billLinesVat?: Prisma.VendorBillLineUpdateManyWithoutVatTaxCodeNestedInput
+  billLinesWht?: Prisma.VendorBillLineUpdateManyWithoutWhtTaxCodeNestedInput
+  invoiceLinesVat?: Prisma.AccountingInvoiceLineUpdateManyWithoutVatTaxCodeNestedInput
+  invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
+  bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
+  journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+}
+
+export type TaxCodeUncheckedUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  taxKind?: Prisma.EnumTaxKindFieldUpdateOperationsInput | $Enums.TaxKind
+  ratePct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  glAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountsDefaultingHere?: Prisma.GlAccountUncheckedUpdateManyWithoutDefaultTaxCodeNestedInput
+  billLinesVat?: Prisma.VendorBillLineUncheckedUpdateManyWithoutVatTaxCodeNestedInput
+  billLinesWht?: Prisma.VendorBillLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
+  invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutVatTaxCodeNestedInput
+  invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
+  bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
+  journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeCreateWithoutBankRulesInput = {
@@ -965,6 +1094,7 @@ export type TaxCodeCreateWithoutBankRulesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutVatTaxCodeInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutBankRulesInput = {
@@ -984,6 +1114,7 @@ export type TaxCodeUncheckedCreateWithoutBankRulesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutVatTaxCodeInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutBankRulesInput = {
@@ -1019,6 +1150,7 @@ export type TaxCodeUpdateWithoutBankRulesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUpdateManyWithoutVatTaxCodeNestedInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutBankRulesInput = {
@@ -1038,6 +1170,7 @@ export type TaxCodeUncheckedUpdateWithoutBankRulesInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutVatTaxCodeNestedInput
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeCreateWithoutBillLinesVatInput = {
@@ -1057,6 +1190,7 @@ export type TaxCodeCreateWithoutBillLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutBillLinesVatInput = {
@@ -1076,6 +1210,7 @@ export type TaxCodeUncheckedCreateWithoutBillLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutBillLinesVatInput = {
@@ -1100,6 +1235,7 @@ export type TaxCodeCreateWithoutBillLinesWhtInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutBillLinesWhtInput = {
@@ -1119,6 +1255,7 @@ export type TaxCodeUncheckedCreateWithoutBillLinesWhtInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutBillLinesWhtInput = {
@@ -1154,6 +1291,7 @@ export type TaxCodeUpdateWithoutBillLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutBillLinesVatInput = {
@@ -1173,6 +1311,7 @@ export type TaxCodeUncheckedUpdateWithoutBillLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUpsertWithoutBillLinesWhtInput = {
@@ -1203,6 +1342,7 @@ export type TaxCodeUpdateWithoutBillLinesWhtInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutBillLinesWhtInput = {
@@ -1222,6 +1362,7 @@ export type TaxCodeUncheckedUpdateWithoutBillLinesWhtInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeCreateWithoutInvoiceLinesVatInput = {
@@ -1241,6 +1382,7 @@ export type TaxCodeCreateWithoutInvoiceLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutInvoiceLinesVatInput = {
@@ -1260,6 +1402,7 @@ export type TaxCodeUncheckedCreateWithoutInvoiceLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutWhtTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutInvoiceLinesVatInput = {
@@ -1284,6 +1427,7 @@ export type TaxCodeCreateWithoutInvoiceLinesWhtInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineCreateNestedManyWithoutVatTaxCodeInput
   bankRules?: Prisma.BankFeedRuleCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeUncheckedCreateWithoutInvoiceLinesWhtInput = {
@@ -1303,6 +1447,7 @@ export type TaxCodeUncheckedCreateWithoutInvoiceLinesWhtInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedCreateNestedManyWithoutVatTaxCodeInput
   bankRules?: Prisma.BankFeedRuleUncheckedCreateNestedManyWithoutTaxCodeInput
   journalLines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutTaxCodeInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutTaxCodeInput
 }
 
 export type TaxCodeCreateOrConnectWithoutInvoiceLinesWhtInput = {
@@ -1338,6 +1483,7 @@ export type TaxCodeUpdateWithoutInvoiceLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutInvoiceLinesVatInput = {
@@ -1357,6 +1503,7 @@ export type TaxCodeUncheckedUpdateWithoutInvoiceLinesVatInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUpsertWithoutInvoiceLinesWhtInput = {
@@ -1387,6 +1534,7 @@ export type TaxCodeUpdateWithoutInvoiceLinesWhtInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUpdateManyWithoutVatTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutInvoiceLinesWhtInput = {
@@ -1406,6 +1554,7 @@ export type TaxCodeUncheckedUpdateWithoutInvoiceLinesWhtInput = {
   invoiceLinesVat?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutVatTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeCreateManyGlAccountInput = {
@@ -1437,6 +1586,7 @@ export type TaxCodeUpdateWithoutGlAccountInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateWithoutGlAccountInput = {
@@ -1456,6 +1606,7 @@ export type TaxCodeUncheckedUpdateWithoutGlAccountInput = {
   invoiceLinesWht?: Prisma.AccountingInvoiceLineUncheckedUpdateManyWithoutWhtTaxCodeNestedInput
   bankRules?: Prisma.BankFeedRuleUncheckedUpdateManyWithoutTaxCodeNestedInput
   journalLines?: Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutTaxCodeNestedInput
 }
 
 export type TaxCodeUncheckedUpdateManyWithoutGlAccountInput = {
@@ -1483,6 +1634,7 @@ export type TaxCodeCountOutputType = {
   invoiceLinesWht: number
   bankRules: number
   journalLines: number
+  bankFeedAllocations: number
 }
 
 export type TaxCodeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1493,6 +1645,7 @@ export type TaxCodeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   invoiceLinesWht?: boolean | TaxCodeCountOutputTypeCountInvoiceLinesWhtArgs
   bankRules?: boolean | TaxCodeCountOutputTypeCountBankRulesArgs
   journalLines?: boolean | TaxCodeCountOutputTypeCountJournalLinesArgs
+  bankFeedAllocations?: boolean | TaxCodeCountOutputTypeCountBankFeedAllocationsArgs
 }
 
 /**
@@ -1554,6 +1707,13 @@ export type TaxCodeCountOutputTypeCountJournalLinesArgs<ExtArgs extends runtime.
   where?: Prisma.JournalLineWhereInput
 }
 
+/**
+ * TaxCodeCountOutputType without action
+ */
+export type TaxCodeCountOutputTypeCountBankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedAllocationWhereInput
+}
+
 
 export type TaxCodeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1574,6 +1734,7 @@ export type TaxCodeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invoiceLinesWht?: boolean | Prisma.TaxCode$invoiceLinesWhtArgs<ExtArgs>
   bankRules?: boolean | Prisma.TaxCode$bankRulesArgs<ExtArgs>
   journalLines?: boolean | Prisma.TaxCode$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.TaxCode$bankFeedAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.TaxCodeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["taxCode"]>
 
@@ -1628,6 +1789,7 @@ export type TaxCodeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   invoiceLinesWht?: boolean | Prisma.TaxCode$invoiceLinesWhtArgs<ExtArgs>
   bankRules?: boolean | Prisma.TaxCode$bankRulesArgs<ExtArgs>
   journalLines?: boolean | Prisma.TaxCode$journalLinesArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.TaxCode$bankFeedAllocationsArgs<ExtArgs>
   _count?: boolean | Prisma.TaxCodeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TaxCodeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1648,6 +1810,7 @@ export type $TaxCodePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     invoiceLinesWht: Prisma.$AccountingInvoiceLinePayload<ExtArgs>[]
     bankRules: Prisma.$BankFeedRulePayload<ExtArgs>[]
     journalLines: Prisma.$JournalLinePayload<ExtArgs>[]
+    bankFeedAllocations: Prisma.$BankFeedAllocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2069,6 +2232,7 @@ export interface Prisma__TaxCodeClient<T, Null = never, ExtArgs extends runtime.
   invoiceLinesWht<T extends Prisma.TaxCode$invoiceLinesWhtArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxCode$invoiceLinesWhtArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bankRules<T extends Prisma.TaxCode$bankRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxCode$bankRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journalLines<T extends Prisma.TaxCode$journalLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxCode$journalLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankFeedAllocations<T extends Prisma.TaxCode$bankFeedAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaxCode$bankFeedAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2674,6 +2838,30 @@ export type TaxCode$journalLinesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.JournalLineScalarFieldEnum | Prisma.JournalLineScalarFieldEnum[]
+}
+
+/**
+ * TaxCode.bankFeedAllocations
+ */
+export type TaxCode$bankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedAllocation
+   */
+  select?: Prisma.BankFeedAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedAllocation
+   */
+  omit?: Prisma.BankFeedAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedAllocationInclude<ExtArgs> | null
+  where?: Prisma.BankFeedAllocationWhereInput
+  orderBy?: Prisma.BankFeedAllocationOrderByWithRelationInput | Prisma.BankFeedAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedAllocationScalarFieldEnum | Prisma.BankFeedAllocationScalarFieldEnum[]
 }
 
 /**

@@ -303,105 +303,105 @@ enum ExportDocumentType {
 
 /// Maps legacy `employee_table`.
 model User {
-  id           String   @id @default(uuid()) @db.Uuid
-  staffCode    String   @unique @map("staff_code") @db.VarChar(32)
-  fullName     String   @map("full_name") @db.VarChar(160)
-  email        String   @unique @db.VarChar(160)
-  phone        String?  @db.VarChar(40)
-  passwordHash String   @map("password_hash") @db.VarChar(255)
-  role         Role     @default(OPERATIONS_STAFF)
-  isActive     Boolean  @default(true) @map("is_active")
+  id                 String   @id @default(uuid()) @db.Uuid
+  staffCode          String   @unique @map("staff_code") @db.VarChar(32)
+  fullName           String   @map("full_name") @db.VarChar(160)
+  email              String   @unique @db.VarChar(160)
+  phone              String?  @db.VarChar(40)
+  passwordHash       String   @map("password_hash") @db.VarChar(255)
+  role               Role     @default(OPERATIONS_STAFF)
+  isActive           Boolean  @default(true) @map("is_active")
   /// TRUE for accounts migrated from a legacy plaintext password: the holder
   /// must set a new password at next sign-in.
-  mustChangePassword Boolean @default(false) @map("must_change_password")
+  mustChangePassword Boolean  @default(false) @map("must_change_password")
   /// Bumped whenever the password is rotated. The signed session cookie carries
   /// the value it was minted at; `getCurrentUser()` refuses a cookie whose
   /// value no longer matches the row, so rotating a compromised password
   /// revokes every other session for that account instead of leaving them
   /// valid until the token expires.
-  sessionVersion Int @default(0) @map("session_version")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  sessionVersion     Int      @default(0) @map("session_version")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  requestedTickets            ApprovalTicket[]       @relation("TicketRequester")
-  decidedTickets              ApprovalTicket[]       @relation("TicketDecider")
-  createdStockPurchases       StockPurchase[]        @relation("StockPurchaseCreatedBy")
-  approvedStockPurchases      StockPurchase[]        @relation("StockPurchaseApprovedBy")
-  recordedSupplierAdvances    SupplierAdvance[]      @relation("SupplierAdvanceRecordedBy")
-  recordedCleaningLogs        DailyCleaningLog[]     @relation("CleaningLogRecordedBy")
-  approvedCleaningLogs        DailyCleaningLog[]     @relation("CleaningLogApprovedBy")
-  createdTransfers            CleanProductTransfer[] @relation("TransferCreatedBy")
-  countedStockCounts          StockCount[]           @relation("StockCountCountedBy")
-  approvedStockCounts         StockCount[]           @relation("StockCountApprovedBy")
-  createdReconciliations      StockReconciliation[]  @relation("ReconciliationCreatedBy")
-  approvedReconciliations     StockReconciliation[]  @relation("ReconciliationApprovedBy")
-  createdPurchaseOrders       PurchaseOrder[]        @relation("PurchaseOrderCreatedBy")
-  approvedPurchaseOrders      PurchaseOrder[]        @relation("PurchaseOrderApprovedBy")
-  recordedCustomerPayments    CustomerPayment[]      @relation("CustomerPaymentRecordedBy")
-  createdDispatches           Dispatch[]             @relation("DispatchCreatedBy")
-  recordedWasteSales          WasteSale[]            @relation("WasteSaleRecordedBy")
-  createdBankInstructions     BankInstruction[]      @relation("InstructionCreatedBy")
-  approvedBankInstructions    BankInstruction[]      @relation("InstructionApprovedBy")
-  recordedImprestTransactions ImprestTransaction[]   @relation("ImprestRecordedBy")
-  recordedExpenses            Expense[]              @relation("ExpenseRecordedBy")
-  approvedExpenses            Expense[]              @relation("ExpenseApprovedBy")
-  createdCorporatePayables    CorporatePayable[]     @relation("PayableCreatedBy")
-  approvedCorporatePayables   CorporatePayable[]     @relation("PayableApprovedBy")
-  recordedPayableSettlements  PayableSettlement[]    @relation("SettlementRecordedBy")
-  registeredFixedAssets       FixedAsset[]           @relation("FixedAssetRegisteredBy")
+  requestedTickets            ApprovalTicket[]         @relation("TicketRequester")
+  decidedTickets              ApprovalTicket[]         @relation("TicketDecider")
+  createdStockPurchases       StockPurchase[]          @relation("StockPurchaseCreatedBy")
+  approvedStockPurchases      StockPurchase[]          @relation("StockPurchaseApprovedBy")
+  recordedSupplierAdvances    SupplierAdvance[]        @relation("SupplierAdvanceRecordedBy")
+  recordedCleaningLogs        DailyCleaningLog[]       @relation("CleaningLogRecordedBy")
+  approvedCleaningLogs        DailyCleaningLog[]       @relation("CleaningLogApprovedBy")
+  createdTransfers            CleanProductTransfer[]   @relation("TransferCreatedBy")
+  countedStockCounts          StockCount[]             @relation("StockCountCountedBy")
+  approvedStockCounts         StockCount[]             @relation("StockCountApprovedBy")
+  createdReconciliations      StockReconciliation[]    @relation("ReconciliationCreatedBy")
+  approvedReconciliations     StockReconciliation[]    @relation("ReconciliationApprovedBy")
+  createdPurchaseOrders       PurchaseOrder[]          @relation("PurchaseOrderCreatedBy")
+  approvedPurchaseOrders      PurchaseOrder[]          @relation("PurchaseOrderApprovedBy")
+  recordedCustomerPayments    CustomerPayment[]        @relation("CustomerPaymentRecordedBy")
+  createdDispatches           Dispatch[]               @relation("DispatchCreatedBy")
+  recordedWasteSales          WasteSale[]              @relation("WasteSaleRecordedBy")
+  createdBankInstructions     BankInstruction[]        @relation("InstructionCreatedBy")
+  approvedBankInstructions    BankInstruction[]        @relation("InstructionApprovedBy")
+  recordedImprestTransactions ImprestTransaction[]     @relation("ImprestRecordedBy")
+  recordedExpenses            Expense[]                @relation("ExpenseRecordedBy")
+  approvedExpenses            Expense[]                @relation("ExpenseApprovedBy")
+  createdCorporatePayables    CorporatePayable[]       @relation("PayableCreatedBy")
+  approvedCorporatePayables   CorporatePayable[]       @relation("PayableApprovedBy")
+  recordedPayableSettlements  PayableSettlement[]      @relation("SettlementRecordedBy")
+  registeredFixedAssets       FixedAsset[]             @relation("FixedAssetRegisteredBy")
   postedDepreciations         FixedAssetDepreciation[] @relation("FixedAssetDepreciationPostedBy")
-  managedInvestments          Investment[]           @relation("InvestmentManagedBy")
-  createdFxRates              FxRate[]               @relation("FxRateCreatedBy")
-  recordedClosingBalances     BankClosingBalance[]   @relation("ClosingBalanceRecordedBy")
-  approvedFxRates             FxRate[]               @relation("FxRateApprovedBy")
-  auditLogs                   AuditLog[]             @relation("AuditActor")
+  managedInvestments          Investment[]             @relation("InvestmentManagedBy")
+  createdFxRates              FxRate[]                 @relation("FxRateCreatedBy")
+  recordedClosingBalances     BankClosingBalance[]     @relation("ClosingBalanceRecordedBy")
+  approvedFxRates             FxRate[]                 @relation("FxRateApprovedBy")
+  auditLogs                   AuditLog[]               @relation("AuditActor")
   passwordResetTokens         PasswordResetToken[]
-  verifiedStockCounts         StockCount[]           @relation("StockCountVerifiedBy")
-  powderMillingLogs           PowderMillingLog[]     @relation("PowderLogRecordedBy")
-  imprestAccounts             ImprestAccount[]       @relation("ImprestCustodian")
-  uploadedExportDocuments     ExportDocument[]       @relation("ExportDocumentUploadedBy")
-  createdExportLedgerEntries  ExportLedger[]         @relation("ExportLedgerCreatedBy")
-  recordedWasteNrvRates       ProductWasteNrvRate[]  @relation("WasteNrvRecordedBy")
+  verifiedStockCounts         StockCount[]             @relation("StockCountVerifiedBy")
+  powderMillingLogs           PowderMillingLog[]       @relation("PowderLogRecordedBy")
+  imprestAccounts             ImprestAccount[]         @relation("ImprestCustodian")
+  uploadedExportDocuments     ExportDocument[]         @relation("ExportDocumentUploadedBy")
+  createdExportLedgerEntries  ExportLedger[]           @relation("ExportLedgerCreatedBy")
+  recordedWasteNrvRates       ProductWasteNrvRate[]    @relation("WasteNrvRecordedBy")
 
   // ---- Poultry farm suite (J) ----
-  farmManagerProfile          FarmManager?             @relation("FarmManagerUser")
-  generatedFarmDailyReports   FarmDailyReport[]        @relation("FarmDailyReportGeneratedBy")
-  appointedFarmManagers       FarmManager[]            @relation("FarmManagerAppointedBy")
-  createdFlockBatches         FlockBatch[]             @relation("FlockBatchCreatedBy")
-  approvedFlockBatches        FlockBatch[]             @relation("FlockBatchApprovedBy")
-  createdFarmInputTxs         FarmInputTransaction[]   @relation("FarmInputTxCreatedBy")
-  approvedFarmInputTxs        FarmInputTransaction[]   @relation("FarmInputTxApprovedBy")
-  createdFeedMillingRuns      FeedMillingRun[]         @relation("FeedMillingRunCreatedBy")
-  approvedFeedMillingRuns     FeedMillingRun[]         @relation("FeedMillingRunApprovedBy")
-  recordedDailyFlockLogs      DailyFlockLog[]          @relation("DailyFlockLogRecordedBy")
-  approvedDailyFlockLogs      DailyFlockLog[]          @relation("DailyFlockLogApprovedBy")
-  recordedEggCollections      DailyEggCollection[]     @relation("DailyEggCollectionRecordedBy")
-  approvedEggCollections      DailyEggCollection[]     @relation("DailyEggCollectionApprovedBy")
-  administeredVaccinations    VaccinationSchedule[]    @relation("VaccinationAdministeredBy")
-  createdFarmSaleOrders       FarmSaleOrder[]          @relation("FarmSaleOrderCreatedBy")
-  approvedFarmSaleOrders      FarmSaleOrder[]          @relation("FarmSaleOrderApprovedBy")
-  postedJournalEntries        JournalEntry[]           @relation("JournalEntryPostedBy")
-  softClosedFiscalPeriods     FiscalPeriod[]           @relation("FiscalPeriodSoftClosedBy")
-  hardLockedFiscalPeriods     FiscalPeriod[]           @relation("FiscalPeriodHardLockedBy")
+  farmManagerProfile         FarmManager?               @relation("FarmManagerUser")
+  generatedFarmDailyReports  FarmDailyReport[]          @relation("FarmDailyReportGeneratedBy")
+  appointedFarmManagers      FarmManager[]              @relation("FarmManagerAppointedBy")
+  createdFlockBatches        FlockBatch[]               @relation("FlockBatchCreatedBy")
+  approvedFlockBatches       FlockBatch[]               @relation("FlockBatchApprovedBy")
+  createdFarmInputTxs        FarmInputTransaction[]     @relation("FarmInputTxCreatedBy")
+  approvedFarmInputTxs       FarmInputTransaction[]     @relation("FarmInputTxApprovedBy")
+  createdFeedMillingRuns     FeedMillingRun[]           @relation("FeedMillingRunCreatedBy")
+  approvedFeedMillingRuns    FeedMillingRun[]           @relation("FeedMillingRunApprovedBy")
+  recordedDailyFlockLogs     DailyFlockLog[]            @relation("DailyFlockLogRecordedBy")
+  approvedDailyFlockLogs     DailyFlockLog[]            @relation("DailyFlockLogApprovedBy")
+  recordedEggCollections     DailyEggCollection[]       @relation("DailyEggCollectionRecordedBy")
+  approvedEggCollections     DailyEggCollection[]       @relation("DailyEggCollectionApprovedBy")
+  administeredVaccinations   VaccinationSchedule[]      @relation("VaccinationAdministeredBy")
+  createdFarmSaleOrders      FarmSaleOrder[]            @relation("FarmSaleOrderCreatedBy")
+  approvedFarmSaleOrders     FarmSaleOrder[]            @relation("FarmSaleOrderApprovedBy")
+  postedJournalEntries       JournalEntry[]             @relation("JournalEntryPostedBy")
+  softClosedFiscalPeriods    FiscalPeriod[]             @relation("FiscalPeriodSoftClosedBy")
+  hardLockedFiscalPeriods    FiscalPeriod[]             @relation("FiscalPeriodHardLockedBy")
   // ---- Accounting module (0022) ----
-  createdJournalEntries       JournalEntry[]           @relation("JournalEntryCreatedBy")
-  approvedJournalEntries      JournalEntry[]           @relation("JournalEntryApprovedBy")
-  recurringTemplates          RecurringJournalTemplate[] @relation("RecurringTemplateCreatedBy")
-  bankStatementImports        BankStatementImport[]    @relation("BankStatementImportBy")
-  processedBankFeedLines      BankStatementFeedLine[]  @relation("BankFeedLineProcessedBy")
-  createdVendorBills          VendorBill[]             @relation("VendorBillCreatedBy")
-  approvedVendorBills         VendorBill[]             @relation("VendorBillApprovedBy")
-  createdVendorPayments       VendorBillPayment[]      @relation("VendorPaymentCreatedBy")
-  approvedVendorPayments      VendorBillPayment[]      @relation("VendorPaymentApprovedBy")
-  createdVendorCredits        VendorCreditNote[]       @relation("VendorCreditCreatedBy")
-  approvedVendorCredits       VendorCreditNote[]       @relation("VendorCreditApprovedBy")
-  createdAccountingInvoices   AccountingInvoice[]      @relation("AccountingInvoiceCreatedBy")
-  approvedAccountingInvoices  AccountingInvoice[]      @relation("AccountingInvoiceApprovedBy")
-  createdInvoiceReceipts      AccountingInvoiceReceipt[] @relation("InvoiceReceiptCreatedBy")
-  createdCustomerCredits      CustomerCreditNote[]     @relation("CustomerCreditCreatedBy")
-  approvedCustomerCredits     CustomerCreditNote[]     @relation("CustomerCreditApprovedBy")
-  createdBudgets              BudgetHeader[]           @relation("BudgetCreatedBy")
-  approvedBudgets             BudgetHeader[]           @relation("BudgetApprovedBy")
+  createdJournalEntries      JournalEntry[]             @relation("JournalEntryCreatedBy")
+  approvedJournalEntries     JournalEntry[]             @relation("JournalEntryApprovedBy")
+  recurringTemplates         RecurringJournalTemplate[] @relation("RecurringTemplateCreatedBy")
+  bankStatementImports       BankStatementImport[]      @relation("BankStatementImportBy")
+  processedBankFeedLines     BankStatementFeedLine[]    @relation("BankFeedLineProcessedBy")
+  createdVendorBills         VendorBill[]               @relation("VendorBillCreatedBy")
+  approvedVendorBills        VendorBill[]               @relation("VendorBillApprovedBy")
+  createdVendorPayments      VendorBillPayment[]        @relation("VendorPaymentCreatedBy")
+  approvedVendorPayments     VendorBillPayment[]        @relation("VendorPaymentApprovedBy")
+  createdVendorCredits       VendorCreditNote[]         @relation("VendorCreditCreatedBy")
+  approvedVendorCredits      VendorCreditNote[]         @relation("VendorCreditApprovedBy")
+  createdAccountingInvoices  AccountingInvoice[]        @relation("AccountingInvoiceCreatedBy")
+  approvedAccountingInvoices AccountingInvoice[]        @relation("AccountingInvoiceApprovedBy")
+  createdInvoiceReceipts     AccountingInvoiceReceipt[] @relation("InvoiceReceiptCreatedBy")
+  createdCustomerCredits     CustomerCreditNote[]       @relation("CustomerCreditCreatedBy")
+  approvedCustomerCredits    CustomerCreditNote[]       @relation("CustomerCreditApprovedBy")
+  createdBudgets             BudgetHeader[]             @relation("BudgetCreatedBy")
+  approvedBudgets            BudgetHeader[]             @relation("BudgetApprovedBy")
 
   @@index([role, isActive])
   @@map("users")
@@ -409,22 +409,22 @@ model User {
 
 /// Maps legacy `ticket` — internal advance / payment approval requests.
 model ApprovalTicket {
-  id            String       @id @default(uuid()) @db.Uuid
-  ticketRef     String       @unique @map("ticket_ref") @db.VarChar(40)
-  ticketType    TicketType   @map("ticket_type")
-  title         String       @db.VarChar(200)
-  description   String?      @db.Text
-  amountNgn     Decimal?     @map("amount_ngn") @db.Decimal(20, 2)
-  amountUsd     Decimal?     @map("amount_usd") @db.Decimal(20, 2)
-  requestedById String       @map("requested_by_id") @db.Uuid
-  decidedById   String?      @map("decided_by_id") @db.Uuid
-  status        TicketStatus @default(PENDING)
+  id            String           @id @default(uuid()) @db.Uuid
+  ticketRef     String           @unique @map("ticket_ref") @db.VarChar(40)
+  ticketType    TicketType       @map("ticket_type")
+  title         String           @db.VarChar(200)
+  description   String?          @db.Text
+  amountNgn     Decimal?         @map("amount_ngn") @db.Decimal(20, 2)
+  amountUsd     Decimal?         @map("amount_usd") @db.Decimal(20, 2)
+  requestedById String           @map("requested_by_id") @db.Uuid
+  decidedById   String?          @map("decided_by_id") @db.Uuid
+  status        TicketStatus     @default(PENDING)
   division      BusinessDivision @default(AGRO_EXPORT)
-  decisionNote  String?      @map("decision_note") @db.Text
-  requestedAt   DateTime     @default(now()) @map("requested_at") @db.Timestamptz(6)
-  decidedAt     DateTime?    @map("decided_at") @db.Timestamptz(6)
-  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  decisionNote  String?          @map("decision_note") @db.Text
+  requestedAt   DateTime         @default(now()) @map("requested_at") @db.Timestamptz(6)
+  decidedAt     DateTime?        @map("decided_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   requestedBy User  @relation("TicketRequester", fields: [requestedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
   decidedBy   User? @relation("TicketDecider", fields: [decidedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -549,14 +549,15 @@ model Supplier {
   createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  stockPurchases   StockPurchase[]
-  supplierAdvances SupplierAdvance[]
-  flockBatches     FlockBatch[]          @relation("FlockBatchSupplier")
-  farmInputTxs     FarmInputTransaction[] @relation("FarmInputTxSupplier")
-  journalLines     JournalLine[]         @relation("JournalLineSupplier")
-  vendorBills      VendorBill[]
-  vendorPayments   VendorBillPayment[]
-  vendorCreditNotes VendorCreditNote[]
+  stockPurchases      StockPurchase[]
+  supplierAdvances    SupplierAdvance[]
+  flockBatches        FlockBatch[]           @relation("FlockBatchSupplier")
+  farmInputTxs        FarmInputTransaction[] @relation("FarmInputTxSupplier")
+  journalLines        JournalLine[]          @relation("JournalLineSupplier")
+  bankFeedAllocations BankFeedAllocation[]   @relation("BankFeedAllocationSupplier")
+  vendorBills         VendorBill[]
+  vendorPayments      VendorBillPayment[]
+  vendorCreditNotes   VendorCreditNote[]
 
   @@index([name])
   @@index([isActive])
@@ -584,8 +585,9 @@ model Customer {
   purchaseOrders      PurchaseOrder[]
   dispatches          Dispatch[]
   exportLedgerEntries ExportLedger[]
-  farmSaleOrders      FarmSaleOrder[] @relation("FarmSaleCustomer")
-  journalLines        JournalLine[]   @relation("JournalLineCustomer")
+  farmSaleOrders      FarmSaleOrder[]      @relation("FarmSaleCustomer")
+  journalLines        JournalLine[]        @relation("JournalLineCustomer")
+  bankFeedAllocations BankFeedAllocation[] @relation("BankFeedAllocationCustomer")
   accountingInvoices  AccountingInvoice[]
   customerCreditNotes CustomerCreditNote[]
 
@@ -742,7 +744,7 @@ model StockCount {
   countedQtyKg     Decimal          @map("counted_qty_kg") @db.Decimal(15, 3)
   varianceKg       Decimal          @map("variance_kg") @db.Decimal(15, 3)
   status           StockCountStatus @default(DRAFT)
-  division         BusinessDivision  @default(AGRO_EXPORT)
+  division         BusinessDivision @default(AGRO_EXPORT)
   notes            String?          @db.Text
   countedById      String           @map("counted_by_id") @db.Uuid
   verifiedById     String?          @map("verified_by_id") @db.Uuid
@@ -800,8 +802,8 @@ model StockReconciliation {
 
   stockCount StockCount? @relation(fields: [stockCountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   product    Product     @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  createdBy  User       @relation("ReconciliationCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy User?      @relation("ReconciliationApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy  User        @relation("ReconciliationCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?       @relation("ReconciliationApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([productId, stage, postedAt])
   @@index([status])
@@ -1011,36 +1013,45 @@ model FxRate {
 
 /// Maps legacy `bank_info`.
 model BankAccount {
-  id               String   @id @default(uuid()) @db.Uuid
-  legacyBankCode   String?  @unique @map("legacy_bank_code") @db.VarChar(40)
-  bankName         String   @map("bank_name") @db.VarChar(160)
-  accountName      String   @map("account_name") @db.VarChar(160)
-  accountNumber    String   @map("account_number") @db.VarChar(40)
-  currency         Currency @default(NGN)
-  swiftCode        String?  @map("swift_code") @db.VarChar(20)
-  sortCode         String?  @map("sort_code") @db.VarChar(20)
-  intermediaryBank String?  @map("intermediary_bank") @db.VarChar(200)
+  id                    String    @id @default(uuid()) @db.Uuid
+  legacyBankCode        String?   @unique @map("legacy_bank_code") @db.VarChar(40)
+  bankName              String    @map("bank_name") @db.VarChar(160)
+  accountName           String    @map("account_name") @db.VarChar(160)
+  accountNumber         String    @map("account_number") @db.VarChar(40)
+  currency              Currency  @default(NGN)
+  swiftCode             String?   @map("swift_code") @db.VarChar(20)
+  sortCode              String?   @map("sort_code") @db.VarChar(20)
+  intermediaryBank      String?   @map("intermediary_bank") @db.VarChar(200)
   /// Branch address of the beneficiary bank, printed on wire instructions.
-  bankAddress      String?  @map("bank_address") @db.VarChar(240)
-  isActive         Boolean  @default(true) @map("is_active")
-  notes            String?  @db.Text
-  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  bankAddress           String?   @map("bank_address") @db.VarChar(240)
+  isActive              Boolean   @default(true) @map("is_active")
+  notes                 String?   @db.Text
+  // ---- statement-centric lineage (0024) — additive -------------------------
+  /// Saved Excel column arrangement for this bank: { headerRow, sheetName,
+  /// dateOrder, amountMode, columns: { transactionDate, valueDate, narration,
+  /// reference, debit, credit, amount, drCrIndicator, runningBalance } }.
+  statementColumnPreset Json?     @map("statement_column_preset")
+  /// Closing running balance of the most recent imported Excel statement.
+  lastStatementBalance  Decimal?  @map("last_statement_balance") @db.Decimal(20, 2)
+  /// Statement date of the most recent imported Excel statement.
+  lastStatementDate     DateTime? @map("last_statement_date") @db.Date
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   closingBalances           BankClosingBalance[]
   customerPayments          CustomerPayment[]
   supplierAdvances          SupplierAdvance[]
   payableSettlements        PayableSettlement[]
   imprestTransactions       ImprestTransaction[]
-  instructionsFrom          BankInstruction[]    @relation("InstructionSourceBank")
-  receivablesPurchaseOrders PurchaseOrder[]      @relation("PurchaseOrderReceivingBank")
-  farmInputTxs              FarmInputTransaction[] @relation("FarmInputTxBank")
-  farmSaleOrders            FarmSaleOrder[]      @relation("FarmSaleBank")
-  statementImports          BankStatementImport[] @relation("BankStatementImportBank")
-  feedLines                 BankStatementFeedLine[] @relation("BankStatementFeedBank")
-  bankRules                 BankFeedRule[]       @relation("BankRuleBank")
-  bankRuleTargets           BankFeedRule[]       @relation("BankRuleTargetBank")
-  vendorBillPayments        VendorBillPayment[]  @relation("VendorPaymentBank")
+  instructionsFrom          BankInstruction[]          @relation("InstructionSourceBank")
+  receivablesPurchaseOrders PurchaseOrder[]            @relation("PurchaseOrderReceivingBank")
+  farmInputTxs              FarmInputTransaction[]     @relation("FarmInputTxBank")
+  farmSaleOrders            FarmSaleOrder[]            @relation("FarmSaleBank")
+  statementImports          BankStatementImport[]      @relation("BankStatementImportBank")
+  feedLines                 BankStatementFeedLine[]    @relation("BankStatementFeedBank")
+  bankRules                 BankFeedRule[]             @relation("BankRuleBank")
+  bankRuleTargets           BankFeedRule[]             @relation("BankRuleTargetBank")
+  vendorBillPayments        VendorBillPayment[]        @relation("VendorPaymentBank")
   invoiceReceipts           AccountingInvoiceReceipt[] @relation("InvoiceReceiptBank")
   bankTransactions          BankTransaction[]
   bankReconciliations       BankReconciliation[]
@@ -1153,17 +1164,17 @@ model ExpenseCategory {
 /// `costBucket` is snapshotted from the category at capture time so historic
 /// IAS 2 allocations survive later category re-classification.
 model Expense {
-  id            String        @id @default(uuid()) @db.Uuid
-  expenseRef    String        @unique @map("expense_ref") @db.VarChar(40)
-  categoryId    String        @map("category_id") @db.Uuid
-  costBucket    CostBucket    @map("cost_bucket")
-  description   String        @db.Text
-  amountNgn     Decimal       @map("amount_ngn") @db.Decimal(20, 2)
-  expenseDate   DateTime      @map("expense_date") @db.Date
-  vendorName    String?       @map("vendor_name") @db.VarChar(160)
-  truckNo       String?       @map("truck_no") @db.VarChar(40)
-  bankAccountId String?       @map("bank_account_id") @db.Uuid
-  status        ExpenseStatus @default(PENDING)
+  id            String           @id @default(uuid()) @db.Uuid
+  expenseRef    String           @unique @map("expense_ref") @db.VarChar(40)
+  categoryId    String           @map("category_id") @db.Uuid
+  costBucket    CostBucket       @map("cost_bucket")
+  description   String           @db.Text
+  amountNgn     Decimal          @map("amount_ngn") @db.Decimal(20, 2)
+  expenseDate   DateTime         @map("expense_date") @db.Date
+  vendorName    String?          @map("vendor_name") @db.VarChar(160)
+  truckNo       String?          @map("truck_no") @db.VarChar(40)
+  bankAccountId String?          @map("bank_account_id") @db.Uuid
+  status        ExpenseStatus    @default(PENDING)
   /// Operating division this cost belongs to. Existing rows default to the
   /// gum-arabic export business; farm-house costs are POULTRY_FARM.
   division      BusinessDivision @default(AGRO_EXPORT)
@@ -1173,14 +1184,14 @@ model Expense {
   /// stay NULL. A single-site farm report only counts its own rows and says so
   /// when unattributed farm expenses exist, instead of pulling every site's
   /// costs into one site's cash figure.
-  farmSiteId    String?         @map("farm_site_id") @db.Uuid
-  receiptUrl    String?       @map("receipt_url") @db.VarChar(500)
-  notes         String?       @db.Text
-  expenseById   String        @map("expense_by_id") @db.Uuid
-  approvedById  String?       @map("approved_by_id") @db.Uuid
-  approvedAt    DateTime?     @map("approved_at") @db.Timestamptz(6)
-  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  farmSiteId    String?          @map("farm_site_id") @db.Uuid
+  receiptUrl    String?          @map("receipt_url") @db.VarChar(500)
+  notes         String?          @db.Text
+  expenseById   String           @map("expense_by_id") @db.Uuid
+  approvedById  String?          @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime?        @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   category   ExpenseCategory @relation(fields: [categoryId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   farmSite   FarmSite?       @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -1268,9 +1279,9 @@ model FixedAsset {
   createdAt                  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt                  DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  registeredBy User? @relation("FixedAssetRegisteredBy", fields: [registeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  registeredBy  User?                    @relation("FixedAssetRegisteredBy", fields: [registeredById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   depreciations FixedAssetDepreciation[]
-  farmSites    FarmSite[] @relation("FarmSiteFixedAsset")
+  farmSites     FarmSite[]               @relation("FarmSiteFixedAsset")
 
   @@index([status, purchaseDate])
   @@index([category])
@@ -1285,22 +1296,22 @@ model FixedAsset {
 /// statement cannot drift apart. `(fixed_asset_id, period_month)` is unique —
 /// the same asset cannot be depreciated twice for the same month.
 model FixedAssetDepreciation {
-  id                String   @id @default(uuid()) @db.Uuid
-  fixedAssetId      String   @map("fixed_asset_id") @db.Uuid
+  id                   String   @id @default(uuid()) @db.Uuid
+  fixedAssetId         String   @map("fixed_asset_id") @db.Uuid
   /// Month the charge belongs to, stored as the first day of that month (UTC).
-  periodMonth       DateTime @map("period_month") @db.Date
-  amountNgn         Decimal  @map("amount_ngn") @db.Decimal(20, 2)
+  periodMonth          DateTime @map("period_month") @db.Date
+  amountNgn            Decimal  @map("amount_ngn") @db.Decimal(20, 2)
   /// Accumulated depreciation AFTER this charge — the running balance, so a
   /// point-in-time NBV can be read without re-summing history every time.
-  accumulatedAfterNgn Decimal @map("accumulated_after_ngn") @db.Decimal(20, 2)
+  accumulatedAfterNgn  Decimal  @map("accumulated_after_ngn") @db.Decimal(20, 2)
   /// Net book value AFTER this charge.
-  netBookValueAfterNgn Decimal @map("net_book_value_after_ngn") @db.Decimal(20, 2)
-  method            String   @default("STRAIGHT_LINE") @db.VarChar(40)
+  netBookValueAfterNgn Decimal  @map("net_book_value_after_ngn") @db.Decimal(20, 2)
+  method               String   @default("STRAIGHT_LINE") @db.VarChar(40)
   /// The expense row raised for this charge (one per batch, shared by lines).
-  expenseId         String?  @map("expense_id") @db.Uuid
-  notes             String?  @db.Text
-  postedById        String?  @map("posted_by_id") @db.Uuid
-  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  expenseId            String?  @map("expense_id") @db.Uuid
+  notes                String?  @db.Text
+  postedById           String?  @map("posted_by_id") @db.Uuid
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   fixedAsset FixedAsset @relation(fields: [fixedAssetId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   postedBy   User?      @relation("FixedAssetDepreciationPostedBy", fields: [postedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -1483,14 +1494,13 @@ model ImprestAccount {
   createdAt       DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt       DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  custodian    User?                @relation("ImprestCustodian", fields: [custodianId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  transactions ImprestTransaction[]
-  vendorBillPayments VendorBillPayment[] @relation("VendorPaymentImprest")
+  custodian          User?                @relation("ImprestCustodian", fields: [custodianId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  transactions       ImprestTransaction[]
+  vendorBillPayments VendorBillPayment[]  @relation("VendorPaymentImprest")
 
   @@index([status])
   @@map("imprest_accounts")
 }
-
 
 // ============================================================================
 //  J. BUSINESS DIVISION SEGMENTATION (POULTRY FARM SUITE)
@@ -1624,31 +1634,32 @@ enum VaccinationStatus {
 /// land asset already on the fixed-asset register (Kano / Abuja farm land), so
 /// the biology and the property sit on one balance sheet.
 model FarmSite {
-  id                   String     @id @default(uuid()) @db.Uuid
-  siteCode             String     @unique @map("site_code") @db.VarChar(40)
-  name                 String     @db.VarChar(160)
-  location             String     @db.VarChar(200)
-  linkedFixedAssetId   String?    @map("linked_fixed_asset_id") @db.Uuid
-  imprestFloatLimitNgn Decimal    @default(0) @map("imprest_float_limit_ngn") @db.Decimal(20, 2)
-  isActive             Boolean    @default(true) @map("is_active")
-  createdAt            DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt            DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                   String   @id @default(uuid()) @db.Uuid
+  siteCode             String   @unique @map("site_code") @db.VarChar(40)
+  name                 String   @db.VarChar(160)
+  location             String   @db.VarChar(200)
+  linkedFixedAssetId   String?  @map("linked_fixed_asset_id") @db.Uuid
+  imprestFloatLimitNgn Decimal  @default(0) @map("imprest_float_limit_ngn") @db.Decimal(20, 2)
+  isActive             Boolean  @default(true) @map("is_active")
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   linkedFixedAsset FixedAsset? @relation("FarmSiteFixedAsset", fields: [linkedFixedAssetId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
-  managers        FarmManager[]
-  houses          PoultryHouse[]
-  flocks          FlockBatch[]
-  inputItems      FarmInputItem[]
-  millingRuns     FeedMillingRun[]
-  eggCollections  DailyEggCollection[]
-  eggRoomStocks   EggRoomStock[]
-  saleOrders      FarmSaleOrder[]
-  expenses        Expense[]
-  journalLines    JournalLine[]           @relation("JournalLineFarmSite")
-  templateLines   RecurringJournalTemplateLine[] @relation("TemplateLineFarmSite")
-  billLines       VendorBillLine[]        @relation("VendorBillLineFarmSite")
-  invoiceLines    AccountingInvoiceLine[] @relation("InvoiceLineFarmSite")
+  managers            FarmManager[]
+  houses              PoultryHouse[]
+  flocks              FlockBatch[]
+  inputItems          FarmInputItem[]
+  millingRuns         FeedMillingRun[]
+  eggCollections      DailyEggCollection[]
+  eggRoomStocks       EggRoomStock[]
+  saleOrders          FarmSaleOrder[]
+  expenses            Expense[]
+  journalLines        JournalLine[]                  @relation("JournalLineFarmSite")
+  bankFeedAllocations BankFeedAllocation[]           @relation("BankFeedAllocationFarmSite")
+  templateLines       RecurringJournalTemplateLine[] @relation("TemplateLineFarmSite")
+  billLines           VendorBillLine[]               @relation("VendorBillLineFarmSite")
+  invoiceLines        AccountingInvoiceLine[]        @relation("InvoiceLineFarmSite")
 
   @@index([isActive])
   @@map("farm_sites")
@@ -1658,26 +1669,26 @@ model FarmSite {
 /// FARM_MANAGER. Scope is the assigned farm sites; `canViewAllSites` lifts the
 /// site restriction for a group-level manager.
 model FarmManager {
-  id                        String   @id @default(uuid()) @db.Uuid
-  managerCode               String   @unique @map("manager_code") @db.VarChar(40)
-  userId                    String   @unique @map("user_id") @db.Uuid
-  primaryFarmSiteId         String   @map("primary_farm_site_id") @db.Uuid
-  assignedSiteIds           String[] @map("assigned_site_ids") @db.Uuid
-  canViewAllSites           Boolean  @default(false) @map("can_view_all_sites")
-  specialization            String?  @db.VarChar(200)
-  licenseOrVetRegNo         String?  @map("license_or_vet_reg_no") @db.VarChar(80)
-  dailyExpenseRequestLimitNgn Decimal @default(250000) @map("daily_expense_request_limit_ngn") @db.Decimal(20, 2)
-  mortalityAlertThresholdPct Decimal @default(0.50) @map("mortality_alert_threshold_pct") @db.Decimal(5, 2)
-  appointedAt               DateTime @map("appointed_at") @db.Date
-  appointedById             String?  @map("appointed_by_id") @db.Uuid
-  isActive                  Boolean  @default(true) @map("is_active")
-  notes                     String?  @db.Text
-  createdAt                 DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt                 DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                          String   @id @default(uuid()) @db.Uuid
+  managerCode                 String   @unique @map("manager_code") @db.VarChar(40)
+  userId                      String   @unique @map("user_id") @db.Uuid
+  primaryFarmSiteId           String   @map("primary_farm_site_id") @db.Uuid
+  assignedSiteIds             String[] @map("assigned_site_ids") @db.Uuid
+  canViewAllSites             Boolean  @default(false) @map("can_view_all_sites")
+  specialization              String?  @db.VarChar(200)
+  licenseOrVetRegNo           String?  @map("license_or_vet_reg_no") @db.VarChar(80)
+  dailyExpenseRequestLimitNgn Decimal  @default(250000) @map("daily_expense_request_limit_ngn") @db.Decimal(20, 2)
+  mortalityAlertThresholdPct  Decimal  @default(0.50) @map("mortality_alert_threshold_pct") @db.Decimal(5, 2)
+  appointedAt                 DateTime @map("appointed_at") @db.Date
+  appointedById               String?  @map("appointed_by_id") @db.Uuid
+  isActive                    Boolean  @default(true) @map("is_active")
+  notes                       String?  @db.Text
+  createdAt                   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  user          User      @relation("FarmManagerUser", fields: [userId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  primarySite   FarmSite  @relation(fields: [primaryFarmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  appointedBy   User?     @relation("FarmManagerAppointedBy", fields: [appointedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  user        User     @relation("FarmManagerUser", fields: [userId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  primarySite FarmSite @relation(fields: [primaryFarmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  appointedBy User?    @relation("FarmManagerAppointedBy", fields: [appointedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([primaryFarmSiteId, isActive])
   @@index([isActive])
@@ -1686,23 +1697,23 @@ model FarmManager {
 
 /// A poultry house / pen on a farm site.
 model PoultryHouse {
-  id                 String                @id @default(uuid()) @db.Uuid
-  farmSiteId         String                @map("farm_site_id") @db.Uuid
-  houseCode          String                @map("house_code") @db.VarChar(40)
-  name               String                @db.VarChar(160)
-  houseType          PoultryHouseType      @map("house_type")
-  birdCapacity       Int                   @map("bird_capacity")
-  currentBirdCount   Int                   @default(0) @map("current_bird_count")
-  biosecurityStatus  HouseBiosecurityStatus @default(EMPTY_CLEAN) @map("biosecurity_status")
-  lastSanitizedDate  DateTime?             @map("last_sanitized_date") @db.Date
-  isActive           Boolean               @default(true) @map("is_active")
-  notes              String?               @db.Text
-  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                String                 @id @default(uuid()) @db.Uuid
+  farmSiteId        String                 @map("farm_site_id") @db.Uuid
+  houseCode         String                 @map("house_code") @db.VarChar(40)
+  name              String                 @db.VarChar(160)
+  houseType         PoultryHouseType       @map("house_type")
+  birdCapacity      Int                    @map("bird_capacity")
+  currentBirdCount  Int                    @default(0) @map("current_bird_count")
+  biosecurityStatus HouseBiosecurityStatus @default(EMPTY_CLEAN) @map("biosecurity_status")
+  lastSanitizedDate DateTime?              @map("last_sanitized_date") @db.Date
+  isActive          Boolean                @default(true) @map("is_active")
+  notes             String?                @db.Text
+  createdAt         DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  farmSite   FarmSite     @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  flocks     FlockBatch[]
-  dailyLogs  DailyFlockLog[]
+  farmSite  FarmSite        @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  flocks    FlockBatch[]
+  dailyLogs DailyFlockLog[]
 
   @@unique([farmSiteId, houseCode])
   @@index([farmSiteId, biosecurityStatus])
@@ -1717,53 +1728,53 @@ model PoultryHouse {
 /// `carryingBiologicalValueNgn` (brooding/growing capitalises feed + vet) and
 /// is amortised over the laying life once the birds reach point of lay.
 model FlockBatch {
-  id                          String               @id @default(uuid()) @db.Uuid
-  batchRef                    String               @unique @map("batch_ref") @db.VarChar(40)
-  farmSiteId                  String               @map("farm_site_id") @db.Uuid
-  poultryHouseId              String               @map("poultry_house_id") @db.Uuid
-  supplierId                  String?              @map("supplier_id") @db.Uuid
-  flockType                   FlockType
-  breedName                   String               @map("breed_name") @db.VarChar(120)
-  intakeDate                  DateTime             @map("intake_date") @db.Date
-  hatchDate                   DateTime?            @map("hatch_date") @db.Date
-  initialBirdCount            Int                  @map("initial_bird_count")
-  currentLiveBirds            Int                  @map("current_live_birds")
-  cumulativeMortality         Int                  @default(0) @map("cumulative_mortality")
-  cumulativeCulled            Int                  @default(0) @map("cumulative_culled")
-  cumulativeSoldBirds         Int                  @default(0) @map("cumulative_sold_birds")
-  unitAcquisitionCostNgn      Decimal              @map("unit_acquisition_cost_ngn") @db.Decimal(18, 4)
-  initialAcquisitionTotalNgn  Decimal              @map("initial_acquisition_total_ngn") @db.Decimal(20, 2)
-  capitalizedFeedCostNgn      Decimal              @default(0) @map("capitalized_feed_cost_ngn") @db.Decimal(20, 2)
-  capitalizedVetDirectCostNgn Decimal              @default(0) @map("capitalized_vet_direct_cost_ngn") @db.Decimal(20, 2)
-  capitalizedPointOfLayTotalNgn Decimal            @default(0) @map("capitalized_point_of_lay_total_ngn") @db.Decimal(20, 2)
-  residualValuePerBirdNgn     Decimal              @default(1500) @map("residual_value_per_bird_ngn") @db.Decimal(18, 4)
-  expectedLayingMonths        Int?                 @map("expected_laying_months")
-  pointOfLayDate              DateTime?            @map("point_of_lay_date") @db.Date
-  accumulatedAmortizationNgn  Decimal              @default(0) @map("accumulated_amortization_ngn") @db.Decimal(20, 2)
-  abnormalMortalityWriteOffNgn Decimal             @default(0) @map("abnormal_mortality_write_off_ngn") @db.Decimal(20, 2)
-  carryingBiologicalValueNgn  Decimal              @map("carrying_biological_value_ngn") @db.Decimal(20, 2)
-  dailyNormalMortalityCapPct  Decimal              @default(0.50) @map("daily_normal_mortality_cap_pct") @db.Decimal(5, 2)
-  withdrawalUntilDate         DateTime?            @map("withdrawal_until_date") @db.Date
-  status                      FlockLifecycleStatus @default(PENDING_APPROVAL)
-  version                     Int                  @default(1)
-  createdById                 String               @map("created_by_id") @db.Uuid
-  approvedById                String?              @map("approved_by_id") @db.Uuid
-  approvedAt                  DateTime?            @map("approved_at") @db.Timestamptz(6)
-  notes                       String?              @db.Text
-  createdAt                   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt                   DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                            String               @id @default(uuid()) @db.Uuid
+  batchRef                      String               @unique @map("batch_ref") @db.VarChar(40)
+  farmSiteId                    String               @map("farm_site_id") @db.Uuid
+  poultryHouseId                String               @map("poultry_house_id") @db.Uuid
+  supplierId                    String?              @map("supplier_id") @db.Uuid
+  flockType                     FlockType
+  breedName                     String               @map("breed_name") @db.VarChar(120)
+  intakeDate                    DateTime             @map("intake_date") @db.Date
+  hatchDate                     DateTime?            @map("hatch_date") @db.Date
+  initialBirdCount              Int                  @map("initial_bird_count")
+  currentLiveBirds              Int                  @map("current_live_birds")
+  cumulativeMortality           Int                  @default(0) @map("cumulative_mortality")
+  cumulativeCulled              Int                  @default(0) @map("cumulative_culled")
+  cumulativeSoldBirds           Int                  @default(0) @map("cumulative_sold_birds")
+  unitAcquisitionCostNgn        Decimal              @map("unit_acquisition_cost_ngn") @db.Decimal(18, 4)
+  initialAcquisitionTotalNgn    Decimal              @map("initial_acquisition_total_ngn") @db.Decimal(20, 2)
+  capitalizedFeedCostNgn        Decimal              @default(0) @map("capitalized_feed_cost_ngn") @db.Decimal(20, 2)
+  capitalizedVetDirectCostNgn   Decimal              @default(0) @map("capitalized_vet_direct_cost_ngn") @db.Decimal(20, 2)
+  capitalizedPointOfLayTotalNgn Decimal              @default(0) @map("capitalized_point_of_lay_total_ngn") @db.Decimal(20, 2)
+  residualValuePerBirdNgn       Decimal              @default(1500) @map("residual_value_per_bird_ngn") @db.Decimal(18, 4)
+  expectedLayingMonths          Int?                 @map("expected_laying_months")
+  pointOfLayDate                DateTime?            @map("point_of_lay_date") @db.Date
+  accumulatedAmortizationNgn    Decimal              @default(0) @map("accumulated_amortization_ngn") @db.Decimal(20, 2)
+  abnormalMortalityWriteOffNgn  Decimal              @default(0) @map("abnormal_mortality_write_off_ngn") @db.Decimal(20, 2)
+  carryingBiologicalValueNgn    Decimal              @map("carrying_biological_value_ngn") @db.Decimal(20, 2)
+  dailyNormalMortalityCapPct    Decimal              @default(0.50) @map("daily_normal_mortality_cap_pct") @db.Decimal(5, 2)
+  withdrawalUntilDate           DateTime?            @map("withdrawal_until_date") @db.Date
+  status                        FlockLifecycleStatus @default(PENDING_APPROVAL)
+  version                       Int                  @default(1)
+  createdById                   String               @map("created_by_id") @db.Uuid
+  approvedById                  String?              @map("approved_by_id") @db.Uuid
+  approvedAt                    DateTime?            @map("approved_at") @db.Timestamptz(6)
+  notes                         String?              @db.Text
+  createdAt                     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                     DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  farmSite        FarmSite            @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  poultryHouse    PoultryHouse        @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  supplier        Supplier?           @relation("FlockBatchSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy       User                @relation("FlockBatchCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy      User?               @relation("FlockBatchApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  farmSite     FarmSite     @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  poultryHouse PoultryHouse @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  supplier     Supplier?    @relation("FlockBatchSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy    User         @relation("FlockBatchCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?        @relation("FlockBatchApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
-  dailyLogs       DailyFlockLog[]
-  eggCollections  DailyEggCollection[]
-  vaccinations    VaccinationSchedule[]
-  inputTxs        FarmInputTransaction[]
-  saleLines       FarmSaleLine[]
+  dailyLogs      DailyFlockLog[]
+  eggCollections DailyEggCollection[]
+  vaccinations   VaccinationSchedule[]
+  inputTxs       FarmInputTransaction[]
+  saleLines      FarmSaleLine[]
 
   @@index([farmSiteId, status])
   @@index([poultryHouseId, status])
@@ -1777,21 +1788,21 @@ model FlockBatch {
 
 /// Master item for the farm's feed / grain / vet / packaging store.
 model FarmInputItem {
-  id                  String            @id @default(uuid()) @db.Uuid
-  itemCode            String            @unique @map("item_code") @db.VarChar(40)
-  farmSiteId          String            @map("farm_site_id") @db.Uuid
-  name                String            @db.VarChar(160)
-  category            FarmInputCategory
-  unitOfMeasure       String            @map("unit_of_measure") @db.VarChar(20)
-  bagSizeKg           Decimal?          @map("bag_size_kg") @db.Decimal(18, 3)
-  reorderLevel        Decimal?          @map("reorder_level") @db.Decimal(18, 3)
-  currentQty          Decimal           @default(0) @map("current_qty") @db.Decimal(18, 3)
-  movingAvgUnitCostNgn Decimal          @default(0) @map("moving_avg_unit_cost_ngn") @db.Decimal(18, 4)
-  carryingValueNgn    Decimal           @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
-  defaultWithdrawalDays Int             @default(0) @map("default_withdrawal_days")
-  isActive            Boolean           @default(true) @map("is_active")
-  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt           DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                    String            @id @default(uuid()) @db.Uuid
+  itemCode              String            @unique @map("item_code") @db.VarChar(40)
+  farmSiteId            String            @map("farm_site_id") @db.Uuid
+  name                  String            @db.VarChar(160)
+  category              FarmInputCategory
+  unitOfMeasure         String            @map("unit_of_measure") @db.VarChar(20)
+  bagSizeKg             Decimal?          @map("bag_size_kg") @db.Decimal(18, 3)
+  reorderLevel          Decimal?          @map("reorder_level") @db.Decimal(18, 3)
+  currentQty            Decimal           @default(0) @map("current_qty") @db.Decimal(18, 3)
+  movingAvgUnitCostNgn  Decimal           @default(0) @map("moving_avg_unit_cost_ngn") @db.Decimal(18, 4)
+  carryingValueNgn      Decimal           @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
+  defaultWithdrawalDays Int               @default(0) @map("default_withdrawal_days")
+  isActive              Boolean           @default(true) @map("is_active")
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   farmSite       FarmSite               @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   transactions   FarmInputTransaction[]
@@ -1808,36 +1819,36 @@ model FarmInputItem {
 /// Every movement in the farm store. qtyDelta is signed: receipts are positive,
 /// issues (milling, flock consumption) negative. AVCO is maintained on the item.
 model FarmInputTransaction {
-  id            String           @id @default(uuid()) @db.Uuid
-  txRef         String           @unique @map("tx_ref") @db.VarChar(40)
-  itemId        String           @map("item_id") @db.Uuid
-  txType        FarmInputTxType  @map("tx_type")
-  txDate        DateTime         @map("tx_date") @db.Date
-  supplierId    String?          @map("supplier_id") @db.Uuid
-  flockBatchId  String?          @map("flock_batch_id") @db.Uuid
-  millingRunId  String?          @map("milling_run_id") @db.Uuid
-  qtyDelta      Decimal          @map("qty_delta") @db.Decimal(18, 3)
-  unitCostNgn   Decimal          @map("unit_cost_ngn") @db.Decimal(18, 4)
-  totalCostNgn  Decimal          @map("total_cost_ngn") @db.Decimal(20, 2)
-  batchLotNo    String?          @map("batch_lot_no") @db.VarChar(80)
-  expiryDate    DateTime?        @map("expiry_date") @db.Date
-  paymentSource String?          @map("payment_source") @db.VarChar(60)
-  bankAccountId String?          @map("bank_account_id") @db.Uuid
-  status        ApprovalStatus   @default(PENDING)
-  notes         String?          @db.Text
-  createdById   String           @map("created_by_id") @db.Uuid
-  approvedById  String?          @map("approved_by_id") @db.Uuid
-  approvedAt    DateTime?        @map("approved_at") @db.Timestamptz(6)
-  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id            String          @id @default(uuid()) @db.Uuid
+  txRef         String          @unique @map("tx_ref") @db.VarChar(40)
+  itemId        String          @map("item_id") @db.Uuid
+  txType        FarmInputTxType @map("tx_type")
+  txDate        DateTime        @map("tx_date") @db.Date
+  supplierId    String?         @map("supplier_id") @db.Uuid
+  flockBatchId  String?         @map("flock_batch_id") @db.Uuid
+  millingRunId  String?         @map("milling_run_id") @db.Uuid
+  qtyDelta      Decimal         @map("qty_delta") @db.Decimal(18, 3)
+  unitCostNgn   Decimal         @map("unit_cost_ngn") @db.Decimal(18, 4)
+  totalCostNgn  Decimal         @map("total_cost_ngn") @db.Decimal(20, 2)
+  batchLotNo    String?         @map("batch_lot_no") @db.VarChar(80)
+  expiryDate    DateTime?       @map("expiry_date") @db.Date
+  paymentSource String?         @map("payment_source") @db.VarChar(60)
+  bankAccountId String?         @map("bank_account_id") @db.Uuid
+  status        ApprovalStatus  @default(PENDING)
+  notes         String?         @db.Text
+  createdById   String          @map("created_by_id") @db.Uuid
+  approvedById  String?         @map("approved_by_id") @db.Uuid
+  approvedAt    DateTime?       @map("approved_at") @db.Timestamptz(6)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  item        FarmInputItem  @relation(fields: [itemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  supplier    Supplier?      @relation("FarmInputTxSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  flockBatch  FlockBatch?    @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  item        FarmInputItem   @relation(fields: [itemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  supplier    Supplier?       @relation("FarmInputTxSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  flockBatch  FlockBatch?     @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: SetNull)
   millingRun  FeedMillingRun? @relation(fields: [millingRunId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  bankAccount BankAccount?   @relation("FarmInputTxBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy   User           @relation("FarmInputTxCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?          @relation("FarmInputTxApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  bankAccount BankAccount?    @relation("FarmInputTxBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy   User            @relation("FarmInputTxCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy  User?           @relation("FarmInputTxApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([itemId, txDate])
   @@index([txType, txDate])
@@ -1847,30 +1858,30 @@ model FarmInputTransaction {
 
 /// An on-farm feed milling run: raw ingredients issued into a finished mash.
 model FeedMillingRun {
-  id                       String         @id @default(uuid()) @db.Uuid
-  runRef                   String         @unique @map("run_ref") @db.VarChar(40)
-  farmSiteId               String         @map("farm_site_id") @db.Uuid
-  millingDate              DateTime       @map("milling_date") @db.Date
-  outputFeedItemId         String         @map("output_feed_item_id") @db.Uuid
-  totalInputIngredientsKg  Decimal        @map("total_input_ingredients_kg") @db.Decimal(18, 3)
-  outputFinishedFeedKg     Decimal        @map("output_finished_feed_kg") @db.Decimal(18, 3)
-  millingLossKg            Decimal        @default(0) @map("milling_loss_kg") @db.Decimal(18, 3)
-  directMillingCostNgn     Decimal        @default(0) @map("direct_milling_cost_ngn") @db.Decimal(20, 2)
-  totalBatchCostNgn        Decimal        @map("total_batch_cost_ngn") @db.Decimal(20, 2)
-  computedOutputUnitCostNgn Decimal       @map("computed_output_unit_cost_ngn") @db.Decimal(18, 4)
-  status                   ApprovalStatus @default(PENDING)
-  notes                    String?        @db.Text
-  createdById              String         @map("created_by_id") @db.Uuid
-  approvedById             String?        @map("approved_by_id") @db.Uuid
-  approvedAt               DateTime?      @map("approved_at") @db.Timestamptz(6)
-  createdAt                DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt                DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                        String         @id @default(uuid()) @db.Uuid
+  runRef                    String         @unique @map("run_ref") @db.VarChar(40)
+  farmSiteId                String         @map("farm_site_id") @db.Uuid
+  millingDate               DateTime       @map("milling_date") @db.Date
+  outputFeedItemId          String         @map("output_feed_item_id") @db.Uuid
+  totalInputIngredientsKg   Decimal        @map("total_input_ingredients_kg") @db.Decimal(18, 3)
+  outputFinishedFeedKg      Decimal        @map("output_finished_feed_kg") @db.Decimal(18, 3)
+  millingLossKg             Decimal        @default(0) @map("milling_loss_kg") @db.Decimal(18, 3)
+  directMillingCostNgn      Decimal        @default(0) @map("direct_milling_cost_ngn") @db.Decimal(20, 2)
+  totalBatchCostNgn         Decimal        @map("total_batch_cost_ngn") @db.Decimal(20, 2)
+  computedOutputUnitCostNgn Decimal        @map("computed_output_unit_cost_ngn") @db.Decimal(18, 4)
+  status                    ApprovalStatus @default(PENDING)
+  notes                     String?        @db.Text
+  createdById               String         @map("created_by_id") @db.Uuid
+  approvedById              String?        @map("approved_by_id") @db.Uuid
+  approvedAt                DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt                 DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  farmSite    FarmSite              @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  outputItem  FarmInputItem         @relation(fields: [outputFeedItemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  createdBy   User                  @relation("FeedMillingRunCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?                 @relation("FeedMillingRunApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  inputTxs    FarmInputTransaction[]
+  farmSite   FarmSite               @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  outputItem FarmInputItem          @relation(fields: [outputFeedItemId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy  User                   @relation("FeedMillingRunCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?                  @relation("FeedMillingRunApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  inputTxs   FarmInputTransaction[]
 
   @@index([farmSiteId, millingDate])
   @@index([status, millingDate])
@@ -1884,42 +1895,42 @@ model FeedMillingRun {
 /// One day on one flock: headcount, feed, water, medication and mortality.
 /// closing_birds = opening_birds - mortality - culled is enforced in PostgreSQL.
 model DailyFlockLog {
-  id                    String         @id @default(uuid()) @db.Uuid
-  logRef                String         @unique @map("log_ref") @db.VarChar(40)
-  flockBatchId          String         @map("flock_batch_id") @db.Uuid
-  poultryHouseId        String         @map("poultry_house_id") @db.Uuid
-  logDate               DateTime       @map("log_date") @db.Date
-  ageInWeeks            Int            @default(0) @map("age_in_weeks")
-  openingBirds          Int            @map("opening_birds")
-  mortalityCount        Int            @default(0) @map("mortality_count")
-  culledCount           Int            @default(0) @map("culled_count")
-  closingBirds          Int            @map("closing_birds")
-  mortalityCause        String?        @map("mortality_cause") @db.VarChar(200)
-  isAbnormalMortality   Boolean        @default(false) @map("is_abnormal_mortality")
-  abnormalWriteOffNgn   Decimal        @default(0) @map("abnormal_write_off_ngn") @db.Decimal(20, 2)
-  feedItemId            String?        @map("feed_item_id") @db.Uuid
-  feedConsumedKg        Decimal        @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
-  feedCostNgn           Decimal        @default(0) @map("feed_cost_ngn") @db.Decimal(20, 2)
-  waterConsumedLiters   Decimal        @default(0) @map("water_consumed_liters") @db.Decimal(12, 2)
-  avgSampleWeightGrams  Decimal?       @map("avg_sample_weight_grams") @db.Decimal(10, 2)
-  houseTempCelsius      Decimal?       @map("house_temp_celsius") @db.Decimal(5, 2)
-  medicationItemId      String?        @map("medication_item_id") @db.Uuid
-  medicationQtyUsed     Decimal        @default(0) @map("medication_qty_used") @db.Decimal(12, 3)
-  medicationCostNgn     Decimal        @default(0) @map("medication_cost_ngn") @db.Decimal(20, 2)
-  status                ApprovalStatus @default(PENDING)
-  notes                 String?        @db.Text
-  recordedById          String         @map("recorded_by_id") @db.Uuid
-  approvedById          String?        @map("approved_by_id") @db.Uuid
-  approvedAt            DateTime?      @map("approved_at") @db.Timestamptz(6)
-  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                   String         @id @default(uuid()) @db.Uuid
+  logRef               String         @unique @map("log_ref") @db.VarChar(40)
+  flockBatchId         String         @map("flock_batch_id") @db.Uuid
+  poultryHouseId       String         @map("poultry_house_id") @db.Uuid
+  logDate              DateTime       @map("log_date") @db.Date
+  ageInWeeks           Int            @default(0) @map("age_in_weeks")
+  openingBirds         Int            @map("opening_birds")
+  mortalityCount       Int            @default(0) @map("mortality_count")
+  culledCount          Int            @default(0) @map("culled_count")
+  closingBirds         Int            @map("closing_birds")
+  mortalityCause       String?        @map("mortality_cause") @db.VarChar(200)
+  isAbnormalMortality  Boolean        @default(false) @map("is_abnormal_mortality")
+  abnormalWriteOffNgn  Decimal        @default(0) @map("abnormal_write_off_ngn") @db.Decimal(20, 2)
+  feedItemId           String?        @map("feed_item_id") @db.Uuid
+  feedConsumedKg       Decimal        @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
+  feedCostNgn          Decimal        @default(0) @map("feed_cost_ngn") @db.Decimal(20, 2)
+  waterConsumedLiters  Decimal        @default(0) @map("water_consumed_liters") @db.Decimal(12, 2)
+  avgSampleWeightGrams Decimal?       @map("avg_sample_weight_grams") @db.Decimal(10, 2)
+  houseTempCelsius     Decimal?       @map("house_temp_celsius") @db.Decimal(5, 2)
+  medicationItemId     String?        @map("medication_item_id") @db.Uuid
+  medicationQtyUsed    Decimal        @default(0) @map("medication_qty_used") @db.Decimal(12, 3)
+  medicationCostNgn    Decimal        @default(0) @map("medication_cost_ngn") @db.Decimal(20, 2)
+  status               ApprovalStatus @default(PENDING)
+  notes                String?        @db.Text
+  recordedById         String         @map("recorded_by_id") @db.Uuid
+  approvedById         String?        @map("approved_by_id") @db.Uuid
+  approvedAt           DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt            DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  flockBatch    FlockBatch    @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  poultryHouse  PoultryHouse  @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  feedItem      FarmInputItem? @relation("DailyFeedItem", fields: [feedItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  flockBatch     FlockBatch     @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  poultryHouse   PoultryHouse   @relation(fields: [poultryHouseId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  feedItem       FarmInputItem? @relation("DailyFeedItem", fields: [feedItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
   medicationItem FarmInputItem? @relation("DailyMedItem", fields: [medicationItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  recordedBy    User          @relation("DailyFlockLogRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy    User?         @relation("DailyFlockLogApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  recordedBy     User           @relation("DailyFlockLogRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy     User?          @relation("DailyFlockLogApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@unique([flockBatchId, logDate])
   @@index([logDate, status])
@@ -1931,37 +1942,37 @@ model DailyFlockLog {
 /// crate count can never drift fractionally. Grades must sum to the shift total
 /// (enforced in PostgreSQL).
 model DailyEggCollection {
-  id                    String         @id @default(uuid()) @db.Uuid
-  collectionRef         String         @unique @map("collection_ref") @db.VarChar(40)
-  flockBatchId          String         @map("flock_batch_id") @db.Uuid
-  farmSiteId            String         @map("farm_site_id") @db.Uuid
-  collectionDate        DateTime       @map("collection_date") @db.Date
-  openingLiveHens       Int            @map("opening_live_hens")
-  morningEggs           Int            @default(0) @map("morning_eggs")
-  middayEggs            Int            @default(0) @map("midday_eggs")
-  eveningEggs           Int            @default(0) @map("evening_eggs")
-  totalEggsCollected    Int            @map("total_eggs_collected")
-  jumboLargeEggs        Int            @default(0) @map("jumbo_large_eggs")
-  mediumEggs            Int            @default(0) @map("medium_eggs")
-  smallPulletEggs       Int            @default(0) @map("small_pullet_eggs")
-  crackedEggs           Int            @default(0) @map("cracked_eggs")
-  brokenSpoiledEggs     Int            @default(0) @map("broken_spoiled_eggs")
-  goodSalableEggs       Int            @map("good_salable_eggs")
-  henDayProductionPct   Decimal        @default(0) @map("hen_day_production_pct") @db.Decimal(6, 2)
-  unitCostPerEggNgn     Decimal        @default(0) @map("unit_cost_per_egg_ngn") @db.Decimal(18, 4)
-  totalTransferredCostNgn Decimal      @default(0) @map("total_transferred_cost_ngn") @db.Decimal(20, 2)
-  status                ApprovalStatus @default(PENDING)
-  notes                 String?        @db.Text
-  recordedById          String         @map("recorded_by_id") @db.Uuid
-  approvedById          String?        @map("approved_by_id") @db.Uuid
-  approvedAt            DateTime?      @map("approved_at") @db.Timestamptz(6)
-  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                      String         @id @default(uuid()) @db.Uuid
+  collectionRef           String         @unique @map("collection_ref") @db.VarChar(40)
+  flockBatchId            String         @map("flock_batch_id") @db.Uuid
+  farmSiteId              String         @map("farm_site_id") @db.Uuid
+  collectionDate          DateTime       @map("collection_date") @db.Date
+  openingLiveHens         Int            @map("opening_live_hens")
+  morningEggs             Int            @default(0) @map("morning_eggs")
+  middayEggs              Int            @default(0) @map("midday_eggs")
+  eveningEggs             Int            @default(0) @map("evening_eggs")
+  totalEggsCollected      Int            @map("total_eggs_collected")
+  jumboLargeEggs          Int            @default(0) @map("jumbo_large_eggs")
+  mediumEggs              Int            @default(0) @map("medium_eggs")
+  smallPulletEggs         Int            @default(0) @map("small_pullet_eggs")
+  crackedEggs             Int            @default(0) @map("cracked_eggs")
+  brokenSpoiledEggs       Int            @default(0) @map("broken_spoiled_eggs")
+  goodSalableEggs         Int            @map("good_salable_eggs")
+  henDayProductionPct     Decimal        @default(0) @map("hen_day_production_pct") @db.Decimal(6, 2)
+  unitCostPerEggNgn       Decimal        @default(0) @map("unit_cost_per_egg_ngn") @db.Decimal(18, 4)
+  totalTransferredCostNgn Decimal        @default(0) @map("total_transferred_cost_ngn") @db.Decimal(20, 2)
+  status                  ApprovalStatus @default(PENDING)
+  notes                   String?        @db.Text
+  recordedById            String         @map("recorded_by_id") @db.Uuid
+  approvedById            String?        @map("approved_by_id") @db.Uuid
+  approvedAt              DateTime?      @map("approved_at") @db.Timestamptz(6)
+  createdAt               DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  flockBatch  FlockBatch @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  farmSite    FarmSite   @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  recordedBy  User       @relation("DailyEggCollectionRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?      @relation("DailyEggCollectionApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  flockBatch FlockBatch @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite   FarmSite   @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy User       @relation("DailyEggCollectionRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?      @relation("DailyEggCollectionApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@unique([flockBatchId, collectionDate])
   @@index([farmSiteId, collectionDate])
@@ -1972,14 +1983,14 @@ model DailyEggCollection {
 /// Running egg-room inventory per site and grade (IAS 2: cost = transferred
 /// production cost, carried at moving average per egg).
 model EggRoomStock {
-  id                   String   @id @default(uuid()) @db.Uuid
-  farmSiteId           String   @map("farm_site_id") @db.Uuid
-  eggGrade             EggGrade @map("egg_grade")
-  availableEggs        Int      @default(0) @map("available_eggs")
-  movingAvgCostPerEggNgn Decimal @default(0) @map("moving_avg_cost_per_egg_ngn") @db.Decimal(18, 4)
-  carryingValueNgn     Decimal  @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
-  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
-  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id                     String   @id @default(uuid()) @db.Uuid
+  farmSiteId             String   @map("farm_site_id") @db.Uuid
+  eggGrade               EggGrade @map("egg_grade")
+  availableEggs          Int      @default(0) @map("available_eggs")
+  movingAvgCostPerEggNgn Decimal  @default(0) @map("moving_avg_cost_per_egg_ngn") @db.Decimal(18, 4)
+  carryingValueNgn       Decimal  @default(0) @map("carrying_value_ngn") @db.Decimal(20, 2)
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   farmSite FarmSite @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
 
@@ -1995,20 +2006,20 @@ model EggRoomStock {
 /// withdrawal window, the flock's `withdrawalUntilDate` is pushed forward and
 /// commercial bird/egg sales are blocked until it passes.
 model VaccinationSchedule {
-  id                  String             @id @default(uuid()) @db.Uuid
-  flockBatchId        String             @map("flock_batch_id") @db.Uuid
-  vaccineName         String             @map("vaccine_name") @db.VarChar(120)
-  targetAgeDays       Int                @map("target_age_days")
-  scheduledDate       DateTime           @map("scheduled_date") @db.Date
-  completedDate       DateTime?          @map("completed_date") @db.Date
-  vaccineItemId       String?            @map("vaccine_item_id") @db.Uuid
-  dosesAdministered   Int?               @map("doses_administered")
-  withdrawalDaysApplied Int              @default(0) @map("withdrawal_days_applied")
-  administeredById    String?            @map("administered_by_id") @db.Uuid
-  status              VaccinationStatus  @default(UPCOMING)
-  notes               String?            @db.Text
-  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                    String            @id @default(uuid()) @db.Uuid
+  flockBatchId          String            @map("flock_batch_id") @db.Uuid
+  vaccineName           String            @map("vaccine_name") @db.VarChar(120)
+  targetAgeDays         Int               @map("target_age_days")
+  scheduledDate         DateTime          @map("scheduled_date") @db.Date
+  completedDate         DateTime?         @map("completed_date") @db.Date
+  vaccineItemId         String?           @map("vaccine_item_id") @db.Uuid
+  dosesAdministered     Int?              @map("doses_administered")
+  withdrawalDaysApplied Int               @default(0) @map("withdrawal_days_applied")
+  administeredById      String?           @map("administered_by_id") @db.Uuid
+  status                VaccinationStatus @default(UPCOMING)
+  notes                 String?           @db.Text
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   flockBatch     FlockBatch     @relation(fields: [flockBatchId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   vaccineItem    FarmInputItem? @relation(fields: [vaccineItemId], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -2025,30 +2036,30 @@ model VaccinationSchedule {
 
 /// A farm gate sale: eggs, live/dressed birds, spent layers, manure or sacks.
 model FarmSaleOrder {
-  id                       String            @id @default(uuid()) @db.Uuid
-  saleRef                  String            @unique @map("sale_ref") @db.VarChar(40)
-  farmSiteId               String            @map("farm_site_id") @db.Uuid
-  saleDate                 DateTime          @map("sale_date") @db.Date
-  customerId               String?           @map("customer_id") @db.Uuid
-  buyerName                String            @map("buyer_name") @db.VarChar(160)
-  buyerPhone               String?           @map("buyer_phone") @db.VarChar(40)
-  paymentMethod            FarmPaymentMethod @map("payment_method")
-  receivingBankId          String?           @map("receiving_bank_id") @db.Uuid
-  subtotalNgn              Decimal           @map("subtotal_ngn") @db.Decimal(20, 2)
-  discountNgn              Decimal           @default(0) @map("discount_ngn") @db.Decimal(20, 2)
-  totalAmountNgn           Decimal           @map("total_amount_ngn") @db.Decimal(20, 2)
-  amountPaidNgn            Decimal           @default(0) @map("amount_paid_ngn") @db.Decimal(20, 2)
-  paymentStatus            PaymentStatus     @default(UNPAID) @map("payment_status")
-  approvalStatus           ApprovalStatus    @default(PENDING) @map("approval_status")
-  gatePassWaybillNo        String?           @map("gate_pass_waybill_no") @db.VarChar(60)
-  requiresExecutiveApproval Boolean          @default(false) @map("requires_executive_approval")
-  notes                    String?           @db.Text
-  createdById              String            @map("created_by_id") @db.Uuid
-  approvedById             String?           @map("approved_by_id") @db.Uuid
-  approvedAt               DateTime?         @map("approved_at") @db.Timestamptz(6)
-  version                  Int               @default(1)
-  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                        String            @id @default(uuid()) @db.Uuid
+  saleRef                   String            @unique @map("sale_ref") @db.VarChar(40)
+  farmSiteId                String            @map("farm_site_id") @db.Uuid
+  saleDate                  DateTime          @map("sale_date") @db.Date
+  customerId                String?           @map("customer_id") @db.Uuid
+  buyerName                 String            @map("buyer_name") @db.VarChar(160)
+  buyerPhone                String?           @map("buyer_phone") @db.VarChar(40)
+  paymentMethod             FarmPaymentMethod @map("payment_method")
+  receivingBankId           String?           @map("receiving_bank_id") @db.Uuid
+  subtotalNgn               Decimal           @map("subtotal_ngn") @db.Decimal(20, 2)
+  discountNgn               Decimal           @default(0) @map("discount_ngn") @db.Decimal(20, 2)
+  totalAmountNgn            Decimal           @map("total_amount_ngn") @db.Decimal(20, 2)
+  amountPaidNgn             Decimal           @default(0) @map("amount_paid_ngn") @db.Decimal(20, 2)
+  paymentStatus             PaymentStatus     @default(UNPAID) @map("payment_status")
+  approvalStatus            ApprovalStatus    @default(PENDING) @map("approval_status")
+  gatePassWaybillNo         String?           @map("gate_pass_waybill_no") @db.VarChar(60)
+  requiresExecutiveApproval Boolean           @default(false) @map("requires_executive_approval")
+  notes                     String?           @db.Text
+  createdById               String            @map("created_by_id") @db.Uuid
+  approvedById              String?           @map("approved_by_id") @db.Uuid
+  approvedAt                DateTime?         @map("approved_at") @db.Timestamptz(6)
+  version                   Int               @default(1)
+  createdAt                 DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                 DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   farmSite      FarmSite       @relation(fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   customer      Customer?      @relation("FarmSaleCustomer", fields: [customerId], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -2099,42 +2110,43 @@ model FarmSaleLine {
 
 /// Chart-of-accounts entry for the poultry division.
 model GlAccount {
-  id           String   @id @default(uuid()) @db.Uuid
-  accountCode  String   @unique @map("account_code") @db.VarChar(20)
-  name         String   @db.VarChar(200)
-  accountType  String   @map("account_type") @db.VarChar(20)
-  division     BusinessDivision @default(POULTRY_FARM)
-  isActive     Boolean  @default(true) @map("is_active")
+  id               String            @id @default(uuid()) @db.Uuid
+  accountCode      String            @unique @map("account_code") @db.VarChar(20)
+  name             String            @db.VarChar(200)
+  accountType      String            @map("account_type") @db.VarChar(20)
+  division         BusinessDivision  @default(POULTRY_FARM)
+  isActive         Boolean           @default(true) @map("is_active")
   // ---- accounting module (0022) — additive columns -------------------------
   /// Parent account in the chart hierarchy (null for a top-level account).
-  parentAccountId String?  @map("parent_account_id") @db.Uuid
+  parentAccountId  String?           @map("parent_account_id") @db.Uuid
   /// Which side the account's balance normally sits on.
-  normalBalance   NormalBalanceSide @default(DEBIT) @map("normal_balance")
+  normalBalance    NormalBalanceSide @default(DEBIT) @map("normal_balance")
   /// IAS 7 classification used by the indirect cash-flow statement.
-  cashFlowSection CashFlowSection @default(OPERATING) @map("cash_flow_section")
+  cashFlowSection  CashFlowSection   @default(OPERATING) @map("cash_flow_section")
   /// QuickBooks-style detail type: "Bank", "Accounts Receivable", "Expense", …
-  detailType      String   @default("General") @map("detail_type") @db.VarChar(80)
-  description     String?  @db.VarChar(255)
+  detailType       String            @default("General") @map("detail_type") @db.VarChar(80)
+  description      String?           @db.VarChar(255)
   /// Functional currency of the account (NGN unless it is a USD bank).
-  currency        Currency @default(NGN)
+  currency         Currency          @default(NGN)
   /// Default tax code applied when the account is picked on a bill/invoice.
-  defaultTaxCodeId String? @map("default_tax_code_id") @db.Uuid
+  defaultTaxCodeId String?           @map("default_tax_code_id") @db.Uuid
   /// TRUE for a sub-ledger control account (AR/AP/Inventory/Bank/Fixed Asset).
   /// A manual journal line may not post here without a CFO/DIRECTOR override.
-  isControlAccount Boolean @default(false) @map("is_control_account")
+  isControlAccount Boolean           @default(false) @map("is_control_account")
   /// TRUE for a seeded/system account whose code or type may not be edited.
-  isSystemLocked   Boolean @default(false) @map("is_system_locked")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isSystemLocked   Boolean           @default(false) @map("is_system_locked")
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   lines JournalLine[]
 
-  parent     GlAccount?  @relation("AccountHierarchy", fields: [parentAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  children   GlAccount[] @relation("AccountHierarchy")
-  defaultTaxCode TaxCode? @relation("AccountDefaultTax", fields: [defaultTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  parent         GlAccount?  @relation("AccountHierarchy", fields: [parentAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  children       GlAccount[] @relation("AccountHierarchy")
+  defaultTaxCode TaxCode?    @relation("AccountDefaultTax", fields: [defaultTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
-  taxCodes            TaxCode[]                    @relation("TaxCodeGlAccount")
-  bankRuleTargets     BankFeedRule[]               @relation("BankRuleTargetAccount")
+  taxCodes            TaxCode[]                      @relation("TaxCodeGlAccount")
+  bankFeedAllocations BankFeedAllocation[]           @relation("BankFeedAllocationAccount")
+  bankRuleTargets     BankFeedRule[]                 @relation("BankRuleTargetAccount")
   billLines           VendorBillLine[]
   invoiceLines        AccountingInvoiceLine[]
   budgetLines         BudgetLine[]
@@ -2148,47 +2160,51 @@ model GlAccount {
 
 /// A balanced double-entry journal document for the poultry division.
 model JournalEntry {
-  id            String           @id @default(uuid()) @db.Uuid
-  entryRef      String           @unique @map("entry_ref") @db.VarChar(40)
-  entryDate     DateTime         @map("entry_date") @db.Date
-  division      BusinessDivision @default(AGRO_EXPORT)
-  sourceType    String           @map("source_type") @db.VarChar(60)
-  sourceId      String?          @map("source_id") @db.VarChar(80)
-  memo          String           @db.VarChar(300)
-  postedById    String?          @map("posted_by_id") @db.Uuid
-  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  id                    String                @id @default(uuid()) @db.Uuid
+  entryRef              String                @unique @map("entry_ref") @db.VarChar(40)
+  entryDate             DateTime              @map("entry_date") @db.Date
+  division              BusinessDivision      @default(AGRO_EXPORT)
+  sourceType            String                @map("source_type") @db.VarChar(60)
+  sourceId              String?               @map("source_id") @db.VarChar(80)
+  memo                  String                @db.VarChar(300)
+  postedById            String?               @map("posted_by_id") @db.Uuid
+  createdAt             DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
   // ---- accounting module (0022) — additive columns -------------------------
   /// Journal type: AUTO_SUBLEDGER for approval-derived postings, MANUAL_GENERAL
   /// / ADJUSTING / REVERSING / RECURRING / OPENING_BALANCE / CLOSING_YEAR_END
   /// for the manual books.
-  journalType      JournalEntryType     @default(AUTO_SUBLEDGER) @map("journal_type")
+  journalType           JournalEntryType      @default(AUTO_SUBLEDGER) @map("journal_type")
   /// Maker-checker state. Sub-ledger journals post AUTO_POSTED; a manual entry
   /// is DRAFT -> PENDING_APPROVAL -> APPROVED_POSTED (or REJECTED / REVERSED).
-  approvalStatus   JournalApprovalStatus @default(AUTO_POSTED) @map("approval_status")
-  referenceNo      String?          @map("reference_no") @db.VarChar(80)
-  isAutoReversing  Boolean          @default(false) @map("is_auto_reversing")
-  autoReverseDate  DateTime?        @map("auto_reverse_date") @db.Date
-  recurringTemplateId String?       @map("recurring_template_id") @db.Uuid
-  attachmentUrl    String?          @map("attachment_url") @db.VarChar(500)
-  rejectionReason  String?          @map("rejection_reason") @db.Text
-  createdById      String?          @map("created_by_id") @db.Uuid
-  approvedById     String?          @map("approved_by_id") @db.Uuid
-  approvedAt       DateTime?        @map("approved_at") @db.Timestamptz(6)
+  approvalStatus        JournalApprovalStatus @default(AUTO_POSTED) @map("approval_status")
+  referenceNo           String?               @map("reference_no") @db.VarChar(80)
+  isAutoReversing       Boolean               @default(false) @map("is_auto_reversing")
+  autoReverseDate       DateTime?             @map("auto_reverse_date") @db.Date
+  recurringTemplateId   String?               @map("recurring_template_id") @db.Uuid
+  attachmentUrl         String?               @map("attachment_url") @db.VarChar(500)
+  rejectionReason       String?               @map("rejection_reason") @db.Text
+  createdById           String?               @map("created_by_id") @db.Uuid
+  approvedById          String?               @map("approved_by_id") @db.Uuid
+  approvedAt            DateTime?             @map("approved_at") @db.Timestamptz(6)
   /// Reason recorded when a manual journal posted to a control account with a
   /// CFO/DIRECTOR override (also copied to audit_logs).
-  controlOverrideReason String?     @map("control_override_reason") @db.Text
+  controlOverrideReason String?               @map("control_override_reason") @db.Text
+  // ---- statement-centric lineage (0024) — additive -------------------------
+  /// The uploaded Excel statement row that produced this journal entry.
+  statementFeedLineId   String?               @map("statement_feed_line_id") @db.Uuid
 
-  postedBy   User?         @relation("JournalEntryPostedBy", fields: [postedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy  User?         @relation("JournalEntryCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  approvedBy User?         @relation("JournalEntryApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  recurringTemplate RecurringJournalTemplate? @relation("JournalFromTemplate", fields: [recurringTemplateId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  lines      JournalLine[]
-  bankFeedLines      BankStatementFeedLine[] @relation("BankFeedPostedJournal")
-  vendorBills        VendorBill[]            @relation("VendorBillJournal")
-  vendorBillPayments VendorBillPayment[]     @relation("VendorPaymentJournal")
-  vendorCreditNotes  VendorCreditNote[]      @relation("VendorCreditJournal")
-  accountingInvoices AccountingInvoice[]     @relation("AccountingInvoiceJournal")
-  customerCreditNotes CustomerCreditNote[]   @relation("CustomerCreditJournal")
+  statementFeedLine   BankStatementFeedLine?    @relation("JournalFromStatement", fields: [statementFeedLineId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  postedBy            User?                     @relation("JournalEntryPostedBy", fields: [postedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy           User?                     @relation("JournalEntryCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy          User?                     @relation("JournalEntryApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  recurringTemplate   RecurringJournalTemplate? @relation("JournalFromTemplate", fields: [recurringTemplateId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines               JournalLine[]
+  bankFeedLines       BankStatementFeedLine[]   @relation("BankFeedPostedJournal")
+  vendorBills         VendorBill[]              @relation("VendorBillJournal")
+  vendorBillPayments  VendorBillPayment[]       @relation("VendorPaymentJournal")
+  vendorCreditNotes   VendorCreditNote[]        @relation("VendorCreditJournal")
+  accountingInvoices  AccountingInvoice[]       @relation("AccountingInvoiceJournal")
+  customerCreditNotes CustomerCreditNote[]      @relation("CustomerCreditJournal")
 
   @@index([entryDate, division])
   @@index([sourceType, sourceId])
@@ -2201,35 +2217,36 @@ model JournalEntry {
 /// One side of a journal entry. debit and credit are both non-negative; a
 /// balanced entry has SUM(debit) = SUM(credit).
 model JournalLine {
-  id             String   @id @default(uuid()) @db.Uuid
-  journalEntryId String   @map("journal_entry_id") @db.Uuid
-  glAccountId    String   @map("gl_account_id") @db.Uuid
-  debitNgn       Decimal  @default(0) @map("debit_ngn") @db.Decimal(20, 2)
-  creditNgn      Decimal  @default(0) @map("credit_ngn") @db.Decimal(20, 2)
-  memo           String?  @db.VarChar(300)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id              String              @id @default(uuid()) @db.Uuid
+  journalEntryId  String              @map("journal_entry_id") @db.Uuid
+  glAccountId     String              @map("gl_account_id") @db.Uuid
+  debitNgn        Decimal             @default(0) @map("debit_ngn") @db.Decimal(20, 2)
+  creditNgn       Decimal             @default(0) @map("credit_ngn") @db.Decimal(20, 2)
+  memo            String?             @db.VarChar(300)
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
   // ---- accounting module (0022) — additive columns -------------------------
   /// 1-based line order inside the entry.
-  lineNo        Int              @default(1) @map("line_no")
+  lineNo          Int                 @default(1) @map("line_no")
   /// Divisional ("class") tag. A shared corporate bill splits across divisions
   /// on its individual lines rather than forcing one division on the entry.
-  division      BusinessDivision @default(CORPORATE_HQ)
+  division        BusinessDivision    @default(CORPORATE_HQ)
   /// Optional farm site for POULTRY_FARM lines.
-  farmSiteId    String?          @map("farm_site_id") @db.Uuid
+  farmSiteId      String?             @map("farm_site_id") @db.Uuid
   /// Optional AR/AP counterparty link for a sub-ledger line.
-  customerId    String?          @map("customer_id") @db.Uuid
-  supplierId    String?          @map("supplier_id") @db.Uuid
+  customerId      String?             @map("customer_id") @db.Uuid
+  supplierId      String?             @map("supplier_id") @db.Uuid
   /// Tax code that produced the VAT/WHT on this line.
-  taxCodeId     String?          @map("tax_code_id") @db.Uuid
+  taxCodeId       String?             @map("tax_code_id") @db.Uuid
   /// Bank-reconciliation state of the line (the register's `Clr` column).
   reconcileStatus LineReconcileStatus @default(UNRECONCILED) @map("reconcile_status")
 
-  journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  glAccount    GlAccount    @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  farmSite     FarmSite?    @relation("JournalLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  customer     Customer?    @relation("JournalLineCustomer", fields: [customerId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  supplier     Supplier?    @relation("JournalLineSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  taxCode      TaxCode?     @relation("JournalLineTaxCode", fields: [taxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry        JournalEntry         @relation(fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  glAccount           GlAccount            @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite            FarmSite?            @relation("JournalLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  customer            Customer?            @relation("JournalLineCustomer", fields: [customerId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  supplier            Supplier?            @relation("JournalLineSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  taxCode             TaxCode?             @relation("JournalLineTaxCode", fields: [taxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  bankFeedAllocations BankFeedAllocation[] @relation("BankFeedAllocationJournalLine")
 
   @@index([journalEntryId])
   @@index([glAccountId])
@@ -2256,36 +2273,38 @@ enum FarmReportStatus {
 
 /// A generated, frozen farm daily report for one calendar day (one farm day).
 model FarmDailyReport {
-  id                String           @id @default(uuid()) @db.Uuid
-  reportRef         String           @unique @map("report_ref") @db.VarChar(40)
-  reportDate        DateTime         @map("report_date") @db.Date
-  version           Int              @default(1)
-  status            FarmReportStatus @default(GENERATED)
-  farmSiteId        String?          @map("farm_site_id") @db.Uuid
-  siteLabel         String           @map("site_label") @db.VarChar(200)
-  totalIntakeHeads  Int              @default(0) @map("total_intake_heads")
-  closingBirds      Int              @default(0) @map("closing_birds")
-  totalMortality    Int              @default(0) @map("total_mortality")
-  totalCulled       Int              @default(0) @map("total_culled")
-  feedConsumedKg    Decimal          @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
-  eggsCollected     Int              @default(0) @map("eggs_collected")
-  goodSalableEggs   Int              @default(0) @map("good_salable_eggs")
-  henDayPct         Decimal          @default(0) @map("hen_day_pct") @db.Decimal(6, 2)
-  gateSalesNgn      Decimal          @default(0) @map("gate_sales_ngn") @db.Decimal(20, 2)
-  farmExpensesNgn   Decimal          @default(0) @map("farm_expenses_ngn") @db.Decimal(20, 2)
-  biologicalValueNgn Decimal         @default(0) @map("biological_value_ngn") @db.Decimal(20, 2)
-  eggRoomValueNgn   Decimal          @default(0) @map("egg_room_value_ngn") @db.Decimal(20, 2)
-  alertCount        Int              @default(0) @map("alert_count")
-  /** The frozen, complete report body — sections, tables, alerts and sources. */
-  payload           Json             @map("payload")
-  preparedByName    String?          @map("prepared_by_name") @db.VarChar(160)
-  generatedById     String           @map("generated_by_id") @db.Uuid
-  supersededById    String?          @map("superseded_by_id") @db.Uuid
-  notes             String?          @db.Text
-  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt         DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                 String           @id @default(uuid()) @db.Uuid
+  reportRef          String           @unique @map("report_ref") @db.VarChar(40)
+  reportDate         DateTime         @map("report_date") @db.Date
+  version            Int              @default(1)
+  status             FarmReportStatus @default(GENERATED)
+  farmSiteId         String?          @map("farm_site_id") @db.Uuid
+  siteLabel          String           @map("site_label") @db.VarChar(200)
+  totalIntakeHeads   Int              @default(0) @map("total_intake_heads")
+  closingBirds       Int              @default(0) @map("closing_birds")
+  totalMortality     Int              @default(0) @map("total_mortality")
+  totalCulled        Int              @default(0) @map("total_culled")
+  feedConsumedKg     Decimal          @default(0) @map("feed_consumed_kg") @db.Decimal(18, 3)
+  eggsCollected      Int              @default(0) @map("eggs_collected")
+  goodSalableEggs    Int              @default(0) @map("good_salable_eggs")
+  henDayPct          Decimal          @default(0) @map("hen_day_pct") @db.Decimal(6, 2)
+  gateSalesNgn       Decimal          @default(0) @map("gate_sales_ngn") @db.Decimal(20, 2)
+  farmExpensesNgn    Decimal          @default(0) @map("farm_expenses_ngn") @db.Decimal(20, 2)
+  biologicalValueNgn Decimal          @default(0) @map("biological_value_ngn") @db.Decimal(20, 2)
+  eggRoomValueNgn    Decimal          @default(0) @map("egg_room_value_ngn") @db.Decimal(20, 2)
+  alertCount         Int              @default(0) @map("alert_count")
+  /**
+   * The frozen, complete report body — sections, tables, alerts and sources.
+   */
+  payload            Json             @map("payload")
+  preparedByName     String?          @map("prepared_by_name") @db.VarChar(160)
+  generatedById      String           @map("generated_by_id") @db.Uuid
+  supersededById     String?          @map("superseded_by_id") @db.Uuid
+  notes              String?          @db.Text
+  createdAt          DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  generatedBy  User              @relation("FarmDailyReportGeneratedBy", fields: [generatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  generatedBy User @relation("FarmDailyReportGeneratedBy", fields: [generatedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
 
   @@unique([reportDate, version])
   @@index([reportDate, status])
@@ -2339,8 +2358,8 @@ model FiscalPeriod {
   closingNotes   String?            @map("closing_notes") @db.Text
   version        Int                @default(1)
 
-  softClosedBy User? @relation("FiscalPeriodSoftClosedBy", fields: [softClosedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  hardLockedBy User? @relation("FiscalPeriodHardLockedBy", fields: [hardLockedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  softClosedBy User?        @relation("FiscalPeriodSoftClosedBy", fields: [softClosedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  hardLockedBy User?        @relation("FiscalPeriodHardLockedBy", fields: [hardLockedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   budgetLines  BudgetLine[] @relation("BudgetLinePeriod")
 
   @@index([fiscalYear, startDate])
@@ -2482,14 +2501,15 @@ model TaxCode {
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  glAccount      GlAccount  @relation("TaxCodeGlAccount", fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  accountsDefaultingHere GlAccount[]    @relation("AccountDefaultTax")
-  billLinesVat   VendorBillLine[]       @relation("BillLineVat")
-  billLinesWht   VendorBillLine[]       @relation("BillLineWht")
-  invoiceLinesVat AccountingInvoiceLine[] @relation("InvoiceLineVat")
-  invoiceLinesWht AccountingInvoiceLine[] @relation("InvoiceLineWht")
-  bankRules      BankFeedRule[]         @relation("BankRuleTaxCode")
-  journalLines   JournalLine[]          @relation("JournalLineTaxCode")
+  glAccount              GlAccount               @relation("TaxCodeGlAccount", fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  accountsDefaultingHere GlAccount[]             @relation("AccountDefaultTax")
+  billLinesVat           VendorBillLine[]        @relation("BillLineVat")
+  billLinesWht           VendorBillLine[]        @relation("BillLineWht")
+  invoiceLinesVat        AccountingInvoiceLine[] @relation("InvoiceLineVat")
+  invoiceLinesWht        AccountingInvoiceLine[] @relation("InvoiceLineWht")
+  bankRules              BankFeedRule[]          @relation("BankRuleTaxCode")
+  journalLines           JournalLine[]           @relation("JournalLineTaxCode")
+  bankFeedAllocations    BankFeedAllocation[]    @relation("BankFeedAllocationTax")
 
   @@index([taxKind])
   @@index([glAccountId])
@@ -2498,23 +2518,23 @@ model TaxCode {
 
 /// A recurring journal template header (monthly rent, salaries, insurance…).
 model RecurringJournalTemplate {
-  id                   String   @id @default(uuid()) @db.Uuid
-  templateRef          String   @unique @map("template_ref") @db.VarChar(40)
-  templateName         String   @map("template_name") @db.VarChar(160)
-  frequency            RecurringFrequency
-  startDate            DateTime @map("start_date") @db.Date
-  nextRunDate          DateTime @map("next_run_date") @db.Date
-  endDate              DateTime? @map("end_date") @db.Date
-  autoSubmitForApproval Boolean @default(true) @map("auto_submit_for_approval")
-  memo                 String?  @db.VarChar(300)
-  isActive             Boolean  @default(true) @map("is_active")
-  createdById          String   @map("created_by_id") @db.Uuid
-  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                    String             @id @default(uuid()) @db.Uuid
+  templateRef           String             @unique @map("template_ref") @db.VarChar(40)
+  templateName          String             @map("template_name") @db.VarChar(160)
+  frequency             RecurringFrequency
+  startDate             DateTime           @map("start_date") @db.Date
+  nextRunDate           DateTime           @map("next_run_date") @db.Date
+  endDate               DateTime?          @map("end_date") @db.Date
+  autoSubmitForApproval Boolean            @default(true) @map("auto_submit_for_approval")
+  memo                  String?            @db.VarChar(300)
+  isActive              Boolean            @default(true) @map("is_active")
+  createdById           String             @map("created_by_id") @db.Uuid
+  createdAt             DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  createdBy  User                          @relation("RecurringTemplateCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  lines      RecurringJournalTemplateLine[]
-  journalEntries JournalEntry[]            @relation("JournalFromTemplate")
+  createdBy      User                           @relation("RecurringTemplateCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  lines          RecurringJournalTemplateLine[]
+  journalEntries JournalEntry[]                 @relation("JournalFromTemplate")
 
   @@index([isActive, nextRunDate])
   @@map("recurring_journal_templates")
@@ -2522,19 +2542,19 @@ model RecurringJournalTemplate {
 
 /// One debit/credit line of a recurring journal template.
 model RecurringJournalTemplateLine {
-  id          String   @id @default(uuid()) @db.Uuid
-  templateId  String   @map("template_id") @db.Uuid
-  lineNo      Int      @map("line_no")
-  glAccountId String   @map("gl_account_id") @db.Uuid
+  id          String           @id @default(uuid()) @db.Uuid
+  templateId  String           @map("template_id") @db.Uuid
+  lineNo      Int              @map("line_no")
+  glAccountId String           @map("gl_account_id") @db.Uuid
   division    BusinessDivision @default(CORPORATE_HQ)
-  farmSiteId  String?  @map("farm_site_id") @db.Uuid
-  debitNgn    Decimal  @default(0) @map("debit_ngn") @db.Decimal(20, 2)
-  creditNgn   Decimal  @default(0) @map("credit_ngn") @db.Decimal(20, 2)
-  memo        String?  @db.VarChar(300)
+  farmSiteId  String?          @map("farm_site_id") @db.Uuid
+  debitNgn    Decimal          @default(0) @map("debit_ngn") @db.Decimal(20, 2)
+  creditNgn   Decimal          @default(0) @map("credit_ngn") @db.Decimal(20, 2)
+  memo        String?          @db.VarChar(300)
 
   template  RecurringJournalTemplate @relation(fields: [templateId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  glAccount GlAccount @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  farmSite  FarmSite? @relation("TemplateLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  glAccount GlAccount                @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite  FarmSite?                @relation("TemplateLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([templateId])
   @@map("recurring_journal_template_lines")
@@ -2542,19 +2562,37 @@ model RecurringJournalTemplateLine {
 
 /// One CSV statement import batch for a bank account.
 model BankStatementImport {
-  id                 String   @id @default(uuid()) @db.Uuid
-  importRef          String   @unique @map("import_ref") @db.VarChar(40)
-  bankAccountId      String   @map("bank_account_id") @db.Uuid
-  fileName           String   @map("file_name") @db.VarChar(240)
-  statementFromDate  DateTime @map("statement_from_date") @db.Date
-  statementToDate    DateTime @map("statement_to_date") @db.Date
-  totalRowsImported  Int      @default(0) @map("total_rows_imported")
-  duplicateRowsSkipped Int    @default(0) @map("duplicate_rows_skipped")
-  importedById       String   @map("imported_by_id") @db.Uuid
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id                      String   @id @default(uuid()) @db.Uuid
+  importRef               String   @unique @map("import_ref") @db.VarChar(40)
+  bankAccountId           String   @map("bank_account_id") @db.Uuid
+  fileName                String   @map("file_name") @db.VarChar(240)
+  statementFromDate       DateTime @map("statement_from_date") @db.Date
+  statementToDate         DateTime @map("statement_to_date") @db.Date
+  totalRowsImported       Int      @default(0) @map("total_rows_imported")
+  duplicateRowsSkipped    Int      @default(0) @map("duplicate_rows_skipped")
+  importedById            String   @map("imported_by_id") @db.Uuid
+  createdAt               DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  // ---- statement-centric lineage (0024) — additive -------------------------
+  /// SHA-256 of the uploaded workbook, so the same file is recognised on re-upload.
+  fileSha256              String   @default("") @map("file_sha256") @db.VarChar(64)
+  /// XLSX | XLS | CSV | PASTE
+  fileFormat              String   @default("XLSX") @map("file_format") @db.VarChar(12)
+  /// Worksheet the rows were read from.
+  sheetName               String?  @map("sheet_name") @db.VarChar(120)
+  /// 1-based Excel row the header was found on.
+  detectedHeaderRow       Int      @default(1) @map("detected_header_row")
+  /// Date order the file was read with: DD/MM/YYYY | YYYY-MM-DD | MM/DD/YYYY
+  dateFormatUsed          String   @default("DD/MM/YYYY") @map("date_format_used") @db.VarChar(20)
+  openingStatementBalance Decimal? @map("opening_statement_balance") @db.Decimal(20, 2)
+  closingStatementBalance Decimal? @map("closing_statement_balance") @db.Decimal(20, 2)
+  totalDebitsImported     Decimal  @default(0) @map("total_debits_imported") @db.Decimal(20, 2)
+  totalCreditsImported    Decimal  @default(0) @map("total_credits_imported") @db.Decimal(20, 2)
+  balanceContinuityPassed Boolean  @default(true) @map("balance_continuity_passed")
+  continuityWarningNotes  String?  @map("continuity_warning_notes") @db.Text
+  columnMappingSnapshot   Json     @default("{}") @map("column_mapping_snapshot")
 
-  bankAccount BankAccount @relation("BankStatementImportBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  importedBy  User        @relation("BankStatementImportBy", fields: [importedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount BankAccount             @relation("BankStatementImportBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  importedBy  User                    @relation("BankStatementImportBy", fields: [importedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
   feedLines   BankStatementFeedLine[]
 
   @@index([bankAccountId, statementToDate])
@@ -2563,71 +2601,130 @@ model BankStatementImport {
 
 /// One line of an imported bank statement — a bank-feed card in the inbox.
 model BankStatementFeedLine {
-  id                        String   @id @default(uuid()) @db.Uuid
-  importId                  String   @map("import_id") @db.Uuid
-  bankAccountId             String   @map("bank_account_id") @db.Uuid
+  id                       String                   @id @default(uuid()) @db.Uuid
+  importId                 String                   @map("import_id") @db.Uuid
+  bankAccountId            String                   @map("bank_account_id") @db.Uuid
   /// SHA-256 of `bankAccountId|txDate|direction|amount|externalRefOrDesc|sameDaySeq`
   /// — makes an overlapping re-import skip the row while allowing two genuine
   /// identical same-day fees via the sequence suffix.
-  rowFingerprint            String   @unique @map("row_fingerprint") @db.VarChar(128)
-  txDate                    DateTime @map("tx_date") @db.Date
-  valueDate                 DateTime? @map("value_date") @db.Date
-  description               String   @db.VarChar(400)
-  externalReference         String?  @map("external_reference") @db.VarChar(120)
-  direction                 BankTransactionDirection
-  amount                    Decimal  @db.Decimal(20, 2)
-  runningStatementBalance   Decimal? @map("running_statement_balance") @db.Decimal(20, 2)
-  status                    BankFeedLineStatus @default(FOR_REVIEW)
-  suggestedBankTxId         String?  @map("suggested_bank_tx_id") @db.Uuid
-  matchConfidencePct        Int?     @map("match_confidence_pct")
-  matchedBankTransactionId  String?  @unique @map("matched_bank_transaction_id") @db.Uuid
-  postedJournalEntryId      String?  @map("posted_journal_entry_id") @db.Uuid
-  appliedRuleId             String?  @map("applied_rule_id") @db.Uuid
-  excludedReason            String?  @map("excluded_reason") @db.VarChar(300)
-  processedById             String?  @map("processed_by_id") @db.Uuid
-  processedAt               DateTime? @map("processed_at") @db.Timestamptz(6)
-  createdAt                 DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  rowFingerprint           String                   @unique @map("row_fingerprint") @db.VarChar(128)
+  txDate                   DateTime                 @map("tx_date") @db.Date
+  valueDate                DateTime?                @map("value_date") @db.Date
+  description              String                   @db.VarChar(400)
+  externalReference        String?                  @map("external_reference") @db.VarChar(120)
+  direction                BankTransactionDirection
+  amount                   Decimal                  @db.Decimal(20, 2)
+  runningStatementBalance  Decimal?                 @map("running_statement_balance") @db.Decimal(20, 2)
+  status                   BankFeedLineStatus       @default(FOR_REVIEW)
+  suggestedBankTxId        String?                  @map("suggested_bank_tx_id") @db.Uuid
+  matchConfidencePct       Int?                     @map("match_confidence_pct")
+  matchedBankTransactionId String?                  @unique @map("matched_bank_transaction_id") @db.Uuid
+  postedJournalEntryId     String?                  @map("posted_journal_entry_id") @db.Uuid
+  appliedRuleId            String?                  @map("applied_rule_id") @db.Uuid
+  excludedReason           String?                  @map("excluded_reason") @db.VarChar(300)
+  processedById            String?                  @map("processed_by_id") @db.Uuid
+  processedAt              DateTime?                @map("processed_at") @db.Timestamptz(6)
+  createdAt                DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  // ---- statement-centric lineage (0024) — additive -------------------------
+  /// Deterministic human-readable trace ref: STM-YYMM-<bank4>-<importSeq>-<rowSeq>
+  traceCode                String?                  @unique @map("trace_code") @db.VarChar(50)
+  /// 1-based Excel row number this line was read from.
+  excelRowNumber           Int                      @default(0) @map("excel_row_number")
+  /// The date cell exactly as it appeared in the spreadsheet (for audit).
+  rawDateText              String?                  @map("raw_date_text") @db.VarChar(40)
+  /// The bank narration verbatim, before any truncation.
+  rawNarration             String                   @default("") @map("raw_narration") @db.Text
+  debitAmount              Decimal                  @default(0) @map("debit_amount") @db.Decimal(20, 2)
+  creditAmount             Decimal                  @default(0) @map("credit_amount") @db.Decimal(20, 2)
+  /// actual running balance minus the expected balance (0.00 = reconciles).
+  balanceCheckDelta        Decimal                  @default(0) @map("balance_check_delta") @db.Decimal(20, 2)
+  /// DIRECT_CATEGORIZE | SPLIT_CATEGORIZE | SUBLEDGER_MATCH | INTERBANK_TRANSFER | IMPREST_TRANSFER | RULE_AUTO
+  resolutionMode           String?                  @map("resolution_mode") @db.VarChar(40)
+  /// The sister feed line of an inter-bank transfer (closed when either side resolves).
+  pairedTransferFeedLineId String?                  @unique @map("paired_transfer_feed_line_id") @db.Uuid
 
-  importBatch    BankStatementImport @relation(fields: [importId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  bankAccount    BankAccount @relation("BankStatementFeedBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  appliedRule    BankFeedRule? @relation("BankFeedLineRule", fields: [appliedRuleId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  matchedBankTx  BankTransaction? @relation("BankFeedMatchedTx", fields: [matchedBankTransactionId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  postedJournalEntry JournalEntry? @relation("BankFeedPostedJournal", fields: [postedJournalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  processedBy    User? @relation("BankFeedLineProcessedBy", fields: [processedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  importBatch             BankStatementImport  @relation(fields: [importId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  bankAccount             BankAccount          @relation("BankStatementFeedBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  appliedRule             BankFeedRule?        @relation("BankFeedLineRule", fields: [appliedRuleId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  matchedBankTx           BankTransaction?     @relation("BankFeedMatchedTx", fields: [matchedBankTransactionId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  postedJournalEntry      JournalEntry?        @relation("BankFeedPostedJournal", fields: [postedJournalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  processedBy             User?                @relation("BankFeedLineProcessedBy", fields: [processedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  allocations             BankFeedAllocation[] @relation("BankFeedLineAllocations")
+  spawnedBankTransactions BankTransaction[]    @relation("BankTxFromStatement")
+  spawnedJournalEntries   JournalEntry[]       @relation("JournalFromStatement")
 
   @@index([bankAccountId, status])
   @@index([importId])
   @@index([suggestedBankTxId])
+  @@index([traceCode])
   @@map("bank_statement_feed_lines")
+}
+
+/// Statement-to-GL / sub-ledger bridge: one row per allocation leg of a
+/// categorised bank statement line. A single-line categorisation writes one
+/// row; a 3-way split writes three; every row links to its JournalLine.
+model BankFeedAllocation {
+  id               String           @id @default(uuid()) @db.Uuid
+  feedLineId       String           @map("feed_line_id") @db.Uuid
+  lineNo           Int              @default(1) @map("line_no")
+  accountId        String           @map("account_id") @db.Uuid
+  division         BusinessDivision @default(CORPORATE_HQ)
+  farmSiteId       String?          @map("farm_site_id") @db.Uuid
+  taxCodeId        String?          @map("tax_code_id") @db.Uuid
+  taxAmountNgn     Decimal          @default(0) @map("tax_amount_ngn") @db.Decimal(20, 2)
+  supplierId       String?          @map("supplier_id") @db.Uuid
+  customerId       String?          @map("customer_id") @db.Uuid
+  /// 'VENDOR_BILL' | 'PURCHASE_ORDER' | 'EXPENSE' | … the operational voucher settled.
+  linkedEntityType String?          @map("linked_entity_type") @db.VarChar(60)
+  linkedEntityId   String?          @map("linked_entity_id") @db.Uuid
+  amountNative     Decimal          @map("amount_native") @db.Decimal(20, 2)
+  fxRate           Decimal          @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  amountNgn        Decimal          @map("amount_ngn") @db.Decimal(20, 2)
+  memo             String?          @db.VarChar(255)
+  journalLineId    String?          @map("journal_line_id") @db.Uuid
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  feedLine    BankStatementFeedLine @relation("BankFeedLineAllocations", fields: [feedLineId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  account     GlAccount             @relation("BankFeedAllocationAccount", fields: [accountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite    FarmSite?             @relation("BankFeedAllocationFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  taxCode     TaxCode?              @relation("BankFeedAllocationTax", fields: [taxCodeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  supplier    Supplier?             @relation("BankFeedAllocationSupplier", fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customer    Customer?             @relation("BankFeedAllocationCustomer", fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  journalLine JournalLine?          @relation("BankFeedAllocationJournalLine", fields: [journalLineId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([feedLineId, lineNo])
+  @@index([accountId])
+  @@index([journalLineId])
+  @@map("bank_feed_allocations")
 }
 
 /// A named auto-categorisation rule for bank feed lines.
 model BankFeedRule {
-  id                 String   @id @default(uuid()) @db.Uuid
-  ruleName           String   @map("rule_name") @db.VarChar(160)
-  priority           Int      @default(100)
+  id                  String                    @id @default(uuid()) @db.Uuid
+  ruleName            String                    @map("rule_name") @db.VarChar(160)
+  priority            Int                       @default(100)
   /// NULL applies to every bank; otherwise only the named account.
-  bankAccountId      String?  @map("bank_account_id") @db.Uuid
-  direction          BankTransactionDirection?
-  matchField         String   @default("DESCRIPTION") @map("match_field") @db.VarChar(20)
-  matchMode          BankRuleMatchMode @default(CONTAINS) @map("match_mode")
-  matchPattern       String   @map("match_pattern") @db.VarChar(200)
-  minAmount          Decimal? @map("min_amount") @db.Decimal(20, 2)
-  maxAmount          Decimal? @map("max_amount") @db.Decimal(20, 2)
-  actionType         BankRuleActionType @map("action_type")
-  targetAccountId    String?  @map("target_account_id") @db.Uuid
-  targetBankAccountId String? @map("target_bank_account_id") @db.Uuid
-  targetDivision     BusinessDivision @default(CORPORATE_HQ) @map("target_division")
-  taxCodeId          String?  @map("tax_code_id") @db.Uuid
-  autoConfirm        Boolean  @default(false) @map("auto_confirm")
-  isActive           Boolean  @default(true) @map("is_active")
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  bankAccountId       String?                   @map("bank_account_id") @db.Uuid
+  direction           BankTransactionDirection?
+  matchField          String                    @default("DESCRIPTION") @map("match_field") @db.VarChar(20)
+  matchMode           BankRuleMatchMode         @default(CONTAINS) @map("match_mode")
+  matchPattern        String                    @map("match_pattern") @db.VarChar(200)
+  minAmount           Decimal?                  @map("min_amount") @db.Decimal(20, 2)
+  maxAmount           Decimal?                  @map("max_amount") @db.Decimal(20, 2)
+  actionType          BankRuleActionType        @map("action_type")
+  targetAccountId     String?                   @map("target_account_id") @db.Uuid
+  targetBankAccountId String?                   @map("target_bank_account_id") @db.Uuid
+  targetDivision      BusinessDivision          @default(CORPORATE_HQ) @map("target_division")
+  taxCodeId           String?                   @map("tax_code_id") @db.Uuid
+  autoConfirm         Boolean                   @default(false) @map("auto_confirm")
+  isActive            Boolean                   @default(true) @map("is_active")
+  createdAt           DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime                  @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  bankAccount       BankAccount? @relation("BankRuleBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  targetAccount     GlAccount?   @relation("BankRuleTargetAccount", fields: [targetAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  targetBankAccount BankAccount? @relation("BankRuleTargetBank", fields: [targetBankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  taxCode           TaxCode?     @relation("BankRuleTaxCode", fields: [taxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  bankAccount       BankAccount?            @relation("BankRuleBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  targetAccount     GlAccount?              @relation("BankRuleTargetAccount", fields: [targetAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  targetBankAccount BankAccount?            @relation("BankRuleTargetBank", fields: [targetBankAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  taxCode           TaxCode?                @relation("BankRuleTaxCode", fields: [taxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
   feedLines         BankStatementFeedLine[] @relation("BankFeedLineRule")
 
   @@index([isActive, priority])
@@ -2637,39 +2734,39 @@ model BankFeedRule {
 
 /// A vendor bill (accounts payable document) with VAT and WHT.
 model VendorBill {
-  id                  String   @id @default(uuid()) @db.Uuid
-  billRef             String   @unique @map("bill_ref") @db.VarChar(40)
-  vendorInvoiceNo     String?  @map("vendor_invoice_no") @db.VarChar(80)
-  supplierId          String   @map("supplier_id") @db.Uuid
-  billDate            DateTime @map("bill_date") @db.Date
-  dueDate             DateTime @map("due_date") @db.Date
-  currency            Currency @default(NGN)
-  fxRate              Decimal  @default(1) @map("fx_rate") @db.Decimal(18, 4)
-  subtotalAmount      Decimal  @map("subtotal_amount") @db.Decimal(20, 2)
-  vatAmount           Decimal  @default(0) @map("vat_amount") @db.Decimal(20, 2)
-  whtDeductedAmount   Decimal  @default(0) @map("wht_deducted_amount") @db.Decimal(20, 2)
-  grossTotalAmount    Decimal  @map("gross_total_amount") @db.Decimal(20, 2)
-  netPayableToVendor  Decimal  @map("net_payable_to_vendor") @db.Decimal(20, 2)
-  amountPaid          Decimal  @default(0) @map("amount_paid") @db.Decimal(20, 2)
-  creditsApplied      Decimal  @default(0) @map("credits_applied") @db.Decimal(20, 2)
-  status              BillOrInvoiceStatus @default(DRAFT)
-  journalEntryId      String?  @map("journal_entry_id") @db.Uuid
-  notes               String?  @db.Text
-  attachmentUrl       String?  @map("attachment_url") @db.VarChar(500)
-  version             Int      @default(1)
-  createdById         String   @map("created_by_id") @db.Uuid
-  approvedById        String?  @map("approved_by_id") @db.Uuid
-  approvedAt          DateTime? @map("approved_at") @db.Timestamptz(6)
-  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                 String              @id @default(uuid()) @db.Uuid
+  billRef            String              @unique @map("bill_ref") @db.VarChar(40)
+  vendorInvoiceNo    String?             @map("vendor_invoice_no") @db.VarChar(80)
+  supplierId         String              @map("supplier_id") @db.Uuid
+  billDate           DateTime            @map("bill_date") @db.Date
+  dueDate            DateTime            @map("due_date") @db.Date
+  currency           Currency            @default(NGN)
+  fxRate             Decimal             @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  subtotalAmount     Decimal             @map("subtotal_amount") @db.Decimal(20, 2)
+  vatAmount          Decimal             @default(0) @map("vat_amount") @db.Decimal(20, 2)
+  whtDeductedAmount  Decimal             @default(0) @map("wht_deducted_amount") @db.Decimal(20, 2)
+  grossTotalAmount   Decimal             @map("gross_total_amount") @db.Decimal(20, 2)
+  netPayableToVendor Decimal             @map("net_payable_to_vendor") @db.Decimal(20, 2)
+  amountPaid         Decimal             @default(0) @map("amount_paid") @db.Decimal(20, 2)
+  creditsApplied     Decimal             @default(0) @map("credits_applied") @db.Decimal(20, 2)
+  status             BillOrInvoiceStatus @default(DRAFT)
+  journalEntryId     String?             @map("journal_entry_id") @db.Uuid
+  notes              String?             @db.Text
+  attachmentUrl      String?             @map("attachment_url") @db.VarChar(500)
+  version            Int                 @default(1)
+  createdById        String              @map("created_by_id") @db.Uuid
+  approvedById       String?             @map("approved_by_id") @db.Uuid
+  approvedAt         DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  supplier    Supplier       @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  journalEntry JournalEntry? @relation("VendorBillJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy   User           @relation("VendorBillCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?          @relation("VendorBillApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  lines       VendorBillLine[]
+  supplier           Supplier                      @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  journalEntry       JournalEntry?                 @relation("VendorBillJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy          User                          @relation("VendorBillCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy         User?                         @relation("VendorBillApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines              VendorBillLine[]
   paymentAllocations VendorBillPaymentAllocation[]
-  creditNotes VendorCreditNote[]
+  creditNotes        VendorCreditNote[]
 
   @@index([supplierId, status])
   @@index([billDate])
@@ -2679,20 +2776,20 @@ model VendorBill {
 
 /// One line of a vendor bill: an expense/asset account, division and taxes.
 model VendorBillLine {
-  id            String   @id @default(uuid()) @db.Uuid
-  vendorBillId  String   @map("vendor_bill_id") @db.Uuid
-  lineNo        Int      @map("line_no")
-  glAccountId   String   @map("gl_account_id") @db.Uuid
-  division      BusinessDivision @default(CORPORATE_HQ)
-  farmSiteId    String?  @map("farm_site_id") @db.Uuid
-  description   String   @db.VarChar(300)
-  qty           Decimal  @default(1) @db.Decimal(18, 3)
-  unitPrice     Decimal  @map("unit_price") @db.Decimal(18, 4)
-  lineSubtotal  Decimal  @map("line_subtotal") @db.Decimal(20, 2)
-  vatTaxCodeId  String?  @map("vat_tax_code_id") @db.Uuid
-  vatAmount     Decimal  @default(0) @map("vat_amount") @db.Decimal(20, 2)
-  whtTaxCodeId  String?  @map("wht_tax_code_id") @db.Uuid
-  whtAmount     Decimal  @default(0) @map("wht_amount") @db.Decimal(20, 2)
+  id           String           @id @default(uuid()) @db.Uuid
+  vendorBillId String           @map("vendor_bill_id") @db.Uuid
+  lineNo       Int              @map("line_no")
+  glAccountId  String           @map("gl_account_id") @db.Uuid
+  division     BusinessDivision @default(CORPORATE_HQ)
+  farmSiteId   String?          @map("farm_site_id") @db.Uuid
+  description  String           @db.VarChar(300)
+  qty          Decimal          @default(1) @db.Decimal(18, 3)
+  unitPrice    Decimal          @map("unit_price") @db.Decimal(18, 4)
+  lineSubtotal Decimal          @map("line_subtotal") @db.Decimal(20, 2)
+  vatTaxCodeId String?          @map("vat_tax_code_id") @db.Uuid
+  vatAmount    Decimal          @default(0) @map("vat_amount") @db.Decimal(20, 2)
+  whtTaxCodeId String?          @map("wht_tax_code_id") @db.Uuid
+  whtAmount    Decimal          @default(0) @map("wht_amount") @db.Decimal(20, 2)
 
   vendorBill VendorBill @relation(fields: [vendorBillId], references: [id], onUpdate: Cascade, onDelete: Cascade)
   glAccount  GlAccount  @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
@@ -2706,31 +2803,31 @@ model VendorBillLine {
 
 /// A vendor bill payment — one disbursement that may settle several bills.
 model VendorBillPayment {
-  id             String   @id @default(uuid()) @db.Uuid
-  paymentRef     String   @unique @map("payment_ref") @db.VarChar(40)
-  supplierId     String   @map("supplier_id") @db.Uuid
-  paymentDate    DateTime @map("payment_date") @db.Date
-  currency       Currency @default(NGN)
-  fxRate         Decimal  @default(1) @map("fx_rate") @db.Decimal(18, 4)
-  totalAmount    Decimal  @map("total_amount") @db.Decimal(20, 2)
-  bankAccountId  String?  @map("bank_account_id") @db.Uuid
-  imprestAccountId String? @map("imprest_account_id") @db.Uuid
-  paymentMethod  String   @default("BANK_TRANSFER") @map("payment_method") @db.VarChar(40)
-  reference      String?  @db.VarChar(120)
-  journalEntryId String?  @map("journal_entry_id") @db.Uuid
-  notes          String?  @db.Text
-  createdById    String   @map("created_by_id") @db.Uuid
-  approvedById   String?  @map("approved_by_id") @db.Uuid
-  approvedAt     DateTime? @map("approved_at") @db.Timestamptz(6)
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id               String    @id @default(uuid()) @db.Uuid
+  paymentRef       String    @unique @map("payment_ref") @db.VarChar(40)
+  supplierId       String    @map("supplier_id") @db.Uuid
+  paymentDate      DateTime  @map("payment_date") @db.Date
+  currency         Currency  @default(NGN)
+  fxRate           Decimal   @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  totalAmount      Decimal   @map("total_amount") @db.Decimal(20, 2)
+  bankAccountId    String?   @map("bank_account_id") @db.Uuid
+  imprestAccountId String?   @map("imprest_account_id") @db.Uuid
+  paymentMethod    String    @default("BANK_TRANSFER") @map("payment_method") @db.VarChar(40)
+  reference        String?   @db.VarChar(120)
+  journalEntryId   String?   @map("journal_entry_id") @db.Uuid
+  notes            String?   @db.Text
+  createdById      String    @map("created_by_id") @db.Uuid
+  approvedById     String?   @map("approved_by_id") @db.Uuid
+  approvedAt       DateTime? @map("approved_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  supplier     Supplier       @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  bankAccount  BankAccount?   @relation("VendorPaymentBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  imprestAccount ImprestAccount? @relation("VendorPaymentImprest", fields: [imprestAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  createdBy    User           @relation("VendorPaymentCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy   User?          @relation("VendorPaymentApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  journalEntry JournalEntry?  @relation("VendorPaymentJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  allocations  VendorBillPaymentAllocation[]
+  supplier       Supplier                      @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount    BankAccount?                  @relation("VendorPaymentBank", fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  imprestAccount ImprestAccount?               @relation("VendorPaymentImprest", fields: [imprestAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy      User                          @relation("VendorPaymentCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy     User?                         @relation("VendorPaymentApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry   JournalEntry?                 @relation("VendorPaymentJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  allocations    VendorBillPaymentAllocation[]
 
   @@index([supplierId, paymentDate])
   @@index([paymentDate])
@@ -2739,13 +2836,13 @@ model VendorBillPayment {
 
 /// Allocates part of one vendor bill payment to a specific vendor bill.
 model VendorBillPaymentAllocation {
-  id                 String   @id @default(uuid()) @db.Uuid
-  vendorBillPaymentId String   @map("vendor_bill_payment_id") @db.Uuid
-  vendorBillId       String   @map("vendor_bill_id") @db.Uuid
-  amount             Decimal  @db.Decimal(20, 2)
+  id                  String  @id @default(uuid()) @db.Uuid
+  vendorBillPaymentId String  @map("vendor_bill_payment_id") @db.Uuid
+  vendorBillId        String  @map("vendor_bill_id") @db.Uuid
+  amount              Decimal @db.Decimal(20, 2)
 
   payment    VendorBillPayment @relation(fields: [vendorBillPaymentId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  vendorBill VendorBill       @relation(fields: [vendorBillId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  vendorBill VendorBill        @relation(fields: [vendorBillId], references: [id], onUpdate: Cascade, onDelete: Restrict)
 
   @@unique([vendorBillPaymentId, vendorBillId])
   @@index([vendorBillId])
@@ -2754,27 +2851,27 @@ model VendorBillPaymentAllocation {
 
 /// A vendor credit note — a reduction of what we owe a supplier.
 model VendorCreditNote {
-  id            String   @id @default(uuid()) @db.Uuid
-  creditRef     String   @unique @map("credit_ref") @db.VarChar(40)
-  supplierId    String   @map("supplier_id") @db.Uuid
-  vendorBillId  String?  @map("vendor_bill_id") @db.Uuid
-  creditDate    DateTime @map("credit_date") @db.Date
-  currency      Currency @default(NGN)
-  fxRate        Decimal  @default(1) @map("fx_rate") @db.Decimal(18, 4)
-  amount        Decimal  @db.Decimal(20, 2)
-  remainingAmount Decimal @default(0) @map("remaining_amount") @db.Decimal(20, 2)
-  reason        String?  @db.VarChar(300)
-  status        BillOrInvoiceStatus @default(DRAFT)
-  journalEntryId String? @map("journal_entry_id") @db.Uuid
-  createdById   String   @map("created_by_id") @db.Uuid
-  approvedById  String?  @map("approved_by_id") @db.Uuid
-  approvedAt    DateTime? @map("approved_at") @db.Timestamptz(6)
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id              String              @id @default(uuid()) @db.Uuid
+  creditRef       String              @unique @map("credit_ref") @db.VarChar(40)
+  supplierId      String              @map("supplier_id") @db.Uuid
+  vendorBillId    String?             @map("vendor_bill_id") @db.Uuid
+  creditDate      DateTime            @map("credit_date") @db.Date
+  currency        Currency            @default(NGN)
+  fxRate          Decimal             @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  amount          Decimal             @db.Decimal(20, 2)
+  remainingAmount Decimal             @default(0) @map("remaining_amount") @db.Decimal(20, 2)
+  reason          String?             @db.VarChar(300)
+  status          BillOrInvoiceStatus @default(DRAFT)
+  journalEntryId  String?             @map("journal_entry_id") @db.Uuid
+  createdById     String              @map("created_by_id") @db.Uuid
+  approvedById    String?             @map("approved_by_id") @db.Uuid
+  approvedAt      DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  supplier    Supplier      @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  vendorBill  VendorBill?   @relation(fields: [vendorBillId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy   User          @relation("VendorCreditCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?         @relation("VendorCreditApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  supplier     Supplier      @relation(fields: [supplierId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  vendorBill   VendorBill?   @relation(fields: [vendorBillId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy    User          @relation("VendorCreditCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?         @relation("VendorCreditApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   journalEntry JournalEntry? @relation("VendorCreditJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([supplierId, creditDate])
@@ -2784,38 +2881,38 @@ model VendorCreditNote {
 
 /// A general / service / ancillary sales invoice (non-PO billing).
 model AccountingInvoice {
-  id                 String   @id @default(uuid()) @db.Uuid
-  invoiceRef         String   @unique @map("invoice_ref") @db.VarChar(40)
-  customerId         String   @map("customer_id") @db.Uuid
-  invoiceDate        DateTime @map("invoice_date") @db.Date
-  dueDate            DateTime @map("due_date") @db.Date
-  currency           Currency @default(NGN)
-  fxRate             Decimal  @default(1) @map("fx_rate") @db.Decimal(18, 4)
-  subtotalAmount     Decimal  @map("subtotal_amount") @db.Decimal(20, 2)
-  vatAmount          Decimal  @default(0) @map("vat_amount") @db.Decimal(20, 2)
-  whtReceivableAmount Decimal @default(0) @map("wht_receivable_amount") @db.Decimal(20, 2)
-  grossTotalAmount   Decimal  @map("gross_total_amount") @db.Decimal(20, 2)
-  netReceivableToCompany Decimal @map("net_receivable_to_company") @db.Decimal(20, 2)
-  amountReceived     Decimal  @default(0) @map("amount_received") @db.Decimal(20, 2)
-  creditsApplied     Decimal  @default(0) @map("credits_applied") @db.Decimal(20, 2)
-  status             BillOrInvoiceStatus @default(DRAFT)
-  journalEntryId     String?  @map("journal_entry_id") @db.Uuid
-  notes              String?  @db.Text
-  attachmentUrl      String?  @map("attachment_url") @db.VarChar(500)
-  version            Int      @default(1)
-  createdById        String   @map("created_by_id") @db.Uuid
-  approvedById       String?  @map("approved_by_id") @db.Uuid
-  approvedAt         DateTime? @map("approved_at") @db.Timestamptz(6)
-  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                     String              @id @default(uuid()) @db.Uuid
+  invoiceRef             String              @unique @map("invoice_ref") @db.VarChar(40)
+  customerId             String              @map("customer_id") @db.Uuid
+  invoiceDate            DateTime            @map("invoice_date") @db.Date
+  dueDate                DateTime            @map("due_date") @db.Date
+  currency               Currency            @default(NGN)
+  fxRate                 Decimal             @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  subtotalAmount         Decimal             @map("subtotal_amount") @db.Decimal(20, 2)
+  vatAmount              Decimal             @default(0) @map("vat_amount") @db.Decimal(20, 2)
+  whtReceivableAmount    Decimal             @default(0) @map("wht_receivable_amount") @db.Decimal(20, 2)
+  grossTotalAmount       Decimal             @map("gross_total_amount") @db.Decimal(20, 2)
+  netReceivableToCompany Decimal             @map("net_receivable_to_company") @db.Decimal(20, 2)
+  amountReceived         Decimal             @default(0) @map("amount_received") @db.Decimal(20, 2)
+  creditsApplied         Decimal             @default(0) @map("credits_applied") @db.Decimal(20, 2)
+  status                 BillOrInvoiceStatus @default(DRAFT)
+  journalEntryId         String?             @map("journal_entry_id") @db.Uuid
+  notes                  String?             @db.Text
+  attachmentUrl          String?             @map("attachment_url") @db.VarChar(500)
+  version                Int                 @default(1)
+  createdById            String              @map("created_by_id") @db.Uuid
+  approvedById           String?             @map("approved_by_id") @db.Uuid
+  approvedAt             DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdAt              DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  customer    Customer      @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  journalEntry JournalEntry? @relation("AccountingInvoiceJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy   User          @relation("AccountingInvoiceCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy  User?         @relation("AccountingInvoiceApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  lines       AccountingInvoiceLine[]
-  receipts    AccountingInvoiceReceipt[]
-  creditNotes CustomerCreditNote[]
+  customer     Customer                   @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  journalEntry JournalEntry?              @relation("AccountingInvoiceJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy    User                       @relation("AccountingInvoiceCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?                      @relation("AccountingInvoiceApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines        AccountingInvoiceLine[]
+  receipts     AccountingInvoiceReceipt[]
+  creditNotes  CustomerCreditNote[]
 
   @@index([customerId, status])
   @@index([invoiceDate])
@@ -2825,26 +2922,26 @@ model AccountingInvoice {
 
 /// One line of an accounting invoice.
 model AccountingInvoiceLine {
-  id                String   @id @default(uuid()) @db.Uuid
-  accountingInvoiceId String @map("accounting_invoice_id") @db.Uuid
-  lineNo            Int      @map("line_no")
-  glAccountId       String   @map("gl_account_id") @db.Uuid
-  division          BusinessDivision @default(CORPORATE_HQ)
-  farmSiteId        String?  @map("farm_site_id") @db.Uuid
-  description       String   @db.VarChar(300)
-  qty               Decimal  @default(1) @db.Decimal(18, 3)
-  unitPrice         Decimal  @map("unit_price") @db.Decimal(18, 4)
-  lineSubtotal      Decimal  @map("line_subtotal") @db.Decimal(20, 2)
-  vatTaxCodeId      String?  @map("vat_tax_code_id") @db.Uuid
-  vatAmount         Decimal  @default(0) @map("vat_amount") @db.Decimal(20, 2)
-  whtTaxCodeId      String?  @map("wht_tax_code_id") @db.Uuid
-  whtAmount         Decimal  @default(0) @map("wht_amount") @db.Decimal(20, 2)
+  id                  String           @id @default(uuid()) @db.Uuid
+  accountingInvoiceId String           @map("accounting_invoice_id") @db.Uuid
+  lineNo              Int              @map("line_no")
+  glAccountId         String           @map("gl_account_id") @db.Uuid
+  division            BusinessDivision @default(CORPORATE_HQ)
+  farmSiteId          String?          @map("farm_site_id") @db.Uuid
+  description         String           @db.VarChar(300)
+  qty                 Decimal          @default(1) @db.Decimal(18, 3)
+  unitPrice           Decimal          @map("unit_price") @db.Decimal(18, 4)
+  lineSubtotal        Decimal          @map("line_subtotal") @db.Decimal(20, 2)
+  vatTaxCodeId        String?          @map("vat_tax_code_id") @db.Uuid
+  vatAmount           Decimal          @default(0) @map("vat_amount") @db.Decimal(20, 2)
+  whtTaxCodeId        String?          @map("wht_tax_code_id") @db.Uuid
+  whtAmount           Decimal          @default(0) @map("wht_amount") @db.Decimal(20, 2)
 
   accountingInvoice AccountingInvoice @relation(fields: [accountingInvoiceId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  glAccount         GlAccount @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  farmSite          FarmSite? @relation("InvoiceLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  vatTaxCode        TaxCode? @relation("InvoiceLineVat", fields: [vatTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  whtTaxCode        TaxCode? @relation("InvoiceLineWht", fields: [whtTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  glAccount         GlAccount         @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  farmSite          FarmSite?         @relation("InvoiceLineFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  vatTaxCode        TaxCode?          @relation("InvoiceLineVat", fields: [vatTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  whtTaxCode        TaxCode?          @relation("InvoiceLineWht", fields: [whtTaxCodeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([accountingInvoiceId])
   @@map("accounting_invoice_lines")
@@ -2874,28 +2971,28 @@ model AccountingInvoiceReceipt {
 
 /// A customer credit note / credit memo.
 model CustomerCreditNote {
-  id            String   @id @default(uuid()) @db.Uuid
-  creditRef     String   @unique @map("credit_ref") @db.VarChar(40)
-  customerId    String   @map("customer_id") @db.Uuid
-  accountingInvoiceId String? @map("accounting_invoice_id") @db.Uuid
-  creditDate    DateTime @map("credit_date") @db.Date
-  currency      Currency @default(NGN)
-  fxRate        Decimal  @default(1) @map("fx_rate") @db.Decimal(18, 4)
-  amount        Decimal  @db.Decimal(20, 2)
-  remainingAmount Decimal @default(0) @map("remaining_amount") @db.Decimal(20, 2)
-  reason        String?  @db.VarChar(300)
-  status        BillOrInvoiceStatus @default(DRAFT)
-  journalEntryId String? @map("journal_entry_id") @db.Uuid
-  createdById   String   @map("created_by_id") @db.Uuid
-  approvedById  String?  @map("approved_by_id") @db.Uuid
-  approvedAt    DateTime? @map("approved_at") @db.Timestamptz(6)
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  id                  String              @id @default(uuid()) @db.Uuid
+  creditRef           String              @unique @map("credit_ref") @db.VarChar(40)
+  customerId          String              @map("customer_id") @db.Uuid
+  accountingInvoiceId String?             @map("accounting_invoice_id") @db.Uuid
+  creditDate          DateTime            @map("credit_date") @db.Date
+  currency            Currency            @default(NGN)
+  fxRate              Decimal             @default(1) @map("fx_rate") @db.Decimal(18, 4)
+  amount              Decimal             @db.Decimal(20, 2)
+  remainingAmount     Decimal             @default(0) @map("remaining_amount") @db.Decimal(20, 2)
+  reason              String?             @db.VarChar(300)
+  status              BillOrInvoiceStatus @default(DRAFT)
+  journalEntryId      String?             @map("journal_entry_id") @db.Uuid
+  createdById         String              @map("created_by_id") @db.Uuid
+  approvedById        String?             @map("approved_by_id") @db.Uuid
+  approvedAt          DateTime?           @map("approved_at") @db.Timestamptz(6)
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  customer          Customer          @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  customer          Customer           @relation(fields: [customerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   accountingInvoice AccountingInvoice? @relation(fields: [accountingInvoiceId], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  createdBy         User              @relation("CustomerCreditCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy        User?             @relation("CustomerCreditApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  journalEntry      JournalEntry?     @relation("CustomerCreditJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy         User               @relation("CustomerCreditCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy        User?              @relation("CustomerCreditApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry      JournalEntry?      @relation("CustomerCreditJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
 
   @@index([customerId, creditDate])
   @@index([accountingInvoiceId])
@@ -2904,17 +3001,17 @@ model CustomerCreditNote {
 
 /// A budget header (one per fiscal year, optionally per division).
 model BudgetHeader {
-  id            String   @id @default(uuid()) @db.Uuid
-  budgetCode    String   @unique @map("budget_code") @db.VarChar(40)
-  name          String   @db.VarChar(160)
-  fiscalYear    Int      @map("fiscal_year")
+  id            String            @id @default(uuid()) @db.Uuid
+  budgetCode    String            @unique @map("budget_code") @db.VarChar(40)
+  name          String            @db.VarChar(160)
+  fiscalYear    Int               @map("fiscal_year")
   divisionScope BusinessDivision? @map("division_scope")
-  status        BudgetStatus @default(DRAFT)
-  notes         String?  @db.Text
-  createdById   String   @map("created_by_id") @db.Uuid
-  approvedById  String?  @map("approved_by_id") @db.Uuid
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  status        BudgetStatus      @default(DRAFT)
+  notes         String?           @db.Text
+  createdById   String            @map("created_by_id") @db.Uuid
+  approvedById  String?           @map("approved_by_id") @db.Uuid
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   createdBy  User         @relation("BudgetCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
   approvedBy User?        @relation("BudgetApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
@@ -2926,13 +3023,13 @@ model BudgetHeader {
 
 /// One budget amount per account / division / fiscal period.
 model BudgetLine {
-  id             String   @id @default(uuid()) @db.Uuid
-  budgetHeaderId String   @map("budget_header_id") @db.Uuid
-  glAccountId    String   @map("gl_account_id") @db.Uuid
-  division       BusinessDivision @default(CORPORATE_HQ)
-  fiscalPeriodId String   @map("fiscal_period_id") @db.Uuid
-  budgetAmountNgn Decimal @map("budget_amount_ngn") @db.Decimal(20, 2)
-  notes          String?  @db.VarChar(300)
+  id              String           @id @default(uuid()) @db.Uuid
+  budgetHeaderId  String           @map("budget_header_id") @db.Uuid
+  glAccountId     String           @map("gl_account_id") @db.Uuid
+  division        BusinessDivision @default(CORPORATE_HQ)
+  fiscalPeriodId  String           @map("fiscal_period_id") @db.Uuid
+  budgetAmountNgn Decimal          @map("budget_amount_ngn") @db.Decimal(20, 2)
+  notes           String?          @db.VarChar(300)
 
   budgetHeader BudgetHeader @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
   glAccount    GlAccount    @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
@@ -2942,7 +3039,6 @@ model BudgetLine {
   @@index([fiscalPeriodId])
   @@map("budget_lines")
 }
-
 
 // ----------------------------------------------------------------------------
 //  Bank ledger — the ERP's own record of a bank movement (matched by feeds and
@@ -2958,30 +3054,34 @@ enum BankTransactionDirection {
 /// One movement on a bank account as the ERP recorded it (from an approved
 /// payment, receipt, transfer or categorised bank-feed line).
 model BankTransaction {
-  id             String   @id @default(uuid()) @db.Uuid
-  txRef          String   @unique @map("tx_ref") @db.VarChar(40)
-  bankAccountId  String   @map("bank_account_id") @db.Uuid
-  txDate         DateTime @map("tx_date") @db.Date
-  direction      BankTransactionDirection
-  amount         Decimal  @db.Decimal(20, 2)
-  currency       Currency @default(NGN)
-  description    String   @db.VarChar(400)
-  reference      String?  @db.VarChar(120)
-  counterparty   String?  @db.VarChar(200)
+  id                   String                   @id @default(uuid()) @db.Uuid
+  txRef                String                   @unique @map("tx_ref") @db.VarChar(40)
+  bankAccountId        String                   @map("bank_account_id") @db.Uuid
+  txDate               DateTime                 @map("tx_date") @db.Date
+  direction            BankTransactionDirection
+  amount               Decimal                  @db.Decimal(20, 2)
+  currency             Currency                 @default(NGN)
+  description          String                   @db.VarChar(400)
+  reference            String?                  @db.VarChar(120)
+  counterparty         String?                  @db.VarChar(200)
   /// Where the movement came from: CUSTOMER_PAYMENT, VENDOR_BILL_PAYMENT,
   /// STAFF_EXPENSE, TRANSFER, BANK_INTEREST, BANK_CHARGE, MANUAL, …
-  sourceType     String   @map("source_type") @db.VarChar(60)
-  sourceId       String?  @map("source_id") @db.VarChar(80)
-  journalEntryId String?  @map("journal_entry_id") @db.Uuid
+  sourceType           String                   @map("source_type") @db.VarChar(60)
+  sourceId             String?                  @map("source_id") @db.VarChar(80)
+  journalEntryId       String?                  @map("journal_entry_id") @db.Uuid
   /// Reconciliation state: UNRECONCILED -> CLEARED (in a saved draft) ->
   /// RECONCILED (the reconciliation was finished and locked).
-  reconcileStatus LineReconcileStatus @default(UNRECONCILED) @map("reconcile_status")
-  bankReconciliationId String? @map("bank_reconciliation_id") @db.Uuid
-  createdById    String?  @map("created_by_id") @db.Uuid
-  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  reconcileStatus      LineReconcileStatus      @default(UNRECONCILED) @map("reconcile_status")
+  bankReconciliationId String?                  @map("bank_reconciliation_id") @db.Uuid
+  createdById          String?                  @map("created_by_id") @db.Uuid
+  createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  // ---- statement-centric lineage (0024) — additive -------------------------
+  /// The uploaded Excel statement row that produced this bank transaction.
+  statementFeedLineId  String?                  @map("statement_feed_line_id") @db.Uuid
 
-  bankAccount        BankAccount @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  bankReconciliation BankReconciliation? @relation(fields: [bankReconciliationId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  statementFeedLine  BankStatementFeedLine? @relation("BankTxFromStatement", fields: [statementFeedLineId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount        BankAccount            @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankReconciliation BankReconciliation?    @relation(fields: [bankReconciliationId], references: [id], onUpdate: Cascade, onDelete: SetNull)
   feedLine           BankStatementFeedLine? @relation("BankFeedMatchedTx")
 
   @@index([bankAccountId, txDate])
@@ -2991,24 +3091,24 @@ model BankTransaction {
 
 /// A tick-to-clear bank reconciliation session.
 model BankReconciliation {
-  id                  String   @id @default(uuid()) @db.Uuid
-  reconciliationRef   String   @unique @map("reconciliation_ref") @db.VarChar(40)
-  bankAccountId       String   @map("bank_account_id") @db.Uuid
-  statementStartDate  DateTime @map("statement_start_date") @db.Date
-  statementEndDate    DateTime @map("statement_end_date") @db.Date
-  statementEndingBalance Decimal @map("statement_ending_balance") @db.Decimal(20, 2)
-  openingClearedBalance  Decimal @default(0) @map("opening_cleared_balance") @db.Decimal(20, 2)
-  clearedBalance         Decimal @default(0) @map("cleared_balance") @db.Decimal(20, 2)
-  difference             Decimal @default(0) @map("difference") @db.Decimal(20, 2)
-  status              String   @default("DRAFT") @db.VarChar(30)
-  notes               String?  @db.Text
-  createdById         String   @map("created_by_id") @db.Uuid
-  completedById       String?  @map("completed_by_id") @db.Uuid
-  completedAt         DateTime? @map("completed_at") @db.Timestamptz(6)
-  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                     String    @id @default(uuid()) @db.Uuid
+  reconciliationRef      String    @unique @map("reconciliation_ref") @db.VarChar(40)
+  bankAccountId          String    @map("bank_account_id") @db.Uuid
+  statementStartDate     DateTime  @map("statement_start_date") @db.Date
+  statementEndDate       DateTime  @map("statement_end_date") @db.Date
+  statementEndingBalance Decimal   @map("statement_ending_balance") @db.Decimal(20, 2)
+  openingClearedBalance  Decimal   @default(0) @map("opening_cleared_balance") @db.Decimal(20, 2)
+  clearedBalance         Decimal   @default(0) @map("cleared_balance") @db.Decimal(20, 2)
+  difference             Decimal   @default(0) @map("difference") @db.Decimal(20, 2)
+  status                 String    @default("DRAFT") @db.VarChar(30)
+  notes                  String?   @db.Text
+  createdById            String    @map("created_by_id") @db.Uuid
+  completedById          String?   @map("completed_by_id") @db.Uuid
+  completedAt            DateTime? @map("completed_at") @db.Timestamptz(6)
+  createdAt              DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  bankAccount BankAccount @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  bankAccount  BankAccount       @relation(fields: [bankAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   transactions BankTransaction[]
 
   @@index([bankAccountId, statementEndDate])

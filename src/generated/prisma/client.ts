@@ -421,6 +421,13 @@ export type BankStatementImport = Prisma.BankStatementImportModel
  */
 export type BankStatementFeedLine = Prisma.BankStatementFeedLineModel
 /**
+ * Model BankFeedAllocation
+ * Statement-to-GL / sub-ledger bridge: one row per allocation leg of a
+ * categorised bank statement line. A single-line categorisation writes one
+ * row; a 3-way split writes three; every row links to its JournalLine.
+ */
+export type BankFeedAllocation = Prisma.BankFeedAllocationModel
+/**
  * Model BankFeedRule
  * A named auto-categorisation rule for bank feed lines.
  */

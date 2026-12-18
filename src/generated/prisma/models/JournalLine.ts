@@ -303,6 +303,7 @@ export type JournalLineWhereInput = {
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   supplier?: Prisma.XOR<Prisma.SupplierNullableScalarRelationFilter, Prisma.SupplierWhereInput> | null
   taxCode?: Prisma.XOR<Prisma.TaxCodeNullableScalarRelationFilter, Prisma.TaxCodeWhereInput> | null
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
 }
 
 export type JournalLineOrderByWithRelationInput = {
@@ -326,6 +327,7 @@ export type JournalLineOrderByWithRelationInput = {
   customer?: Prisma.CustomerOrderByWithRelationInput
   supplier?: Prisma.SupplierOrderByWithRelationInput
   taxCode?: Prisma.TaxCodeOrderByWithRelationInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationOrderByRelationAggregateInput
 }
 
 export type JournalLineWhereUniqueInput = Prisma.AtLeast<{
@@ -352,6 +354,7 @@ export type JournalLineWhereUniqueInput = Prisma.AtLeast<{
   customer?: Prisma.XOR<Prisma.CustomerNullableScalarRelationFilter, Prisma.CustomerWhereInput> | null
   supplier?: Prisma.XOR<Prisma.SupplierNullableScalarRelationFilter, Prisma.SupplierWhereInput> | null
   taxCode?: Prisma.XOR<Prisma.TaxCodeNullableScalarRelationFilter, Prisma.TaxCodeWhereInput> | null
+  bankFeedAllocations?: Prisma.BankFeedAllocationListRelationFilter
 }, "id">
 
 export type JournalLineOrderByWithAggregationInput = {
@@ -411,6 +414,7 @@ export type JournalLineCreateInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateInput = {
@@ -428,6 +432,7 @@ export type JournalLineUncheckedCreateInput = {
   supplierId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUpdateInput = {
@@ -445,6 +450,7 @@ export type JournalLineUpdateInput = {
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateInput = {
@@ -462,6 +468,7 @@ export type JournalLineUncheckedUpdateInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineCreateManyInput = {
@@ -580,6 +587,11 @@ export type JournalLineSumOrderByAggregateInput = {
   debitNgn?: Prisma.SortOrder
   creditNgn?: Prisma.SortOrder
   lineNo?: Prisma.SortOrder
+}
+
+export type JournalLineNullableScalarRelationFilter = {
+  is?: Prisma.JournalLineWhereInput | null
+  isNot?: Prisma.JournalLineWhereInput | null
 }
 
 export type JournalLineCreateNestedManyWithoutSupplierInput = {
@@ -838,6 +850,22 @@ export type JournalLineUncheckedUpdateManyWithoutTaxCodeNestedInput = {
   deleteMany?: Prisma.JournalLineScalarWhereInput | Prisma.JournalLineScalarWhereInput[]
 }
 
+export type JournalLineCreateNestedOneWithoutBankFeedAllocationsInput = {
+  create?: Prisma.XOR<Prisma.JournalLineCreateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.JournalLineCreateOrConnectWithoutBankFeedAllocationsInput
+  connect?: Prisma.JournalLineWhereUniqueInput
+}
+
+export type JournalLineUpdateOneWithoutBankFeedAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalLineCreateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedCreateWithoutBankFeedAllocationsInput>
+  connectOrCreate?: Prisma.JournalLineCreateOrConnectWithoutBankFeedAllocationsInput
+  upsert?: Prisma.JournalLineUpsertWithoutBankFeedAllocationsInput
+  disconnect?: Prisma.JournalLineWhereInput | boolean
+  delete?: Prisma.JournalLineWhereInput | boolean
+  connect?: Prisma.JournalLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalLineUpdateToOneWithWhereWithoutBankFeedAllocationsInput, Prisma.JournalLineUpdateWithoutBankFeedAllocationsInput>, Prisma.JournalLineUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
 export type JournalLineCreateWithoutSupplierInput = {
   id?: string
   debitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -852,6 +880,7 @@ export type JournalLineCreateWithoutSupplierInput = {
   farmSite?: Prisma.FarmSiteCreateNestedOneWithoutJournalLinesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutSupplierInput = {
@@ -868,6 +897,7 @@ export type JournalLineUncheckedCreateWithoutSupplierInput = {
   customerId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutSupplierInput = {
@@ -930,6 +960,7 @@ export type JournalLineCreateWithoutCustomerInput = {
   farmSite?: Prisma.FarmSiteCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutCustomerInput = {
@@ -946,6 +977,7 @@ export type JournalLineUncheckedCreateWithoutCustomerInput = {
   supplierId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutCustomerInput = {
@@ -988,6 +1020,7 @@ export type JournalLineCreateWithoutFarmSiteInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutFarmSiteInput = {
@@ -1004,6 +1037,7 @@ export type JournalLineUncheckedCreateWithoutFarmSiteInput = {
   supplierId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutFarmSiteInput = {
@@ -1046,6 +1080,7 @@ export type JournalLineCreateWithoutGlAccountInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutGlAccountInput = {
@@ -1062,6 +1097,7 @@ export type JournalLineUncheckedCreateWithoutGlAccountInput = {
   supplierId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutGlAccountInput = {
@@ -1104,6 +1140,7 @@ export type JournalLineCreateWithoutJournalEntryInput = {
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
   taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutJournalEntryInput = {
@@ -1120,6 +1157,7 @@ export type JournalLineUncheckedCreateWithoutJournalEntryInput = {
   supplierId?: string | null
   taxCodeId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutJournalEntryInput = {
@@ -1162,6 +1200,7 @@ export type JournalLineCreateWithoutTaxCodeInput = {
   farmSite?: Prisma.FarmSiteCreateNestedOneWithoutJournalLinesInput
   customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
   supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineUncheckedCreateWithoutTaxCodeInput = {
@@ -1178,6 +1217,7 @@ export type JournalLineUncheckedCreateWithoutTaxCodeInput = {
   customerId?: string | null
   supplierId?: string | null
   reconcileStatus?: $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedCreateNestedManyWithoutJournalLineInput
 }
 
 export type JournalLineCreateOrConnectWithoutTaxCodeInput = {
@@ -1204,6 +1244,90 @@ export type JournalLineUpdateWithWhereUniqueWithoutTaxCodeInput = {
 export type JournalLineUpdateManyWithWhereWithoutTaxCodeInput = {
   where: Prisma.JournalLineScalarWhereInput
   data: Prisma.XOR<Prisma.JournalLineUpdateManyMutationInput, Prisma.JournalLineUncheckedUpdateManyWithoutTaxCodeInput>
+}
+
+export type JournalLineCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  debitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  memo?: string | null
+  createdAt?: Date | string
+  lineNo?: number
+  division?: $Enums.BusinessDivision
+  reconcileStatus?: $Enums.LineReconcileStatus
+  journalEntry: Prisma.JournalEntryCreateNestedOneWithoutLinesInput
+  glAccount: Prisma.GlAccountCreateNestedOneWithoutLinesInput
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutJournalLinesInput
+  customer?: Prisma.CustomerCreateNestedOneWithoutJournalLinesInput
+  supplier?: Prisma.SupplierCreateNestedOneWithoutJournalLinesInput
+  taxCode?: Prisma.TaxCodeCreateNestedOneWithoutJournalLinesInput
+}
+
+export type JournalLineUncheckedCreateWithoutBankFeedAllocationsInput = {
+  id?: string
+  journalEntryId: string
+  glAccountId: string
+  debitNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  memo?: string | null
+  createdAt?: Date | string
+  lineNo?: number
+  division?: $Enums.BusinessDivision
+  farmSiteId?: string | null
+  customerId?: string | null
+  supplierId?: string | null
+  taxCodeId?: string | null
+  reconcileStatus?: $Enums.LineReconcileStatus
+}
+
+export type JournalLineCreateOrConnectWithoutBankFeedAllocationsInput = {
+  where: Prisma.JournalLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalLineCreateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedCreateWithoutBankFeedAllocationsInput>
+}
+
+export type JournalLineUpsertWithoutBankFeedAllocationsInput = {
+  update: Prisma.XOR<Prisma.JournalLineUpdateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedUpdateWithoutBankFeedAllocationsInput>
+  create: Prisma.XOR<Prisma.JournalLineCreateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedCreateWithoutBankFeedAllocationsInput>
+  where?: Prisma.JournalLineWhereInput
+}
+
+export type JournalLineUpdateToOneWithWhereWithoutBankFeedAllocationsInput = {
+  where?: Prisma.JournalLineWhereInput
+  data: Prisma.XOR<Prisma.JournalLineUpdateWithoutBankFeedAllocationsInput, Prisma.JournalLineUncheckedUpdateWithoutBankFeedAllocationsInput>
+}
+
+export type JournalLineUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  debitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  memo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  journalEntry?: Prisma.JournalEntryUpdateOneRequiredWithoutLinesNestedInput
+  glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutLinesNestedInput
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutJournalLinesNestedInput
+  customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
+  supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
+  taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+}
+
+export type JournalLineUncheckedUpdateWithoutBankFeedAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  journalEntryId?: Prisma.StringFieldUpdateOperationsInput | string
+  glAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  debitNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creditNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  memo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
 }
 
 export type JournalLineCreateManySupplierInput = {
@@ -1236,6 +1360,7 @@ export type JournalLineUpdateWithoutSupplierInput = {
   farmSite?: Prisma.FarmSiteUpdateOneWithoutJournalLinesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutSupplierInput = {
@@ -1252,6 +1377,7 @@ export type JournalLineUncheckedUpdateWithoutSupplierInput = {
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutSupplierInput = {
@@ -1300,6 +1426,7 @@ export type JournalLineUpdateWithoutCustomerInput = {
   farmSite?: Prisma.FarmSiteUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutCustomerInput = {
@@ -1316,6 +1443,7 @@ export type JournalLineUncheckedUpdateWithoutCustomerInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutCustomerInput = {
@@ -1364,6 +1492,7 @@ export type JournalLineUpdateWithoutFarmSiteInput = {
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutFarmSiteInput = {
@@ -1380,6 +1509,7 @@ export type JournalLineUncheckedUpdateWithoutFarmSiteInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutFarmSiteInput = {
@@ -1428,6 +1558,7 @@ export type JournalLineUpdateWithoutGlAccountInput = {
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutGlAccountInput = {
@@ -1444,6 +1575,7 @@ export type JournalLineUncheckedUpdateWithoutGlAccountInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutGlAccountInput = {
@@ -1492,6 +1624,7 @@ export type JournalLineUpdateWithoutJournalEntryInput = {
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
   taxCode?: Prisma.TaxCodeUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutJournalEntryInput = {
@@ -1508,6 +1641,7 @@ export type JournalLineUncheckedUpdateWithoutJournalEntryInput = {
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutJournalEntryInput = {
@@ -1556,6 +1690,7 @@ export type JournalLineUpdateWithoutTaxCodeInput = {
   farmSite?: Prisma.FarmSiteUpdateOneWithoutJournalLinesNestedInput
   customer?: Prisma.CustomerUpdateOneWithoutJournalLinesNestedInput
   supplier?: Prisma.SupplierUpdateOneWithoutJournalLinesNestedInput
+  bankFeedAllocations?: Prisma.BankFeedAllocationUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateWithoutTaxCodeInput = {
@@ -1572,6 +1707,7 @@ export type JournalLineUncheckedUpdateWithoutTaxCodeInput = {
   customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supplierId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
+  bankFeedAllocations?: Prisma.BankFeedAllocationUncheckedUpdateManyWithoutJournalLineNestedInput
 }
 
 export type JournalLineUncheckedUpdateManyWithoutTaxCodeInput = {
@@ -1590,6 +1726,35 @@ export type JournalLineUncheckedUpdateManyWithoutTaxCodeInput = {
   reconcileStatus?: Prisma.EnumLineReconcileStatusFieldUpdateOperationsInput | $Enums.LineReconcileStatus
 }
 
+
+/**
+ * Count Type JournalLineCountOutputType
+ */
+
+export type JournalLineCountOutputType = {
+  bankFeedAllocations: number
+}
+
+export type JournalLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bankFeedAllocations?: boolean | JournalLineCountOutputTypeCountBankFeedAllocationsArgs
+}
+
+/**
+ * JournalLineCountOutputType without action
+ */
+export type JournalLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JournalLineCountOutputType
+   */
+  select?: Prisma.JournalLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * JournalLineCountOutputType without action
+ */
+export type JournalLineCountOutputTypeCountBankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankFeedAllocationWhereInput
+}
 
 
 export type JournalLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1613,6 +1778,8 @@ export type JournalLineSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   customer?: boolean | Prisma.JournalLine$customerArgs<ExtArgs>
   supplier?: boolean | Prisma.JournalLine$supplierArgs<ExtArgs>
   taxCode?: boolean | Prisma.JournalLine$taxCodeArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.JournalLine$bankFeedAllocationsArgs<ExtArgs>
+  _count?: boolean | Prisma.JournalLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["journalLine"]>
 
 export type JournalLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1686,6 +1853,8 @@ export type JournalLineInclude<ExtArgs extends runtime.Types.Extensions.Internal
   customer?: boolean | Prisma.JournalLine$customerArgs<ExtArgs>
   supplier?: boolean | Prisma.JournalLine$supplierArgs<ExtArgs>
   taxCode?: boolean | Prisma.JournalLine$taxCodeArgs<ExtArgs>
+  bankFeedAllocations?: boolean | Prisma.JournalLine$bankFeedAllocationsArgs<ExtArgs>
+  _count?: boolean | Prisma.JournalLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JournalLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   journalEntry?: boolean | Prisma.JournalEntryDefaultArgs<ExtArgs>
@@ -1713,6 +1882,7 @@ export type $JournalLinePayload<ExtArgs extends runtime.Types.Extensions.Interna
     customer: Prisma.$CustomerPayload<ExtArgs> | null
     supplier: Prisma.$SupplierPayload<ExtArgs> | null
     taxCode: Prisma.$TaxCodePayload<ExtArgs> | null
+    bankFeedAllocations: Prisma.$BankFeedAllocationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2148,6 +2318,7 @@ export interface Prisma__JournalLineClient<T, Null = never, ExtArgs extends runt
   customer<T extends Prisma.JournalLine$customerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalLine$customerArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   supplier<T extends Prisma.JournalLine$supplierArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalLine$supplierArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   taxCode<T extends Prisma.JournalLine$taxCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalLine$taxCodeArgs<ExtArgs>>): Prisma.Prisma__TaxCodeClient<runtime.Types.Result.GetResult<Prisma.$TaxCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bankFeedAllocations<T extends Prisma.JournalLine$bankFeedAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalLine$bankFeedAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankFeedAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2665,6 +2836,30 @@ export type JournalLine$taxCodeArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.TaxCodeInclude<ExtArgs> | null
   where?: Prisma.TaxCodeWhereInput
+}
+
+/**
+ * JournalLine.bankFeedAllocations
+ */
+export type JournalLine$bankFeedAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankFeedAllocation
+   */
+  select?: Prisma.BankFeedAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankFeedAllocation
+   */
+  omit?: Prisma.BankFeedAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankFeedAllocationInclude<ExtArgs> | null
+  where?: Prisma.BankFeedAllocationWhereInput
+  orderBy?: Prisma.BankFeedAllocationOrderByWithRelationInput | Prisma.BankFeedAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.BankFeedAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankFeedAllocationScalarFieldEnum | Prisma.BankFeedAllocationScalarFieldEnum[]
 }
 
 /**

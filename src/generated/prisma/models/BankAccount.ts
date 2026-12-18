@@ -20,8 +20,18 @@ export type BankAccountModel = runtime.Types.Result.DefaultSelection<Prisma.$Ban
 
 export type AggregateBankAccount = {
   _count: BankAccountCountAggregateOutputType | null
+  _avg: BankAccountAvgAggregateOutputType | null
+  _sum: BankAccountSumAggregateOutputType | null
   _min: BankAccountMinAggregateOutputType | null
   _max: BankAccountMaxAggregateOutputType | null
+}
+
+export type BankAccountAvgAggregateOutputType = {
+  lastStatementBalance: runtime.Decimal | null
+}
+
+export type BankAccountSumAggregateOutputType = {
+  lastStatementBalance: runtime.Decimal | null
 }
 
 export type BankAccountMinAggregateOutputType = {
@@ -37,6 +47,8 @@ export type BankAccountMinAggregateOutputType = {
   bankAddress: string | null
   isActive: boolean | null
   notes: string | null
+  lastStatementBalance: runtime.Decimal | null
+  lastStatementDate: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +66,8 @@ export type BankAccountMaxAggregateOutputType = {
   bankAddress: string | null
   isActive: boolean | null
   notes: string | null
+  lastStatementBalance: runtime.Decimal | null
+  lastStatementDate: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,11 +85,22 @@ export type BankAccountCountAggregateOutputType = {
   bankAddress: number
   isActive: number
   notes: number
+  statementColumnPreset: number
+  lastStatementBalance: number
+  lastStatementDate: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type BankAccountAvgAggregateInputType = {
+  lastStatementBalance?: true
+}
+
+export type BankAccountSumAggregateInputType = {
+  lastStatementBalance?: true
+}
 
 export type BankAccountMinAggregateInputType = {
   id?: true
@@ -90,6 +115,8 @@ export type BankAccountMinAggregateInputType = {
   bankAddress?: true
   isActive?: true
   notes?: true
+  lastStatementBalance?: true
+  lastStatementDate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -107,6 +134,8 @@ export type BankAccountMaxAggregateInputType = {
   bankAddress?: true
   isActive?: true
   notes?: true
+  lastStatementBalance?: true
+  lastStatementDate?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +153,9 @@ export type BankAccountCountAggregateInputType = {
   bankAddress?: true
   isActive?: true
   notes?: true
+  statementColumnPreset?: true
+  lastStatementBalance?: true
+  lastStatementDate?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -167,6 +199,18 @@ export type BankAccountAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: BankAccountAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: BankAccountSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: BankAccountMinAggregateInputType
@@ -197,6 +241,8 @@ export type BankAccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: BankAccountCountAggregateInputType | true
+  _avg?: BankAccountAvgAggregateInputType
+  _sum?: BankAccountSumAggregateInputType
   _min?: BankAccountMinAggregateInputType
   _max?: BankAccountMaxAggregateInputType
 }
@@ -214,9 +260,14 @@ export type BankAccountGroupByOutputType = {
   bankAddress: string | null
   isActive: boolean
   notes: string | null
+  statementColumnPreset: runtime.JsonValue | null
+  lastStatementBalance: runtime.Decimal | null
+  lastStatementDate: Date | null
   createdAt: Date
   updatedAt: Date
   _count: BankAccountCountAggregateOutputType | null
+  _avg: BankAccountAvgAggregateOutputType | null
+  _sum: BankAccountSumAggregateOutputType | null
   _min: BankAccountMinAggregateOutputType | null
   _max: BankAccountMaxAggregateOutputType | null
 }
@@ -252,6 +303,9 @@ export type BankAccountWhereInput = {
   bankAddress?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  statementColumnPreset?: Prisma.JsonNullableFilter<"BankAccount">
+  lastStatementBalance?: Prisma.DecimalNullableFilter<"BankAccount"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.DateTimeNullableFilter<"BankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   closingBalances?: Prisma.BankClosingBalanceListRelationFilter
@@ -286,6 +340,9 @@ export type BankAccountOrderByWithRelationInput = {
   bankAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementColumnPreset?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastStatementDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   closingBalances?: Prisma.BankClosingBalanceOrderByRelationAggregateInput
@@ -324,6 +381,9 @@ export type BankAccountWhereUniqueInput = Prisma.AtLeast<{
   bankAddress?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  statementColumnPreset?: Prisma.JsonNullableFilter<"BankAccount">
+  lastStatementBalance?: Prisma.DecimalNullableFilter<"BankAccount"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.DateTimeNullableFilter<"BankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   closingBalances?: Prisma.BankClosingBalanceListRelationFilter
@@ -358,11 +418,16 @@ export type BankAccountOrderByWithAggregationInput = {
   bankAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementColumnPreset?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastStatementBalance?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastStatementDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BankAccountCountOrderByAggregateInput
+  _avg?: Prisma.BankAccountAvgOrderByAggregateInput
   _max?: Prisma.BankAccountMaxOrderByAggregateInput
   _min?: Prisma.BankAccountMinOrderByAggregateInput
+  _sum?: Prisma.BankAccountSumOrderByAggregateInput
 }
 
 export type BankAccountScalarWhereWithAggregatesInput = {
@@ -381,6 +446,9 @@ export type BankAccountScalarWhereWithAggregatesInput = {
   bankAddress?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"BankAccount"> | boolean
   notes?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
+  statementColumnPreset?: Prisma.JsonNullableWithAggregatesFilter<"BankAccount">
+  lastStatementBalance?: Prisma.DecimalNullableWithAggregatesFilter<"BankAccount"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.DateTimeNullableWithAggregatesFilter<"BankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BankAccount"> | Date | string
 }
@@ -398,6 +466,9 @@ export type BankAccountCreateInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -432,6 +503,9 @@ export type BankAccountUncheckedCreateInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -466,6 +540,9 @@ export type BankAccountUpdateInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -500,6 +577,9 @@ export type BankAccountUncheckedUpdateInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -534,6 +614,9 @@ export type BankAccountCreateManyInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -551,6 +634,9 @@ export type BankAccountUpdateManyMutationInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -568,6 +654,9 @@ export type BankAccountUncheckedUpdateManyInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -600,8 +689,15 @@ export type BankAccountCountOrderByAggregateInput = {
   bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  statementColumnPreset?: Prisma.SortOrder
+  lastStatementBalance?: Prisma.SortOrder
+  lastStatementDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BankAccountAvgOrderByAggregateInput = {
+  lastStatementBalance?: Prisma.SortOrder
 }
 
 export type BankAccountMaxOrderByAggregateInput = {
@@ -617,6 +713,8 @@ export type BankAccountMaxOrderByAggregateInput = {
   bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  lastStatementBalance?: Prisma.SortOrder
+  lastStatementDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -634,8 +732,14 @@ export type BankAccountMinOrderByAggregateInput = {
   bankAddress?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  lastStatementBalance?: Prisma.SortOrder
+  lastStatementDate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BankAccountSumOrderByAggregateInput = {
+  lastStatementBalance?: Prisma.SortOrder
 }
 
 export type BankAccountCreateNestedOneWithoutSupplierAdvancesInput = {
@@ -909,6 +1013,9 @@ export type BankAccountCreateWithoutSupplierAdvancesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -942,6 +1049,9 @@ export type BankAccountUncheckedCreateWithoutSupplierAdvancesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -991,6 +1101,9 @@ export type BankAccountUpdateWithoutSupplierAdvancesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1024,6 +1137,9 @@ export type BankAccountUncheckedUpdateWithoutSupplierAdvancesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1057,6 +1173,9 @@ export type BankAccountCreateWithoutReceivablesPurchaseOrdersInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1090,6 +1209,9 @@ export type BankAccountUncheckedCreateWithoutReceivablesPurchaseOrdersInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1139,6 +1261,9 @@ export type BankAccountUpdateWithoutReceivablesPurchaseOrdersInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1172,6 +1297,9 @@ export type BankAccountUncheckedUpdateWithoutReceivablesPurchaseOrdersInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1205,6 +1333,9 @@ export type BankAccountCreateWithoutCustomerPaymentsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1238,6 +1369,9 @@ export type BankAccountUncheckedCreateWithoutCustomerPaymentsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1287,6 +1421,9 @@ export type BankAccountUpdateWithoutCustomerPaymentsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1320,6 +1457,9 @@ export type BankAccountUncheckedUpdateWithoutCustomerPaymentsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1353,6 +1493,9 @@ export type BankAccountCreateWithoutClosingBalancesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutBankAccountInput
@@ -1386,6 +1529,9 @@ export type BankAccountUncheckedCreateWithoutClosingBalancesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1435,6 +1581,9 @@ export type BankAccountUpdateWithoutClosingBalancesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customerPayments?: Prisma.CustomerPaymentUpdateManyWithoutBankAccountNestedInput
@@ -1468,6 +1617,9 @@ export type BankAccountUncheckedUpdateWithoutClosingBalancesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1501,6 +1653,9 @@ export type BankAccountCreateWithoutInstructionsFromInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1534,6 +1689,9 @@ export type BankAccountUncheckedCreateWithoutInstructionsFromInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1583,6 +1741,9 @@ export type BankAccountUpdateWithoutInstructionsFromInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1616,6 +1777,9 @@ export type BankAccountUncheckedUpdateWithoutInstructionsFromInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1649,6 +1813,9 @@ export type BankAccountCreateWithoutImprestTransactionsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1682,6 +1849,9 @@ export type BankAccountUncheckedCreateWithoutImprestTransactionsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1731,6 +1901,9 @@ export type BankAccountUpdateWithoutImprestTransactionsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1764,6 +1937,9 @@ export type BankAccountUncheckedUpdateWithoutImprestTransactionsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1797,6 +1973,9 @@ export type BankAccountCreateWithoutPayableSettlementsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1830,6 +2009,9 @@ export type BankAccountUncheckedCreateWithoutPayableSettlementsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -1879,6 +2061,9 @@ export type BankAccountUpdateWithoutPayableSettlementsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -1912,6 +2097,9 @@ export type BankAccountUncheckedUpdateWithoutPayableSettlementsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -1945,6 +2133,9 @@ export type BankAccountCreateWithoutFarmInputTxsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -1978,6 +2169,9 @@ export type BankAccountUncheckedCreateWithoutFarmInputTxsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2027,6 +2221,9 @@ export type BankAccountUpdateWithoutFarmInputTxsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2060,6 +2257,9 @@ export type BankAccountUncheckedUpdateWithoutFarmInputTxsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2093,6 +2293,9 @@ export type BankAccountCreateWithoutFarmSaleOrdersInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2126,6 +2329,9 @@ export type BankAccountUncheckedCreateWithoutFarmSaleOrdersInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2175,6 +2381,9 @@ export type BankAccountUpdateWithoutFarmSaleOrdersInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2208,6 +2417,9 @@ export type BankAccountUncheckedUpdateWithoutFarmSaleOrdersInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2241,6 +2453,9 @@ export type BankAccountCreateWithoutStatementImportsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2274,6 +2489,9 @@ export type BankAccountUncheckedCreateWithoutStatementImportsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2323,6 +2541,9 @@ export type BankAccountUpdateWithoutStatementImportsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2356,6 +2577,9 @@ export type BankAccountUncheckedUpdateWithoutStatementImportsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2389,6 +2613,9 @@ export type BankAccountCreateWithoutFeedLinesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2422,6 +2649,9 @@ export type BankAccountUncheckedCreateWithoutFeedLinesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2471,6 +2701,9 @@ export type BankAccountUpdateWithoutFeedLinesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2504,6 +2737,9 @@ export type BankAccountUncheckedUpdateWithoutFeedLinesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2537,6 +2773,9 @@ export type BankAccountCreateWithoutBankRulesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2570,6 +2809,9 @@ export type BankAccountUncheckedCreateWithoutBankRulesInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2608,6 +2850,9 @@ export type BankAccountCreateWithoutBankRuleTargetsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2641,6 +2886,9 @@ export type BankAccountUncheckedCreateWithoutBankRuleTargetsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2690,6 +2938,9 @@ export type BankAccountUpdateWithoutBankRulesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2723,6 +2974,9 @@ export type BankAccountUncheckedUpdateWithoutBankRulesInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2767,6 +3021,9 @@ export type BankAccountUpdateWithoutBankRuleTargetsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2800,6 +3057,9 @@ export type BankAccountUncheckedUpdateWithoutBankRuleTargetsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2833,6 +3093,9 @@ export type BankAccountCreateWithoutVendorBillPaymentsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -2866,6 +3129,9 @@ export type BankAccountUncheckedCreateWithoutVendorBillPaymentsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -2915,6 +3181,9 @@ export type BankAccountUpdateWithoutVendorBillPaymentsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -2948,6 +3217,9 @@ export type BankAccountUncheckedUpdateWithoutVendorBillPaymentsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -2981,6 +3253,9 @@ export type BankAccountCreateWithoutInvoiceReceiptsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -3014,6 +3289,9 @@ export type BankAccountUncheckedCreateWithoutInvoiceReceiptsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -3063,6 +3341,9 @@ export type BankAccountUpdateWithoutInvoiceReceiptsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -3096,6 +3377,9 @@ export type BankAccountUncheckedUpdateWithoutInvoiceReceiptsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -3129,6 +3413,9 @@ export type BankAccountCreateWithoutBankTransactionsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -3162,6 +3449,9 @@ export type BankAccountUncheckedCreateWithoutBankTransactionsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -3211,6 +3501,9 @@ export type BankAccountUpdateWithoutBankTransactionsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -3244,6 +3537,9 @@ export type BankAccountUncheckedUpdateWithoutBankTransactionsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -3277,6 +3573,9 @@ export type BankAccountCreateWithoutBankReconciliationsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutBankAccountInput
@@ -3310,6 +3609,9 @@ export type BankAccountUncheckedCreateWithoutBankReconciliationsInput = {
   bankAddress?: string | null
   isActive?: boolean
   notes?: string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutBankAccountInput
@@ -3359,6 +3661,9 @@ export type BankAccountUpdateWithoutBankReconciliationsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutBankAccountNestedInput
@@ -3392,6 +3697,9 @@ export type BankAccountUncheckedUpdateWithoutBankReconciliationsInput = {
   bankAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementColumnPreset?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastStatementBalance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastStatementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutBankAccountNestedInput
@@ -3600,6 +3908,9 @@ export type BankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
+  statementColumnPreset?: boolean
+  lastStatementBalance?: boolean
+  lastStatementDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   closingBalances?: boolean | Prisma.BankAccount$closingBalancesArgs<ExtArgs>
@@ -3635,6 +3946,9 @@ export type BankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
+  statementColumnPreset?: boolean
+  lastStatementBalance?: boolean
+  lastStatementDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["bankAccount"]>
@@ -3652,6 +3966,9 @@ export type BankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
+  statementColumnPreset?: boolean
+  lastStatementBalance?: boolean
+  lastStatementDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["bankAccount"]>
@@ -3669,11 +3986,14 @@ export type BankAccountSelectScalar = {
   bankAddress?: boolean
   isActive?: boolean
   notes?: boolean
+  statementColumnPreset?: boolean
+  lastStatementBalance?: boolean
+  lastStatementDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "legacyBankCode" | "bankName" | "accountName" | "accountNumber" | "currency" | "swiftCode" | "sortCode" | "intermediaryBank" | "bankAddress" | "isActive" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
+export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "legacyBankCode" | "bankName" | "accountName" | "accountNumber" | "currency" | "swiftCode" | "sortCode" | "intermediaryBank" | "bankAddress" | "isActive" | "notes" | "statementColumnPreset" | "lastStatementBalance" | "lastStatementDate" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
 export type BankAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   closingBalances?: boolean | Prisma.BankAccount$closingBalancesArgs<ExtArgs>
   customerPayments?: boolean | Prisma.BankAccount$customerPaymentsArgs<ExtArgs>
@@ -3734,6 +4054,20 @@ export type $BankAccountPayload<ExtArgs extends runtime.Types.Extensions.Interna
     bankAddress: string | null
     isActive: boolean
     notes: string | null
+    /**
+     * Saved Excel column arrangement for this bank: { headerRow, sheetName,
+     * dateOrder, amountMode, columns: { transactionDate, valueDate, narration,
+     * reference, debit, credit, amount, drCrIndicator, runningBalance } }.
+     */
+    statementColumnPreset: runtime.JsonValue | null
+    /**
+     * Closing running balance of the most recent imported Excel statement.
+     */
+    lastStatementBalance: runtime.Decimal | null
+    /**
+     * Statement date of the most recent imported Excel statement.
+     */
+    lastStatementDate: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["bankAccount"]>
@@ -4188,6 +4522,9 @@ export interface BankAccountFieldRefs {
   readonly bankAddress: Prisma.FieldRef<"BankAccount", 'String'>
   readonly isActive: Prisma.FieldRef<"BankAccount", 'Boolean'>
   readonly notes: Prisma.FieldRef<"BankAccount", 'String'>
+  readonly statementColumnPreset: Prisma.FieldRef<"BankAccount", 'Json'>
+  readonly lastStatementBalance: Prisma.FieldRef<"BankAccount", 'Decimal'>
+  readonly lastStatementDate: Prisma.FieldRef<"BankAccount", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"BankAccount", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BankAccount", 'DateTime'>
 }

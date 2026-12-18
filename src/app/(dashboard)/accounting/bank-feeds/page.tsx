@@ -2,128 +2,245 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import PageHeader from '@/components/ui/PageHeader';
-import Pill from '@/components/ui/Pill';
 import BankStatementImportDrawer from '@/components/accounting/BankStatementImportDrawer';
 import {
   BatchAcceptMatchesButton,
-  CategorizeFeedLineDrawer,
-  ExcludeFeedLineButton,
-  MatchFeedLineButton,
   NewBankRuleDrawer,
   RescanSuggestionsButton,
-  TransferDrawer,
-  UndoCategorizeButton,
   type GlAccountOption,
   type TaxCodeOption,
 } from '@/components/accounting/AccountingDrawers';
+import BankFeedWorkbench from '@/components/accounting/BankFeedWorkbench';
 import { requireAccountingOrRedirect } from '@/lib/session';
 import { db } from '@/lib/db';
-import { money, toDecimal } from '@/lib/money';
-import { suggestMatchForLine } from '@/services/accounting/bank-feed-engine';
+import { money } from '@/lib/money';
+import { suggestCategorisations, suggestMatchesForFeedLines, type SmartCategorisationProposal, type StatementLineSuggestion } from '@/services/accounting/bank-feed-engine';
 
 export const metadata: Metadata = { title: 'Bank Feeds' };
-
-const STATUSES = ['FOR_REVIEW', 'MATCHED', 'CATEGORIZED', 'EXCLUDED'] as const;
-type StatusKey = (typeof STATUSES)[number];
 
 function naira(v: string): string {
   return `₦${Number(v).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+const TAB_KEYS = ['FOR_REVIEW', 'MATCHED', 'CATEGORIZED', 'EXCLUDED'] as const;
+type TabKey = (typeof TAB_KEYS)[number];
+
 /**
- * `/accounting/bank-feeds` — statement import, 3-tier matching, categorisation.
+ * `/accounting/bank-feeds` — the Statement-Centric Accounting & Audit-Tracing
+ * Engine.
  *
- * Every statement line arrives from an Excel or CSV upload, sits in the
- * FOR_REVIEW queue with an evidence-backed match suggestion, and is then either
- * matched to an ERP transaction, categorised into the ledger (single or split),
- * recorded as an inter-bank transfer, or excluded with a reason.
+ * Every bank statement line ("statement row") is the spine of its money:
+ *   · the import batch records the file, its hash, the sheet, the header row,
+ *     the date order, the mapping and the closing-balance anchor;
+ *   · the line carries an immutable trace code `STM-YYMM-••••-••••-•••••`,
+ *     the exact Excel row it was read from, its debit/credit split and its
+ *     running-balance delta;
+ *   · resolving it (categorise / settle a sub-ledger voucher / pair a transfer)
+ *     writes a balanced journal through the posting engine and stamps BOTH
+ *     that journal and its allocations with the line's id, so the ledger can
+ *     be read from either end — statement → journal, journal → statement.
+ *
+ * The page itself is a thin data loader; the interactive part (tabs, filters,
+ * inline 4-mode triage, bulk bar, keyboard) lives in `BankFeedWorkbench`.
  */
 export default async function BankFeedsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; line?: string; q?: string; import?: string }>;
+  searchParams: Promise<{ status?: string; line?: string; q?: string; import?: string; account?: string; filter?: string }>;
 }) {
   await requireAccountingOrRedirect();
   const sp = await searchParams;
-  const statusFilter: StatusKey = (STATUSES as readonly string[]).includes(sp.status ?? '') ? (sp.status as StatusKey) : 'FOR_REVIEW';
+  const tab: TabKey = (TAB_KEYS as readonly string[]).includes(sp.status ?? '') ? (sp.status as TabKey) : 'FOR_REVIEW';
+  const accountFilter = (sp.account ?? '').trim().slice(0, 60);
   const query = (sp.q ?? '').trim().slice(0, 80);
-  const importFilter = (sp.import ?? '').trim().slice(0, 60);
 
-  const [banks, accounts, taxCodes, feedLines, rules, counts, imports, openTransactions] = await Promise.all([
-    db.bankAccount.findMany({ where: { isActive: true }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountName: true, accountNumber: true, currency: true } }),
+  const [banksAll, accounts, taxCodes, imports, rules, suppliers, customers, farmSites] = await Promise.all([
+    db.bankAccount.findMany({
+      where: { isActive: true },
+      orderBy: { bankName: 'asc' },
+      select: { id: true, bankName: true, accountName: true, accountNumber: true, currency: true, lastStatementBalance: true, lastStatementDate: true },
+    }),
     db.glAccount.findMany({ where: { isActive: true }, orderBy: { accountCode: 'asc' }, select: { id: true, accountCode: true, name: true, accountType: true, isControlAccount: true } }),
     db.taxCode.findMany({ where: { isActive: true }, orderBy: { code: 'asc' }, select: { id: true, code: true, name: true, taxKind: true, ratePct: true } }),
-    db.bankStatementFeedLine.findMany({
-      where: {
-        status: statusFilter as never,
-        ...(importFilter ? { importId: importFilter } : {}),
-        ...(query
-          ? {
-              OR: [
-                { description: { contains: query, mode: 'insensitive' as const } },
-                { externalReference: { contains: query, mode: 'insensitive' as const } },
-              ],
-            }
-          : {}),
-      },
-      orderBy: [{ txDate: 'desc' }, { createdAt: 'desc' }],
-      take: 200,
-      include: {
-        bankAccount: { select: { bankName: true, accountNumber: true } },
-        matchedBankTx: { select: { txRef: true, description: true, sourceType: true } },
-        postedJournalEntry: { select: { entryRef: true } },
-        appliedRule: { select: { ruleName: true } },
-        importBatch: { select: { importRef: true, fileName: true } },
-      },
-    }),
-    db.bankFeedRule.findMany({ where: { isActive: true }, orderBy: { priority: 'asc' }, take: 20, select: { id: true, ruleName: true, matchMode: true, matchPattern: true, priority: true, actionType: true } }),
-    db.bankStatementFeedLine.groupBy({ by: ['status'], _count: { _all: true } }),
     db.bankStatementImport.findMany({
       orderBy: { createdAt: 'desc' },
-      take: 8,
-      include: { bankAccount: { select: { bankName: true } } },
+      take: 12,
+      include: { bankAccount: { select: { id: true, bankName: true, accountNumber: true } } },
     }),
-    db.bankTransaction.count({ where: { reconcileStatus: { in: ['UNRECONCILED', 'CLEARED'] } } }),
+    db.bankFeedRule.findMany({ where: { isActive: true }, orderBy: { priority: 'asc' }, take: 20, select: { id: true, ruleName: true, matchMode: true, matchPattern: true, priority: true, actionType: true } }),
+    db.supplier.findMany({ where: { isActive: true }, orderBy: { name: 'asc' }, take: 400, select: { id: true, name: true } }),
+    db.customer.findMany({ where: { isActive: true }, orderBy: { buyerName: 'asc' }, take: 400, select: { id: true, buyerName: true, companyName: true } }),
+    db.farmSite.findMany({ orderBy: { name: 'asc' }, take: 100, select: { id: true, name: true, siteCode: true } }),
   ]);
 
-  const countOf = (s: string): number => counts.find((c) => c.status === s)?._count._all ?? 0;
-  const totalLines = counts.reduce((s, c) => s + c._count._all, 0);
-
-  const bankOptions = banks.map((b) => ({ id: b.id, label: `${b.bankName} · ${b.accountName} · ${b.accountNumber}` }));
+  const bankOptions = banksAll.map((b) => ({ id: b.id, label: `${b.bankName} · ${b.accountName} · ${b.accountNumber}` }));
   const accountsList: GlAccountOption[] = accounts.map((a) => ({ id: a.id, accountCode: a.accountCode, name: a.name, accountType: a.accountType, isControlAccount: a.isControlAccount }));
   const taxList: TaxCodeOption[] = taxCodes.map((t) => ({ id: t.id, code: t.code, name: t.name, taxKind: t.taxKind, ratePct: String(t.ratePct) }));
 
-  // Suggestions are computed server-side against the live bank-transaction
-  // book: ±7 day window on the line's own account and direction, never a
-  // transaction another line has already claimed. The stored suggestion (from
-  // the import scan) wins when present so the page and the batch accept agree.
-  const suggestions = new Map<string, Awaited<ReturnType<typeof suggestMatchForLine>>>();
-  if (statusFilter === 'FOR_REVIEW') {
-    const unscored = feedLines.filter((l) => !l.suggestedBankTxId);
-    await Promise.all(
-      unscored.map(async (line) => {
-        suggestions.set(line.id, await suggestMatchForLine(line));
-      }),
-    );
+  // ---- per-account coverage card data -------------------------------------
+  const [lineGroups, unresolvedByAccount, resolvedByAccount, breakAccounts] = await Promise.all([
+    db.bankStatementFeedLine.groupBy({ by: ['bankAccountId', 'status'], _count: { _all: true }, _sum: { amount: true } }),
+    db.bankStatementFeedLine.groupBy({ by: ['bankAccountId'], where: { status: 'FOR_REVIEW' }, _count: { _all: true } }),
+    db.bankStatementFeedLine.groupBy({ by: ['bankAccountId'], where: { status: { in: ['MATCHED', 'CATEGORIZED'] } }, _count: { _all: true } }),
+    db.bankStatementFeedLine.groupBy({ by: ['bankAccountId'], where: { balanceCheckDelta: { not: '0' } }, _count: { _all: true } }),
+  ]);
+  const totalBy = new Map<string, number>();
+  for (const g of lineGroups) totalBy.set(g.bankAccountId, (totalBy.get(g.bankAccountId) ?? 0) + g._count._all);
+  const unresolvedMap = new Map(unresolvedByAccount.map((g) => [g.bankAccountId, g._count._all]));
+  const resolvedMap = new Map(resolvedByAccount.map((g) => [g.bankAccountId, g._count._all]));
+  const breaksMap = new Map(breakAccounts.map((g) => [g.bankAccountId, g._count._all]));
+
+  const accountCards = banksAll
+    .map((b) => {
+      const total = totalBy.get(b.id) ?? 0;
+      return {
+        id: b.id,
+        bankName: b.bankName,
+        accountName: b.accountName,
+        accountNumber: b.accountNumber,
+        currency: b.currency,
+        lastStatementBalance: b.lastStatementBalance ? money(b.lastStatementBalance).toFixed(2) : null,
+        lastStatementDate: b.lastStatementDate ? b.lastStatementDate.toISOString().slice(0, 10) : null,
+        lines: total,
+        unresolved: unresolvedMap.get(b.id) ?? 0,
+        resolved: resolvedMap.get(b.id) ?? 0,
+        breaks: breaksMap.get(b.id) ?? 0,
+      };
+    })
+    .sort((a, b) => Number(b.unresolved > 0) - Number(a.unresolved > 0) || Number(b.lines > 0) - Number(a.lines > 0) || a.bankName.localeCompare(b.bankName));
+
+  // ---- the lines themselves ------------------------------------------------
+  const feedLines = await db.bankStatementFeedLine.findMany({
+    where: {
+      status: tab,
+      ...(accountFilter ? { bankAccountId: accountFilter } : {}),
+      ...(query
+        ? {
+            OR: [
+              { description: { contains: query, mode: 'insensitive' as const } },
+              { externalReference: { contains: query, mode: 'insensitive' as const } },
+              { traceCode: { contains: query, mode: 'insensitive' as const } },
+            ],
+          }
+        : {}),
+    },
+    orderBy: [{ txDate: 'desc' }, { excelRowNumber: 'asc' }],
+    take: 300,
+    include: {
+      bankAccount: { select: { bankName: true, accountNumber: true, currency: true } },
+      matchedBankTx: { select: { txRef: true, description: true, sourceType: true } },
+      postedJournalEntry: { select: { entryRef: true, memo: true } },
+      appliedRule: { select: { ruleName: true } },
+      importBatch: { select: { importRef: true, fileName: true, statementToDate: true } },
+      allocations: {
+        orderBy: { lineNo: 'asc' },
+        select: {
+          id: true, lineNo: true, amountNgn: true, taxAmountNgn: true,
+          division: true, memo: true,
+          account: { select: { accountCode: true, name: true } },
+          linkedEntityType: true, linkedEntityId: true,
+          supplier: { select: { name: true } },
+          customer: { select: { buyerName: true } },
+        },
+      },
+    },
+  });
+
+  // ---- suggestions (tier 1–4), computed live against the whole book --------
+  const suggestions = tab === 'FOR_REVIEW'
+    ? await suggestMatchesForFeedLines(
+        feedLines.map((l) => ({
+          id: l.id, bankAccountId: l.bankAccountId, txDate: l.txDate, direction: l.direction,
+          amount: l.amount, externalReference: l.externalReference, description: l.description,
+        })),
+      )
+    : new Map<string, StatementLineSuggestion[]>();
+
+  // ---- smart categorisation (narration → GL account), offered per line -----
+  const smartCats = tab === 'FOR_REVIEW'
+    ? await suggestCategorisations(
+        feedLines.map((l) => ({
+          id: l.id, bankAccountId: l.bankAccountId, txDate: l.txDate, direction: l.direction,
+          amount: l.amount, externalReference: l.externalReference, description: l.description,
+        })),
+      )
+    : new Map<string, SmartCategorisationProposal>();
+
+  const tallyByTab: Record<TabKey, number> = { FOR_REVIEW: 0, MATCHED: 0, CATEGORIZED: 0, EXCLUDED: 0 };
+  for (const g of lineGroups) {
+    if ((TAB_KEYS as readonly string[]).includes(g.status)) tallyByTab[g.status as TabKey] += g._count._all;
   }
 
-  const matchedCount = feedLines.filter((l) => l.matchedBankTx).length;
-  const suggestedLines = feedLines.filter((l) => l.suggestedBankTxId || suggestions.get(l.id));
-  const highConfidence = suggestedLines.filter((l) => (l.matchConfidencePct ?? suggestions.get(l.id)?.confidencePct ?? 0) >= 90).length;
+  // Payload for the client workbench — plain, serialisable, no Decimal objects.
+  const lineRows = feedLines.map((l) => ({
+    id: l.id,
+    traceCode: l.traceCode,
+    excelRowNumber: l.excelRowNumber,
+    txDate: l.txDate.toISOString().slice(0, 10),
+    valueDate: l.valueDate ? l.valueDate.toISOString().slice(0, 10) : null,
+    description: l.description,
+    rawNarration: l.rawNarration,
+    rawDateText: l.rawDateText,
+    reference: l.externalReference,
+    direction: l.direction as 'INFLOW' | 'OUTFLOW',
+    amount: money(l.amount).toFixed(2),
+    debitAmount: money(l.debitAmount).toFixed(2),
+    creditAmount: money(l.creditAmount).toFixed(2),
+    runningBalance: l.runningStatementBalance ? money(l.runningStatementBalance).toFixed(2) : null,
+    balanceCheckDelta: money(l.balanceCheckDelta).toFixed(2),
+    status: l.status as TabKey,
+    resolutionMode: l.resolutionMode,
+    bankAccountId: l.bankAccountId,
+    bankName: l.bankAccount.bankName,
+    bankAccountNumber: l.bankAccount.accountNumber,
+    bankCurrency: l.bankAccount.currency,
+    importId: l.importId,
+    importRef: l.importBatch.importRef,
+    importFile: l.importBatch.fileName,
+    matchedTxRef: l.matchedBankTx?.txRef ?? null,
+    matchedTxDescription: l.matchedBankTx?.description ?? null,
+    journalRef: l.postedJournalEntry?.entryRef ?? null,
+    appliedRuleName: l.appliedRule?.ruleName ?? null,
+    excludedReason: l.excludedReason,
+    suggestionConfidence: l.matchConfidencePct,
+    allocatedTotal: l.allocations.reduce((s, a) => s + Number(money(a.amountNgn).toFixed(2)), 0).toFixed(2),
+    allocations: l.allocations.map((a) => {
+      const tax = money(a.taxAmountNgn).toFixed(2);
+      const gross = money(a.amountNgn).toFixed(2);
+      return {
+        lineNo: a.lineNo,
+        accountCode: a.account.accountCode,
+        accountName: a.account.name,
+        amountNgn: gross,
+        taxAmountNgn: tax,
+        netNgn: money(Number(gross) - Number(tax)).toFixed(2),
+        division: String(a.division),
+        memo: a.memo,
+        partyName: a.supplier?.name ?? a.customer?.buyerName ?? null,
+        linkedEntityType: a.linkedEntityType,
+      };
+    }),
+    suggestions: (suggestions.get(l.id) ?? []).map((s) => ({ ...s })),
+    smartCat: (() => {
+      const c = smartCats.get(l.id);
+      return c ? { glCode: c.glCode, accountId: c.accountId, accountName: c.accountName, confidencePct: c.confidencePct, basis: c.basis, reason: c.reason, taxCodeId: c.taxCodeId ?? null, ruleName: c.ruleName ?? null } : null;
+    })(),
+  }));
 
-  const statusMeta: Array<{ key: StatusKey; label: string; tone: string; accent: string }> = [
-    { key: 'FOR_REVIEW', label: 'For review', tone: 'text-cfo-ink', accent: 'bg-cfo-orange' },
-    { key: 'MATCHED', label: 'Matched', tone: 'text-cfo-ink', accent: 'bg-cfo-green' },
-    { key: 'CATEGORIZED', label: 'Categorized', tone: 'text-cfo-ink', accent: 'bg-cfo-navy' },
-    { key: 'EXCLUDED', label: 'Excluded', tone: 'text-cfo-ink', accent: 'bg-cfo-muted' },
-  ];
+  // ---- per-account reconciliation prefill (latest import per account) ------
+  const latestImportByAccount = new Map<string, (typeof imports)[number]>();
+  for (const im of imports) if (!latestImportByAccount.has(im.bankAccountId)) latestImportByAccount.set(im.bankAccountId, im);
+
+  const totalLines = TAB_KEYS.reduce((s, k) => s + tallyByTab[k], 0);
+  const totalReview = tallyByTab.FOR_REVIEW;
+  const totalBreaks = breaksMap.size > 0 ? [...breaksMap.values()].reduce((s, n) => s + n, 0) : 0;
 
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Accounting & GL · Banking"
+        eyebrow="Accounting & GL · Banking · Statement-centric"
         title="Bank Feeds"
-        description="Upload the Excel or CSV statement your bank issued. Pluck Agro reads the header, maps the columns, flags unreadable rows, and suggests the ERP match for each line."
+        description="Every bank statement line is the spine of its money. Upload the Excel statement your bank issued, confirm how its columns were read, and trace any ledger entry straight back to the exact Excel row that produced it."
         actions={
           <>
             <RescanSuggestionsButton />
@@ -133,186 +250,103 @@ export default async function BankFeedsPage({
         primaryAction={<BankStatementImportDrawer banks={bankOptions} />}
       />
 
-      {/* ---- status tiles ---- */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {statusMeta.map((s) => {
-          const active = statusFilter === s.key;
-          return (
-            <Link
-              key={s.key}
-              href={`/accounting/bank-feeds?status=${s.key}`}
-              className={`group relative overflow-hidden rounded-xl border p-3.5 transition-all ${
-                active ? 'border-cfo-green bg-white shadow-[0_8px_24px_-14px_rgba(12,136,56,0.5)]' : 'border-cfo-line bg-white hover:border-cfo-line-2 hover:shadow-[0_6px_18px_-14px_rgba(17,28,9,0.35)]'
-              }`}
-            >
-              <span className={`absolute left-0 top-0 h-full w-[3px] ${s.accent} opacity-80`} aria-hidden />
-              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">{s.label}</p>
-              <div className="mt-1 flex items-baseline justify-between">
-                <p className={`text-[22px] font-bold tabular-nums ${s.tone}`}>{countOf(s.key)}</p>
-                {s.key === 'FOR_REVIEW' && highConfidence > 0 && (
-                  <span className="inline-flex items-center rounded-full bg-cfo-green-soft px-2 py-0.5 text-[10px] font-bold text-cfo-green">
-                    {highConfidence} ready to match
-                  </span>
-                )}
-              </div>
-              <p className="mt-0.5 text-[10.5px] text-cfo-muted">
-                {active ? 'Showing these lines below' : totalLines > 0 ? `${totalLines > 0 ? Math.round((countOf(s.key) / totalLines) * 100) : 0}% of all lines` : 'No lines yet'}
-              </p>
-            </Link>
-          );
-        })}
-      </section>
-
-      {/* ---- review queue ---- */}
-      <section className="overflow-hidden rounded-xl border border-cfo-line bg-white">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-cfo-line px-4 py-3">
-          <div className="min-w-0">
-            <h2 className="text-[13px] font-bold text-cfo-ink">
-              Statement lines — {statusFilter.replaceAll('_', ' ').toLowerCase()}
-            </h2>
+      {/* ---- hub coverage: the accounts, their statement anchors & progress ---- */}
+      <section aria-label="Statement coverage by bank account" className="space-y-2">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-[13px] font-bold text-cfo-ink">Statement coverage</h2>
             <p className="mt-0.5 text-[11px] text-cfo-muted">
-              {feedLines.length} line{feedLines.length === 1 ? '' : 's'} shown
-              {query ? <> matching “<strong className="text-cfo-ink">{query}</strong>”</> : null}
-              {statusFilter === 'FOR_REVIEW' && openTransactions > 0 ? <> · {openTransactions} open ERP bank transaction{openTransactions === 1 ? '' : 's'} available to match</> : null}
+              {totalLines === 0
+                ? 'No statement has been imported yet — upload the first one to start the ledger trail.'
+                : `${totalLines} statement line${totalLines === 1 ? '' : 's'} across ${accountCards.filter((c) => c.lines > 0).length} account${accountCards.filter((c) => c.lines > 0).length === 1 ? '' : 's'} · ${totalReview} still in review${totalBreaks > 0 ? ` · ${totalBreaks} balance break${totalBreaks === 1 ? '' : 's'}` : ''}`}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <form action="/accounting/bank-feeds" method="get" className="flex items-center gap-1.5">
-              <input type="hidden" name="status" value={statusFilter} />
-              <input
-                type="search"
-                name="q"
-                defaultValue={query}
-                placeholder="Search description or reference…"
-                className="h-8 w-[210px] rounded-lg border border-cfo-line bg-white px-2.5 text-[12px] text-cfo-ink placeholder:text-cfo-muted/60 focus:border-cfo-green focus:outline-none focus:ring-2 focus:ring-cfo-green/15"
-              />
-              <button type="submit" className="inline-flex h-8 items-center rounded-lg border border-cfo-line bg-white px-2.5 text-[11.5px] font-semibold text-cfo-ink hover:bg-cfo-surface-2">Search</button>
-              {query && (
-                <Link href={`/accounting/bank-feeds?status=${statusFilter}`} className="inline-flex h-8 items-center rounded-lg px-2 text-[11.5px] font-semibold text-cfo-muted hover:text-cfo-ink">Clear</Link>
-              )}
-            </form>
-            {statusFilter === 'FOR_REVIEW' && <BatchAcceptMatchesButton />}
-          </div>
-        </header>
-
-        <div className="overflow-x-auto print:overflow-visible">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-cfo-line bg-cfo-surface-2">
-                {['Date', 'Bank account', 'Description', 'Reference', 'Amount', 'Status', 'Match / classification'].map((h) => (
-                  <th key={h} className={`px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted ${h === 'Amount' ? 'text-right' : 'text-left'}`}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-cfo-line/70">
-              {feedLines.map((line) => {
-                const live = suggestions.get(line.id) ?? null;
-                const confidence = line.matchConfidencePct ?? live?.confidencePct ?? null;
-                const suggestedTx = line.suggestedBankTxId ?? live?.bankTransactionId ?? null;
-                const suggestionLabel = line.suggestedBankTxId
-                  ? (line.matchedBankTx?.txRef ?? 'ERP transaction')
-                  : live ? `${live.txRef} · ${live.txDate} · ${live.reason}` : null;
-                const highlighted = sp.line === line.id;
-                return (
-                  <tr key={line.id} id={`line-${line.id}`} className={`align-top transition-colors hover:bg-cfo-surface-2/50 ${highlighted ? 'bg-cfo-green-soft/60' : ''}`}>
-                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-[11.5px] tabular-nums text-cfo-muted">{line.txDate.toISOString().slice(0, 10)}</td>
-                    <td className="px-4 py-2.5 text-[11.5px] text-cfo-ink">
-                      {line.bankAccount.bankName}
-                      <br /><span className="font-mono text-[10.5px] text-cfo-muted">{line.bankAccount.accountNumber}</span>
-                    </td>
-                    <td className="max-w-[260px] px-4 py-2.5 text-[12px] leading-snug text-cfo-ink">
-                      <span className="line-clamp-2">{line.description}</span>
-                      {line.appliedRule && <span className="mt-1 inline-flex rounded-full bg-cfo-surface-2 px-1.5 py-0.5 text-[9.5px] font-semibold text-cfo-muted">rule: {line.appliedRule.ruleName}</span>}
-                    </td>
-                    <td className="max-w-[120px] truncate px-4 py-2.5 font-mono text-[11px] text-cfo-muted" title={line.externalReference ?? undefined}>{line.externalReference ?? '—'}</td>
-                    <td className={`whitespace-nowrap px-4 py-2.5 text-right font-mono text-[12.5px] font-semibold tabular-nums ${line.direction === 'INFLOW' ? 'text-cfo-green' : 'text-cfo-ink'}`}>
-                      {line.direction === 'INFLOW' ? '+' : '−'}{naira(money(line.amount).toFixed(2))}
-                    </td>
-                    <td className="px-4 py-2.5">
-                      <Pill status={line.status} />
-                      {line.status === 'FOR_REVIEW' && confidence !== null && (
-                        <p className="mt-1 font-mono text-[10px] text-cfo-muted">{confidence}% confidence</p>
-                      )}
-                    </td>
-                    <td className="px-4 py-2.5">
-                      {line.status === 'FOR_REVIEW' && (
-                        <div className="space-y-1.5">
-                          <div className="flex flex-nowrap items-center gap-1.5">
-                            {suggestedTx && (
-                              <MatchFeedLineButton feedLineId={line.id} bankTransactionId={suggestedTx} confidencePct={confidence ?? 0} />
-                            )}
-                            <CategorizeFeedLineDrawer feedLineId={line.id} description={line.description} direction={line.direction} amount={money(line.amount).toFixed(2)} accounts={accountsList} taxCodes={taxList} />
-                            <TransferDrawer feedLineId={line.id} banks={bankOptions} />
-                            <ExcludeFeedLineButton feedLineId={line.id} />
-                          </div>
-                          {suggestionLabel ? (
-                            <p className="max-w-[260px] truncate text-[10.5px] text-cfo-muted" title={suggestionLabel}>
-                              {suggestionLabel}
-                            </p>
-                          ) : (
-                            <p className="text-[10.5px] text-cfo-muted/80">
-                              {openTransactions === 0
-                                ? 'No open ERP bank transactions to match against — categorise instead'
-                                : 'No ERP transaction matches this line — categorise or exclude'}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                      {line.status === 'MATCHED' && (
-                        <div className="text-[11px] text-cfo-muted">
-                          <span className="font-semibold text-cfo-ink">{line.matchedBankTx?.txRef ?? 'ERP transaction'}</span>
-                          {line.matchedBankTx?.description && <span className="block truncate max-w-[260px]" title={line.matchedBankTx.description}>{line.matchedBankTx.description}</span>}
-                        </div>
-                      )}
-                      {line.status === 'CATEGORIZED' && (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {line.postedJournalEntry && <span className="font-mono text-[11px] text-cfo-ink">{line.postedJournalEntry.entryRef}</span>}
-                          <UndoCategorizeButton feedLineId={line.id} />
-                        </div>
-                      )}
-                      {line.status === 'EXCLUDED' && <span className="text-[11px] text-cfo-muted">{line.excludedReason ?? 'excluded'}</span>}
-                    </td>
-                  </tr>
-                );
-              })}
-              {feedLines.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center">
-                    <p className="text-[13px] font-semibold text-cfo-ink">
-                      {query ? 'No statement lines match that search.' : statusFilter === 'FOR_REVIEW' ? 'No lines waiting for review.' : `No ${statusFilter.replaceAll('_', ' ').toLowerCase()} lines yet.`}
-                    </p>
-                    <p className="mt-1 text-[12px] text-cfo-muted">
-                      {statusFilter === 'FOR_REVIEW' ? 'Use “Import statement” above to upload an Excel or CSV bank statement.' : 'Switch to another status tile to see its lines.'}
-                    </p>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-            {feedLines.length > 0 && (
-              <tfoot>
-                <tr className="border-t border-cfo-line bg-cfo-surface-2/70">
-                  <td colSpan={4} className="px-4 py-2 text-[11px] font-semibold text-cfo-muted">Total shown ({feedLines.length} lines)</td>
-                  <td className="px-4 py-2 text-right font-mono text-[12px] font-bold tabular-nums text-cfo-ink">
-                    {naira(
-                      feedLines
-                        .reduce((acc, l) => acc.plus((l.direction === 'INFLOW' ? 1 : -1) * Number(money(l.amount).toFixed(2))), toDecimal(0))
-                        .toFixed(2),
-                    )}
-                  </td>
-                  <td colSpan={2} className="px-4 py-2 text-[11px] text-cfo-muted">Net movement of the lines shown</td>
-                </tr>
-              </tfoot>
-            )}
-          </table>
+          {accountFilter && (
+            <Link href={`/accounting/bank-feeds?status=${tab}`} className="text-[11px] font-semibold text-cfo-green hover:underline">
+              Clear account filter
+            </Link>
+          )}
+        </div>
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+          {accountCards.map((c) => {
+            const active = accountFilter === c.id;
+            const progress = c.lines === 0 ? 0 : Math.round((c.resolved / c.lines) * 100);
+            return (
+              <Link
+                key={c.id}
+                href={`/accounting/bank-feeds?status=FOR_REVIEW&account=${c.id}`}
+                className={`group relative overflow-hidden rounded-xl border p-3 transition-all ${
+                  active ? 'border-cfo-green bg-white shadow-[0_8px_24px_-14px_rgba(12,136,56,0.5)]' : 'border-cfo-line bg-white hover:border-cfo-line-2 hover:shadow-[0_6px_18px_-14px_rgba(17,28,9,0.35)]'
+                }`}
+              >
+                <span className={`absolute left-0 top-0 h-full w-[3px] ${c.unresolved > 0 ? 'bg-cfo-orange' : c.lines > 0 ? 'bg-cfo-green' : 'bg-cfo-muted/40'}`} aria-hidden />
+                <p className="truncate text-[11.5px] font-bold text-cfo-ink">{c.bankName}</p>
+                <p className="truncate font-mono text-[10.5px] text-cfo-muted">{c.accountNumber} · {c.currency}</p>
+                {c.lastStatementBalance ? (
+                  <p className="mt-1.5 font-mono text-[12px] font-bold tabular-nums text-cfo-ink">
+                    {naira(c.lastStatementBalance)}
+                    <span className="ml-1 font-sans text-[10px] font-normal text-cfo-muted">as at {c.lastStatementDate}</span>
+                  </p>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-cfo-muted/80">No statement imported</p>
+                )}
+                <div className="mt-2 flex items-center gap-2">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-cfo-surface-2">
+                    <span className="block h-full rounded-full bg-cfo-green" style={{ width: `${progress}%` }} aria-hidden />
+                  </div>
+                  <span className="font-mono text-[10px] tabular-nums text-cfo-muted">{progress}%</span>
+                </div>
+                <p className="mt-1 text-[10.5px] text-cfo-muted">
+                  {c.lines === 0
+                    ? 'no lines'
+                    : c.unresolved > 0
+                      ? `${c.unresolved} to review · ${c.lines} line${c.lines === 1 ? '' : 's'}`
+                      : `${c.resolved} of ${c.lines} resolved`}
+                  {c.breaks > 0 && <span className="ml-1 font-bold text-cfo-orange">· {c.breaks} break</span>}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* ---- import history ---- */}
+      <BankFeedWorkbench
+        tab={tab}
+        query={query}
+        accountFilter={accountFilter}
+        tally={tallyByTab}
+        lines={lineRows}
+        accounts={accountsList}
+        taxCodes={taxList}
+        banks={bankOptions}
+        suppliers={suppliers.map((s) => ({ id: s.id, label: s.name }))}
+        customers={customers.map((c) => ({ id: c.id, label: c.companyName ? `${c.buyerName} · ${c.companyName}` : c.buyerName }))}
+        farmSites={farmSites.map((f) => ({ id: f.id, label: `${f.siteCode} — ${f.name}` }))}
+        prefillByAccount={Object.fromEntries(
+          [...latestImportByAccount.entries()].map(([accountId, im]) => [
+            accountId,
+            {
+              statementStartDate: im.statementFromDate.toISOString().slice(0, 10),
+              statementEndDate: im.statementToDate.toISOString().slice(0, 10),
+              statementEndingBalance: im.closingStatementBalance
+                ? money(im.closingStatementBalance).toFixed(2)
+                : (() => {
+                    const c = accountCards.find((x) => x.id === accountId);
+                    return c?.lastStatementBalance ?? '';
+                  })(),
+              importRef: im.importRef,
+              fileName: im.fileName,
+            },
+          ]),
+        )}
+      />
+
+      {/* ---- import history with lineage columns ---- */}
       <section className="overflow-hidden rounded-xl border border-cfo-line bg-white">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line px-4 py-2.5">
           <div>
             <h2 className="text-[13px] font-bold text-cfo-ink">Import history</h2>
-            <p className="mt-0.5 text-[11px] text-cfo-muted">Each upload is fingerprinted, so re-uploading an overlapping statement only adds what is new.</p>
+            <p className="mt-0.5 text-[11px] text-cfo-muted">Each upload is fingerprinted and its mapping snapshot kept, so re-uploading an overlapping statement only adds what is new and the file can be re-read identically later.</p>
           </div>
           <span className="text-[11px] text-cfo-muted">{imports.length} most recent</span>
         </header>
@@ -320,8 +354,8 @@ export default async function BankFeedsPage({
           <table className="w-full">
             <thead>
               <tr className="border-b border-cfo-line bg-cfo-surface-2">
-                {['Batch', 'File', 'Bank account', 'Statement period', 'Imported', 'Duplicates skipped', 'Uploaded'].map((h) => (
-                  <th key={h} className={`px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted ${h === 'Imported' || h === 'Duplicates skipped' ? 'text-right' : 'text-left'}`}>{h}</th>
+                {['Batch', 'File', 'Sheet · header row', 'Statement period', 'Balance anchor', 'Imported', 'Skipped', 'Continuity', 'Uploaded'].map((h) => (
+                  <th key={h} className={`px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted ${h === 'Imported' || h === 'Skipped' ? 'text-right' : 'text-left'}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -331,18 +365,31 @@ export default async function BankFeedsPage({
                   <td className="px-4 py-2 font-mono text-[11px] text-cfo-ink">
                     <Link href={`/accounting/bank-feeds?status=FOR_REVIEW&import=${im.id}`} className="text-cfo-green hover:underline">{im.importRef}</Link>
                   </td>
-                  <td className="max-w-[240px] truncate px-4 py-2 text-[11.5px] text-cfo-ink" title={im.fileName}>{im.fileName}</td>
-                  <td className="px-4 py-2 text-[11.5px] text-cfo-muted">{im.bankAccount.bankName}</td>
+                  <td className="max-w-[200px] truncate px-4 py-2 text-[11.5px] text-cfo-ink" title={im.fileName}>{im.fileName}</td>
+                  <td className="px-4 py-2 text-[11px] text-cfo-muted">
+                    <span className="font-mono">{im.sheetName ?? '—'}</span>
+                    <span className="ml-1 font-mono text-cfo-muted/70">row {im.detectedHeaderRow}</span>
+                  </td>
                   <td className="whitespace-nowrap px-4 py-2 font-mono text-[11px] text-cfo-muted">
                     {im.statementFromDate.toISOString().slice(0, 10)} → {im.statementToDate.toISOString().slice(0, 10)}
                   </td>
+                  <td className="whitespace-nowrap px-4 py-2 text-right font-mono text-[11px] tabular-nums text-cfo-ink">
+                    {im.closingStatementBalance ? naira(money(im.closingStatementBalance).toFixed(2)) : '—'}
+                  </td>
                   <td className="px-4 py-2 text-right font-mono text-[11.5px] font-semibold tabular-nums text-cfo-ink">{im.totalRowsImported}</td>
                   <td className="px-4 py-2 text-right font-mono text-[11.5px] tabular-nums text-cfo-muted">{im.duplicateRowsSkipped}</td>
+                  <td className="px-4 py-2 text-[11px]">
+                    {im.balanceContinuityPassed ? (
+                      <span className="font-semibold text-cfo-green">proved</span>
+                    ) : (
+                      <span className="font-semibold text-cfo-orange" title={im.continuityWarningNotes ?? undefined}>breaks</span>
+                    )}
+                  </td>
                   <td className="whitespace-nowrap px-4 py-2 font-mono text-[11px] text-cfo-muted">{im.createdAt.toISOString().slice(0, 16).replace('T', ' ')}</td>
                 </tr>
               ))}
               {imports.length === 0 && (
-                <tr><td colSpan={7} className="px-4 py-8 text-center text-[12px] text-cfo-muted">No statement has been imported yet.</td></tr>
+                <tr><td colSpan={9} className="px-4 py-8 text-center text-[12px] text-cfo-muted">No statement has been imported yet.</td></tr>
               )}
             </tbody>
           </table>
@@ -380,6 +427,9 @@ export default async function BankFeedsPage({
           </div>
         </section>
       )}
+
+      {/* Batch accept lives in the workbench; keep the button reachable from the header also. */}
+      <div className="hidden"><BatchAcceptMatchesButton /></div>
     </div>
   );
 }

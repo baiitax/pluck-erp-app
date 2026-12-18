@@ -110,6 +110,7 @@ export const ModelName = {
   RecurringJournalTemplateLine: 'RecurringJournalTemplateLine',
   BankStatementImport: 'BankStatementImport',
   BankStatementFeedLine: 'BankStatementFeedLine',
+  BankFeedAllocation: 'BankFeedAllocation',
   BankFeedRule: 'BankFeedRule',
   VendorBill: 'VendorBill',
   VendorBillLine: 'VendorBillLine',
@@ -564,6 +565,9 @@ export const BankAccountScalarFieldEnum = {
   bankAddress: 'bankAddress',
   isActive: 'isActive',
   notes: 'notes',
+  statementColumnPreset: 'statementColumnPreset',
+  lastStatementBalance: 'lastStatementBalance',
+  lastStatementDate: 'lastStatementDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1235,7 +1239,8 @@ export const JournalEntryScalarFieldEnum = {
   createdById: 'createdById',
   approvedById: 'approvedById',
   approvedAt: 'approvedAt',
-  controlOverrideReason: 'controlOverrideReason'
+  controlOverrideReason: 'controlOverrideReason',
+  statementFeedLineId: 'statementFeedLineId'
 } as const
 
 export type JournalEntryScalarFieldEnum = (typeof JournalEntryScalarFieldEnum)[keyof typeof JournalEntryScalarFieldEnum]
@@ -1373,7 +1378,19 @@ export const BankStatementImportScalarFieldEnum = {
   totalRowsImported: 'totalRowsImported',
   duplicateRowsSkipped: 'duplicateRowsSkipped',
   importedById: 'importedById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  fileSha256: 'fileSha256',
+  fileFormat: 'fileFormat',
+  sheetName: 'sheetName',
+  detectedHeaderRow: 'detectedHeaderRow',
+  dateFormatUsed: 'dateFormatUsed',
+  openingStatementBalance: 'openingStatementBalance',
+  closingStatementBalance: 'closingStatementBalance',
+  totalDebitsImported: 'totalDebitsImported',
+  totalCreditsImported: 'totalCreditsImported',
+  balanceContinuityPassed: 'balanceContinuityPassed',
+  continuityWarningNotes: 'continuityWarningNotes',
+  columnMappingSnapshot: 'columnMappingSnapshot'
 } as const
 
 export type BankStatementImportScalarFieldEnum = (typeof BankStatementImportScalarFieldEnum)[keyof typeof BankStatementImportScalarFieldEnum]
@@ -1400,10 +1417,43 @@ export const BankStatementFeedLineScalarFieldEnum = {
   excludedReason: 'excludedReason',
   processedById: 'processedById',
   processedAt: 'processedAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  traceCode: 'traceCode',
+  excelRowNumber: 'excelRowNumber',
+  rawDateText: 'rawDateText',
+  rawNarration: 'rawNarration',
+  debitAmount: 'debitAmount',
+  creditAmount: 'creditAmount',
+  balanceCheckDelta: 'balanceCheckDelta',
+  resolutionMode: 'resolutionMode',
+  pairedTransferFeedLineId: 'pairedTransferFeedLineId'
 } as const
 
 export type BankStatementFeedLineScalarFieldEnum = (typeof BankStatementFeedLineScalarFieldEnum)[keyof typeof BankStatementFeedLineScalarFieldEnum]
+
+
+export const BankFeedAllocationScalarFieldEnum = {
+  id: 'id',
+  feedLineId: 'feedLineId',
+  lineNo: 'lineNo',
+  accountId: 'accountId',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  taxCodeId: 'taxCodeId',
+  taxAmountNgn: 'taxAmountNgn',
+  supplierId: 'supplierId',
+  customerId: 'customerId',
+  linkedEntityType: 'linkedEntityType',
+  linkedEntityId: 'linkedEntityId',
+  amountNative: 'amountNative',
+  fxRate: 'fxRate',
+  amountNgn: 'amountNgn',
+  memo: 'memo',
+  journalLineId: 'journalLineId',
+  createdAt: 'createdAt'
+} as const
+
+export type BankFeedAllocationScalarFieldEnum = (typeof BankFeedAllocationScalarFieldEnum)[keyof typeof BankFeedAllocationScalarFieldEnum]
 
 
 export const BankFeedRuleScalarFieldEnum = {
@@ -1673,7 +1723,8 @@ export const BankTransactionScalarFieldEnum = {
   reconcileStatus: 'reconcileStatus',
   bankReconciliationId: 'bankReconciliationId',
   createdById: 'createdById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  statementFeedLineId: 'statementFeedLineId'
 } as const
 
 export type BankTransactionScalarFieldEnum = (typeof BankTransactionScalarFieldEnum)[keyof typeof BankTransactionScalarFieldEnum]

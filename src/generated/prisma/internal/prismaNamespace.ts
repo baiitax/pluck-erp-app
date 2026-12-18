@@ -456,6 +456,7 @@ export const ModelName = {
   RecurringJournalTemplateLine: 'RecurringJournalTemplateLine',
   BankStatementImport: 'BankStatementImport',
   BankStatementFeedLine: 'BankStatementFeedLine',
+  BankFeedAllocation: 'BankFeedAllocation',
   BankFeedRule: 'BankFeedRule',
   VendorBill: 'VendorBill',
   VendorBillLine: 'VendorBillLine',
@@ -485,7 +486,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4855,6 +4856,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BankFeedAllocation: {
+      payload: Prisma.$BankFeedAllocationPayload<ExtArgs>
+      fields: Prisma.BankFeedAllocationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BankFeedAllocationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BankFeedAllocationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        findFirst: {
+          args: Prisma.BankFeedAllocationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BankFeedAllocationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        findMany: {
+          args: Prisma.BankFeedAllocationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>[]
+        }
+        create: {
+          args: Prisma.BankFeedAllocationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        createMany: {
+          args: Prisma.BankFeedAllocationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BankFeedAllocationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>[]
+        }
+        delete: {
+          args: Prisma.BankFeedAllocationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        update: {
+          args: Prisma.BankFeedAllocationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        deleteMany: {
+          args: Prisma.BankFeedAllocationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BankFeedAllocationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BankFeedAllocationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>[]
+        }
+        upsert: {
+          args: Prisma.BankFeedAllocationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankFeedAllocationPayload>
+        }
+        aggregate: {
+          args: Prisma.BankFeedAllocationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBankFeedAllocation>
+        }
+        groupBy: {
+          args: Prisma.BankFeedAllocationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankFeedAllocationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BankFeedAllocationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankFeedAllocationCountAggregateOutputType> | number
+        }
+      }
+    }
     BankFeedRule: {
       payload: Prisma.$BankFeedRulePayload<ExtArgs>
       fields: Prisma.BankFeedRuleFieldRefs
@@ -6352,6 +6427,9 @@ export const BankAccountScalarFieldEnum = {
   bankAddress: 'bankAddress',
   isActive: 'isActive',
   notes: 'notes',
+  statementColumnPreset: 'statementColumnPreset',
+  lastStatementBalance: 'lastStatementBalance',
+  lastStatementDate: 'lastStatementDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -7023,7 +7101,8 @@ export const JournalEntryScalarFieldEnum = {
   createdById: 'createdById',
   approvedById: 'approvedById',
   approvedAt: 'approvedAt',
-  controlOverrideReason: 'controlOverrideReason'
+  controlOverrideReason: 'controlOverrideReason',
+  statementFeedLineId: 'statementFeedLineId'
 } as const
 
 export type JournalEntryScalarFieldEnum = (typeof JournalEntryScalarFieldEnum)[keyof typeof JournalEntryScalarFieldEnum]
@@ -7161,7 +7240,19 @@ export const BankStatementImportScalarFieldEnum = {
   totalRowsImported: 'totalRowsImported',
   duplicateRowsSkipped: 'duplicateRowsSkipped',
   importedById: 'importedById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  fileSha256: 'fileSha256',
+  fileFormat: 'fileFormat',
+  sheetName: 'sheetName',
+  detectedHeaderRow: 'detectedHeaderRow',
+  dateFormatUsed: 'dateFormatUsed',
+  openingStatementBalance: 'openingStatementBalance',
+  closingStatementBalance: 'closingStatementBalance',
+  totalDebitsImported: 'totalDebitsImported',
+  totalCreditsImported: 'totalCreditsImported',
+  balanceContinuityPassed: 'balanceContinuityPassed',
+  continuityWarningNotes: 'continuityWarningNotes',
+  columnMappingSnapshot: 'columnMappingSnapshot'
 } as const
 
 export type BankStatementImportScalarFieldEnum = (typeof BankStatementImportScalarFieldEnum)[keyof typeof BankStatementImportScalarFieldEnum]
@@ -7188,10 +7279,43 @@ export const BankStatementFeedLineScalarFieldEnum = {
   excludedReason: 'excludedReason',
   processedById: 'processedById',
   processedAt: 'processedAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  traceCode: 'traceCode',
+  excelRowNumber: 'excelRowNumber',
+  rawDateText: 'rawDateText',
+  rawNarration: 'rawNarration',
+  debitAmount: 'debitAmount',
+  creditAmount: 'creditAmount',
+  balanceCheckDelta: 'balanceCheckDelta',
+  resolutionMode: 'resolutionMode',
+  pairedTransferFeedLineId: 'pairedTransferFeedLineId'
 } as const
 
 export type BankStatementFeedLineScalarFieldEnum = (typeof BankStatementFeedLineScalarFieldEnum)[keyof typeof BankStatementFeedLineScalarFieldEnum]
+
+
+export const BankFeedAllocationScalarFieldEnum = {
+  id: 'id',
+  feedLineId: 'feedLineId',
+  lineNo: 'lineNo',
+  accountId: 'accountId',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  taxCodeId: 'taxCodeId',
+  taxAmountNgn: 'taxAmountNgn',
+  supplierId: 'supplierId',
+  customerId: 'customerId',
+  linkedEntityType: 'linkedEntityType',
+  linkedEntityId: 'linkedEntityId',
+  amountNative: 'amountNative',
+  fxRate: 'fxRate',
+  amountNgn: 'amountNgn',
+  memo: 'memo',
+  journalLineId: 'journalLineId',
+  createdAt: 'createdAt'
+} as const
+
+export type BankFeedAllocationScalarFieldEnum = (typeof BankFeedAllocationScalarFieldEnum)[keyof typeof BankFeedAllocationScalarFieldEnum]
 
 
 export const BankFeedRuleScalarFieldEnum = {
@@ -7461,7 +7585,8 @@ export const BankTransactionScalarFieldEnum = {
   reconcileStatus: 'reconcileStatus',
   bankReconciliationId: 'bankReconciliationId',
   createdById: 'createdById',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  statementFeedLineId: 'statementFeedLineId'
 } as const
 
 export type BankTransactionScalarFieldEnum = (typeof BankTransactionScalarFieldEnum)[keyof typeof BankTransactionScalarFieldEnum]
@@ -7873,6 +7998,20 @@ export type ListEnumDispatchStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'InstructionType'
  */
 export type EnumInstructionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InstructionType'>
@@ -7995,20 +8134,6 @@ export type EnumInvestmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'InvestmentStatus[]'
  */
 export type ListEnumInvestmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvestmentStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -8641,6 +8766,7 @@ export type GlobalOmitConfig = {
   recurringJournalTemplateLine?: Prisma.RecurringJournalTemplateLineOmit
   bankStatementImport?: Prisma.BankStatementImportOmit
   bankStatementFeedLine?: Prisma.BankStatementFeedLineOmit
+  bankFeedAllocation?: Prisma.BankFeedAllocationOmit
   bankFeedRule?: Prisma.BankFeedRuleOmit
   vendorBill?: Prisma.VendorBillOmit
   vendorBillLine?: Prisma.VendorBillLineOmit

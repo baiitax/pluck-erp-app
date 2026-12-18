@@ -48,17 +48,24 @@ import {
   recordInvoiceReceipt,
 } from '@/services/accounting/ar-service';
 import {
-  categorizeFeedLine,
   excludeFeedLine,
-  importStatement,
   matchFeedLine,
   parseStatementCsv,
   recordBankTransfer,
   refreshLineSuggestions,
+  suggestCategorisations,
   type ParsedStatementRow,
-  undoCategorizeFeedLine,
   type CsvColumnMap,
 } from '@/services/accounting/bank-feed-engine';
+import {
+  categorizeLineWorkflow,
+  matchToSubLedgerWorkflow,
+  recordTransferWorkflow,
+  undoResolutionWorkflow,
+  type AllocationInput,
+  type SubLedgerEntity,
+} from '@/services/accounting/bank-statement-workflows';
+import { importStatementBatch, type StatementImportRow } from '@/services/accounting/statement-import';
 import { db as rootDb } from '@/lib/db';
 import { utcDate } from '@/services/accounting/posting-engine';
 import { allocateRef } from '@/lib/ref-sequence';
@@ -332,13 +339,103 @@ export async function importBankStatementAction(_prev: AccountingActionState, fo
     }
 
     const dates = rows.map((r) => r.txDate).sort();
-    const result = await importStatement({ bankAccountId, fileName, fromDate: dates[0]!, toDate: dates[dates.length - 1]!, rows }, { userId: session.userId, role: session.role });
-    // Score the new lines straight away so the review queue opens with a
-    // suggestion on every row that has a plausible ERP counterpart.
+
+    // Statement-centric lineage: every row becomes a BankStatementFeedLine with
+    // a trace code, the exact Excel row it came from, its debit/credit split
+    // and the running-balance delta; the batch records the file hash, sheet,
+    // header row, date order, column mapping and the closing balance anchor.
+    let meta: {
+      fileSha256?: string; fileFormat?: 'XLSX' | 'CSV' | 'PASTE'; sheetName?: string | null;
+      detectedHeaderRow?: number; dateFormatUsed?: string; openingBalance?: string | null; closingBalance?: string | null;
+      totalDebits?: string | null; totalCredits?: string | null; balanceContinuityPassed?: boolean;
+      continuityWarningNotes?: string | null; columnMappingSnapshot?: unknown;
+    } = {};
+    const metaRaw = num(form, 'importMeta');
+    if (metaRaw) {
+      try { meta = JSON.parse(metaRaw) as typeof meta; } catch { meta = {}; }
+    }
+    // Normalise every row to the canonical debit/credit shape. Older previews
+    // sent only `direction + amount`; derive the pair from those.
+    const canonicalRows = rows.map((r, i) => {
+      const o = r as unknown as Partial<StatementImportRow> & { excelRowNumber?: number; valueDate?: string | null; rawDateText?: string | null; rawNarration?: string | null; balanceCheckDelta?: string | null; intraDaySeq?: number };
+      return {
+        excelRowNumber: o.excelRowNumber ?? i + 1,
+        txDate: r.txDate,
+        valueDate: o.valueDate ?? null,
+        description: r.description,
+        reference: r.reference,
+        direction: r.direction,
+        debitAmount: o.debitAmount ?? (r.direction === 'OUTFLOW' ? r.amount : '0'),
+        creditAmount: o.creditAmount ?? (r.direction === 'INFLOW' ? r.amount : '0'),
+        amount: r.amount,
+        runningBalance: r.runningBalance,
+        rawDateText: o.rawDateText ?? null,
+        rawNarration: o.rawNarration ?? r.description,
+        balanceCheckDelta: o.balanceCheckDelta ?? '0',
+        intraDaySeq: o.intraDaySeq,
+      };
+    });
+
+    const result = await importStatementBatch({
+      bankAccountId, fileName,
+      fileSha256: meta.fileSha256, fileFormat: meta.fileFormat ?? 'PASTE',
+      sheetName: meta.sheetName ?? null, detectedHeaderRow: meta.detectedHeaderRow,
+      dateFormatUsed: meta.dateFormatUsed, openingBalance: meta.openingBalance,
+      closingBalance: meta.closingBalance, totalDebits: meta.totalDebits, totalCredits: meta.totalCredits,
+      balanceContinuityPassed: meta.balanceContinuityPassed !== false,
+      continuityWarningNotes: meta.continuityWarningNotes, columnMappingSnapshot: meta.columnMappingSnapshot,
+      fromDate: dates[0]!, toDate: dates[dates.length - 1]!, rows: canonicalRows,
+    }, { userId: session.userId, role: session.role });
+    // Score the new lines straight away so the review queue opens with
+    // suggestions on every row that has a plausible ERP counterpart.
     const scored = await refreshLineSuggestions({ bankAccountId, rescore: true, limit: 500 });
-    revalidatePath('/accounting/bank-feeds');
+
+    // Auto-categorisation pass. A bank rule the accountant flagged `autoConfirm`
+    // is a standing instruction: the freshly imported lines it matches are coded
+    // straight away, each through `categorizeLineWorkflow` (SELECT … FOR UPDATE,
+    // its own trace-linked journal). Anything without such a rule stays in
+    // review, where the workbench offers a one-click auto-code proposal.
+    let autoCoded = 0;
+    if (result.imported > 0) {
+      try {
+        const autoRules = await rootDb.bankFeedRule.count({
+          where: { isActive: true, autoConfirm: true, actionType: 'CATEGORIZE_EXPENSE_OR_INCOME', targetAccountId: { not: null } },
+        });
+        if (autoRules > 0) {
+          const fresh = await rootDb.bankStatementFeedLine.findMany({
+            where: { importId: result.importId, status: 'FOR_REVIEW' },
+            orderBy: { txDate: 'asc' },
+            take: 500,
+            select: { id: true, bankAccountId: true, txDate: true, direction: true, amount: true, externalReference: true, description: true },
+          });
+          const proposals = await suggestCategorisations(fresh.map((l) => ({
+            id: l.id, bankAccountId: l.bankAccountId, txDate: l.txDate, direction: String(l.direction),
+            amount: l.amount, externalReference: l.externalReference, description: l.description,
+          })));
+          for (const l of fresh) {
+            const p = proposals.get(l.id);
+            if (!p || p.basis !== 'RULE' || p.confidencePct < 95) continue;
+            try {
+              await categorizeLineWorkflow({
+                feedLineId: l.id,
+                allocations: [{ accountId: p.accountId, lineNo: 1, division: 'CORPORATE_HQ', amountNgn: Number(l.amount).toFixed(2), taxCodeId: p.taxCodeId ?? null, memo: l.description.slice(0, 120) }],
+                applyRuleId: p.ruleId ?? null,
+              }, { userId: session.userId, role: session.role });
+              autoCoded += 1;
+            } catch { /* the line stays in review; the automation did not block the import */ }
+          }
+        }
+      } catch { /* best-effort: the import itself has already committed */ }
+    }
+
+    revalidateAccounting();
     const suggestionNote = scored.withSuggestion > 0 ? ` ${scored.withSuggestion} line(s) have a suggested match (${scored.highConfidence} at ≥90%).` : '';
-    return { ok: true, message: `${result.imported} statement line(s) imported (${result.skipped} duplicate(s) skipped).${suggestionNote}`, ref: result.importRef };
+    const autoNote = autoCoded > 0 ? ` ${autoCoded} line(s) auto-coded by your auto-confirm rules.` : '';
+    return {
+      ok: true,
+      message: `${result.imported} statement line(s) imported (${result.skipped} duplicate(s) skipped).${result.firstTraceCode ? ` First trace ${result.firstTraceCode}.` : ''}${autoNote}${suggestionNote}`,
+      ref: result.importRef,
+    };
   } catch (e) {
     return { error: describeActionError(e) };
   }
@@ -366,19 +463,154 @@ export async function categorizeFeedLineAction(_prev: AccountingActionState, for
     const session = await actingSession('accounting.capture');
     const feedLineId = num(form, 'feedLineId');
     if (!feedLineId) return { error: 'Choose a statement line to categorise.' };
-    const accountIds = form.getAll('glAccountId').map((v) => String(v));
-    const amounts = form.getAll('amount').map((v) => String(v));
-    const divisions = form.getAll('lineDivision').map((v) => String(v));
-    const memos = form.getAll('lineMemo').map((v) => String(v));
-    const legs = accountIds.map((id, i) => ({ glAccountId: id, division: (divisions[i] as BusinessDivision) ?? 'CORPORATE_HQ', amount: amounts[i] || '0', memo: memos[i] || null })).filter((l) => l.glAccountId && Number(l.amount) > 0);
-    if (legs.length === 0) return { error: 'Pick at least one account and amount.' };
-    const result = await categorizeFeedLine({ feedLineId, legs, vatAmount: num(form, 'vatAmount') || undefined, vatTaxCodeId: num(form, 'vatTaxCodeId') || null }, { userId: session.userId, role: session.role });
-    revalidatePath('/accounting/bank-feeds');
-    return { ok: true, message: `Categorised — journal ${result.journalEntryRef} posted.`, ref: result.journalEntryRef };
+
+    // Preferred payload: the allocation JSON the triage panel builds (legs with
+    // division, farm site, supplier, tax). Falls back to the legacy flat arrays
+    // so an older browser tab posting repeated `glAccountId[]` still works.
+    const allocationsJson = num(form, 'allocationsJson');
+    let allocations: AllocationInput[];
+    if (allocationsJson) {
+      let rawAlloc: unknown;
+      try { rawAlloc = JSON.parse(allocationsJson); } catch { return { error: 'The split legs could not be read — close and reopen the triage panel.' }; }
+      if (!Array.isArray(rawAlloc)) return { error: 'The split legs could not be read — close and reopen the triage panel.' };
+      allocations = (rawAlloc as Array<Record<string, unknown>>)
+        .map((a, i) => ({
+          accountId: String(a.accountId ?? ''),
+          lineNo: i + 1,
+          division: (a.division === 'AGRO_EXPORT' || a.division === 'POULTRY_FARM' || a.division === 'CORPORATE_HQ' ? a.division : 'CORPORATE_HQ') as BusinessDivision,
+          amountNgn: String(a.amountNgn ?? '0'),
+          amountNative: a.amountNative ? String(a.amountNative) : undefined,
+          fxRate: a.fxRate ? String(a.fxRate) : undefined,
+          taxAmountNgn: a.taxAmountNgn ? String(a.taxAmountNgn) : undefined,
+          taxCodeId: a.taxCodeId ? String(a.taxCodeId) : null,
+          supplierId: a.supplierId ? String(a.supplierId) : null,
+          customerId: a.customerId ? String(a.customerId) : null,
+          farmSiteId: a.farmSiteId ? String(a.farmSiteId) : null,
+          memo: a.memo ? String(a.memo) : null,
+        }))
+        .filter((a) => a.accountId);
+    } else {
+      const accountIds = form.getAll('glAccountId').map((v) => String(v));
+      const amounts = form.getAll('amount').map((v) => String(v));
+      const divisions = form.getAll('lineDivision').map((v) => String(v));
+      const memos = form.getAll('lineMemo').map((v) => String(v));
+      allocations = accountIds.map((id, i) => ({
+        accountId: id,
+        lineNo: i + 1,
+        division: (divisions[i] as BusinessDivision) ?? 'CORPORATE_HQ',
+        amountNgn: amounts[i] || '0',
+        memo: memos[i] || null,
+        taxAmountNgn: num(form, 'vatAmount') || undefined,
+        taxCodeId: num(form, 'vatTaxCodeId') || null,
+      })).filter((a) => a.accountId && Number(a.amountNgn) > 0);
+    }
+    if (allocations.length === 0) return { error: 'Pick at least one account and amount.' };
+
+    const result = await categorizeLineWorkflow({
+      feedLineId,
+      allocations,
+      bankFeeNgn: num(form, 'bankFeeNgn') || undefined,
+      bankFeeTaxNgn: num(form, 'bankFeeTaxNgn') || undefined,
+      bankFeeTaxCodeId: num(form, 'bankFeeTaxCodeId') || null,
+      applyRuleId: num(form, 'applyRuleId') || null,
+    }, { userId: session.userId, role: session.role });
+    revalidateAccounting();
+    return {
+      ok: true,
+      message: `Categorised${result.mode === 'SPLIT_CATEGORIZE' ? ` across ${allocations.length} legs` : ''} — journal ${result.journalRef} posted.`,
+      ref: result.journalRef,
+    };
   } catch (e) {
     return { error: describeActionError(e) };
   }
 }
+
+/**
+ * Match a statement line to a sub-ledger voucher — a vendor bill, corporate
+ * payable, customer invoice, purchase order or imprest account — and settle it.
+ * The bank fee carved out of the payment is posted inline.
+ */
+export async function matchSubLedgerAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
+  try {
+    const session = await actingSession('accounting.capture');
+    const feedLineId = num(form, 'feedLineId');
+    const entityType = num(form, 'entityType') as SubLedgerEntity;
+    const entityId = num(form, 'entityId');
+    const allowed: SubLedgerEntity[] = ['VENDOR_BILL', 'CORPORATE_PAYABLE', 'ACCOUNTING_INVOICE', 'PURCHASE_ORDER', 'IMPREST_ACCOUNT'];
+    if (!feedLineId) return { error: 'Choose a statement line.' };
+    if (!allowed.includes(entityType)) return { error: 'Choose what this line settles.' };
+    if (!entityId) return { error: 'Choose the voucher this line settles.' };
+    const result = await matchToSubLedgerWorkflow({
+      feedLineId,
+      entityType,
+      entityId,
+      bankFeeNgn: num(form, 'bankFeeNgn') || undefined,
+      bankFeeTaxNgn: num(form, 'bankFeeTaxNgn') || undefined,
+      bankFeeTaxCodeId: num(form, 'bankFeeTaxCodeId') || null,
+      memo: num(form, 'memo') || null,
+    }, { userId: session.userId, role: session.role });
+    revalidateAccounting();
+    return {
+      ok: true,
+      message: `Matched and settled — ${result.linkedLabel}. Journal ${result.journalRef} posted.`,
+      ref: result.journalRef,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+/** Resolve a statement line as an inter-bank / FX / imprest transfer. */
+export async function recordStatementTransferAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
+  try {
+    const session = await actingSession('accounting.capture');
+    const feedLineId = num(form, 'feedLineId');
+    const kindRaw = num(form, 'transferKind');
+    const transferKind = kindRaw === 'FX' ? 'FX' : kindRaw === 'IMPREST' ? 'IMPREST' : 'INTERBANK';
+    if (!feedLineId) return { error: 'Choose a statement line.' };
+    const result = await recordTransferWorkflow({
+      feedLineId,
+      transferKind,
+      toBankAccountId: num(form, 'toBankAccountId') || null,
+      imprestAccountId: num(form, 'imprestAccountId') || null,
+      toAmountNative: num(form, 'toAmountNative') || null,
+      fxRate: num(form, 'fxRate') || null,
+      toGlAccountId: num(form, 'toGlAccountId') || null,
+      memo: num(form, 'memo') || null,
+      pairedFeedLineId: num(form, 'pairedFeedLineId') || null,
+    }, { userId: session.userId, role: session.role });
+    revalidateAccounting();
+    return {
+      ok: true,
+      message: `Transfer recorded to ${result.destinationLabel} — journal ${result.journalRef} posted${result.pairedFeedLineId ? ' (mirror line paired)' : ''}.`,
+      ref: result.journalRef,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+/** Undo any resolution: reverse its journal(s), clear allocations, reopen the line. */
+export async function undoStatementResolutionAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
+  try {
+    const session = await actingSession('accounting.capture');
+    const feedLineId = num(form, 'feedLineId');
+    if (!feedLineId) return { error: 'Choose a statement line.' };
+    const result = await undoResolutionWorkflow({ feedLineId, reason: num(form, 'reason') || undefined }, { userId: session.userId, role: session.role });
+    revalidateAccounting();
+    return {
+      ok: true,
+      message: result.reversedJournals.length > 0
+        ? `Undone — reversal ${result.reversedJournals.join(', ')} posted and the line is back in review.`
+        : 'Undone — the line is back in review.',
+      ref: result.reversedJournals[0],
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+
 
 /** Exclude a feed line with a reason. */
 export async function excludeFeedLineAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
@@ -395,15 +627,124 @@ export async function excludeFeedLineAction(_prev: AccountingActionState, form: 
   }
 }
 
+/**
+ * Smart-categorise: code one OR many statement lines to a GL account in one go.
+ *
+ *   · `feedLineIds` (repeated or comma-separated) selects the lines.
+ *   · `accountId` forces ONE account for every line; omit it and the engine
+ *     proposes each line's own account (`suggestCategorisations`), and only
+ *     lines whose proposal is at least `minConfidencePct` are posted.
+ *   · `mode=SUGGEST_ONLY` returns the proposals without touching the ledger.
+ *
+ * Every posted line goes through `categorizeLineWorkflow` — its own
+ * transaction, its own SELECT … FOR UPDATE, its own trace code and journal.
+ * A failure on one line never rolls back the others; the result says exactly
+ * which lines failed and why.
+ */
+export async function categoriseSmartAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
+  try {
+    const session = await actingSession('accounting.capture');
+    const rawIds = [
+      ...form.getAll('feedLineIds').flatMap((v) => String(v).split(',')),
+      ...(num(form, 'feedLineId') ? [num(form, 'feedLineId')] : []),
+    ].map((v) => v.trim()).filter(Boolean);
+    const feedLineIds = [...new Set(rawIds)];
+    if (feedLineIds.length === 0) return { error: 'Select at least one statement line.' };
+    if (feedLineIds.length > 500) return { error: 'Select at most 500 lines in one pass — split the bulk action.' };
+
+    const forcedAccountId = num(form, 'accountId');
+    const basis = num(form, 'basis'); // 'RULE' | 'PLAYBOOK' | 'HISTORY' | ''
+    const minConfidencePct = Math.max(0, Math.min(100, Number(num(form, 'minConfidencePct') || '85')));
+    const taxCodeId = num(form, 'taxCodeId') || null;
+    const divisionRaw = num(form, 'division');
+    const division = (divisionRaw === 'AGRO_EXPORT' || divisionRaw === 'POULTRY_FARM' || divisionRaw === 'CORPORATE_HQ' ? divisionRaw : 'CORPORATE_HQ') as BusinessDivision;
+    const suggestOnly = num(form, 'mode') === 'SUGGEST_ONLY';
+
+    const lines = await rootDb.bankStatementFeedLine.findMany({
+      where: { id: { in: feedLineIds }, status: 'FOR_REVIEW' },
+      select: { id: true, traceCode: true, bankAccountId: true, txDate: true, direction: true, amount: true, externalReference: true, description: true },
+    });
+    if (lines.length === 0) return { error: 'None of the selected lines are still waiting for review — refresh the page.' };
+
+    // One account for all, or a per-line proposal from the engine.
+    const proposals = forcedAccountId ? new Map() : await suggestCategorisations(lines.map((l) => ({
+      id: l.id, bankAccountId: l.bankAccountId, txDate: l.txDate, direction: String(l.direction),
+      amount: l.amount, externalReference: l.externalReference, description: l.description,
+    })));
+
+    let posted = 0;
+    const failures: string[] = [];
+    const skipped: string[] = [];
+    for (const l of lines) {
+      const ref = l.traceCode ?? l.id.slice(0, 8);
+      let accountId = forcedAccountId;
+      let proposalTaxCodeId: string | null = null;
+      let basisUsed = forcedAccountId ? 'MANUAL' : '';
+      if (!accountId) {
+        const p = proposals.get(l.id);
+        if (!p) { skipped.push(ref); continue; }
+        if (basis && p.basis !== basis) { skipped.push(ref); continue; }
+        if (p.confidencePct < minConfidencePct) { skipped.push(ref); continue; }
+        accountId = p.accountId;
+        proposalTaxCodeId = p.taxCodeId ?? null;
+        basisUsed = p.basis;
+      }
+      try {
+        await categorizeLineWorkflow({
+          feedLineId: l.id,
+          allocations: [{
+            accountId, lineNo: 1, division, amountNgn: Number(l.amount).toFixed(2),
+            taxCodeId: taxCodeId ?? proposalTaxCodeId, memo: l.description.slice(0, 120),
+          }],
+        }, { userId: session.userId, role: session.role });
+        posted += 1;
+      } catch (err) {
+        // per-line failure: keep going, report exactly which line failed.
+        failures.push(`${ref}: ${describeActionError(err)}`);
+      }
+      void basisUsed;
+    }
+
+    revalidateAccounting();
+    if (suggestOnly) {
+      return {
+        ok: true,
+        message: `Proposed ${proposals.size} of ${lines.length} line(s) — ${skipped.length} had no confident match.`,
+      };
+    }
+    if (posted === 0) {
+      return {
+        error: failures.length > 0
+          ? `No line was categorised. ${failures.slice(0, 3).join(' · ')}`
+          : 'No line met the confidence threshold — lower it or pick the account yourself.',
+      };
+    }
+    const tail = failures.length > 0 ? ` ${failures.length} failed (${failures.slice(0, 2).join(' · ')}).` : '';
+    const skipTail = skipped.length > 0 ? ` ${skipped.length} skipped for low confidence.` : '';
+    return {
+      ok: true,
+      message: `Categorised ${posted} statement line${posted === 1 ? '' : 's'}${forcedAccountId ? ' to the chosen account' : ' using the automation'}.${skipTail}${tail}`,
+    };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
 /** Undo a categorisation (voids the journal, returns the line to review). */
 export async function undoCategorizeFeedLineAction(_prev: AccountingActionState, form: FormData): Promise<AccountingActionState> {
   try {
     const session = await actingSession('accounting.capture');
     const feedLineId = num(form, 'feedLineId');
     if (!feedLineId) return { error: 'Choose a statement line.' };
-    await undoCategorizeFeedLine({ feedLineId }, { userId: session.userId, role: session.role });
-    revalidatePath('/accounting/bank-feeds');
-    return { ok: true, message: 'Categorisation undone.' };
+    const result = await undoResolutionWorkflow({ feedLineId }, { userId: session.userId, role: session.role });
+    revalidateAccounting();
+    return {
+      ok: true,
+      message: result.reversedJournals.length > 0
+        ? `Undone — reversal ${result.reversedJournals.join(', ')} posted; the line is back in review.`
+        : 'Categorisation undone.',
+      ref: result.reversedJournals[0],
+    };
   } catch (e) {
     return { error: describeActionError(e) };
   }
@@ -493,6 +834,7 @@ export async function createBankFeedRuleAction(_prev: AccountingActionState, for
           matchMode: (num(form, 'matchMode') || 'CONTAINS') as never,
           matchPattern: matchPattern.slice(0, 200),
           actionType: (num(form, 'actionType') || 'CATEGORIZE') as never,
+          autoConfirm: num(form, 'autoConfirm') === '1',
           targetAccountId: num(form, 'targetAccountId') || null,
           targetDivision: division(form, 'targetDivision'),
           taxCodeId: num(form, 'taxCodeId') || null,
