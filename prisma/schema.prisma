@@ -402,6 +402,8 @@ model User {
   approvedCustomerCredits    CustomerCreditNote[]       @relation("CustomerCreditApprovedBy")
   createdBudgets             BudgetHeader[]             @relation("BudgetCreatedBy")
   approvedBudgets            BudgetHeader[]             @relation("BudgetApprovedBy")
+  createdSharedDocumentLinks  SharedDocumentLink[]       @relation("SharedDocumentCreatedBy")
+  revokedSharedDocumentLinks  SharedDocumentLink[]       @relation("SharedDocumentRevokedBy")
 
   @@index([role, isActive])
   @@map("users")
@@ -3114,4 +3116,61 @@ model BankReconciliation {
   @@index([bankAccountId, statementEndDate])
   @@index([status])
   @@map("bank_reconciliations")
+}
+
+/// ============================================================================
+///  SHARED DOCUMENT LINKS (0025) — branded, tokenised document portal
+/// ----------------------------------------------------------------------------
+///  One row per "Generate & Copy" share link. The raw token never lands in the
+///  database: only the SHA-256 hash of the 32-byte base64url token is stored
+///  (`token_hash`, unique), so a leaked table row cannot be replayed as a URL.
+///
+///  `share_ref` is the human-verifiable reference printed on the recipient's
+///  screen ("SHR-2612-0041") — a caller can confirm the paper they hold against
+///  the register without ever seeing the secret.
+///
+///  Lifecycle: created → viewed (view_count / last_viewed_at) → expired
+///  (expires_at in the past) or revoked (revoked_at + revoked_by_id). Rows are
+///  never deleted; the audit trail keeps both the CREATED and REVOKED events.
+/// ============================================================================
+model SharedDocumentLink {
+  id               String    @id @default(uuid()) @db.Uuid
+  /// SHA-256 hex digest of the 32-byte base64url token — the only copy kept.
+  tokenHash        String    @unique @map("token_hash") @db.VarChar(64)
+  /// Human-readable share reference, e.g. `SHR-2612-0041`.
+  shareRef         String    @unique @map("share_ref") @db.VarChar(40)
+  /// Catalogue document type, e.g. `po-invoice`, `bank-instruction`.
+  documentKind     String    @map("document_kind") @db.VarChar(60)
+  /// Source record family the document was rendered from, e.g. `PURCHASE_ORDER`.
+  sourceEntityType String    @map("source_entity_type") @db.VarChar(60)
+  /// Source record id (uuid as text) — never a token.
+  sourceEntityId   String    @map("source_entity_id") @db.VarChar(80)
+  /// Title shown in the recipient's portal and in the active-links list.
+  title            String    @db.VarChar(200)
+  /// Free-text label of who the link was prepared for ("DHL Lagos — Ops").
+  recipientLabel   String?   @map("recipient_label") @db.VarChar(160)
+  /// bcrypt hash of the optional 6-digit PIN, null when no PIN was set.
+  pinCodeHash      String?   @map("pin_code_hash") @db.VarChar(255)
+  /// Whether the recipient portal offers the Download PDF action.
+  allowPdfDownload Boolean   @default(true) @map("allow_pdf_download")
+  /// Links are inert once this instant passes. Null = never expires.
+  expiresAt        DateTime? @map("expires_at") @db.Timestamptz(6)
+  /// Set on revoke; the row is retained for the register and the audit chain.
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz(6)
+  revokedById      String?   @map("revoked_by_id") @db.Uuid
+  /// Number of successful opens (post-PIN) — one increment per session open.
+  viewCount        Int       @default(0) @map("view_count")
+  lastViewedAt     DateTime? @map("last_viewed_at") @db.Timestamptz(6)
+  createdById      String    @map("created_by_id") @db.Uuid
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy User  @relation("SharedDocumentCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  revokedBy User? @relation("SharedDocumentRevokedBy", fields: [revokedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([documentKind, sourceEntityId])
+  @@index([createdById, createdAt(sort: Desc)])
+  @@index([expiresAt])
+  @@index([revokedAt])
+  @@map("shared_document_links")
 }

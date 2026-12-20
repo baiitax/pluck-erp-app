@@ -470,7 +470,8 @@ export const ModelName = {
   BudgetHeader: 'BudgetHeader',
   BudgetLine: 'BudgetLine',
   BankTransaction: 'BankTransaction',
-  BankReconciliation: 'BankReconciliation'
+  BankReconciliation: 'BankReconciliation',
+  SharedDocumentLink: 'SharedDocumentLink'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -486,7 +487,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -5966,6 +5967,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SharedDocumentLink: {
+      payload: Prisma.$SharedDocumentLinkPayload<ExtArgs>
+      fields: Prisma.SharedDocumentLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SharedDocumentLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SharedDocumentLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SharedDocumentLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SharedDocumentLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SharedDocumentLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SharedDocumentLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SharedDocumentLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SharedDocumentLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SharedDocumentLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        update: {
+          args: Prisma.SharedDocumentLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SharedDocumentLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SharedDocumentLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SharedDocumentLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SharedDocumentLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedDocumentLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SharedDocumentLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSharedDocumentLink>
+        }
+        groupBy: {
+          args: Prisma.SharedDocumentLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SharedDocumentLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SharedDocumentLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SharedDocumentLinkCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7614,6 +7689,30 @@ export const BankReconciliationScalarFieldEnum = {
 export type BankReconciliationScalarFieldEnum = (typeof BankReconciliationScalarFieldEnum)[keyof typeof BankReconciliationScalarFieldEnum]
 
 
+export const SharedDocumentLinkScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  shareRef: 'shareRef',
+  documentKind: 'documentKind',
+  sourceEntityType: 'sourceEntityType',
+  sourceEntityId: 'sourceEntityId',
+  title: 'title',
+  recipientLabel: 'recipientLabel',
+  pinCodeHash: 'pinCodeHash',
+  allowPdfDownload: 'allowPdfDownload',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  revokedById: 'revokedById',
+  viewCount: 'viewCount',
+  lastViewedAt: 'lastViewedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SharedDocumentLinkScalarFieldEnum = (typeof SharedDocumentLinkScalarFieldEnum)[keyof typeof SharedDocumentLinkScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8781,6 +8880,7 @@ export type GlobalOmitConfig = {
   budgetLine?: Prisma.BudgetLineOmit
   bankTransaction?: Prisma.BankTransactionOmit
   bankReconciliation?: Prisma.BankReconciliationOmit
+  sharedDocumentLink?: Prisma.SharedDocumentLinkOmit
 }
 
 /* Types for Logging */

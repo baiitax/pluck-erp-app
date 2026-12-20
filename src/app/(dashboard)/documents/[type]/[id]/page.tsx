@@ -8,6 +8,7 @@ import DocumentToolbar from '@/components/documents/DocumentToolbar';
 import DocumentPreviewDrawer from '@/components/documents/DocumentPreviewDrawer';
 import PdfLink from '@/components/ui/PdfLink';
 import ShareSnapshotButton from '@/components/documents/ShareSnapshotButton';
+import ShareDocumentButton from '@/components/documents/ShareDocumentButton';
 import DataUnavailable from '@/components/ui/DataUnavailable';
 import { findDoc } from '@/lib/documents/registry';
 import { bodyTitle, isExportSheetType, loadDocumentBody } from '@/lib/documents/body';
@@ -62,6 +63,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ type:
               caption="Download PDF"
             />
           )}
+          <ShareDocumentButton kind={definition.type} sourceId={id} title={definition.label} />
           <ShareSnapshotButton type={definition.type} id={id} />
           {res.ok && pdfHref && (
             <DocumentPreviewDrawer

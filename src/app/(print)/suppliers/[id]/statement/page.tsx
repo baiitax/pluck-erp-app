@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import DataUnavailable from '@/components/ui/DataUnavailable';
+import PluckLetterheadWebSheet from '@/components/documents/PluckLetterheadWebSheet';
 import PrintToolbar from '@/components/ui/PrintToolbar';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -42,21 +43,18 @@ export default async function SupplierStatementPrintPage({ params }: { params: P
   return (
     <>
       <PrintToolbar backHref={`/suppliers/${id}`} backLabel="Supplier" title={`Statement — ${s.name}`} />
-      <article className="cfo-card bg-white p-8 print:border-0 print:p-0 print:shadow-none">
-        <header className="flex items-start justify-between border-b-2 border-cfo-navy pb-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cfo-muted">Pluck Agro Allied Limited</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-cfo-navy">SUPPLIER STATEMENT OF ACCOUNT</h1>
-            <p className="mt-0.5 text-[12px] text-cfo-muted">Advances (asset) and approved deliveries (trade creditor)</p>
-          </div>
-          <div className="text-right text-[12px]">
-            <p className="text-[15px] font-bold text-cfo-navy">{s.name}</p>
-            {s.legacySupplierCode && <p className="text-cfo-muted">Legacy: <span className="font-mono">{s.legacySupplierCode}</span></p>}
-            <p className="text-cfo-muted">As at: <b className="text-cfo-ink">{new Date().toLocaleDateString('en-GB')}</b></p>
-          </div>
-        </header>
+      <PluckLetterheadWebSheet
+        docType="Supplier Statement of Account"
+        reference={s.legacySupplierCode ?? s.name}
+        date={new Date().toLocaleDateString('en-GB')}
+        footerNote="Statement is computed from approved ledger rows only."
+      >
+        <section className="flex flex-wrap items-center justify-between gap-2 border-b border-cfo-line pb-3">
+          <p className="text-[13px] font-bold text-cfo-navy">{s.name}</p>
+          <p className="text-[10px] text-cfo-muted">Advances (asset) and approved deliveries (trade creditor) · As at {new Date().toLocaleDateString('en-GB')}</p>
+        </section>
 
-        <section className="mt-5 grid grid-cols-4 gap-4 text-center">
+        <section className="mt-4 grid grid-cols-4 gap-3 text-center">
           {[
             { label: 'Prepaid Advance (Asset)', value: moneyNGN(ledger.prepaidAdvanceNgn), cls: 'text-cfo-green' },
             { label: 'Trade Creditor (Liability)', value: moneyNGN(ledger.tradeCreditorNgn), cls: 'text-cfo-orange' },
@@ -70,7 +68,7 @@ export default async function SupplierStatementPrintPage({ params }: { params: P
           ))}
         </section>
 
-        <table className="cfo-table mt-6">
+        <table className="cfo-table mt-5">
           <thead>
             <tr><th>Date</th><th>Reference</th><th>Kind</th><th>Detail</th><th className="text-right">Advance</th><th className="text-right">Delivered</th><th className="text-right">Adv. balance</th><th className="text-right">Creditor</th></tr>
           </thead>
@@ -80,7 +78,7 @@ export default async function SupplierStatementPrintPage({ params }: { params: P
               return (
                 <tr key={`${e.ref}-${i}`}>
                   <td>{e.date.toLocaleDateString('en-GB')}</td>
-                  <td className="font-mono text-[10.5px]">{e.ref}</td>
+                  <td className="num text-[10.5px]">{e.ref}</td>
                   <td>{e.kind}</td>
                   <td className="text-[10.5px] text-cfo-muted">{meta?.product ?? ''}{meta?.qty ? ` · ${meta.qty}` : ''}</td>
                   <td className="cfo-num">{e.advanceDeltaNgn.isZero() ? '—' : moneyNGN(e.advanceDeltaNgn, { code: false })}</td>
@@ -93,7 +91,7 @@ export default async function SupplierStatementPrintPage({ params }: { params: P
           </tbody>
         </table>
 
-        <section className="mt-12 grid grid-cols-2 gap-10 text-[11px]">
+        <section className="mt-12 grid grid-cols-2 gap-10 text-[10.5px]">
           {['Prepared by (Accounts)', 'Acknowledged by Supplier'].map((label) => (
             <div key={label}>
               <div className="h-12 border-b border-cfo-ink" />
@@ -102,11 +100,7 @@ export default async function SupplierStatementPrintPage({ params }: { params: P
             </div>
           ))}
         </section>
-
-        <footer className="mt-8 border-t border-cfo-line pt-3 text-[10px] text-cfo-muted">
-          Generated {new Date().toLocaleString('en-GB')} · Pluck Agro Allied Limited ERP · Statement is computed from approved ledger rows only.
-        </footer>
-      </article>
+      </PluckLetterheadWebSheet>
     </>
   );
 }

@@ -124,7 +124,8 @@ export const ModelName = {
   BudgetHeader: 'BudgetHeader',
   BudgetLine: 'BudgetLine',
   BankTransaction: 'BankTransaction',
-  BankReconciliation: 'BankReconciliation'
+  BankReconciliation: 'BankReconciliation',
+  SharedDocumentLink: 'SharedDocumentLink'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1750,6 +1751,30 @@ export const BankReconciliationScalarFieldEnum = {
 } as const
 
 export type BankReconciliationScalarFieldEnum = (typeof BankReconciliationScalarFieldEnum)[keyof typeof BankReconciliationScalarFieldEnum]
+
+
+export const SharedDocumentLinkScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  shareRef: 'shareRef',
+  documentKind: 'documentKind',
+  sourceEntityType: 'sourceEntityType',
+  sourceEntityId: 'sourceEntityId',
+  title: 'title',
+  recipientLabel: 'recipientLabel',
+  pinCodeHash: 'pinCodeHash',
+  allowPdfDownload: 'allowPdfDownload',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  revokedById: 'revokedById',
+  viewCount: 'viewCount',
+  lastViewedAt: 'lastViewedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SharedDocumentLinkScalarFieldEnum = (typeof SharedDocumentLinkScalarFieldEnum)[keyof typeof SharedDocumentLinkScalarFieldEnum]
 
 
 export const SortOrder = {

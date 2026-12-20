@@ -21,6 +21,7 @@ import PluckAgroLogo from '@/components/brand/PluckAgroLogo';
 import { NAV_SECTIONS, type NavIconName } from '@/lib/nav';
 import { ROLE_LANDING } from '@/lib/route-access';
 import type { Role } from '@/lib/rbac';
+import PortalModeToggle, { type PortalBadgesProp } from '@/components/layout/PortalModeToggle';
 
 const ICONS: Record<NavIconName, IconType> = {
   dashboard: BsSpeedometer2, stock: BsBoxSeam, milling: BsDroplet, liquidity: BsWater,
@@ -45,6 +46,7 @@ const ICONS: Record<NavIconName, IconType> = {
 interface SidebarProps {
   userName: string; userRole: string; roleKey: string; allowedHrefs: string[];
   pendingCounts: Record<string, number | null>;
+  portalBadges?: PortalBadgesProp;
   mobileOpen: boolean; onCloseMobile: () => void; rail: boolean; onToggleRail: () => void;
 }
 interface Flyout { id: string; top: number; left: number }
@@ -57,7 +59,7 @@ function PendingBadge({ href, counts }: { href: string; counts: Record<string, n
   return <span aria-label={`${value} pending`} className="num ml-auto rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{value}</span>;
 }
 
-export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pendingCounts, mobileOpen, onCloseMobile, rail, onToggleRail }: SidebarProps) {
+export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pendingCounts, portalBadges, mobileOpen, onCloseMobile, rail, onToggleRail }: SidebarProps) {
   const pathname = usePathname() ?? '/';
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [flyout, setFlyout] = useState<Flyout | null>(null);
@@ -66,7 +68,16 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pen
   const trigger = useRef<HTMLElement | null>(null);
   const suppressFocusOpen = useRef(false);
   const allowed = new Set(allowedHrefs);
-  const sections = NAV_SECTIONS.map(section => ({ ...section, items: section.items.filter(item => allowed.has(item.href)) })).filter(section => section.items.length > 0);
+  const baseSections = NAV_SECTIONS.map(section => ({ ...section, items: section.items.filter(item => allowed.has(item.href)) })).filter(section => section.items.length > 0);
+  // Portal mode: CFO/DIRECTOR in the Accounting & Recon mode see the accounting
+  // suite FIRST in the rail; every other order is unchanged. ACCOUNTANT already
+  // has accounting-only navigation, so nothing to re-order for that role.
+  const showPortalToggle = (roleKey === 'DIRECTOR' || roleKey === 'CFO') && Boolean(portalBadges);
+  const isAccountingRoute = pathname === '/accounting' || pathname.startsWith('/accounting/');
+  const accountingFirst = showPortalToggle && isAccountingRoute;
+  const sections = accountingFirst
+    ? [...baseSections].sort((a, b) => (a.id === 'accounting' ? -1 : b.id === 'accounting' ? 1 : 0))
+    : baseSections;
   const activeHref = sections.flatMap(section => section.items).filter(item => item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const initials = userName.split(' ').filter(Boolean).map(part => part[0]).slice(0, 2).join('').toUpperCase() || 'PA';
   const isRail = rail && !mobileOpen;
@@ -126,6 +137,9 @@ export default function Sidebar({ userName, userRole, roleKey, allowedHrefs, pen
           </Link>
           {!isRail && <button type="button" onClick={onCloseMobile} className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/5 lg:hidden" aria-label="Close navigation"><BsX size={20} /></button>}
         </div>
+        {!isRail && showPortalToggle && roleKey && portalBadges ? (
+          <div className="px-3 pt-4"><PortalModeToggle roleKey={roleKey} variant="sidebar" badges={portalBadges} /></div>
+        ) : null}
         {!isRail && <div className="px-5 pt-5 pb-1"><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Your workspace</p><p className="mt-1 text-xs text-slate-400">Pages available to your role</p></div>}
         <nav aria-label="Primary" onScroll={() => setFlyout(null)} className={`cfo-scrollbar flex-1 overflow-y-auto py-4 ${isRail ? 'px-2' : 'px-3'}`}>
           {sections.map(section => {

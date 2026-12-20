@@ -6,6 +6,7 @@ import { BsBell, BsBoxArrowLeft, BsList, BsSearch } from 'react-icons/bs';
 import { logoutAction } from '@/actions/auth-actions';
 import { NAV_SECTIONS } from '@/lib/nav';
 import QuickAccountingEntryMenu from '@/components/accounting/QuickAccountingEntryMenu';
+import PortalModeToggle, { type PortalBadgesProp } from '@/components/layout/PortalModeToggle';
 
 /** Resolve the section + item label for the current route (breadcrumb). */
 function useBreadcrumb(): { section: string; page: string } {
@@ -19,7 +20,7 @@ function useBreadcrumb(): { section: string; page: string } {
 }
 
 export default function Topbar({
-  onOpenMobile, fx, pendingApprovals, periodStatus,
+  onOpenMobile, fx, pendingApprovals, periodStatus, roleKey, portalBadges,
 }: {
   onOpenMobile?: () => void;
   /** Closing FX, read from the fx_rates ledger by the dashboard layout. */
@@ -27,9 +28,14 @@ export default function Topbar({
   pendingApprovals?: number;
   /** Real state of the reporting period, resolved server-side by the layout. */
   periodStatus?: { status: 'OPEN' | 'CLOSED' | 'UPCOMING'; label: string; windowLabel?: string };
+  /** Role key — only DIRECTOR and CFO see the portal-mode toggle. */
+  roleKey?: string;
+  /** Accounting-mode badge total from the server layout. */
+  portalBadges?: PortalBadgesProp;
 }) {
   const { section, page } = useBreadcrumb();
   const isAccountingRoute = (usePathname() ?? '').startsWith('/accounting');
+  const showPortalToggle = (roleKey === 'DIRECTOR' || roleKey === 'CFO') && Boolean(portalBadges);
 
   return (
     <header
@@ -65,6 +71,9 @@ export default function Topbar({
       </button>
 
       <div className="flex items-center gap-2">
+        {showPortalToggle && roleKey && portalBadges ? (
+          <PortalModeToggle roleKey={roleKey} variant="topbar" badges={portalBadges} />
+        ) : null}
         {fx && (
           <span
             className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 sm:inline-flex"

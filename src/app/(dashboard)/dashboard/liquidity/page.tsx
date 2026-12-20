@@ -86,6 +86,20 @@ export default async function LiquidityPage({
         use.
       </p>
 
+      {/* Cross-mode deep links (portal swap between Executive Control and Accounting & Recon).
+          Print-hidden: this is navigation chrome, not part of the report. */}
+      <nav aria-label="Go to the accounting view" className="flex flex-wrap items-center gap-2 print:hidden">
+        <Link href="/accounting/reconciliation" className="rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0A6B2C] shadow-sm hover:bg-[#0C8838]/10">
+          Reconcile / Feeds →
+        </Link>
+        <Link href="/accounting" className="rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-cfo-ink shadow-sm hover:bg-slate-50">
+          Accounting &amp; Recon mode
+        </Link>
+        <Link href="/treasury/banks" className="rounded-lg border border-cfo-line bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-cfo-ink shadow-sm hover:bg-slate-50">
+          Bank accounts →
+        </Link>
+      </nav>
+
       {!result.ok ? (
         <FinancialFailSafe source="The liquidity position" detail={result.error} onRetryHref="/dashboard/liquidity" />
       ) : (

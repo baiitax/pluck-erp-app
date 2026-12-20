@@ -9,6 +9,7 @@ import { visibleNavigation } from '@/lib/nav';
 import { ROLE_LABEL } from '@/lib/rbac';
 import { readSidebarRail } from '@/lib/sidebar-preference';
 import { getSidebarPendingCounts } from '@/lib/sidebar-pending';
+import { getPortalBadges } from '@/lib/portal-mode';
 import { defaultYearFor, parseSeason, periodStatus, resolvePeriod } from '@/lib/period';
 import { currentFiscalPeriod, fiscalPeriodPill } from '@/services/fiscal-period';
 
@@ -33,6 +34,9 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   // Each protected page enforces the rotation flag using its own server guard.
   const allowedHrefs = user.mustChangePassword ? [] : visibleNavigation(user.role).flatMap((s) => s.items.map((i) => i.href));
   const pendingCounts = await getSidebarPendingCounts(allowedHrefs);
+  // Accounting-mode badge total for the CFO/DIRECTOR portal toggle:
+  // forReviewFeedLines + draftReconciliations + pendingManualJournals.
+  const portalBadges = await getPortalBadges(allowedHrefs);
   // Closing FX for the header ticker — read only, never invented: if there is no
   // rate on or before today the pill simply does not render.
   const fx = await db.fxRate
@@ -60,6 +64,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       allowedHrefs={allowedHrefs}
       initialRail={rail}
       pendingCounts={pendingCounts}
+      portalBadges={portalBadges}
       fx={fx ? { rate: Number(fx.rateNgnPerUsd).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), asOf: fx.effectiveDate.toISOString().slice(0, 10) } : null}
       pendingApprovals={Object.values(pendingCounts).reduce<number>((sum, value) => sum + (value ?? 0), 0)}
       periodStatus={periodInfo}

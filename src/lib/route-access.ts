@@ -31,8 +31,16 @@ export const ROLE_LANDING: Record<Role, string> = {
   FARM_MANAGER: '/farm',
 };
 
-/** Paths that never require authentication. */
-const PUBLIC_PREFIXES: readonly string[] = ['/login', '/forgot-password', '/reset-password'];
+/**
+ * Paths that never require authentication.
+ *
+ * `/share/*` is the recipient portal: a tokenised, read-only branded link the
+ * holder opens WITHOUT a session. The token itself is the credential (32 bytes
+ * of randomness, hashed at rest, optionally PIN-gated) — the portal resolves
+ * the link server-side and never widens an in-app permission. It is public on
+ * purpose, like the R2 snapshot it replaces.
+ */
+const PUBLIC_PREFIXES: readonly string[] = ['/login', '/forgot-password', '/reset-password', '/share'];
 
 /** Prefixes that are always reachable for an authenticated user. */
 const ALWAYS_ALLOWED_PREFIXES: readonly string[] = ['/profile'];

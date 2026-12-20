@@ -474,3 +474,22 @@ export type BankTransaction = Prisma.BankTransactionModel
  * A tick-to-clear bank reconciliation session.
  */
 export type BankReconciliation = Prisma.BankReconciliationModel
+/**
+ * Model SharedDocumentLink
+ * ============================================================================
+ * SHARED DOCUMENT LINKS (0025) — branded, tokenised document portal
+ * ----------------------------------------------------------------------------
+ * One row per "Generate & Copy" share link. The raw token never lands in the
+ * database: only the SHA-256 hash of the 32-byte base64url token is stored
+ * (`token_hash`, unique), so a leaked table row cannot be replayed as a URL.
+ * 
+ * `share_ref` is the human-verifiable reference printed on the recipient's
+ * screen ("SHR-2612-0041") — a caller can confirm the paper they hold against
+ * the register without ever seeing the secret.
+ * 
+ * Lifecycle: created → viewed (view_count / last_viewed_at) → expired
+ * (expires_at in the past) or revoked (revoked_at + revoked_by_id). Rows are
+ * never deleted; the audit trail keeps both the CREATED and REVOKED events.
+ * ============================================================================
+ */
+export type SharedDocumentLink = Prisma.SharedDocumentLinkModel

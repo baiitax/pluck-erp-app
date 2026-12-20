@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import DataUnavailable from '@/components/ui/DataUnavailable';
+import PluckLetterheadWebSheet from '@/components/documents/PluckLetterheadWebSheet';
 import PrintToolbar from '@/components/ui/PrintToolbar';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -37,48 +38,39 @@ export default async function WaybillPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <PrintToolbar backHref="/logistics/dispatches" backLabel="Dispatches" title={`Waybill ${d.waybillNo}`} />
-      <article className="cfo-card bg-white p-8 print:border-0 print:p-0 print:shadow-none">
-        {/* Letterhead */}
-        <header className="flex items-start justify-between border-b-2 border-cfo-navy pb-4">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cfo-muted">Pluck Agro Allied Limited</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-cfo-navy">WAYBILL / DELIVERY NOTE</h1>
-            <p className="mt-0.5 text-[12px] text-cfo-muted">Gum Arabic Processing &amp; Export · Kano · Lagos Port</p>
-          </div>
-          <div className="text-right text-[12px]">
-            <p className="font-mono text-[15px] font-bold text-cfo-navy">{d.waybillNo}</p>
-            <p className="text-cfo-muted">Tracking: <span className="font-mono font-semibold text-cfo-ink">{d.trackingRef}</span></p>
-            <p className="text-cfo-muted">Date: <b className="text-cfo-ink">{d.dispatchDate.toLocaleDateString('en-GB')}</b></p>
-            {d.purchaseOrder && <p className="text-cfo-muted">PO: <span className="font-mono font-semibold text-cfo-ink">{d.purchaseOrder.poNumber}</span></p>}
-          </div>
-        </header>
-
+      <PluckLetterheadWebSheet
+        docType="Waybill / Delivery Note"
+        reference={d.waybillNo}
+        date={d.dispatchDate.toLocaleDateString('en-GB')}
+        footerNote="This document is mass-balanced against the stock ledger."
+      >
         {/* Parties */}
-        <section className="mt-5 grid grid-cols-2 gap-6 text-[12px]">
+        <section className="grid grid-cols-2 gap-6 text-[11px]">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cfo-muted">Consignor</p>
+            <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-cfo-muted">Consignor</p>
             <p className="mt-1 font-bold text-cfo-ink">Pluck Agro Allied Limited</p>
             <p className="text-cfo-muted">Kano Main Processing Plant</p>
             <p className="mt-1 text-cfo-muted">Agent: {d.agentName} · {d.agentPhone}</p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cfo-muted">Consignee</p>
+            <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-cfo-muted">Consignee</p>
             <p className="mt-1 font-bold text-cfo-ink">{d.customer.companyName ?? d.customer.buyerName}</p>
             <p className="text-cfo-muted">{[d.customer.addressLine1, d.customer.city, d.customer.state, d.customer.country].filter(Boolean).join(', ') || '—'}</p>
             <p className="text-cfo-muted">{d.customer.phone ?? ''}</p>
+            <p className="mt-1 text-cfo-muted">Tracking: <span className="num font-semibold text-cfo-ink">{d.trackingRef}</span>{d.purchaseOrder ? <> · PO: <span className="num font-semibold text-cfo-ink">{d.purchaseOrder.poNumber}</span></> : null}</p>
           </div>
         </section>
 
         {/* Goods */}
-        <table className="cfo-table mt-6">
+        <table className="cfo-table mt-5">
           <thead>
             <tr><th>Description of goods</th><th>Batch</th><th>Container</th><th className="text-right">Bags</th><th className="text-right">Net weight</th><th className="text-right">Metric tonnes</th></tr>
           </thead>
           <tbody>
             <tr>
               <td className="font-semibold text-cfo-ink">{d.product.name} <span className="text-cfo-muted">({d.product.legacyCode} · {d.product.grade.replaceAll('_', '-')})</span></td>
-              <td className="font-mono text-[11px]">{d.batchNo}</td>
-              <td className="font-mono text-[11px]">{d.containerNo ?? '—'}</td>
+              <td className="num text-[10.5px]">{d.batchNo}</td>
+              <td className="num text-[10.5px]">{d.containerNo ?? '—'}</td>
               <td className="cfo-num">{d.bagsCount}</td>
               <td className="cfo-num font-bold">{kgFormat(d.qtyKg)}</td>
               <td className="cfo-num">{mtFormat(d.qtyKg)}</td>
@@ -87,9 +79,9 @@ export default async function WaybillPage({ params }: { params: Promise<{ id: st
         </table>
 
         {/* Transport */}
-        <section className="mt-6 grid grid-cols-2 gap-x-6 gap-y-2 text-[12px]">
-          <div className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-1 rounded-lg border border-cfo-line bg-cfo-surface-2 p-3">
-            <p><span className="text-cfo-muted">Truck no.:</span> <b className="font-mono">{d.truckNo}</b></p>
+        <section className="mt-5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1 rounded-lg border border-cfo-line bg-cfo-surface-2 p-3 text-[11px]">
+            <p><span className="text-cfo-muted">Truck no.:</span> <b className="num">{d.truckNo}</b></p>
             <p><span className="text-cfo-muted">Expected arrival:</span> <b>{d.expectedArrivalDate ? d.expectedArrivalDate.toLocaleDateString('en-GB') : '—'}</b></p>
             <p><span className="text-cfo-muted">Driver:</span> <b>{d.driverName}</b> · {d.driverPhone}</p>
             <p><span className="text-cfo-muted">Escort:</span> <b>{d.escortName ?? '—'}</b>{d.escortPhone ? ` · ${d.escortPhone}` : ''}</p>
@@ -98,10 +90,10 @@ export default async function WaybillPage({ params }: { params: Promise<{ id: st
           </div>
         </section>
 
-        {d.notes && <p className="mt-4 text-[11px] text-cfo-muted"><b className="text-cfo-ink">Notes:</b> {d.notes}</p>}
+        {d.notes && <p className="mt-3 text-[10.5px] text-cfo-muted"><b className="text-cfo-ink">Notes:</b> {d.notes}</p>}
 
         {/* Signatures */}
-        <section className="mt-12 grid grid-cols-3 gap-8 text-[11px]">
+        <section className="mt-12 grid grid-cols-3 gap-8 text-[10.5px]">
           {['Consignor (Pluck Agro)', 'Driver / Carrier', 'Consignee (Received in good order)'].map((label) => (
             <div key={label}>
               <div className="h-12 border-b border-cfo-ink" />
@@ -110,11 +102,7 @@ export default async function WaybillPage({ params }: { params: Promise<{ id: st
             </div>
           ))}
         </section>
-
-        <footer className="mt-8 border-t border-cfo-line pt-3 text-[10px] text-cfo-muted">
-          Generated {new Date().toLocaleString('en-GB')} · Pluck Agro Allied Limited ERP · This document is mass-balanced against the stock ledger.
-        </footer>
-      </article>
+      </PluckLetterheadWebSheet>
     </>
   );
 }

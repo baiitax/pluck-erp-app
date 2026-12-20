@@ -348,6 +348,8 @@ export type UserWhereInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteListRelationFilter
   createdBudgets?: Prisma.BudgetHeaderListRelationFilter
   approvedBudgets?: Prisma.BudgetHeaderListRelationFilter
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkListRelationFilter
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -439,6 +441,8 @@ export type UserOrderByWithRelationInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteOrderByRelationAggregateInput
   createdBudgets?: Prisma.BudgetHeaderOrderByRelationAggregateInput
   approvedBudgets?: Prisma.BudgetHeaderOrderByRelationAggregateInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkOrderByRelationAggregateInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -533,6 +537,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   approvedCustomerCredits?: Prisma.CustomerCreditNoteListRelationFilter
   createdBudgets?: Prisma.BudgetHeaderListRelationFilter
   approvedBudgets?: Prisma.BudgetHeaderListRelationFilter
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkListRelationFilter
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkListRelationFilter
 }, "id" | "staffCode" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -662,6 +668,8 @@ export type UserCreateInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -753,6 +761,8 @@ export type UserUncheckedCreateInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUpdateInput = {
@@ -844,6 +854,8 @@ export type UserUpdateInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -935,6 +947,8 @@ export type UserUncheckedUpdateInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -2213,6 +2227,36 @@ export type UserUpdateOneWithoutApprovedBudgetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedBudgetsInput, Prisma.UserUpdateWithoutApprovedBudgetsInput>, Prisma.UserUncheckedUpdateWithoutApprovedBudgetsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedSharedDocumentLinksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSharedDocumentLinksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRevokedSharedDocumentLinksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevokedSharedDocumentLinksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedSharedDocumentLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSharedDocumentLinksInput
+  upsert?: Prisma.UserUpsertWithoutCreatedSharedDocumentLinksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedSharedDocumentLinksInput, Prisma.UserUpdateWithoutCreatedSharedDocumentLinksInput>, Prisma.UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput>
+}
+
+export type UserUpdateOneWithoutRevokedSharedDocumentLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRevokedSharedDocumentLinksInput
+  upsert?: Prisma.UserUpsertWithoutRevokedSharedDocumentLinksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRevokedSharedDocumentLinksInput, Prisma.UserUpdateWithoutRevokedSharedDocumentLinksInput>, Prisma.UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput>
+}
+
 export type UserCreateWithoutRequestedTicketsInput = {
   id?: string
   staffCode: string
@@ -2301,6 +2345,8 @@ export type UserCreateWithoutRequestedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedTicketsInput = {
@@ -2391,6 +2437,8 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedTicketsInput = {
@@ -2486,6 +2534,8 @@ export type UserCreateWithoutDecidedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutDecidedTicketsInput = {
@@ -2576,6 +2626,8 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutDecidedTicketsInput = {
@@ -2682,6 +2734,8 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
@@ -2772,6 +2826,8 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutDecidedTicketsInput = {
@@ -2873,6 +2929,8 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
@@ -2963,6 +3021,8 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedStockPurchasesInput = {
@@ -3053,6 +3113,8 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
@@ -3143,6 +3205,8 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockPurchasesInput = {
@@ -3238,6 +3302,8 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
@@ -3328,6 +3394,8 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockPurchasesInput = {
@@ -3434,6 +3502,8 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
@@ -3524,6 +3594,8 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockPurchasesInput = {
@@ -3625,6 +3697,8 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
@@ -3715,6 +3789,8 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedSupplierAdvancesInput = {
@@ -3805,6 +3881,8 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
@@ -3895,6 +3973,8 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedSupplierAdvancesInput = {
@@ -4001,6 +4081,8 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
@@ -4091,6 +4173,8 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCleaningLogsInput = {
@@ -4181,6 +4265,8 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
@@ -4271,6 +4357,8 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCleaningLogsInput = {
@@ -4366,6 +4454,8 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
@@ -4456,6 +4546,8 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCleaningLogsInput = {
@@ -4562,6 +4654,8 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
@@ -4652,6 +4746,8 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCleaningLogsInput = {
@@ -4753,6 +4849,8 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
@@ -4843,6 +4941,8 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTransfersInput = {
@@ -4933,6 +5033,8 @@ export type UserCreateWithoutCreatedTransfersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTransfersInput = {
@@ -5023,6 +5125,8 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTransfersInput = {
@@ -5129,6 +5233,8 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
@@ -5219,6 +5325,8 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCountedStockCountsInput = {
@@ -5309,6 +5417,8 @@ export type UserCreateWithoutCountedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCountedStockCountsInput = {
@@ -5399,6 +5509,8 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCountedStockCountsInput = {
@@ -5494,6 +5606,8 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
@@ -5584,6 +5698,8 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedStockCountsInput = {
@@ -5679,6 +5795,8 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
@@ -5769,6 +5887,8 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
@@ -5875,6 +5995,8 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
@@ -5965,6 +6087,8 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedStockCountsInput = {
@@ -6066,6 +6190,8 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
@@ -6156,6 +6282,8 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockCountsInput = {
@@ -6257,6 +6385,8 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
@@ -6347,6 +6477,8 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedReconciliationsInput = {
@@ -6437,6 +6569,8 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
@@ -6527,6 +6661,8 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedReconciliationsInput = {
@@ -6622,6 +6758,8 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
@@ -6712,6 +6850,8 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedReconciliationsInput = {
@@ -6818,6 +6958,8 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
@@ -6908,6 +7050,8 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedReconciliationsInput = {
@@ -7009,6 +7153,8 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
@@ -7099,6 +7245,8 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutApprovedPurchaseOrdersInput = {
@@ -7189,6 +7337,8 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
@@ -7279,6 +7429,8 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedPurchaseOrdersInput = {
@@ -7374,6 +7526,8 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
@@ -7464,6 +7618,8 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPurchaseOrdersInput = {
@@ -7570,6 +7726,8 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
@@ -7660,6 +7818,8 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedPurchaseOrdersInput = {
@@ -7761,6 +7921,8 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
@@ -7851,6 +8013,8 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCustomerPaymentsInput = {
@@ -7941,6 +8105,8 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
@@ -8031,6 +8197,8 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCustomerPaymentsInput = {
@@ -8137,6 +8305,8 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
@@ -8227,6 +8397,8 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedDispatchesInput = {
@@ -8317,6 +8489,8 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -8407,6 +8581,8 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -8513,6 +8689,8 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -8603,6 +8781,8 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteSalesInput = {
@@ -8693,6 +8873,8 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
@@ -8783,6 +8965,8 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteSalesInput = {
@@ -8889,6 +9073,8 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
@@ -8979,6 +9165,8 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteNrvRatesInput = {
@@ -9069,6 +9257,8 @@ export type UserCreateWithoutRecordedWasteNrvRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
@@ -9159,6 +9349,8 @@ export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteNrvRatesInput = {
@@ -9265,6 +9457,8 @@ export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
@@ -9355,6 +9549,8 @@ export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFxRatesInput = {
@@ -9445,6 +9641,8 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
@@ -9535,6 +9733,8 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFxRatesInput = {
@@ -9630,6 +9830,8 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
@@ -9720,6 +9922,8 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFxRatesInput = {
@@ -9826,6 +10030,8 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
@@ -9916,6 +10122,8 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFxRatesInput = {
@@ -10017,6 +10225,8 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
@@ -10107,6 +10317,8 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedClosingBalancesInput = {
@@ -10197,6 +10409,8 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
@@ -10287,6 +10501,8 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedClosingBalancesInput = {
@@ -10393,6 +10609,8 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
@@ -10483,6 +10701,8 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBankInstructionsInput = {
@@ -10573,6 +10793,8 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
@@ -10663,6 +10885,8 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBankInstructionsInput = {
@@ -10758,6 +10982,8 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
@@ -10848,6 +11074,8 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBankInstructionsInput = {
@@ -10954,6 +11182,8 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
@@ -11044,6 +11274,8 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBankInstructionsInput = {
@@ -11145,6 +11377,8 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
@@ -11235,6 +11469,8 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedImprestTransactionsInput = {
@@ -11325,6 +11561,8 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
@@ -11415,6 +11653,8 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedImprestTransactionsInput = {
@@ -11521,6 +11761,8 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
@@ -11611,6 +11853,8 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedExpensesInput = {
@@ -11701,6 +11945,8 @@ export type UserCreateWithoutRecordedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedExpensesInput = {
@@ -11791,6 +12037,8 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedExpensesInput = {
@@ -11886,6 +12134,8 @@ export type UserCreateWithoutApprovedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedExpensesInput = {
@@ -11976,6 +12226,8 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedExpensesInput = {
@@ -12082,6 +12334,8 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
@@ -12172,6 +12426,8 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedExpensesInput = {
@@ -12273,6 +12529,8 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
@@ -12363,6 +12621,8 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCorporatePayablesInput = {
@@ -12453,6 +12713,8 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
@@ -12543,6 +12805,8 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCorporatePayablesInput = {
@@ -12638,6 +12902,8 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
@@ -12728,6 +12994,8 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCorporatePayablesInput = {
@@ -12834,6 +13102,8 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
@@ -12924,6 +13194,8 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCorporatePayablesInput = {
@@ -13025,6 +13297,8 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
@@ -13115,6 +13389,8 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedPayableSettlementsInput = {
@@ -13205,6 +13481,8 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
@@ -13295,6 +13573,8 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPayableSettlementsInput = {
@@ -13401,6 +13681,8 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
@@ -13491,6 +13773,8 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRegisteredFixedAssetsInput = {
@@ -13581,6 +13865,8 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
@@ -13671,6 +13957,8 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRegisteredFixedAssetsInput = {
@@ -13777,6 +14065,8 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
@@ -13867,6 +14157,8 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutPostedDepreciationsInput = {
@@ -13957,6 +14249,8 @@ export type UserCreateWithoutPostedDepreciationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
@@ -14047,6 +14341,8 @@ export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutPostedDepreciationsInput = {
@@ -14153,6 +14449,8 @@ export type UserUpdateWithoutPostedDepreciationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
@@ -14243,6 +14541,8 @@ export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutManagedInvestmentsInput = {
@@ -14333,6 +14633,8 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
@@ -14423,6 +14725,8 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutManagedInvestmentsInput = {
@@ -14529,6 +14833,8 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
@@ -14619,6 +14925,8 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -14709,6 +15017,8 @@ export type UserCreateWithoutAuditLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -14799,6 +15109,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -14905,6 +15217,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -14995,6 +15309,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -15085,6 +15401,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -15175,6 +15493,8 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -15281,6 +15601,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -15371,6 +15693,8 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutPowderMillingLogsInput = {
@@ -15461,6 +15785,8 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
@@ -15551,6 +15877,8 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutPowderMillingLogsInput = {
@@ -15657,6 +15985,8 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
@@ -15747,6 +16077,8 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -15837,6 +16169,8 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -15927,6 +16261,8 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExportLedgerEntriesInput = {
@@ -16033,6 +16369,8 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
@@ -16123,6 +16461,8 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutUploadedExportDocumentsInput = {
@@ -16213,6 +16553,8 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
@@ -16303,6 +16645,8 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedExportDocumentsInput = {
@@ -16409,6 +16753,8 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
@@ -16499,6 +16845,8 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutImprestAccountsInput = {
@@ -16589,6 +16937,8 @@ export type UserCreateWithoutImprestAccountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutImprestAccountsInput = {
@@ -16679,6 +17029,8 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutImprestAccountsInput = {
@@ -16785,6 +17137,8 @@ export type UserUpdateWithoutImprestAccountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImprestAccountsInput = {
@@ -16875,6 +17229,8 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutFarmManagerProfileInput = {
@@ -16965,6 +17321,8 @@ export type UserCreateWithoutFarmManagerProfileInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
@@ -17055,6 +17413,8 @@ export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutFarmManagerProfileInput = {
@@ -17150,6 +17510,8 @@ export type UserCreateWithoutAppointedFarmManagersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
@@ -17240,6 +17602,8 @@ export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutAppointedFarmManagersInput = {
@@ -17346,6 +17710,8 @@ export type UserUpdateWithoutFarmManagerProfileInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
@@ -17436,6 +17802,8 @@ export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutAppointedFarmManagersInput = {
@@ -17537,6 +17905,8 @@ export type UserUpdateWithoutAppointedFarmManagersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
@@ -17627,6 +17997,8 @@ export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFlockBatchesInput = {
@@ -17717,6 +18089,8 @@ export type UserCreateWithoutCreatedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
@@ -17807,6 +18181,8 @@ export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFlockBatchesInput = {
@@ -17902,6 +18278,8 @@ export type UserCreateWithoutApprovedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
@@ -17992,6 +18370,8 @@ export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFlockBatchesInput = {
@@ -18098,6 +18478,8 @@ export type UserUpdateWithoutCreatedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
@@ -18188,6 +18570,8 @@ export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFlockBatchesInput = {
@@ -18289,6 +18673,8 @@ export type UserUpdateWithoutApprovedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
@@ -18379,6 +18765,8 @@ export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFarmInputTxsInput = {
@@ -18469,6 +18857,8 @@ export type UserCreateWithoutCreatedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
@@ -18559,6 +18949,8 @@ export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFarmInputTxsInput = {
@@ -18654,6 +19046,8 @@ export type UserCreateWithoutApprovedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
@@ -18744,6 +19138,8 @@ export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFarmInputTxsInput = {
@@ -18850,6 +19246,8 @@ export type UserUpdateWithoutCreatedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
@@ -18940,6 +19338,8 @@ export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFarmInputTxsInput = {
@@ -19041,6 +19441,8 @@ export type UserUpdateWithoutApprovedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
@@ -19131,6 +19533,8 @@ export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFeedMillingRunsInput = {
@@ -19221,6 +19625,8 @@ export type UserCreateWithoutCreatedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
@@ -19311,6 +19717,8 @@ export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFeedMillingRunsInput = {
@@ -19406,6 +19814,8 @@ export type UserCreateWithoutApprovedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
@@ -19496,6 +19906,8 @@ export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFeedMillingRunsInput = {
@@ -19602,6 +20014,8 @@ export type UserUpdateWithoutCreatedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
@@ -19692,6 +20106,8 @@ export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFeedMillingRunsInput = {
@@ -19793,6 +20209,8 @@ export type UserUpdateWithoutApprovedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
@@ -19883,6 +20301,8 @@ export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedDailyFlockLogsInput = {
@@ -19973,6 +20393,8 @@ export type UserCreateWithoutRecordedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
@@ -20063,6 +20485,8 @@ export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedDailyFlockLogsInput = {
@@ -20158,6 +20582,8 @@ export type UserCreateWithoutApprovedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
@@ -20248,6 +20674,8 @@ export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedDailyFlockLogsInput = {
@@ -20354,6 +20782,8 @@ export type UserUpdateWithoutRecordedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
@@ -20444,6 +20874,8 @@ export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedDailyFlockLogsInput = {
@@ -20545,6 +20977,8 @@ export type UserUpdateWithoutApprovedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
@@ -20635,6 +21069,8 @@ export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecordedEggCollectionsInput = {
@@ -20725,6 +21161,8 @@ export type UserCreateWithoutRecordedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
@@ -20815,6 +21253,8 @@ export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedEggCollectionsInput = {
@@ -20910,6 +21350,8 @@ export type UserCreateWithoutApprovedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
@@ -21000,6 +21442,8 @@ export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedEggCollectionsInput = {
@@ -21106,6 +21550,8 @@ export type UserUpdateWithoutRecordedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
@@ -21196,6 +21642,8 @@ export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedEggCollectionsInput = {
@@ -21297,6 +21745,8 @@ export type UserUpdateWithoutApprovedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
@@ -21387,6 +21837,8 @@ export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutAdministeredVaccinationsInput = {
@@ -21477,6 +21929,8 @@ export type UserCreateWithoutAdministeredVaccinationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
@@ -21567,6 +22021,8 @@ export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutAdministeredVaccinationsInput = {
@@ -21673,6 +22129,8 @@ export type UserUpdateWithoutAdministeredVaccinationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
@@ -21763,6 +22221,8 @@ export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
@@ -21853,6 +22313,8 @@ export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
@@ -21943,6 +22405,8 @@ export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFarmSaleOrdersInput = {
@@ -22038,6 +22502,8 @@ export type UserCreateWithoutApprovedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
@@ -22128,6 +22594,8 @@ export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFarmSaleOrdersInput = {
@@ -22234,6 +22702,8 @@ export type UserUpdateWithoutCreatedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
@@ -22324,6 +22794,8 @@ export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFarmSaleOrdersInput = {
@@ -22425,6 +22897,8 @@ export type UserUpdateWithoutApprovedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
@@ -22515,6 +22989,8 @@ export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutPostedJournalEntriesInput = {
@@ -22605,6 +23081,8 @@ export type UserCreateWithoutPostedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
@@ -22695,6 +23173,8 @@ export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutPostedJournalEntriesInput = {
@@ -22790,6 +23270,8 @@ export type UserCreateWithoutCreatedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedJournalEntriesInput = {
@@ -22880,6 +23362,8 @@ export type UserUncheckedCreateWithoutCreatedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedJournalEntriesInput = {
@@ -22975,6 +23459,8 @@ export type UserCreateWithoutApprovedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedJournalEntriesInput = {
@@ -23065,6 +23551,8 @@ export type UserUncheckedCreateWithoutApprovedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedJournalEntriesInput = {
@@ -23171,6 +23659,8 @@ export type UserUpdateWithoutPostedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
@@ -23261,6 +23751,8 @@ export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedJournalEntriesInput = {
@@ -23362,6 +23854,8 @@ export type UserUpdateWithoutCreatedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedJournalEntriesInput = {
@@ -23452,6 +23946,8 @@ export type UserUncheckedUpdateWithoutCreatedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedJournalEntriesInput = {
@@ -23553,6 +24049,8 @@ export type UserUpdateWithoutApprovedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedJournalEntriesInput = {
@@ -23643,6 +24141,8 @@ export type UserUncheckedUpdateWithoutApprovedJournalEntriesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutGeneratedFarmDailyReportsInput = {
@@ -23733,6 +24233,8 @@ export type UserCreateWithoutGeneratedFarmDailyReportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedFarmDailyReportsInput = {
@@ -23823,6 +24325,8 @@ export type UserUncheckedCreateWithoutGeneratedFarmDailyReportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedFarmDailyReportsInput = {
@@ -23929,6 +24433,8 @@ export type UserUpdateWithoutGeneratedFarmDailyReportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedFarmDailyReportsInput = {
@@ -24019,6 +24525,8 @@ export type UserUncheckedUpdateWithoutGeneratedFarmDailyReportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutSoftClosedFiscalPeriodsInput = {
@@ -24109,6 +24617,8 @@ export type UserCreateWithoutSoftClosedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutSoftClosedFiscalPeriodsInput = {
@@ -24199,6 +24709,8 @@ export type UserUncheckedCreateWithoutSoftClosedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutSoftClosedFiscalPeriodsInput = {
@@ -24294,6 +24806,8 @@ export type UserCreateWithoutHardLockedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutHardLockedFiscalPeriodsInput = {
@@ -24384,6 +24898,8 @@ export type UserUncheckedCreateWithoutHardLockedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutHardLockedFiscalPeriodsInput = {
@@ -24490,6 +25006,8 @@ export type UserUpdateWithoutSoftClosedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSoftClosedFiscalPeriodsInput = {
@@ -24580,6 +25098,8 @@ export type UserUncheckedUpdateWithoutSoftClosedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutHardLockedFiscalPeriodsInput = {
@@ -24681,6 +25201,8 @@ export type UserUpdateWithoutHardLockedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHardLockedFiscalPeriodsInput = {
@@ -24771,6 +25293,8 @@ export type UserUncheckedUpdateWithoutHardLockedFiscalPeriodsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutRecurringTemplatesInput = {
@@ -24861,6 +25385,8 @@ export type UserCreateWithoutRecurringTemplatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutRecurringTemplatesInput = {
@@ -24951,6 +25477,8 @@ export type UserUncheckedCreateWithoutRecurringTemplatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutRecurringTemplatesInput = {
@@ -25057,6 +25585,8 @@ export type UserUpdateWithoutRecurringTemplatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecurringTemplatesInput = {
@@ -25147,6 +25677,8 @@ export type UserUncheckedUpdateWithoutRecurringTemplatesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutBankStatementImportsInput = {
@@ -25237,6 +25769,8 @@ export type UserCreateWithoutBankStatementImportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutBankStatementImportsInput = {
@@ -25327,6 +25861,8 @@ export type UserUncheckedCreateWithoutBankStatementImportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutBankStatementImportsInput = {
@@ -25433,6 +25969,8 @@ export type UserUpdateWithoutBankStatementImportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBankStatementImportsInput = {
@@ -25523,6 +26061,8 @@ export type UserUncheckedUpdateWithoutBankStatementImportsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutProcessedBankFeedLinesInput = {
@@ -25613,6 +26153,8 @@ export type UserCreateWithoutProcessedBankFeedLinesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutProcessedBankFeedLinesInput = {
@@ -25703,6 +26245,8 @@ export type UserUncheckedCreateWithoutProcessedBankFeedLinesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutProcessedBankFeedLinesInput = {
@@ -25809,6 +26353,8 @@ export type UserUpdateWithoutProcessedBankFeedLinesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcessedBankFeedLinesInput = {
@@ -25899,6 +26445,8 @@ export type UserUncheckedUpdateWithoutProcessedBankFeedLinesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorBillsInput = {
@@ -25989,6 +26537,8 @@ export type UserCreateWithoutCreatedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorBillsInput = {
@@ -26079,6 +26629,8 @@ export type UserUncheckedCreateWithoutCreatedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorBillsInput = {
@@ -26174,6 +26726,8 @@ export type UserCreateWithoutApprovedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorBillsInput = {
@@ -26264,6 +26818,8 @@ export type UserUncheckedCreateWithoutApprovedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorBillsInput = {
@@ -26370,6 +26926,8 @@ export type UserUpdateWithoutCreatedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorBillsInput = {
@@ -26460,6 +27018,8 @@ export type UserUncheckedUpdateWithoutCreatedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorBillsInput = {
@@ -26561,6 +27121,8 @@ export type UserUpdateWithoutApprovedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorBillsInput = {
@@ -26651,6 +27213,8 @@ export type UserUncheckedUpdateWithoutApprovedVendorBillsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorPaymentsInput = {
@@ -26741,6 +27305,8 @@ export type UserCreateWithoutCreatedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorPaymentsInput = {
@@ -26831,6 +27397,8 @@ export type UserUncheckedCreateWithoutCreatedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorPaymentsInput = {
@@ -26926,6 +27494,8 @@ export type UserCreateWithoutApprovedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorPaymentsInput = {
@@ -27016,6 +27586,8 @@ export type UserUncheckedCreateWithoutApprovedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorPaymentsInput = {
@@ -27122,6 +27694,8 @@ export type UserUpdateWithoutCreatedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorPaymentsInput = {
@@ -27212,6 +27786,8 @@ export type UserUncheckedUpdateWithoutCreatedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorPaymentsInput = {
@@ -27313,6 +27889,8 @@ export type UserUpdateWithoutApprovedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorPaymentsInput = {
@@ -27403,6 +27981,8 @@ export type UserUncheckedUpdateWithoutApprovedVendorPaymentsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorCreditsInput = {
@@ -27493,6 +28073,8 @@ export type UserCreateWithoutCreatedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorCreditsInput = {
@@ -27583,6 +28165,8 @@ export type UserUncheckedCreateWithoutCreatedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorCreditsInput = {
@@ -27678,6 +28262,8 @@ export type UserCreateWithoutApprovedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorCreditsInput = {
@@ -27768,6 +28354,8 @@ export type UserUncheckedCreateWithoutApprovedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorCreditsInput = {
@@ -27874,6 +28462,8 @@ export type UserUpdateWithoutCreatedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorCreditsInput = {
@@ -27964,6 +28554,8 @@ export type UserUncheckedUpdateWithoutCreatedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorCreditsInput = {
@@ -28065,6 +28657,8 @@ export type UserUpdateWithoutApprovedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorCreditsInput = {
@@ -28155,6 +28749,8 @@ export type UserUncheckedUpdateWithoutApprovedVendorCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedAccountingInvoicesInput = {
@@ -28245,6 +28841,8 @@ export type UserCreateWithoutCreatedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedAccountingInvoicesInput = {
@@ -28335,6 +28933,8 @@ export type UserUncheckedCreateWithoutCreatedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedAccountingInvoicesInput = {
@@ -28430,6 +29030,8 @@ export type UserCreateWithoutApprovedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedAccountingInvoicesInput = {
@@ -28520,6 +29122,8 @@ export type UserUncheckedCreateWithoutApprovedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedAccountingInvoicesInput = {
@@ -28626,6 +29230,8 @@ export type UserUpdateWithoutCreatedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedAccountingInvoicesInput = {
@@ -28716,6 +29322,8 @@ export type UserUncheckedUpdateWithoutCreatedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedAccountingInvoicesInput = {
@@ -28817,6 +29425,8 @@ export type UserUpdateWithoutApprovedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedAccountingInvoicesInput = {
@@ -28907,6 +29517,8 @@ export type UserUncheckedUpdateWithoutApprovedAccountingInvoicesInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedInvoiceReceiptsInput = {
@@ -28997,6 +29609,8 @@ export type UserCreateWithoutCreatedInvoiceReceiptsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvoiceReceiptsInput = {
@@ -29087,6 +29701,8 @@ export type UserUncheckedCreateWithoutCreatedInvoiceReceiptsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvoiceReceiptsInput = {
@@ -29193,6 +29809,8 @@ export type UserUpdateWithoutCreatedInvoiceReceiptsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvoiceReceiptsInput = {
@@ -29283,6 +29901,8 @@ export type UserUncheckedUpdateWithoutCreatedInvoiceReceiptsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomerCreditsInput = {
@@ -29373,6 +29993,8 @@ export type UserCreateWithoutCreatedCustomerCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomerCreditsInput = {
@@ -29463,6 +30085,8 @@ export type UserUncheckedCreateWithoutCreatedCustomerCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomerCreditsInput = {
@@ -29558,6 +30182,8 @@ export type UserCreateWithoutApprovedCustomerCreditsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCustomerCreditsInput = {
@@ -29648,6 +30274,8 @@ export type UserUncheckedCreateWithoutApprovedCustomerCreditsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCustomerCreditsInput = {
@@ -29754,6 +30382,8 @@ export type UserUpdateWithoutCreatedCustomerCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomerCreditsInput = {
@@ -29844,6 +30474,8 @@ export type UserUncheckedUpdateWithoutCreatedCustomerCreditsInput = {
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCustomerCreditsInput = {
@@ -29945,6 +30577,8 @@ export type UserUpdateWithoutApprovedCustomerCreditsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCustomerCreditsInput = {
@@ -30035,6 +30669,8 @@ export type UserUncheckedUpdateWithoutApprovedCustomerCreditsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBudgetsInput = {
@@ -30125,6 +30761,8 @@ export type UserCreateWithoutCreatedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBudgetsInput = {
@@ -30215,6 +30853,8 @@ export type UserUncheckedCreateWithoutCreatedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBudgetsInput = {
@@ -30310,6 +30950,8 @@ export type UserCreateWithoutApprovedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBudgetsInput = {
@@ -30400,6 +31042,8 @@ export type UserUncheckedCreateWithoutApprovedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBudgetsInput = {
@@ -30506,6 +31150,8 @@ export type UserUpdateWithoutCreatedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBudgetsInput = {
@@ -30596,6 +31242,8 @@ export type UserUncheckedUpdateWithoutCreatedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBudgetsInput = {
@@ -30697,6 +31345,8 @@ export type UserUpdateWithoutApprovedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBudgetsInput = {
@@ -30787,6 +31437,776 @@ export type UserUncheckedUpdateWithoutApprovedBudgetsInput = {
   createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
   approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
   createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type UserCreateWithoutCreatedSharedDocumentLinksInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedSharedDocumentLinksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput>
+}
+
+export type UserCreateWithoutRevokedSharedDocumentLinksInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutRevokedSharedDocumentLinksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput>
+}
+
+export type UserUpsertWithoutCreatedSharedDocumentLinksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedSharedDocumentLinksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSharedDocumentLinksInput, Prisma.UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput>
+}
+
+export type UserUpdateWithoutCreatedSharedDocumentLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type UserUpsertWithoutRevokedSharedDocumentLinksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRevokedSharedDocumentLinksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRevokedSharedDocumentLinksInput, Prisma.UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput>
+}
+
+export type UserUpdateWithoutRevokedSharedDocumentLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -30870,6 +32290,8 @@ export type UserCountOutputType = {
   approvedCustomerCredits: number
   createdBudgets: number
   approvedBudgets: number
+  createdSharedDocumentLinks: number
+  revokedSharedDocumentLinks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -30948,6 +32370,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   approvedCustomerCredits?: boolean | UserCountOutputTypeCountApprovedCustomerCreditsArgs
   createdBudgets?: boolean | UserCountOutputTypeCountCreatedBudgetsArgs
   approvedBudgets?: boolean | UserCountOutputTypeCountApprovedBudgetsArgs
+  createdSharedDocumentLinks?: boolean | UserCountOutputTypeCountCreatedSharedDocumentLinksArgs
+  revokedSharedDocumentLinks?: boolean | UserCountOutputTypeCountRevokedSharedDocumentLinksArgs
 }
 
 /**
@@ -31485,6 +32909,20 @@ export type UserCountOutputTypeCountApprovedBudgetsArgs<ExtArgs extends runtime.
   where?: Prisma.BudgetHeaderWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedSharedDocumentLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SharedDocumentLinkWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRevokedSharedDocumentLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SharedDocumentLinkWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -31575,6 +33013,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   approvedCustomerCredits?: boolean | Prisma.User$approvedCustomerCreditsArgs<ExtArgs>
   createdBudgets?: boolean | Prisma.User$createdBudgetsArgs<ExtArgs>
   approvedBudgets?: boolean | Prisma.User$approvedBudgetsArgs<ExtArgs>
+  createdSharedDocumentLinks?: boolean | Prisma.User$createdSharedDocumentLinksArgs<ExtArgs>
+  revokedSharedDocumentLinks?: boolean | Prisma.User$revokedSharedDocumentLinksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -31701,6 +33141,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approvedCustomerCredits?: boolean | Prisma.User$approvedCustomerCreditsArgs<ExtArgs>
   createdBudgets?: boolean | Prisma.User$createdBudgetsArgs<ExtArgs>
   approvedBudgets?: boolean | Prisma.User$approvedBudgetsArgs<ExtArgs>
+  createdSharedDocumentLinks?: boolean | Prisma.User$createdSharedDocumentLinksArgs<ExtArgs>
+  revokedSharedDocumentLinks?: boolean | Prisma.User$revokedSharedDocumentLinksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -31785,6 +33227,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     approvedCustomerCredits: Prisma.$CustomerCreditNotePayload<ExtArgs>[]
     createdBudgets: Prisma.$BudgetHeaderPayload<ExtArgs>[]
     approvedBudgets: Prisma.$BudgetHeaderPayload<ExtArgs>[]
+    createdSharedDocumentLinks: Prisma.$SharedDocumentLinkPayload<ExtArgs>[]
+    revokedSharedDocumentLinks: Prisma.$SharedDocumentLinkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -32280,6 +33724,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   approvedCustomerCredits<T extends Prisma.User$approvedCustomerCreditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedCustomerCreditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdBudgets<T extends Prisma.User$createdBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetHeaderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedBudgets<T extends Prisma.User$approvedBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetHeaderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdSharedDocumentLinks<T extends Prisma.User$createdSharedDocumentLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdSharedDocumentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SharedDocumentLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  revokedSharedDocumentLinks<T extends Prisma.User$revokedSharedDocumentLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revokedSharedDocumentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SharedDocumentLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -34530,6 +35976,54 @@ export type User$approvedBudgetsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.BudgetHeaderScalarFieldEnum | Prisma.BudgetHeaderScalarFieldEnum[]
+}
+
+/**
+ * User.createdSharedDocumentLinks
+ */
+export type User$createdSharedDocumentLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SharedDocumentLink
+   */
+  select?: Prisma.SharedDocumentLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SharedDocumentLink
+   */
+  omit?: Prisma.SharedDocumentLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SharedDocumentLinkInclude<ExtArgs> | null
+  where?: Prisma.SharedDocumentLinkWhereInput
+  orderBy?: Prisma.SharedDocumentLinkOrderByWithRelationInput | Prisma.SharedDocumentLinkOrderByWithRelationInput[]
+  cursor?: Prisma.SharedDocumentLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SharedDocumentLinkScalarFieldEnum | Prisma.SharedDocumentLinkScalarFieldEnum[]
+}
+
+/**
+ * User.revokedSharedDocumentLinks
+ */
+export type User$revokedSharedDocumentLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SharedDocumentLink
+   */
+  select?: Prisma.SharedDocumentLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SharedDocumentLink
+   */
+  omit?: Prisma.SharedDocumentLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SharedDocumentLinkInclude<ExtArgs> | null
+  where?: Prisma.SharedDocumentLinkWhereInput
+  orderBy?: Prisma.SharedDocumentLinkOrderByWithRelationInput | Prisma.SharedDocumentLinkOrderByWithRelationInput[]
+  cursor?: Prisma.SharedDocumentLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SharedDocumentLinkScalarFieldEnum | Prisma.SharedDocumentLinkScalarFieldEnum[]
 }
 
 /**

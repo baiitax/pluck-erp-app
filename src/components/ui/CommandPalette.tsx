@@ -27,6 +27,17 @@ const QUICK_ACTIONS: PaletteAction[] = [
   { label: 'Management report', href: '/reports/management', hint: 'Reports', requires: '/reports/management' },
   { label: 'Farm daily report', href: '/farm/daily-report', hint: 'Poultry farm', requires: '/farm/daily-report' },
   { label: 'Farm records console', href: '/dashboard/executive/farm-records', hint: 'Poultry farm', requires: '/dashboard/executive/farm-records' },
+  // Portal-mode commands (CFO / DIRECTOR). `requires` ties each command to a
+  // route that role can actually open, so the palette never offers a jump the
+  // proxy would bounce.
+  { label: 'Switch to Accounting & Recon mode', href: '/accounting', hint: 'Portal mode · Alt+A', requires: '/accounting' },
+  { label: 'Switch to Executive Control mode', href: '/dashboard/executive', hint: 'Portal mode · Alt+A', requires: '/dashboard/executive' },
+  { label: 'Reconcile bank accounts', href: '/accounting/reconciliation', hint: 'Accounting · Reconciliation', requires: '/accounting/reconciliation' },
+  { label: 'Review bank feeds', href: '/accounting/bank-feeds', hint: 'Accounting · Bank Feeds', requires: '/accounting/bank-feeds' },
+  { label: 'Open chart of accounts', href: '/accounting/chart-of-accounts', hint: 'Accounting · GL master', requires: '/accounting/chart-of-accounts' },
+  { label: 'Open manual journals', href: '/accounting/journals', hint: 'Accounting · Journals', requires: '/accounting/journals' },
+  // Treasury deep links into the reconciliation queue.
+  { label: 'Reconcile / Feeds → bank accounts', href: '/treasury/banks', hint: 'Treasury · deep links', requires: '/treasury/banks' },
 ];
 
 interface Entry {
@@ -102,6 +113,13 @@ export default function CommandPalette({ allowedHrefs }: { allowedHrefs: string[
 
   function go(entry: Entry | undefined) {
     if (!entry) return;
+    // Persist the portal-mode cookie for the two portal commands so the
+    // sidebar/chrome reflects the chosen mode on arrival.
+    if (entry.id.endsWith(':action:/accounting') || entry.href.startsWith('/accounting')) {
+      document.cookie = 'pluck_portal_mode=ACCOUNTING; Path=/; Max-Age=31536000; SameSite=Lax';
+    } else if (entry.href === '/dashboard/executive' || entry.href === '/') {
+      document.cookie = 'pluck_portal_mode=EXECUTIVE; Path=/; Max-Age=31536000; SameSite=Lax';
+    }
     setOpen(false);
     router.push(entry.href);
   }

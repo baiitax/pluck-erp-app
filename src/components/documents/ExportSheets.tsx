@@ -28,7 +28,7 @@ const SHEET_CSS = `
   .x-totals { width: 45%; margin-left: auto; border-collapse: collapse; font-size: 10pt; table-layout: fixed; }
   .x-totals td { border: 1px solid #111827; padding: 7px 8px; font-weight: 700; }
   .x-totals td.num { text-align: right; }
-  .x-totals tr.grand td { background: #2953F0; color: #fff; }
+  .x-totals tr.grand td { background: #1E3110; color: #fff; }
   .x-terms { margin: 40px 0 0; padding: 0; list-style: none; font-size: 10pt; }
   .x-terms li { margin: 0 0 4px; }
   .x-terms-head { font-weight: 700; margin: 0 0 8px; font-size: 10.5pt; }
@@ -285,8 +285,25 @@ function ShipmentAcknowledgmentBody({ sheet }: { sheet: ShipmentAcknowledgmentSh
 }
 
 export default function ExportSheetView({ sheet, qrDataUrl }: { sheet: ExportSheet; qrDataUrl?: string }) {
+  // Header badge, reference and date for the shared letterhead, derived from
+  // the sheet itself so the banner cannot disagree with the body.
+  const badge =
+    sheet.kind === 'invoice' ? 'COMMERCIAL INVOICE'
+      : sheet.kind === 'packing-slip' ? 'PACKING SLIP'
+        : sheet.kind === 'wire-transfer' ? 'WIRE INSTRUCTIONS'
+          : 'SHIPMENT ACKNOWLEDGMENT';
+  const reference =
+    sheet.kind === 'invoice' ? (sheet.details[0]?.value ?? 'PLC')
+      : sheet.kind === 'packing-slip' ? sheet.reference
+        : sheet.kind === 'wire-transfer' ? (sheet.dateline.find((d) => d.label.toLowerCase().startsWith('ref'))?.value ?? 'PLC/BANK')
+          : sheet.subject;
+  const date =
+    sheet.kind === 'invoice' ? (sheet.details.find((d) => d.label.toLowerCase().includes('date'))?.value ?? '')
+      : sheet.kind === 'wire-transfer' ? (sheet.dateline.find((d) => d.label.toLowerCase().startsWith('date'))?.value ?? '')
+        : sheet.kind === 'export-order' ? sheet.dateLine
+          : '';
   return (
-    <ExportLetterhead qrDataUrl={qrDataUrl}>
+    <ExportLetterhead docType={badge} reference={reference} date={date} qrDataUrl={qrDataUrl}>
       <style>{SHEET_CSS}</style>
       {sheet.kind === 'invoice' && <InvoiceBody sheet={sheet} />}
       {sheet.kind === 'packing-slip' && <PackingSlipBody sheet={sheet} />}

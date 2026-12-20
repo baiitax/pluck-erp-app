@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
+import PluckLetterheadWebSheet from '@/components/documents/PluckLetterheadWebSheet';
 import PrintToolbar from '@/components/ui/PrintToolbar';
 import PrintOrientation from '@/app/(dashboard)/reports/management/PrintOrientation';
 import { requirePermissionOrRedirect } from '@/lib/session';
@@ -64,21 +65,23 @@ export default async function ManagementPrintPage({
 
 function ManagementPrintBody({ data }: { data: ManagementReportData }) {
   return (
-    <article className="cfo-card bg-white p-8 print:border-0 print:p-0 print:shadow-none">
-      <header className="report-header mb-4">
-        <div className="report-company">
-          <div className="report-logo-placeholder">PA</div>
-          <div>
-            <p className="report-company-name">Pluck Agro Allied Limited</p>
-            <p className="report-doc-title">Management Accounts Pack — {data.period.label}</p>
-            <p className="report-doc-meta">
-              Period {data.period.start} → {data.period.end} · A4 Landscape · Asset-backed IAS 2 basis
-            </p>
-          </div>
+    <PluckLetterheadWebSheet
+      docType="Management Accounts Pack"
+      reference={data.period.label}
+      date={new Date().toISOString().slice(0, 10)}
+      orientation="landscape"
+      footerNote="Asset-backed IAS 2 basis — ties to the ledger to the kobo."
+    >
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-cfo-line pb-2">
+        <div>
+          <p className="text-[13px] font-bold text-cfo-navy">Management Accounts Pack — {data.period.label}</p>
+          <p className="text-[10px] text-cfo-muted">
+            Period {data.period.start} → {data.period.end} · A4 Landscape · Asset-backed IAS 2 basis
+          </p>
         </div>
-        <div className="report-generated">
+        <div className="text-right text-[10px] text-cfo-muted">
           <p>Generated</p>
-          <p className="font-semibold">{new Date().toISOString().slice(0, 10)}</p>
+          <p className="font-semibold text-cfo-ink">{new Date().toISOString().slice(0, 10)}</p>
         </div>
       </header>
 
@@ -287,11 +290,10 @@ function ManagementPrintBody({ data }: { data: ManagementReportData }) {
         </>
       )}
 
-      <footer className="mt-6 border-t border-cfo-line pt-2 text-[9px] text-cfo-muted">
-        Generated {new Date().toISOString().slice(0, 16).replace('T', ' ')} from the live ledger · Pluck Agro Allied
-        Limited · Strict IAS 2 asset-backed basis — no EBITDA, no multiples, no sensitivity tables · All amounts NGN
-        unless stated.
-      </footer>
-    </article>
+      <p className="mt-6 border-t border-cfo-line pt-2 text-[9px] text-cfo-muted">
+        Generated {new Date().toISOString().slice(0, 16).replace('T', ' ')} from the live ledger · Strict IAS 2
+        asset-backed basis — no EBITDA, no multiples, no sensitivity tables · All amounts NGN unless stated.
+      </p>
+    </PluckLetterheadWebSheet>
   );
 }

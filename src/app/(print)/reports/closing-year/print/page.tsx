@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
+import PluckLetterheadWebSheet from '@/components/documents/PluckLetterheadWebSheet';
 import PrintToolbar from '@/components/ui/PrintToolbar';
 import { requirePermissionOrRedirect } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
@@ -82,22 +83,23 @@ function ClosingPrintBody({ data }: { data: ClosingYearData }) {
   const sched = data.schedules;
 
   return (
-    <article className="cfo-card bg-white p-8 print:border-0 print:p-0 print:shadow-none">
-      <header className="report-header mb-4">
-        <div className="report-company">
-          <div className="report-logo-placeholder">PA</div>
-          <div>
-            <p className="report-company-name">Pluck Agro Allied Limited</p>
-            <p className="report-doc-title">Closing-Year Financial Pack — FY {data.year}</p>
-            <p className="report-doc-meta">
-              Year ended {data.period.end === `${data.year + 1}-01-01` ? `${data.year}-12-31` : data.period.end} · A4
-              Portrait · Strict IAS 2 asset-backed basis
-            </p>
-          </div>
+    <PluckLetterheadWebSheet
+      docType="Closing-Year Financial Pack"
+      reference={`FY ${data.year} · ${data.period.reportingDate}`}
+      date={new Date().toISOString().slice(0, 10)}
+      footerNote="Strict IAS 2 asset-backed basis — audit pack retained with the company secretary."
+    >
+      <header className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-cfo-line pb-2">
+        <div>
+          <p className="text-[13px] font-bold text-cfo-navy">Closing-Year Financial Pack — FY {data.year}</p>
+          <p className="text-[10px] text-cfo-muted">
+            Year ended {data.period.end === `${data.year + 1}-01-01` ? `${data.year}-12-31` : data.period.end} · A4
+            Portrait · Strict IAS 2 asset-backed basis
+          </p>
         </div>
-        <div className="report-generated">
+        <div className="text-right text-[10px] text-cfo-muted">
           <p>Generated</p>
-          <p className="font-semibold">{new Date().toISOString().slice(0, 10)}</p>
+          <p className="font-semibold text-cfo-ink">{new Date().toISOString().slice(0, 10)}</p>
         </div>
       </header>
 
@@ -420,11 +422,10 @@ function ClosingPrintBody({ data }: { data: ClosingYearData }) {
         </div>
       </section>
 
-      <footer className="mt-6 border-t border-cfo-line pt-2 text-[9px] text-cfo-muted">
-        Generated {new Date().toISOString().slice(0, 16).replace('T', ' ')} from the live ledger · Pluck Agro Allied
-        Limited · Strict IAS 2 asset-backed basis — no EBITDA, no multiples, no sensitivity tables · Audit pack
-        retained with the company secretary.
-      </footer>
-    </article>
+      <p className="mt-6 border-t border-cfo-line pt-2 text-[9px] text-cfo-muted">
+        Generated {new Date().toISOString().slice(0, 16).replace('T', ' ')} from the live ledger · Strict IAS 2
+        asset-backed basis — no EBITDA, no multiples, no sensitivity tables.
+      </p>
+    </PluckLetterheadWebSheet>
   );
 }

@@ -19,6 +19,7 @@ import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { moneyCompact, moneyNGN, moneyUSD } from '@/lib/money';
 import { bankLiquiditySnapshot } from '@/lib/bank-liquidity-snapshot';
+import Link from 'next/link';
 
 export const metadata: Metadata = { title: 'Bank Accounts' };
 
@@ -77,6 +78,11 @@ export default async function BanksPage() {
               { key: 'bal', header: 'Latest closing', num: true, render: (b) => b.closingBalances[0] ? <Money value={b.closingBalances[0].closingBalance.toString()} currency={b.currency} className="font-bold" /> : 'Not recorded' },
               { key: 'asof', header: 'As of', render: (b) => b.closingBalances[0] ? b.closingBalances[0].weekEnding.toLocaleDateString('en-GB') : '—' },
               { key: 'status', header: 'Status', render: (b) => <span className={`cfo-pill ${b.isActive ? 'cfo-pill-green' : 'cfo-pill-slate'}`}>{b.isActive ? 'Active' : 'Inactive'}</span> },
+              { key: 'reconcile', header: 'Accounting', render: (b) => (
+                <span className="flex flex-wrap gap-1.5 text-[10.5px] font-semibold">
+                  <Link href={`/accounting/reconciliation?bankAccountId=${b.id}`} className="rounded-md bg-[#0C8838]/10 px-2 py-0.5 text-[#0A6B2C] hover:bg-[#0C8838]/20">Reconcile / Feeds →</Link>
+                </span>
+              ) },
               { key: 'actions', header: '', className: 'w-10', render: (b) => (
                 <RecordActions
                   entity="bankAccount"
