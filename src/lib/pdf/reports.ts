@@ -42,6 +42,8 @@ export interface InternalReportModel {
   sections: Array<{ title: string; rows: Array<{ label: string; value: string; strong?: boolean }> }>;
   /** Optional tabular body. */
   table?: { columns: InternalReportColumn[]; rows: InternalReportRow[] };
+  /** Additional captioned tables below the primary one (e.g. the waste-by-grade breakdown). */
+  extraTables?: Array<{ title?: string; columns: InternalReportColumn[]; rows: InternalReportRow[] }>;
   /** Signature labels, rendered as prepared/approved lines. */
   signatures?: string[];
 }
@@ -78,6 +80,13 @@ export function modelFromPayload(payload: DocumentPayload): InternalReportModel 
       rows: s.rows.map((r) => ({ label: r.label, value: r.value, strong: r.strong })),
     })),
     table: payload.table && columns ? { columns, rows: payload.table.rows } : undefined,
+    extraTables: payload.extraTables && payload.extraTables.length > 0
+      ? payload.extraTables.map((block) => ({
+          title: block.title,
+          columns: block.columns.map((c) => ({ key: c.key, header: c.header, num: Boolean(c.num) })),
+          rows: block.rows,
+        }))
+      : undefined,
     signatures: payload.signatures,
   };
 }

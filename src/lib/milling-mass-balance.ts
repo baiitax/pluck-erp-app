@@ -210,3 +210,128 @@ export function pctString(part: Decimal, whole: Decimal): string {
   if (whole.lte(0)) return '—';
   return `${part.div(whole).times(100).toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toFixed(2)}%`;
 }
+
+/**
+ * ============================================================================
+ *  WASTE BREAKDOWN — "where did the raw go?"
+ *  ---------------------------------------------------------------------------
+ *  Eight by-product grades plus the balancing unseen loss, listed in the sheet
+ *  order the capture form uses. Every row carries THREE shares, because they
+ *  answer different questions and only one of them is a control total:
+ *
+ *      % of waste    part ÷ Σ by-products   → which grade dominates the waste
+ *      % of raw      part ÷ raw used        → how much of the feed became it
+ *      mt            the weight in tonnes   → the unit the waste sales use
+ *
+ *  The unseen loss is NOT a by-product: it is the remainder after clean output
+ *  and the eight grades, so it is reported as a balancing line, in its own
+ *  signed column, and never inside the by-product total.
+ * ============================================================================
+ */
+
+/** Display labels for the eight by-product grades, in sheet order. */
+export const BYPRODUCT_LABELS: Record<ByProductKey, string> = {
+  redGumKg: 'Red gum',
+  dangerKg: 'Danger',
+  stoneGumKg: 'Stone gum',
+  tsakiKg: 'Tsaki',
+  dustKg: 'Dust',
+  grade3Kg: 'Grade 3',
+  powderKg: 'Powder',
+  grade2SpecialKg: 'Grade 2 Special',
+};
+
+/** `kg` → metric tonnes (2 dp), for the waste-sales unit. */
+export function mtString(kg: Decimal): string {
+  return `${kg.div(1000).toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toFixed(2)} MT`;
+}
+
+export interface WasteGradeRow {
+  key: ByProductKey;
+  label: string;
+  kg: Decimal;
+  mt: string;
+  /** Share of the by-product total (NOT of raw). `—` when nothing was generated. */
+  sharePct: string;
+  /** Share of raw used. `—` when no raw was consumed. */
+  rawPct: string;
+}
+
+export interface WasteBreakdown {
+  /** The eight grades in sheet order — zeros included, so the sheet never silently drops a grade. */
+  rows: WasteGradeRow[];
+  /** Grades with a positive weight, in the same order. */
+  nonZeroRows: WasteGradeRow[];
+  byProductKg: Decimal;
+  byProductMt: string;
+  /** Largest grade by weight, or null when no waste was generated. */
+  dominant: WasteGradeRow | null;
+  /** raw − clean − Σ by-products. Signed: negative when outputs exceed raw. */
+  unseenKg: Decimal;
+  unseenMt: string;
+  unseenPct: string;
+  /** Σ of every grade's `kg` — the identity the breakdown is built on. */
+  sumOfRowsKg: Decimal;
+  /** TRUE when the row weights sum to `byProductKg` (always, by construction). */
+  sumsToTotal: boolean;
+  /** TRUE when a grade's `sharePct` is undefined because nothing was generated. */
+  empty: boolean;
+}
+
+/**
+ * Break a set of cleaning rows down grade by grade.
+ *
+ * Takes the same row shape as `summarizeMassBalance`, so a screen, a PDF and a
+ * shared link can all call it with the rows they already loaded — no second
+ * query, no second definition of "waste".
+ */
+export function wasteBreakdown(rows: readonly CleanRow[]): WasteBreakdown {
+  const totals = new Map<ByProductKey, Decimal>();
+  for (const key of BYPRODUCT_KEYS) totals.set(key, new Decimal(0));
+  let rawKg = new Decimal(0);
+  let cleanKg = new Decimal(0);
+
+  for (const row of rows) {
+    rawKg = rawKg.plus(toDecimal(row.rawUsedKg));
+    cleanKg = cleanKg.plus(toDecimal(row.cleanOutputKg));
+    for (const key of BYPRODUCT_KEYS) {
+      totals.set(key, totals.get(key)!.plus(toDecimal(row[key])));
+    }
+  }
+
+  const byProductKg = BYPRODUCT_KEYS.reduce((sum, key) => sum.plus(totals.get(key)!), new Decimal(0));
+  const unseenKg = rawKg.minus(cleanKg).minus(byProductKg);
+
+  const rowsOut: WasteGradeRow[] = BYPRODUCT_KEYS.map((key) => {
+    const kg = totals.get(key)!;
+    return {
+      key,
+      label: BYPRODUCT_LABELS[key],
+      kg,
+      mt: mtString(kg),
+      sharePct: byProductKg.gt(0) ? pctString(kg, byProductKg) : '—',
+      rawPct: rawKg.gt(0) ? pctString(kg, rawKg) : '—',
+    };
+  });
+
+  const nonZeroRows = rowsOut.filter((row) => row.kg.gt(0));
+  const dominant = nonZeroRows.reduce<WasteGradeRow | null>(
+    (max, row) => (max === null || row.kg.gt(max.kg) ? row : max),
+    null,
+  );
+  const sumOfRowsKg = rowsOut.reduce((sum, row) => sum.plus(row.kg), new Decimal(0));
+
+  return {
+    rows: rowsOut,
+    nonZeroRows,
+    byProductKg,
+    byProductMt: mtString(byProductKg),
+    dominant,
+    unseenKg,
+    unseenMt: mtString(unseenKg),
+    unseenPct: rawKg.gt(0) ? pctString(unseenKg, rawKg) : '—',
+    sumOfRowsKg,
+    sumsToTotal: sumOfRowsKg.eq(byProductKg),
+    empty: nonZeroRows.length === 0,
+  };
+}

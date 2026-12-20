@@ -141,9 +141,14 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   {
     id: 'documents', title: 'Documents', icon: 'documents',
     items: [
-      { label: 'Shareable Documents', href: '/documents', icon: 'documents', permission: 'po.read' },
+      // `/documents` renders only the documents the role can open, so the hub
+      // itself is gated on the broadest document permission (stock.read), not
+      // on po.read — otherwise a stock/cleaning role could not reach its own
+      // documents at all.
+      { label: 'Shareable Documents', href: '/documents', icon: 'documents', permission: 'stock.read' },
       { label: 'Invoices & Terms', href: '/documents#purchase-orders', icon: 'waybill', permission: 'po.read' },
       { label: 'Waybills & Permits', href: '/documents#logistics', icon: 'dispatch', permission: 'dispatches.read' },
+      { label: 'Production Logs', href: '/documents#production', icon: 'cleaning', permission: 'cleaning.read' },
       { label: 'Ledgers & Reports', href: '/documents#ledgers-reports', icon: 'report', permission: 'payables.read' },
     ],
   },

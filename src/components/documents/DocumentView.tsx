@@ -58,6 +58,38 @@ export default function DocumentView({ payload }: { payload: DocumentPayload }) 
           </tbody>
         </table>
       )}
+
+      {/* Additional captioned tables — e.g. the daily-log waste-by-grade breakdown. */}
+      {payload.extraTables?.map((block, blockIndex) => (
+        <section key={block.title ?? `extra-${blockIndex}`}>
+          {block.title && (
+            <h3 className="mb-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-slate-500">{block.title}</h3>
+          )}
+          <table className="doc-table">
+            <thead>
+              <tr>
+                {block.columns.map((column) => (
+                  <th key={column.key} className={column.num ? 'num' : ''}>{column.header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.length === 0 && (
+                <tr>
+                  <td colSpan={block.columns.length} className="py-3 text-center text-slate-400">Nothing posted yet.</td>
+                </tr>
+              )}
+              {block.rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {block.columns.map((column) => (
+                    <td key={column.key} className={column.num ? 'num' : ''}>{row[column.key] ?? '—'}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))}
     </DocumentShell>
   );
 }

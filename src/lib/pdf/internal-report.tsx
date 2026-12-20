@@ -147,6 +147,53 @@ export function columnWidths(
 }
 
 /**
+ * One table block on the letterhead: a fixed header row repeated at every page
+ * break, then the body rows. Every cell is a hard width (see `columnWidths`),
+ * so no flex negotiation can steal room from a money column and wrap the
+ * figure mid-number.
+ */
+function ReportTable({
+  columns,
+  rows,
+}: {
+  columns: Array<{ key: string; header: string; num: boolean }>;
+  rows: Array<Record<string, string>>;
+}) {
+  const widths = columnWidths(columns, rows, PAGE_CONTENT_WIDTH);
+  const cellLayout = (ci: number) => ({ width: widths[ci]!, flexGrow: 0, flexShrink: 0 });
+  return (
+    <View style={{ marginTop: 4 }}>
+      <View style={pdfTable.headRow} fixed>
+        {columns.map((col, ci) => (
+          <Text
+            key={col.key}
+            style={[
+              pdfTable.headCell,
+              cellLayout(ci),
+              { textAlign: col.num ? 'right' : 'left' },
+            ]}
+          >
+            {col.header}
+          </Text>
+        ))}
+      </View>
+      {rows.map((row, ri) => (
+        <View key={ri} style={ri % 2 === 0 ? pdfTable.bodyRow : pdfTable.bodyRowAlt} wrap={false}>
+          {columns.map((col, ci) => (
+            <Text
+              key={col.key}
+              style={[col.num ? pdfTable.bodyCellNum : pdfTable.bodyCell, cellLayout(ci)]}
+            >
+              {row[col.key] ?? '—'}
+            </Text>
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/**
  * One internal operational document printed on Pluck Agro stationery.
  *
  * It takes an `InternalReportModel` (already loaded from the same ledger query
@@ -190,46 +237,19 @@ export default function InternalReportPdf({ report }: { report: InternalReportMo
         ))}
 
         {/* Table */}
-        {report.table && report.table.columns.length > 0 && (() => {
-          const widths = columnWidths(report.table.columns, report.table.rows, PAGE_CONTENT_WIDTH);
-          // Every cell is a hard width, so no flex negotiation can steal room
-          // from a money column and wrap the figure mid-number.
-          const cellLayout = (_col: { num: boolean }, ci: number) => ({
-            width: widths[ci]!,
-            flexGrow: 0,
-            flexShrink: 0,
-          });
-          return (
-            <View style={{ marginTop: 4 }}>
-              <View style={pdfTable.headRow} fixed>
-                {report.table.columns.map((col, ci) => (
-                  <Text
-                    key={col.key}
-                    style={[
-                      pdfTable.headCell,
-                      cellLayout(col, ci),
-                      { textAlign: col.num ? 'right' : 'left' },
-                    ]}
-                  >
-                    {col.header}
-                  </Text>
-                ))}
-              </View>
-              {report.table.rows.map((row, ri) => (
-                <View key={ri} style={ri % 2 === 0 ? pdfTable.bodyRow : pdfTable.bodyRowAlt} wrap={false}>
-                  {report.table!.columns.map((col, ci) => (
-                    <Text
-                      key={col.key}
-                      style={[col.num ? pdfTable.bodyCellNum : pdfTable.bodyCell, cellLayout(col, ci)]}
-                    >
-                      {row[col.key] ?? '—'}
-                    </Text>
-                  ))}
-                </View>
-              ))}
+        {report.table && report.table.columns.length > 0 && (
+          <ReportTable columns={report.table.columns} rows={report.table.rows} />
+        )}
+
+        {/* Additional captioned tables (e.g. the waste-by-grade breakdown) */}
+        {report.extraTables?.map((block, index) => (
+          block.columns.length > 0 ? (
+            <View key={block.title ?? `extra-${index}`} style={{ marginTop: 12 }}>
+              {block.title && <Text style={S.sectionTitle}>{block.title}</Text>}
+              <ReportTable columns={block.columns} rows={block.rows} />
             </View>
-          );
-        })()}
+          ) : null
+        ))}
 
         {/* Signature lines. `payload.signatures` are ROLE labels ("Loader",
             "Driver", "Receiver"), not people — each is a wet-signature line the

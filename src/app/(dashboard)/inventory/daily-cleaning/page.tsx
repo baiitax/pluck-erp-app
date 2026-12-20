@@ -12,6 +12,7 @@ import { requirePermissionOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { kgFormat, pct, toDecimal } from '@/lib/money';
+import { wasteBreakdown, type WasteBreakdown } from '@/lib/milling-mass-balance';
 
 export const metadata: Metadata = { title: 'Daily Cleaning' };
 
@@ -30,7 +31,24 @@ async function getPageData() {
     }),
     db.product.findMany({ where: { isActive: true }, orderBy: { legacyCode: 'asc' }, select: { id: true, legacyCode: true, name: true } }),
   ]);
-  return { logs, products };
+  // Same definition the document prints on: the eight by-product grades with
+  // their share of the waste and of the raw feed.
+  const breakdown = wasteBreakdown(
+    logs.map((log) => ({
+      rawUsedKg: log.rawUsedKg.toString(),
+      cleanOutputKg: log.cleanOutputKg.toString(),
+      unseenLossKg: log.unseenLossKg.toString(),
+      redGumKg: log.redGumKg.toString(),
+      dangerKg: log.dangerKg.toString(),
+      stoneGumKg: log.stoneGumKg.toString(),
+      tsakiKg: log.tsakiKg.toString(),
+      dustKg: log.dustKg.toString(),
+      grade3Kg: log.grade3Kg.toString(),
+      powderKg: log.powderKg.toString(),
+      grade2SpecialKg: log.grade2SpecialKg.toString(),
+    })),
+  );
+  return { logs, products, breakdown };
 }
 
 export default async function DailyCleaningPage() {
@@ -56,6 +74,13 @@ export default async function DailyCleaningPage() {
             </Section>
           )}
 
+          <Section
+            title="Waste generated — by grade"
+            description="Where the raw went. Shares are of the waste total and of the raw feed; unseen loss is the balancing figure, not a waste grade."
+          >
+            <WasteByGrade breakdown={res.data.breakdown} />
+          </Section>
+
           <DataTable
             columns={[
               { key: 'ref', header: 'Ref', render: (l) => <span className="font-mono text-[11px] font-semibold">{l.logRef}</span> },
@@ -76,6 +101,58 @@ export default async function DailyCleaningPage() {
           />
         </>
       )}
+    </div>
+  );
+}
+
+/** Grade-by-grade waste summary for the loaded logs. */
+function WasteByGrade({ breakdown }: { breakdown: WasteBreakdown }) {
+  if (breakdown.empty) {
+    return <p className="text-[12px] text-slate-500">No waste generated in the loaded logs yet.</p>;
+  }
+  return (
+    <div className="space-y-3">
+      <div className="grid gap-2 sm:grid-cols-3">
+        <div className="rounded-lg border border-slate-200 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Total waste (8 grades)</p>
+          <p className="mt-1 tabular text-[15px] font-bold text-slate-900">{kgFormat(breakdown.byProductKg)}</p>
+          <p className="text-[11px] text-slate-500">{breakdown.byProductMt}</p>
+        </div>
+        <div className="rounded-lg border border-slate-200 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Largest grade</p>
+          <p className="mt-1 text-[15px] font-bold text-slate-900">{breakdown.dominant?.label ?? '—'}</p>
+          <p className="text-[11px] text-slate-500">{breakdown.dominant ? `${breakdown.dominant.sharePct} of waste` : ''}</p>
+        </div>
+        <div className="rounded-lg border border-slate-200 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Unseen loss (balancing)</p>
+          <p className="mt-1 tabular text-[15px] font-bold text-slate-900">{kgFormat(breakdown.unseenKg)}</p>
+          <p className="text-[11px] text-slate-500">{breakdown.unseenPct} of raw</p>
+        </div>
+      </div>
+      <div className="overflow-x-auto print:overflow-visible">
+        <table className="cfo-table w-full">
+          <thead>
+            <tr>
+              <th className="text-left">Waste grade</th>
+              <th className="text-right">Weight kg</th>
+              <th className="text-right">Weight MT</th>
+              <th className="text-right">% of waste</th>
+              <th className="text-right">% of raw</th>
+            </tr>
+          </thead>
+          <tbody>
+            {breakdown.rows.map((row) => (
+              <tr key={row.key}>
+                <td className="text-[12px] font-medium text-slate-800">{row.label}</td>
+                <td className="cfo-num">{kgFormat(row.kg)}</td>
+                <td className="cfo-num">{row.mt}</td>
+                <td className="cfo-num">{row.sharePct}</td>
+                <td className="cfo-num">{row.rawPct}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
