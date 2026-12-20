@@ -47,11 +47,19 @@ import {
   loanOutstandingAfter,
   normaliseAttendance,
   validatePieceRateSheet,
+  validatePayeBands,
+  validateStatutoryRates,
+  validateEffectiveWindow,
+  decideRequisitionTransition,
+  decideStatutoryConfigChange,
+  isCandidateStage,
   type LeaveAction,
   type LoanAction,
   type OffboardingAction,
   type PayrollTransition,
+  type PayeBandDraft,
   type PieceRateLineInput,
+  type RequisitionStatusLike,
 } from '@/services/hr/hr-policy';
 import { buildPayrollRun, buildRemittanceLines, loadEffectiveStatutoryConfig } from '@/services/hr/payroll-engine';
 import {
@@ -1235,3 +1243,268 @@ export async function updateOwnContactDetails(
 
 /** Re-exported so callers never import the policy module twice. */
 export { assertHrDualControl, decideHrDualControl };
+
+// ===========================================================================
+//  10.  STATUTORY CONFIGURATION — table-driven, CFO/DIRECTOR only
+// ===========================================================================
+
+export interface PayeBandFormInput {
+  lowerBoundAnnualNgn: number;
+  upperBoundAnnualNgn: number | null;
+  ratePct: number;
+  description?: string | null;
+}
+
+export interface CreateStatutoryConfigInput {
+  name: string;
+  effectiveFrom: string;
+  effectiveTo?: string | null;
+  pensionEmployeeRatePct: number;
+  pensionEmployerRatePct: number;
+  nhfRatePct: number;
+  nsitfRatePct: number;
+  itfRatePct: number;
+  rentReliefRatePct: number;
+  rentReliefCapAnnualNgn: number;
+  minimumWageNgn: number;
+  notes?: string | null;
+  bands: PayeBandFormInput[];
+}
+
+/**
+ * Create a new effective-dated statutory configuration with its PAYE band
+ * table. Nothing statutory is hard-coded in the engine — this row set IS the
+ * law as the CFO has recorded it, and the change is written to `audit_logs`
+ * with the full before/after JSON.
+ *
+ * Finance-only (`payroll.approve`) and validated as a complete, gap-free band
+ * table BEFORE any write. Creating a config supersedes every config that is
+ * still open-ended from the same date forward: their `effective_to` is set to
+ * the day before so only one config is ever in force on a pay date.
+ */
+export async function createStatutoryConfig(input: CreateStatutoryConfigInput, actor: HrActor, client: Db = rootDb) {
+  const roleCheck = decideStatutoryConfigChange({ role: actor.role });
+  if (!roleCheck.ok) throw new PostingError(roleCheck.code, roleCheck.message);
+  if (!holds(actor, 'payroll.approve')) throw new PostingError('FORBIDDEN', 'Changing statutory parameters needs payroll.approve.');
+  if (input.name.trim().length < 3) throw new PostingError('REASON_REQUIRED', 'Give the statutory configuration a name.');
+
+  const window = validateEffectiveWindow(input.effectiveFrom, input.effectiveTo);
+  if (!window.ok) throw new PostingError(window.code, window.message);
+
+  const rateCheck = validateStatutoryRates(input);
+  if (!rateCheck.ok) throw new PostingError(rateCheck.code, rateCheck.message);
+
+  const bands: PayeBandDraft[] = input.bands.map((b, i) => ({
+    bandOrder: i + 1,
+    lowerBoundAnnualNgn: b.lowerBoundAnnualNgn,
+    upperBoundAnnualNgn: b.upperBoundAnnualNgn,
+    ratePct: b.ratePct,
+    description: b.description ?? null,
+  }));
+  const bandCheck = validatePayeBands(bands);
+  if (!bandCheck.ok) throw new PostingError(bandCheck.code, bandCheck.message);
+
+  return client.$transaction(async (tx) => {
+    // Serialise config creation: two CFOs saving at once would otherwise both
+    // supersede and both insert, leaving two open-ended configs in force.
+    await tx.$queryRawUnsafe(`SELECT id FROM public.payroll_statutory_configs WHERE is_active = TRUE ORDER BY id FOR UPDATE`);
+
+    // Close every open-ended config the new one supersedes (from its start date).
+    const superseded = await tx.payrollStatutoryConfig.findMany({
+      where: { effectiveTo: null, effectiveFrom: { lt: utcDate(input.effectiveFrom) } },
+      select: { id: true, name: true },
+    });
+    if (superseded.length > 0) {
+      const dayBefore = new Date(utcDate(input.effectiveFrom).getTime() - 86_400_000);
+      await tx.payrollStatutoryConfig.updateMany({
+        where: { id: { in: superseded.map((c) => c.id) } },
+        data: { effectiveTo: dayBefore },
+      });
+    }
+
+    const row = await tx.payrollStatutoryConfig.create({
+      data: {
+        name: input.name.trim().slice(0, 120),
+        effectiveFrom: utcDate(input.effectiveFrom),
+        effectiveTo: input.effectiveTo ? utcDate(input.effectiveTo) : null,
+        pensionEmployeeRatePct: input.pensionEmployeeRatePct.toFixed(2),
+        pensionEmployerRatePct: input.pensionEmployerRatePct.toFixed(2),
+        nhfRatePct: input.nhfRatePct.toFixed(2),
+        nsitfRatePct: input.nsitfRatePct.toFixed(2),
+        itfRatePct: input.itfRatePct.toFixed(2),
+        rentReliefRatePct: input.rentReliefRatePct.toFixed(2),
+        rentReliefCapAnnualNgn: input.rentReliefCapAnnualNgn.toFixed(2),
+        minimumWageNgn: input.minimumWageNgn.toFixed(2),
+        isActive: true,
+        notes: input.notes?.trim().slice(0, 4000) ?? null,
+        createdById: actor.userId,
+        taxBands: {
+          create: bands.map((b) => ({
+            bandOrder: b.bandOrder,
+            lowerBoundAnnualNgn: b.lowerBoundAnnualNgn.toFixed(2),
+            upperBoundAnnualNgn: b.upperBoundAnnualNgn === null ? null : b.upperBoundAnnualNgn.toFixed(2),
+            ratePct: b.ratePct.toFixed(2),
+            description: b.description ?? null,
+          })),
+        },
+      },
+      select: { id: true, name: true, effectiveFrom: true, _count: { select: { taxBands: true } } },
+    });
+
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role as Role,
+      entityType: 'PAYROLL_STATUTORY_CONFIG', entityId: row.id, action: 'CREATE',
+      before: { superseded: superseded.map((c) => ({ id: c.id, name: c.name })) },
+      after: {
+        name: row.name, effectiveFrom: input.effectiveFrom, effectiveTo: input.effectiveTo ?? null,
+        pensionEmployeeRatePct: input.pensionEmployeeRatePct, pensionEmployerRatePct: input.pensionEmployerRatePct,
+        nhfRatePct: input.nhfRatePct, nsitfRatePct: input.nsitfRatePct, itfRatePct: input.itfRatePct,
+        rentReliefRatePct: input.rentReliefRatePct, rentReliefCapAnnualNgn: input.rentReliefCapAnnualNgn,
+        minimumWageNgn: input.minimumWageNgn, bands: bands.length,
+      },
+    });
+    return row;
+  }, TX_OPTIONS);
+}
+
+/**
+ * Activate or retire a statutory configuration. Retiring the ONLY active config
+ * is refused: payroll would then have no rates to compute with.
+ */
+export async function setStatutoryConfigActive(input: { id: string; isActive: boolean }, actor: HrActor, client: Db = rootDb) {
+  const roleCheck = decideStatutoryConfigChange({ role: actor.role });
+  if (!roleCheck.ok) throw new PostingError(roleCheck.code, roleCheck.message);
+  if (!holds(actor, 'payroll.approve')) throw new PostingError('FORBIDDEN', 'Changing statutory parameters needs payroll.approve.');
+  return client.$transaction(async (tx) => {
+    await tx.$queryRawUnsafe(`SELECT id FROM public.payroll_statutory_configs ORDER BY id FOR UPDATE`);
+    const row = await tx.payrollStatutoryConfig.findUnique({ where: { id: input.id }, select: { id: true, name: true, isActive: true } });
+    if (!row) throw new PostingError('STATUTORY_CONFIG_MISSING', 'That statutory configuration no longer exists.');
+    if (row.isActive === input.isActive) {
+      throw new PostingError('STATUTORY_CONFIG_NO_CHANGE', `That configuration is already ${input.isActive ? 'active' : 'inactive'}.`);
+    }
+    if (!input.isActive) {
+      const others = await tx.payrollStatutoryConfig.count({ where: { isActive: true, id: { not: row.id } } });
+      if (others === 0) {
+        throw new PostingError(
+          'STATUTORY_CONFIG_LAST_ACTIVE',
+          'This is the only active statutory configuration — payroll needs one in force. Activate another first.',
+        );
+      }
+    }
+    const updated = await tx.payrollStatutoryConfig.update({
+      where: { id: row.id },
+      data: { isActive: input.isActive, updatedById: actor.userId },
+      select: { id: true, name: true, isActive: true },
+    });
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role as Role,
+      entityType: 'PAYROLL_STATUTORY_CONFIG', entityId: row.id,
+      action: input.isActive ? 'ACTIVATE' : 'DEACTIVATE',
+      before: { isActive: row.isActive }, after: { isActive: updated.isActive },
+    });
+    return updated;
+  }, TX_OPTIONS);
+}
+
+// ===========================================================================
+//  11.  RECRUITMENT WORKFLOW — requisition state + candidate stage
+// ===========================================================================
+
+export interface MoveRequisitionInput {
+  id: string;
+  action: string; // SUBMIT | REVIEW | APPROVE | REJECT | FILL | CANCEL
+  note?: string | null;
+}
+
+/**
+ * Move a hiring requisition through its workflow. Locked FOR UPDATE, then the
+ * transition is decided on the committed status (`decideRequisitionTransition`).
+ * Submitting or approving is a different act from creating it: an HR_MANAGER
+ * cannot approve a requisition they raised themselves.
+ */
+export async function transitionRequisition(input: MoveRequisitionInput, actor: HrActor, client: Db = rootDb) {
+  if (!holds(actor, 'hr.capture')) throw new PostingError('FORBIDDEN', 'Moving a requisition needs hr.capture.');
+  const approving = input.action === 'APPROVE' || input.action === 'REJECT';
+  if (approving && !holds(actor, 'hr.approve')) {
+    throw new PostingError('FORBIDDEN', 'Approving or rejecting a requisition needs hr.approve.');
+  }
+  return client.$transaction(async (tx) => {
+    await tx.$queryRawUnsafe(`SELECT id FROM public.job_requisitions WHERE id = $1::uuid FOR UPDATE`, input.id);
+    const req = await tx.jobRequisition.findUnique({ where: { id: input.id } });
+    if (!req) throw new PostingError('REQUISITION_NOT_FOUND', 'That requisition no longer exists.');
+    const decision = decideRequisitionTransition({ action: input.action, status: req.status as RequisitionStatusLike });
+    if (!decision.allow) throw new PostingError(decision.code, decision.message);
+
+    if (approving) {
+      const dual = decideHrDualControl({ actorId: actor.userId, capturedById: req.createdById });
+      if (!dual.allow) throw new PostingError(dual.code, dual.message);
+    }
+    if ((input.action === 'REJECT' || input.action === 'CANCEL') && (input.note ?? '').trim().length < 4) {
+      throw new PostingError('REASON_REQUIRED', 'Write why the requisition is being stopped.');
+    }
+
+    const now = new Date();
+    const data: Prisma.JobRequisitionUpdateInput = { status: decision.to };
+    if (input.action === 'SUBMIT') data.submittedAt = now;
+    if (input.action === 'REVIEW') {
+      data.reviewedBy = { connect: { id: actor.userId } };
+      data.reviewedAt = now;
+    }
+    if (input.action === 'APPROVE') {
+      data.approvedBy = { connect: { id: actor.userId } };
+      data.approvedAt = now;
+    }
+    if (input.action === 'REJECT') data.rejectionReason = input.note!.trim().slice(0, 1000);
+
+    const updated = await tx.jobRequisition.update({
+      where: { id: req.id }, data, select: { id: true, requisitionRef: true, status: true },
+    });
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role as Role, entityType: 'JOB_REQUISITION', entityId: req.id,
+      action: input.action, before: { status: req.status }, after: { status: updated.status, note: input.note ?? null },
+    });
+    return updated;
+  }, TX_OPTIONS);
+}
+
+export interface MoveCandidateInput {
+  id: string;
+  stage: string;
+  interviewDate?: string | null;
+  interviewNotes?: string | null;
+  score?: number | null;
+}
+
+/** Move a candidate to a new funnel stage: `APPLIED … HIRED | REJECTED | WITHDRAWN`. */
+export async function setCandidateStage(input: MoveCandidateInput, actor: HrActor, client: Db = rootDb) {
+  if (!holds(actor, 'hr.capture')) throw new PostingError('FORBIDDEN', 'Moving a candidate needs hr.capture.');
+  if (!isCandidateStage(input.stage)) {
+    throw new PostingError('CANDIDATE_STAGE_INVALID', 'That is not a stage in the hiring funnel.');
+  }
+  return client.$transaction(async (tx) => {
+    await tx.$queryRawUnsafe(`SELECT id FROM public.job_candidates WHERE id = $1::uuid FOR UPDATE`, input.id);
+    const candidate = await tx.jobCandidate.findUnique({ where: { id: input.id } });
+    if (!candidate) throw new PostingError('CANDIDATE_NOT_FOUND', 'That candidate no longer exists.');
+    // A hired candidate is linked to an employee record; moving them backwards
+    // out of HIRED would orphan that link.
+    if (candidate.stage === 'HIRED' && input.stage !== 'HIRED') {
+      throw new PostingError('CANDIDATE_ALREADY_HIRED', 'That candidate is already hired — reverse it on the employee record, not the funnel.');
+    }
+    const updated = await tx.jobCandidate.update({
+      where: { id: candidate.id },
+      data: {
+        stage: input.stage as never,
+        stageChangedAt: new Date(),
+        ...(input.interviewDate ? { interviewDate: utcDate(input.interviewDate) } : {}),
+        ...(input.interviewNotes !== undefined ? { interviewNotes: input.interviewNotes?.trim() || null } : {}),
+        ...(input.score !== undefined && input.score !== null ? { score: input.score.toFixed(2) } : {}),
+      },
+      select: { id: true, candidateRef: true, stage: true },
+    });
+    await recordAuditLog(tx, {
+      actorId: actor.userId, actorRole: actor.role as Role, entityType: 'JOB_CANDIDATE', entityId: candidate.id,
+      action: 'MOVE_STAGE', before: { stage: candidate.stage }, after: { stage: updated.stage },
+    });
+    return updated;
+  }, TX_OPTIONS);
+}

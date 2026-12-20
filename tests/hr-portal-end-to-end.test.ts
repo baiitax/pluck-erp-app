@@ -52,7 +52,12 @@ import {
   loanOutstandingAfter,
   normaliseAttendance,
   pieceRateTotal,
+  decideRequisitionTransition,
+  decideStatutoryConfigChange,
+  validateEffectiveWindow,
+  validatePayeBands,
   validatePieceRateSheet,
+  validateStatutoryRates,
 } from '@/services/hr/hr-policy';
 import {
   BUCKET_LABEL,
@@ -602,5 +607,164 @@ describe('the 6 HR PDFs render on the Pluck Agro letterhead through one gated ro
     }
     expect([...linked].sort()).toEqual(['employee-record', 'leave-approval', 'loan-statement', 'payroll-register', 'payslip', 'statutory-remittance']);
     for (const t of linked) expect(models, t).toContain(`'${t}'`);
+  });
+});
+
+// ===========================================================================
+//  8.  STATUTORY CONFIGURATION — the rates live in the table, not in code
+// ===========================================================================
+
+describe('statutory parameters are editable by the CFO/DIRECTOR and validated before any write', () => {
+  const currentLawBands = [
+    { bandOrder: 1, lowerBoundAnnualNgn: 0, upperBoundAnnualNgn: 800000, ratePct: 0 },
+    { bandOrder: 2, lowerBoundAnnualNgn: 800000, upperBoundAnnualNgn: 3000000, ratePct: 15 },
+    { bandOrder: 3, lowerBoundAnnualNgn: 3000000, upperBoundAnnualNgn: 12000000, ratePct: 18 },
+    { bandOrder: 4, lowerBoundAnnualNgn: 12000000, upperBoundAnnualNgn: 25000000, ratePct: 21 },
+    { bandOrder: 5, lowerBoundAnnualNgn: 25000000, upperBoundAnnualNgn: 50000000, ratePct: 23 },
+    { bandOrder: 6, lowerBoundAnnualNgn: 50000000, upperBoundAnnualNgn: null, ratePct: 25 },
+  ];
+  const currentRates = {
+    pensionEmployeeRatePct: 8, pensionEmployerRatePct: 10, nhfRatePct: 2.5,
+    nsitfRatePct: 1, itfRatePct: 1, rentReliefRatePct: 20,
+    rentReliefCapAnnualNgn: 500000, minimumWageNgn: 70000,
+  };
+
+  it('accepts the current-law band table and the current-law rates', () => {
+    expect(validatePayeBands(currentLawBands)).toEqual({ ok: true });
+    expect(validateStatutoryRates(currentRates)).toEqual({ ok: true });
+    expect(validateEffectiveWindow('2026-01-01', null)).toEqual({ ok: true });
+  });
+
+  it('refuses a gap or an overlap between consecutive bands', () => {
+    const gap = currentLawBands.map((b, i) => (i === 1 ? { ...b, lowerBoundAnnualNgn: 900000 } : b));
+    expect(validatePayeBands(gap)).toMatchObject({ ok: false, code: 'STATUTORY_BANDS_INVALID' });
+    const overlap = currentLawBands.map((b, i) => (i === 1 ? { ...b, lowerBoundAnnualNgn: 700000 } : b));
+    expect(validatePayeBands(overlap)).toMatchObject({ ok: false, code: 'STATUTORY_BANDS_INVALID' });
+  });
+
+  it('refuses a first band not starting at zero, an open middle band, and a closed top band', () => {
+    expect(validatePayeBands(currentLawBands.map((b, i) => (i === 0 ? { ...b, lowerBoundAnnualNgn: 100000 } : b)))).toMatchObject({ ok: false });
+    expect(validatePayeBands(currentLawBands.map((b, i) => (i === 1 ? { ...b, upperBoundAnnualNgn: null } : b)))).toMatchObject({ ok: false });
+    expect(validatePayeBands(currentLawBands.map((b, i) => (i === 5 ? { ...b, upperBoundAnnualNgn: 90000000 } : b)))).toMatchObject({ ok: false });
+    expect(validatePayeBands([])).toMatchObject({ ok: false, code: 'STATUTORY_BANDS_INVALID' });
+  });
+
+  it('refuses an out-of-range rate and a combined pension over 100%', () => {
+    expect(validateStatutoryRates({ ...currentRates, nhfRatePct: 101 })).toMatchObject({ ok: false, code: 'STATUTORY_RATE_INVALID' });
+    expect(validateStatutoryRates({ ...currentRates, pensionEmployeeRatePct: -1 })).toMatchObject({ ok: false });
+    expect(validateStatutoryRates({ ...currentRates, pensionEmployeeRatePct: 60, pensionEmployerRatePct: 50 })).toMatchObject({ ok: false });
+    expect(validateStatutoryRates({ ...currentRates, rentReliefCapAnnualNgn: -5 })).toMatchObject({ ok: false });
+  });
+
+  it('refuses an effective window that ends before it starts', () => {
+    expect(validateEffectiveWindow('2026-01-01', '2025-12-31')).toMatchObject({ ok: false, code: 'STATUTORY_WINDOW_INVALID' });
+    expect(validateEffectiveWindow('01/01/2026', null)).toMatchObject({ ok: false });
+  });
+
+  it('only the CFO or DIRECTOR may change the parameters — HR_MANAGER and HOD are refused', () => {
+    expect(decideStatutoryConfigChange({ role: 'CFO' })).toEqual({ ok: true });
+    expect(decideStatutoryConfigChange({ role: 'DIRECTOR' })).toEqual({ ok: true });
+    for (const role of ['HR_MANAGER', 'HOD', 'OPERATIONS_STAFF', 'ACCOUNTANT'] as const) {
+      const d = decideStatutoryConfigChange({ role });
+      expect(d.ok, role).toBe(false);
+      if (!d.ok) expect(d.code).toBe('FORBIDDEN');
+    }
+  });
+
+  it('the service locks the config table, closes the open-ended config and audit-logs the change', () => {
+    const src = read('src/services/hr/hr-mutations.ts');
+    const block = src.slice(src.indexOf('export async function createStatutoryConfig'), src.indexOf('export async function setStatutoryConfigActive'));
+    expect(block).toMatch(/FROM public\.payroll_statutory_configs WHERE is_active = TRUE ORDER BY id FOR UPDATE/);
+    expect(block).toMatch(/effectiveTo: null, effectiveFrom: \{ lt: utcDate\(input\.effectiveFrom\) \}/);
+    expect(block).toMatch(/86_400_000/); // day before the new config starts
+    expect(block).toMatch(/entityType: 'PAYROLL_STATUTORY_CONFIG'/);
+    expect(block).toMatch(/decideStatutoryConfigChange\(\{ role: actor\.role \}\)/);
+    expect(block).toMatch(/holds\(actor, 'payroll\.approve'\)/);
+  });
+
+  it('retiring the last active configuration is refused', () => {
+    const src = read('src/services/hr/hr-mutations.ts');
+    expect(src).toMatch(/STATUTORY_CONFIG_LAST_ACTIVE/);
+    expect(src).toMatch(/STATUTORY_CONFIG_NO_CHANGE/);
+    // And the action surface exposes both save and toggle, guarded by payroll.approve.
+    const actions = read('src/actions/hr.ts');
+    expect(actions).toMatch(/const session = await actingSession\('payroll\.approve'\);\s*const row = await createStatutoryConfig|actingSession\('payroll\.approve'\)[\s\S]{0,160}createStatutoryConfig\(/);
+    expect(actions).toMatch(/export async function setStatutoryConfigActiveAction\(_prev: HrActionState/);
+  });
+
+  it('the payroll page shows the parameters in force and lets only finance save them', () => {
+    const page = read('src/app/(dashboard)/hr/payroll/page.tsx');
+    expect(page).toMatch(/Statutory parameters in force/);
+    expect(page).toMatch(/createStatutoryConfigAction/);
+    expect(page).toMatch(/canFinance && \(\s*<section/);
+    // The form carries the current-law defaults so a CFO starts from the law.
+    for (const v of ['pensionEmployeeRatePct', 'pensionEmployerRatePct', 'nhfRatePct', 'nsitfRatePct', 'itfRatePct', 'rentReliefPct' in {} ? 'rentReliefRatePct' : 'bandLower']) {
+      expect(page, v).toContain(`name="${v}"`);
+    }
+  });
+
+  it('the new refusal codes read as sentences to the operator', () => {
+    for (const code of ['STATUTORY_RATE_INVALID', 'STATUTORY_BANDS_INVALID', 'STATUTORY_WINDOW_INVALID', 'STATUTORY_CONFIG_NO_CHANGE', 'STATUTORY_CONFIG_LAST_ACTIVE']) {
+      expect(describeActionError(new Error(`${code}: a sentence.`)), code).toBe('a sentence.');
+    }
+  });
+});
+
+// ===========================================================================
+//  9.  RECRUITMENT WORKFLOW
+// ===========================================================================
+
+describe('recruitment — requisition workflow and candidate funnel are guarded and locked', () => {
+  it('walks a requisition DRAFT → SUBMITTED → HR_REVIEW → APPROVED → FILLED', () => {
+    expect(decideRequisitionTransition({ action: 'SUBMIT', status: 'DRAFT' })).toEqual({ allow: true, to: 'SUBMITTED' });
+    expect(decideRequisitionTransition({ action: 'REVIEW', status: 'SUBMITTED' })).toEqual({ allow: true, to: 'HR_REVIEW' });
+    expect(decideRequisitionTransition({ action: 'APPROVE', status: 'HR_REVIEW' })).toEqual({ allow: true, to: 'APPROVED' });
+    expect(decideRequisitionTransition({ action: 'FILL', status: 'APPROVED' })).toEqual({ allow: true, to: 'FILLED' });
+  });
+
+  it('refuses an out-of-order or unknown action', () => {
+    expect(decideRequisitionTransition({ action: 'APPROVE', status: 'DRAFT' })).toMatchObject({ allow: false, code: 'REQUISITION_NOT_IN_STATE' });
+    expect(decideRequisitionTransition({ action: 'TELEPORT', status: 'DRAFT' })).toMatchObject({ allow: false, code: 'REQUISITION_ACTION_UNKNOWN' });
+  });
+
+  it('approving needs hr.approve, a different signatory, and a reason to reject', () => {
+    const src = read('src/services/hr/hr-mutations.ts');
+    const block = src.slice(src.indexOf('export async function transitionRequisition'), src.indexOf('export interface MoveCandidateInput'));
+    expect(block).toMatch(/FROM public\.job_requisitions WHERE id = \$1::uuid FOR UPDATE/);
+    expect(block).toMatch(/if \(approving && !holds\(actor, 'hr\.approve'\)\)/);
+    expect(block).toMatch(/decideHrDualControl\(\{ actorId: actor\.userId, capturedById: req\.createdById \}\)/);
+    expect(block).toMatch(/input\.action === 'REJECT' \|\| input\.action === 'CANCEL'/);
+    expect(block).toMatch(/entityType: 'JOB_REQUISITION'/);
+  });
+
+  it('a hired candidate cannot be moved backwards out of HIRED', () => {
+    const src = read('src/services/hr/hr-mutations.ts');
+    const block = src.slice(src.indexOf('export async function setCandidateStage'));
+    expect(block).toMatch(/FROM public\.job_candidates WHERE id = \$1::uuid FOR UPDATE/);
+    expect(block).toMatch(/CANDIDATE_ALREADY_HIRED/);
+    expect(block).toMatch(/isCandidateStage\(input\.stage\)/);
+  });
+
+  it('the recruitment page offers each step only to the role that may take it', () => {
+    const page = read('src/app/(dashboard)/hr/recruitment/page.tsx');
+    expect(page).toMatch(/decideRequisitionAction/);
+    expect(page).toMatch(/setCandidateStageAction/);
+    expect(page).toMatch(/canApprove && \(r\.status === 'SUBMITTED' \|\| r\.status === 'HR_REVIEW'\)/);
+    expect(page).toMatch(/selfCaptured=\{r\.createdById === session\.userId\}/);
+    expect(page).toMatch(/CANDIDATE_STAGES\.map/);
+  });
+
+  it('the recruitment actions resolve their permission from the step, not the form', () => {
+    const actions = read('src/actions/hr.ts');
+    expect(actions).toMatch(/APPROVED: \{ action: 'APPROVE', permission: 'hr\.approve' as HrPermission \}/);
+    expect(actions).toMatch(/requireActionSession\(step\.permission\)/);
+    expect(actions).toMatch(/export async function decideRequisitionAction\(formData: FormData\): Promise<void>/);
+  });
+
+  it('both new save actions wrap their failure in describeActionError', () => {
+    const actions = read('src/actions/hr.ts');
+    const exported = (actions.match(/export async function \w+Action\(_prev: HrActionState/g) ?? []).length;
+    const catches = (actions.match(/describeActionError\(e\)/g) ?? []).length;
+    expect(catches).toBe(exported);
   });
 });

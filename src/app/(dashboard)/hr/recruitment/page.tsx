@@ -6,10 +6,12 @@ import DataUnavailable from '@/components/ui/DataUnavailable';
 import PageHeader from '@/components/ui/PageHeader';
 import Pill from '@/components/ui/Pill';
 import Money from '@/components/ui/Money';
+import DecisionForm from '@/components/forms/DecisionForm';
+import { CANDIDATE_STAGES } from '@/services/hr/hr-policy';
 import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
-import { addCandidateAction, createRequisitionAction } from '@/actions/hr';
+import { addCandidateAction, createRequisitionAction, decideRequisitionAction, setCandidateStageAction } from '@/actions/hr';
 import { requireHrOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
@@ -22,13 +24,14 @@ const EMPLOYMENT_TYPES = ['FULL_TIME', 'PART_TIME', 'CASUAL_PIECE_RATE', 'CONTRA
 export default async function HrRecruitmentPage() {
   const session = await requireHrOrRedirect();
   const canCapture = sessionCan(session, 'hr.capture');
+  const canApprove = sessionCan(session, 'hr.approve');
 
   const res = await runQuery(async () => {
     const [requisitions, candidates] = await Promise.all([
       db.jobRequisition.findMany({
         orderBy: { createdAt: 'desc' },
         take: 100,
-        select: { id: true, requisitionRef: true, title: true, division: true, department: true, employmentType: true, headcount: true, budgetedSalaryNgn: true, status: true, requiredByDate: true, createdBy: { select: { fullName: true } }, _count: { select: { candidates: true } } },
+        select: { id: true, requisitionRef: true, title: true, division: true, department: true, employmentType: true, headcount: true, budgetedSalaryNgn: true, status: true, requiredByDate: true, createdById: true, rejectionReason: true, createdBy: { select: { fullName: true } }, _count: { select: { candidates: true } } },
       }),
       db.jobCandidate.findMany({
         orderBy: { stageChangedAt: 'desc' },
@@ -55,9 +58,9 @@ export default async function HrRecruitmentPage() {
           <section className="cfo-card overflow-x-auto print:overflow-visible">
             <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Requisitions</h3></header>
             <table className="cfo-table">
-              <thead><tr><th>Ref</th><th>Title</th><th>Division</th><th>Type</th><th className="text-right">Headcount</th><th className="text-right">Budgeted salary</th><th className="text-right">Candidates</th><th>Required by</th><th>Status</th><th>By</th></tr></thead>
+              <thead><tr><th>Ref</th><th>Title</th><th>Division</th><th>Type</th><th className="text-right">Headcount</th><th className="text-right">Budgeted salary</th><th className="text-right">Candidates</th><th>Required by</th><th>Status</th><th>By</th><th>Action</th></tr></thead>
               <tbody>
-                {res.data.requisitions.length === 0 && <tr><td colSpan={10} className="text-[11.5px] text-cfo-muted">No requisitions yet.</td></tr>}
+                {res.data.requisitions.length === 0 && <tr><td colSpan={11} className="text-[11.5px] text-cfo-muted">No requisitions yet.</td></tr>}
                 {res.data.requisitions.map((r) => (
                   <tr key={r.id}>
                     <td className="font-mono text-[11px] font-semibold">{r.requisitionRef}</td>
@@ -70,6 +73,29 @@ export default async function HrRecruitmentPage() {
                     <td className="text-[11px]">{r.requiredByDate ? r.requiredByDate.toLocaleDateString('en-GB') : '—'}</td>
                     <td><Pill status={r.status} /></td>
                     <td className="text-[11px]">{r.createdBy.fullName}</td>
+                    <td>
+                      {canCapture && r.status === 'DRAFT' && (
+                        <DecisionForm action={decideRequisitionAction} id={r.id} approveValue="SUBMIT" approveLabel="Submit" />
+                      )}
+                      {canCapture && r.status === 'SUBMITTED' && (
+                        <DecisionForm action={decideRequisitionAction} id={r.id} approveValue="REVIEW" approveLabel="HR review" />
+                      )}
+                      {canApprove && (r.status === 'SUBMITTED' || r.status === 'HR_REVIEW') && (
+                        <DecisionForm
+                          action={decideRequisitionAction}
+                          id={r.id}
+                          approveValue="APPROVED"
+                          rejectValue="REJECTED"
+                          approveLabel="Approve"
+                          note
+                          selfCaptured={r.createdById === session.userId}
+                        />
+                      )}
+                      {canCapture && r.status === 'APPROVED' && (
+                        <DecisionForm action={decideRequisitionAction} id={r.id} approveValue="FILLED" approveLabel="Mark filled" />
+                      )}
+                      {r.rejectionReason && <span className="mt-0.5 block text-[10px] text-cfo-muted">{r.rejectionReason}</span>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -88,6 +114,27 @@ export default async function HrRecruitmentPage() {
             rowKey={(c) => c.id}
             empty="No candidates on file yet."
           />
+
+          {canCapture && res.data.candidates.length > 0 && (
+            <section className="cfo-card p-4">
+              <h3 className="mb-3 text-[13px] font-bold text-cfo-ink">Move a candidate</h3>
+              <FormShell action={setCandidateStageAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="Candidate">
+                  <Select name="id" required defaultValue="">
+                    <option value="" disabled>Select…</option>
+                    {res.data.candidates.map((c) => <option key={c.id} value={c.id}>{c.candidateRef} — {c.fullName} ({c.stage})</option>)}
+                  </Select>
+                </Field>
+                <Field label="New stage">
+                  <Select name="stage" defaultValue="SCREENING">{CANDIDATE_STAGES.map((s) => <option key={s} value={s}>{s.replaceAll('_', ' ')}</option>)}</Select>
+                </Field>
+                <Field label="Interview date"><TextInput name="interviewDate" type="date" /></Field>
+                <Field label="Score (0–100)"><TextInput name="score" type="number" step="0.01" min="0" max="100" /></Field>
+                <div className="sm:col-span-2 lg:col-span-4"><Field label="Interview notes"><TextArea name="interviewNotes" /></Field></div>
+                <div className="flex items-end"><SubmitButton>Move Candidate</SubmitButton></div>
+              </FormShell>
+            </section>
+          )}
 
           {canCapture && (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

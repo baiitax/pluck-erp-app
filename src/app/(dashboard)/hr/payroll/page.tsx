@@ -11,7 +11,7 @@ import DecisionForm from '@/components/forms/DecisionForm';
 import FormShell from '@/components/forms/FormShell';
 import { Field, Select, TextArea, TextInput } from '@/components/forms/FormField';
 import SubmitButton from '@/components/forms/SubmitButton';
-import { computePayrollRunAction, decidePayrollRunAction } from '@/actions/hr';
+import { computePayrollRunAction, createStatutoryConfigAction, decidePayrollRunAction, setStatutoryConfigActiveAction } from '@/actions/hr';
 import { requireHrOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
@@ -41,7 +41,7 @@ export default async function HrPayrollPage() {
           hrApprovedBy: { select: { fullName: true } }, financeApprovedBy: { select: { fullName: true } },
         },
       }),
-      db.payrollStatutoryConfig.findMany({ where: { isActive: true }, orderBy: { effectiveFrom: 'desc' }, select: { id: true, name: true, effectiveFrom: true } }),
+      db.payrollStatutoryConfig.findMany({ orderBy: [{ isActive: 'desc' }, { effectiveFrom: 'desc' }], select: { id: true, name: true, effectiveFrom: true, effectiveTo: true, isActive: true, pensionEmployeeRatePct: true, pensionEmployerRatePct: true, nhfRatePct: true, nsitfRatePct: true, itfRatePct: true, rentReliefRatePct: true, rentReliefCapAnnualNgn: true, minimumWageNgn: true, taxBands: { orderBy: { bandOrder: 'asc' }, select: { id: true, bandOrder: true, lowerBoundAnnualNgn: true, upperBoundAnnualNgn: true, ratePct: true } } } }),
       db.payrollStatutoryRemittance.findMany({ where: { status: 'PENDING' }, orderBy: { dueDate: 'asc' }, take: 50, select: { id: true, remittanceRef: true, remittanceType: true, agency: true, periodMonth: true, amountNgn: true, dueDate: true } }),
     ]);
     return { runs, configs, remittances };
@@ -78,7 +78,7 @@ export default async function HrPayrollPage() {
                 <div className="flex items-end"><SubmitButton><BsPlayCircle size={13} aria-hidden /> Compute Run</SubmitButton></div>
               </FormShell>
               <p className="mt-2 text-[10.5px] text-cfo-muted">
-                Statutory configuration in force: {res.data.configs.length > 0 ? res.data.configs.map((c) => `${c.name} (from ${c.effectiveFrom.toLocaleDateString('en-GB')})`).join(' · ') : 'none — seed a config before computing.'}
+                Statutory configuration in force: {res.data.configs.filter((c) => c.isActive).map((c) => `${c.name} (from ${c.effectiveFrom.toLocaleDateString('en-GB')})`).join(' · ') || 'none — the CFO/Director must save one before a run can compute.'}
               </p>
             </section>
           )}
@@ -140,6 +140,98 @@ export default async function HrPayrollPage() {
               </tbody>
             </table>
           </section>
+
+          <section className="cfo-card overflow-x-auto print:overflow-visible">
+            <header className="border-b border-cfo-line px-4 py-3"><h3 className="text-[13px] font-bold text-cfo-ink">Statutory parameters in force</h3></header>
+            <table className="cfo-table">
+              <thead>
+                <tr>
+                  <th>Configuration</th><th>Effective</th><th>Active</th>
+                  <th className="text-right">Pension EE %</th><th className="text-right">Pension ER %</th>
+                  <th className="text-right">NHF %</th><th className="text-right">NSITF %</th><th className="text-right">ITF %</th>
+                  <th className="text-right">Rent relief %</th><th className="text-right">Cap (annual)</th><th className="text-right">Min wage</th>
+                  <th>PAYE bands</th><th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {res.data.configs.length === 0 && <tr><td colSpan={13} className="text-[11.5px] text-cfo-muted">No statutory configuration exists yet — payroll cannot compute until one is saved.</td></tr>}
+                {res.data.configs.map((c) => (
+                  <tr key={c.id}>
+                    <td className="text-[11.5px] font-semibold text-cfo-ink">{c.name}</td>
+                    <td className="text-[11px]">{c.effectiveFrom.toLocaleDateString('en-GB')}{c.effectiveTo ? ` → ${c.effectiveTo.toLocaleDateString('en-GB')}` : ' → open'}</td>
+                    <td><Pill status={c.isActive ? 'ACTIVE' : 'CLOSED'} /></td>
+                    <td className="cfo-num">{Number(c.pensionEmployeeRatePct).toFixed(2)}</td>
+                    <td className="cfo-num">{Number(c.pensionEmployerRatePct).toFixed(2)}</td>
+                    <td className="cfo-num">{Number(c.nhfRatePct).toFixed(2)}</td>
+                    <td className="cfo-num">{Number(c.nsitfRatePct).toFixed(2)}</td>
+                    <td className="cfo-num">{Number(c.itfRatePct).toFixed(2)}</td>
+                    <td className="cfo-num">{Number(c.rentReliefRatePct).toFixed(2)}</td>
+                    <td className="cfo-num"><Money value={c.rentReliefCapAnnualNgn} currency="NGN" /></td>
+                    <td className="cfo-num"><Money value={c.minimumWageNgn} currency="NGN" /></td>
+                    <td className="text-[10.5px] text-cfo-muted">
+                      {c.taxBands.map((b) => `₦${Number(b.lowerBoundAnnualNgn).toLocaleString()}${b.upperBoundAnnualNgn ? `–₦${Number(b.upperBoundAnnualNgn).toLocaleString()}` : '+'} @ ${Number(b.ratePct).toFixed(0)}%`).join(' · ')}
+                    </td>
+                    <td>
+                      {canFinance && (
+                        <FormShell action={setStatutoryConfigActiveAction} className="flex items-end gap-2">
+                          <input type="hidden" name="id" value={c.id} />
+                          <input type="hidden" name="isActive" value={String(!c.isActive)} />
+                          <SubmitButton variant="ghost">{c.isActive ? 'Retire' : 'Activate'}</SubmitButton>
+                        </FormShell>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          {canFinance && (
+            <section className="cfo-card p-4">
+              <h3 className="mb-1 text-[13px] font-bold text-cfo-ink">Save a statutory configuration</h3>
+              <p className="mb-3 text-[11px] text-cfo-muted">
+                Current law as the CFO records it: PAYE bands must tile the income line with no gap and no overlap, only the top band is open-ended, and saving from a date closes any earlier open-ended configuration the day before. Every change is audit-logged — nothing here is hard-coded in the payroll engine.
+              </p>
+              <FormShell action={createStatutoryConfigAction} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="Configuration name"><TextInput name="name" required placeholder="Nigeria Tax Act 2025" /></Field>
+                <Field label="Effective from"><TextInput name="effectiveFrom" type="date" defaultValue={today} required /></Field>
+                <Field label="Effective to" hint="Blank = open-ended"><TextInput name="effectiveTo" type="date" /></Field>
+                <Field label="Minimum wage (NGN)"><TextInput name="minimumWageNgn" type="number" step="0.01" min="0" defaultValue="70000" /></Field>
+                <Field label="Pension employee %"><TextInput name="pensionEmployeeRatePct" type="number" step="0.01" min="0" max="100" defaultValue="8" /></Field>
+                <Field label="Pension employer %"><TextInput name="pensionEmployerRatePct" type="number" step="0.01" min="0" max="100" defaultValue="10" /></Field>
+                <Field label="NHF %"><TextInput name="nhfRatePct" type="number" step="0.01" min="0" max="100" defaultValue="2.5" /></Field>
+                <Field label="NSITF %"><TextInput name="nsitfRatePct" type="number" step="0.01" min="0" max="100" defaultValue="1" /></Field>
+                <Field label="ITF %"><TextInput name="itfRatePct" type="number" step="0.01" min="0" max="100" defaultValue="1" /></Field>
+                <Field label="Rent relief %"><TextInput name="rentReliefRatePct" type="number" step="0.01" min="0" max="100" defaultValue="20" /></Field>
+                <Field label="Rent relief cap (annual NGN)"><TextInput name="rentReliefCapAnnualNgn" type="number" step="0.01" min="0" defaultValue="500000" /></Field>
+                <Field label="Notes"><TextInput name="notes" placeholder="Source of the rates" /></Field>
+                <Field label="Band 1 lower" hint="First band must start at 0"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="0" /></Field>
+                <Field label="Band 1 upper" hint="Blank = open-ended top band"><TextInput name="bandUpper" type="number" step="0.01" min="0" defaultValue="800000" /></Field>
+                <Field label="Band 1 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="0" /></Field>
+                <div className="hidden lg:block" />
+                <Field label="Band 2 lower"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="800000" /></Field>
+                <Field label="Band 2 upper"><TextInput name="bandUpper" type="number" step="0.01" min="0" defaultValue="3000000" /></Field>
+                <Field label="Band 2 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="15" /></Field>
+                <div className="hidden lg:block" />
+                <Field label="Band 3 lower"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="3000000" /></Field>
+                <Field label="Band 3 upper"><TextInput name="bandUpper" type="number" step="0.01" min="0" defaultValue="12000000" /></Field>
+                <Field label="Band 3 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="18" /></Field>
+                <div className="hidden lg:block" />
+                <Field label="Band 4 lower"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="12000000" /></Field>
+                <Field label="Band 4 upper"><TextInput name="bandUpper" type="number" step="0.01" min="0" defaultValue="25000000" /></Field>
+                <Field label="Band 4 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="21" /></Field>
+                <div className="hidden lg:block" />
+                <Field label="Band 5 lower"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="25000000" /></Field>
+                <Field label="Band 5 upper"><TextInput name="bandUpper" type="number" step="0.01" min="0" defaultValue="50000000" /></Field>
+                <Field label="Band 5 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="23" /></Field>
+                <div className="hidden lg:block" />
+                <Field label="Band 6 lower"><TextInput name="bandLower" type="number" step="0.01" min="0" defaultValue="50000000" /></Field>
+                <Field label="Band 6 upper" hint="Leave blank — top band"><TextInput name="bandUpper" /></Field>
+                <Field label="Band 6 rate %"><TextInput name="bandRate" type="number" step="0.01" min="0" max="100" defaultValue="25" /></Field>
+                <div className="flex items-end"><SubmitButton>Save Configuration</SubmitButton></div>
+              </FormShell>
+            </section>
+          )}
 
           {res.data.remittances.length > 0 && (
             <section className="cfo-card overflow-x-auto print:overflow-visible">

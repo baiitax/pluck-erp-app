@@ -550,3 +550,128 @@ export function normaliseAttendance(input: {
   const ot = Math.max(0, Math.round((h - std) * 100) / 100);
   return { hoursWorked: h, overtimeHours: ot };
 }
+
+// ---------------------------------------------------------------------------
+//  STATUTORY CONFIGURATION — validated before it can ever change a payslip
+// ---------------------------------------------------------------------------
+
+export interface StatutoryRateInput {
+  pensionEmployeeRatePct: number;
+  pensionEmployerRatePct: number;
+  nhfRatePct: number;
+  nsitfRatePct: number;
+  itfRatePct: number;
+  rentReliefRatePct: number;
+  rentReliefCapAnnualNgn: number;
+  minimumWageNgn: number;
+}
+
+export interface PayeBandDraft {
+  bandOrder: number;
+  lowerBoundAnnualNgn: number;
+  upperBoundAnnualNgn: number | null;
+  ratePct: number;
+  description?: string | null;
+}
+
+export type ConfigValidation = { ok: true } | { ok: false; code: string; message: string };
+
+/** Every rate is a percentage in [0, 100]; the relief cap and wage floor are ≥ 0. */
+export function validateStatutoryRates(r: StatutoryRateInput): ConfigValidation {
+  const pct: Array<[string, number]> = [
+    ['Pension employee', r.pensionEmployeeRatePct],
+    ['Pension employer', r.pensionEmployerRatePct],
+    ['NHF', r.nhfRatePct],
+    ['NSITF', r.nsitfRatePct],
+    ['ITF', r.itfRatePct],
+    ['Rent relief', r.rentReliefRatePct],
+  ];
+  for (const [label, value] of pct) {
+    if (!Number.isFinite(value) || value < 0 || value > 100) {
+      return { ok: false, code: 'STATUTORY_RATE_INVALID', message: `${label} must be a percentage between 0 and 100.` };
+    }
+  }
+  if (!Number.isFinite(r.rentReliefCapAnnualNgn) || r.rentReliefCapAnnualNgn < 0) {
+    return { ok: false, code: 'STATUTORY_RATE_INVALID', message: 'The annual rent-relief cap cannot be negative.' };
+  }
+  if (!Number.isFinite(r.minimumWageNgn) || r.minimumWageNgn < 0) {
+    return { ok: false, code: 'STATUTORY_RATE_INVALID', message: 'The minimum wage cannot be negative.' };
+  }
+  // The employee + employer pension shares are what the payroll accrual splits
+  // between 2330 and 2340; a combined rate over 100% would be nonsense.
+  if (r.pensionEmployeeRatePct + r.pensionEmployerRatePct > 100) {
+    return { ok: false, code: 'STATUTORY_RATE_INVALID', message: 'Employee + employer pension cannot exceed 100% combined.' };
+  }
+  return { ok: true };
+}
+
+/**
+ * The PAYE bands must tile the income line with no gaps and no overlaps:
+ * band n's upper bound IS band n+1's lower bound, the first band starts at 0,
+ * only the LAST band is open-ended (null upper bound), and every rate is 0–100.
+ * A gap would mean income that escapes tax entirely; an overlap would tax the
+ * same naira twice.
+ */
+export function validatePayeBands(bands: readonly PayeBandDraft[]): ConfigValidation {
+  if (bands.length === 0) {
+    return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: 'A statutory configuration needs at least one PAYE band.' };
+  }
+  const ordered = [...bands].sort((a, b) => a.bandOrder - b.bandOrder);
+  for (let i = 0; i < ordered.length; i += 1) {
+    const b = ordered[i]!;
+    if (!Number.isFinite(b.lowerBoundAnnualNgn) || b.lowerBoundAnnualNgn < 0) {
+      return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: `Band ${i + 1}: the lower bound must be zero or positive.` };
+    }
+    if (!Number.isFinite(b.ratePct) || b.ratePct < 0 || b.ratePct > 100) {
+      return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: `Band ${i + 1}: the rate must be between 0 and 100.` };
+    }
+    const isLast = i === ordered.length - 1;
+    if (isLast) {
+      if (b.upperBoundAnnualNgn !== null && b.upperBoundAnnualNgn !== undefined) {
+        return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: 'Only the top band may be open-ended — leave its upper bound blank.' };
+      }
+    } else {
+      if (b.upperBoundAnnualNgn === null || b.upperBoundAnnualNgn === undefined) {
+        return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: `Band ${i + 1}: only the last band may be open-ended.` };
+      }
+      if (b.upperBoundAnnualNgn <= b.lowerBoundAnnualNgn) {
+        return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: `Band ${i + 1}: the upper bound must exceed its lower bound.` };
+      }
+      const next = ordered[i + 1]!;
+      if (next.lowerBoundAnnualNgn !== b.upperBoundAnnualNgn) {
+        return {
+          ok: false,
+          code: 'STATUTORY_BANDS_INVALID',
+          message: `Band ${i + 1} ends at ₦${b.upperBoundAnnualNgn} but band ${i + 2} starts at ₦${next.lowerBoundAnnualNgn} — the bands must meet with no gap and no overlap.`,
+        };
+      }
+    }
+  }
+  if (ordered[0]!.lowerBoundAnnualNgn !== 0) {
+    return { ok: false, code: 'STATUTORY_BANDS_INVALID', message: 'The first PAYE band must start at ₦0.' };
+  }
+  return { ok: true };
+}
+
+/** A new statutory configuration is a FINANCE act (CFO / DIRECTOR, payroll.approve). */
+export function decideStatutoryConfigChange(input: { role: Role | string }): ConfigValidation {
+  if (!isHrFinance(input.role)) {
+    return {
+      ok: false,
+      code: 'FORBIDDEN',
+      message: 'Only the CFO or Director may change the statutory payroll parameters.',
+    };
+  }
+  return { ok: true };
+}
+
+/** An effective-dated config may not end before it starts. */
+export function validateEffectiveWindow(effectiveFrom: string, effectiveTo: string | null | undefined): ConfigValidation {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveFrom)) {
+    return { ok: false, code: 'STATUTORY_WINDOW_INVALID', message: 'The effective-from date must be YYYY-MM-DD.' };
+  }
+  if (effectiveTo && effectiveTo < effectiveFrom) {
+    return { ok: false, code: 'STATUTORY_WINDOW_INVALID', message: 'The effective-to date cannot precede the effective-from date.' };
+  }
+  return { ok: true };
+}

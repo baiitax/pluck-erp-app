@@ -27,6 +27,10 @@ import { requireActionSession } from '@/lib/session';
 import {
   addCandidate,
   computePayrollRun,
+  createStatutoryConfig,
+  setCandidateStage,
+  setStatutoryConfigActive,
+  transitionRequisition,
   createEmployee,
   createLeaveRequest,
   createPieceRateSheet,
@@ -627,6 +631,114 @@ export async function updateMyHrAction(_prev: HrActionState, form: FormData): Pr
     }, { userId: session.userId, role: session.role });
     revalidatePath('/my-hr');
     return { ok: true, message: 'Your contact and bank details were updated.' };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+// ===========================================================================
+//  10.  STATUTORY CONFIGURATION — CFO / DIRECTOR only
+// ===========================================================================
+
+/** Parse the repeated PAYE band fields (lower[], upper[], rate[]) from the form. */
+function payeBandsFrom(form: FormData) {
+  const lowers = form.getAll('bandLower').map((v) => Number(String(v)));
+  const uppers = form.getAll('bandUpper').map((v) => String(v).trim());
+  const rates = form.getAll('bandRate').map((v) => Number(String(v)));
+  const length = Math.max(lowers.length, uppers.length, rates.length);
+  const bands: Array<{ lowerBoundAnnualNgn: number; upperBoundAnnualNgn: number | null; ratePct: number }> = [];
+  for (let i = 0; i < length; i += 1) {
+    const lower = lowers[i];
+    const rate = rates[i];
+    if (!Number.isFinite(lower) && !Number.isFinite(rate)) continue;
+    const upperRaw = uppers[i] ?? '';
+    bands.push({
+      lowerBoundAnnualNgn: Number.isFinite(lower) ? Number(lower) : 0,
+      upperBoundAnnualNgn: upperRaw === '' ? null : Number(upperRaw),
+      ratePct: Number.isFinite(rate) ? Number(rate) : 0,
+    });
+  }
+  return bands;
+}
+
+export async function createStatutoryConfigAction(_prev: HrActionState, form: FormData): Promise<HrActionState> {
+  try {
+    const session = await actingSession('payroll.approve');
+    const row = await createStatutoryConfig({
+      name: num(form, 'name'),
+      effectiveFrom: num(form, 'effectiveFrom'),
+      effectiveTo: num(form, 'effectiveTo') || null,
+      pensionEmployeeRatePct: optNum(form, 'pensionEmployeeRatePct') ?? 0,
+      pensionEmployerRatePct: optNum(form, 'pensionEmployerRatePct') ?? 0,
+      nhfRatePct: optNum(form, 'nhfRatePct') ?? 0,
+      nsitfRatePct: optNum(form, 'nsitfRatePct') ?? 0,
+      itfRatePct: optNum(form, 'itfRatePct') ?? 0,
+      rentReliefRatePct: optNum(form, 'rentReliefRatePct') ?? 0,
+      rentReliefCapAnnualNgn: optNum(form, 'rentReliefCapAnnualNgn') ?? 0,
+      minimumWageNgn: optNum(form, 'minimumWageNgn') ?? 0,
+      notes: num(form, 'notes') || null,
+      bands: payeBandsFrom(form),
+    }, { userId: session.userId, role: session.role });
+    revalidateHr();
+    return { ok: true, ref: row.name, message: `Statutory configuration "${row.name}" saved with ${row._count.taxBands} PAYE band(s).` };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+export async function setStatutoryConfigActiveAction(_prev: HrActionState, form: FormData): Promise<HrActionState> {
+  try {
+    const session = await actingSession('payroll.approve');
+    const id = num(form, 'id');
+    const isActive = num(form, 'isActive') === 'true';
+    if (!id) return { error: 'Choose a configuration.' };
+    const row = await setStatutoryConfigActive({ id, isActive }, { userId: session.userId, role: session.role });
+    revalidateHr();
+    return { ok: true, ref: row.name, message: `"${row.name}" is now ${row.isActive ? 'active' : 'retired'}.` };
+  } catch (e) {
+    return { error: describeActionError(e) };
+  }
+}
+
+// ===========================================================================
+//  11.  RECRUITMENT WORKFLOW
+// ===========================================================================
+
+/** Void action for `DecisionForm` on the requisition queue. */
+export async function decideRequisitionAction(formData: FormData): Promise<void> {
+  const id = String(formData.get('id') ?? '');
+  const decision = String(formData.get('decision') ?? '');
+  if (!id) return;
+  const step = {
+    SUBMIT: { action: 'SUBMIT', permission: 'hr.capture' as HrPermission },
+    REVIEW: { action: 'REVIEW', permission: 'hr.capture' as HrPermission },
+    APPROVED: { action: 'APPROVE', permission: 'hr.approve' as HrPermission },
+    REJECTED: { action: 'REJECT', permission: 'hr.approve' as HrPermission },
+    FILLED: { action: 'FILL', permission: 'hr.capture' as HrPermission },
+    CANCELLED: { action: 'CANCEL', permission: 'hr.capture' as HrPermission },
+  }[decision];
+  if (!step) throw new Error('REQUISITION_ACTION_UNKNOWN: unrecognised requisition step.');
+  const session = await requireActionSession(step.permission);
+  if (!HR_ROLES.includes(session.role)) throw new Error('FORBIDDEN: hr');
+  await transitionRequisition(
+    { id, action: step.action, note: String(formData.get('decisionNote') ?? '') || null },
+    { userId: session.userId, role: session.role },
+  );
+  revalidateHr();
+}
+
+export async function setCandidateStageAction(_prev: HrActionState, form: FormData): Promise<HrActionState> {
+  try {
+    const session = await actingSession('hr.capture');
+    const row = await setCandidateStage({
+      id: num(form, 'id'),
+      stage: num(form, 'stage'),
+      interviewDate: num(form, 'interviewDate') || null,
+      interviewNotes: num(form, 'interviewNotes') || null,
+      score: optNum(form, 'score'),
+    }, { userId: session.userId, role: session.role });
+    revalidateHr();
+    return { ok: true, ref: row.candidateRef, message: `${row.candidateRef} moved to ${row.stage.replaceAll('_', ' ').toLowerCase()}.` };
   } catch (e) {
     return { error: describeActionError(e) };
   }
