@@ -55,6 +55,15 @@ export async function getSidebarPendingCounts(allowedHrefs: readonly string[]): 
     // Requested only when the authorized hrefs include the page, so a role
     // without `accounting.read` never runs the query.
     { href: '/accounting/bank-feeds', run: () => db.bankStatementFeedLine.count({ where: { status: 'FOR_REVIEW' } }) },
+    // HR & payroll queues (0026). Each is a count of documents still waiting
+    // for a decision, matched to the badge the HR rail shows:
+    //   /hr/piece-rate — gang sheets captured, not yet approved.
+    //   /hr/payroll    — runs that are COMPUTED or HR_APPROVED (awaiting the
+    //                    FINANCE signature) so the CFO sees the real backlog.
+    //   /hr/leave      — leave requests still SUBMITTED / HOD_REVIEW / HR_REVIEW.
+    { href: '/hr/piece-rate', run: () => db.pieceRateWorkSheet.count({ where: { status: 'PENDING' } }) },
+    { href: '/hr/payroll', run: () => db.payrollRun.count({ where: { status: { in: ['COMPUTED', 'HR_APPROVED'] } } }) },
+    { href: '/hr/leave', run: () => db.leaveRequest.count({ where: { status: { in: ['SUBMITTED', 'HOD_REVIEW', 'HR_REVIEW'] } } }) },
   ];
   const allowed = queries.filter(query => allowedHrefs.includes(query.href));
   const results = await Promise.allSettled(allowed.map(query => query.run()));

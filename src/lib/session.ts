@@ -16,7 +16,7 @@ import { redirect } from 'next/navigation';
 
 import { getCurrentUser, type CurrentUser } from '@/lib/auth';
 import { can, type Permission, type Role } from '@/lib/rbac';
-import { ACCOUNTING_ROLES, FARM_ROLES, ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
+import { ACCOUNTING_ROLES, FARM_ROLES, HR_ROLES, ROLE_LANDING, safeCallbackUrl } from '@/lib/route-access';
 
 export type Session = CurrentUser;
 
@@ -115,6 +115,35 @@ export async function requireFarmManageOrRedirect(): Promise<Session> {
   const user = await requireUserOrRedirect();
   if (!can(user.role, 'farm.manage')) redirect(ROLE_LANDING[user.role]);
   return user;
+}
+
+/**
+ * The HR & payroll suite pages (`/hr/*`): DIRECTOR, CFO and HR_MANAGER.
+ * On top of `hr.read` so that a future grant of that permission cannot
+ * silently open the people desk to a role that has no business reading
+ * salaries. The HOD's one exception — `/hr/leave` — calls
+ * `requirePermissionOrRedirect('hr.leave.review')` directly instead.
+ */
+export async function requireHrOrRedirect(): Promise<Session> {
+  const user = await requireUserOrRedirect();
+  if (!HR_ROLES.includes(user.role)) redirect(ROLE_LANDING[user.role]);
+  return user;
+}
+
+/** The HR APPROVER pages (payroll FINANCE_APPROVED etc.) need `payroll.approve`. */
+export async function requireHrFinanceOrRedirect(): Promise<Session> {
+  const user = await requireHrOrRedirect();
+  if (!can(user.role, 'payroll.approve')) redirect('/hr');
+  return user;
+}
+
+/**
+ * `/my-hr` — the employee's own record. Any signed-in user may open it; the
+ * page resolves the Employee row from `session.userId` only. A user with no
+ * Employee row sees an honest empty state, never another person's data.
+ */
+export async function requireMyHrOrRedirect(): Promise<Session> {
+  return requireUserOrRedirect();
 }
 
 /** For (dashboard) pages: redirect to the role's landing page when denied. */

@@ -1,7 +1,8 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { BsBell, BsBoxArrowLeft, BsList, BsSearch } from 'react-icons/bs';
+import Link from 'next/link';
+import { BsBell, BsBoxArrowLeft, BsList, BsPersonCircle, BsSearch } from 'react-icons/bs';
 
 import { logoutAction } from '@/actions/auth-actions';
 import { NAV_SECTIONS } from '@/lib/nav';
@@ -115,6 +116,16 @@ export default function Topbar({
           </span>
         )}
         {isAccountingRoute && <QuickAccountingEntryMenu />}
+        {/* /my-hr — the signed-in employee's own record. Every role has an
+            Employee row or an honest empty state; the link sits beside Sign out
+            so it is reachable from any page without widening the rail. */}
+        <Link
+          href="/my-hr"
+          className="cfo-actions hidden h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-600 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900 sm:inline-flex"
+          title="My HR record"
+        >
+          <BsPersonCircle size={14} aria-hidden /><span className="hidden lg:inline">My HR</span>
+        </Link>
         <form action={logoutAction}>
           <button type="submit" className="cfo-actions inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-600 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900" title="Sign out">
             <BsBoxArrowLeft size={14} aria-hidden /><span className="hidden sm:inline">Sign out</span>

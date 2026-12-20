@@ -330,6 +330,12 @@ export type JournalEntryWhereInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteListRelationFilter
   accountingInvoices?: Prisma.AccountingInvoiceListRelationFilter
   customerCreditNotes?: Prisma.CustomerCreditNoteListRelationFilter
+  pieceRateSheets?: Prisma.PieceRateWorkSheetListRelationFilter
+  staffLoans?: Prisma.StaffLoanListRelationFilter
+  loanRepayments?: Prisma.StaffLoanRepaymentListRelationFilter
+  payrollRuns?: Prisma.PayrollRunListRelationFilter
+  remittances?: Prisma.PayrollStatutoryRemittanceListRelationFilter
+  offboardingCases?: Prisma.OffboardingCaseListRelationFilter
 }
 
 export type JournalEntryOrderByWithRelationInput = {
@@ -367,6 +373,12 @@ export type JournalEntryOrderByWithRelationInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteOrderByRelationAggregateInput
   accountingInvoices?: Prisma.AccountingInvoiceOrderByRelationAggregateInput
   customerCreditNotes?: Prisma.CustomerCreditNoteOrderByRelationAggregateInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetOrderByRelationAggregateInput
+  staffLoans?: Prisma.StaffLoanOrderByRelationAggregateInput
+  loanRepayments?: Prisma.StaffLoanRepaymentOrderByRelationAggregateInput
+  payrollRuns?: Prisma.PayrollRunOrderByRelationAggregateInput
+  remittances?: Prisma.PayrollStatutoryRemittanceOrderByRelationAggregateInput
+  offboardingCases?: Prisma.OffboardingCaseOrderByRelationAggregateInput
 }
 
 export type JournalEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -407,6 +419,12 @@ export type JournalEntryWhereUniqueInput = Prisma.AtLeast<{
   vendorCreditNotes?: Prisma.VendorCreditNoteListRelationFilter
   accountingInvoices?: Prisma.AccountingInvoiceListRelationFilter
   customerCreditNotes?: Prisma.CustomerCreditNoteListRelationFilter
+  pieceRateSheets?: Prisma.PieceRateWorkSheetListRelationFilter
+  staffLoans?: Prisma.StaffLoanListRelationFilter
+  loanRepayments?: Prisma.StaffLoanRepaymentListRelationFilter
+  payrollRuns?: Prisma.PayrollRunListRelationFilter
+  remittances?: Prisma.PayrollStatutoryRemittanceListRelationFilter
+  offboardingCases?: Prisma.OffboardingCaseListRelationFilter
 }, "id" | "entryRef">
 
 export type JournalEntryOrderByWithAggregationInput = {
@@ -495,6 +513,12 @@ export type JournalEntryCreateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateInput = {
@@ -527,6 +551,12 @@ export type JournalEntryUncheckedCreateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUpdateInput = {
@@ -559,6 +589,12 @@ export type JournalEntryUpdateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateInput = {
@@ -591,6 +627,12 @@ export type JournalEntryUncheckedUpdateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateManyInput = {
@@ -1086,6 +1128,102 @@ export type JournalEntryUpdateOneWithoutCustomerCreditNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutCustomerCreditNotesInput, Prisma.JournalEntryUpdateWithoutCustomerCreditNotesInput>, Prisma.JournalEntryUncheckedUpdateWithoutCustomerCreditNotesInput>
 }
 
+export type JournalEntryCreateNestedOneWithoutPieceRateSheetsInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedCreateWithoutPieceRateSheetsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutPieceRateSheetsInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutPieceRateSheetsNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedCreateWithoutPieceRateSheetsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutPieceRateSheetsInput
+  upsert?: Prisma.JournalEntryUpsertWithoutPieceRateSheetsInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutPieceRateSheetsInput, Prisma.JournalEntryUpdateWithoutPieceRateSheetsInput>, Prisma.JournalEntryUncheckedUpdateWithoutPieceRateSheetsInput>
+}
+
+export type JournalEntryCreateNestedOneWithoutStaffLoansInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedCreateWithoutStaffLoansInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStaffLoansInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutStaffLoansNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedCreateWithoutStaffLoansInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutStaffLoansInput
+  upsert?: Prisma.JournalEntryUpsertWithoutStaffLoansInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutStaffLoansInput, Prisma.JournalEntryUpdateWithoutStaffLoansInput>, Prisma.JournalEntryUncheckedUpdateWithoutStaffLoansInput>
+}
+
+export type JournalEntryCreateNestedOneWithoutLoanRepaymentsInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedCreateWithoutLoanRepaymentsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutLoanRepaymentsInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutLoanRepaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedCreateWithoutLoanRepaymentsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutLoanRepaymentsInput
+  upsert?: Prisma.JournalEntryUpsertWithoutLoanRepaymentsInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutLoanRepaymentsInput, Prisma.JournalEntryUpdateWithoutLoanRepaymentsInput>, Prisma.JournalEntryUncheckedUpdateWithoutLoanRepaymentsInput>
+}
+
+export type JournalEntryCreateNestedOneWithoutPayrollRunsInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedCreateWithoutPayrollRunsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutPayrollRunsInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutPayrollRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedCreateWithoutPayrollRunsInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutPayrollRunsInput
+  upsert?: Prisma.JournalEntryUpsertWithoutPayrollRunsInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutPayrollRunsInput, Prisma.JournalEntryUpdateWithoutPayrollRunsInput>, Prisma.JournalEntryUncheckedUpdateWithoutPayrollRunsInput>
+}
+
+export type JournalEntryCreateNestedOneWithoutRemittancesInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutRemittancesInput, Prisma.JournalEntryUncheckedCreateWithoutRemittancesInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutRemittancesInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutRemittancesNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutRemittancesInput, Prisma.JournalEntryUncheckedCreateWithoutRemittancesInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutRemittancesInput
+  upsert?: Prisma.JournalEntryUpsertWithoutRemittancesInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutRemittancesInput, Prisma.JournalEntryUpdateWithoutRemittancesInput>, Prisma.JournalEntryUncheckedUpdateWithoutRemittancesInput>
+}
+
+export type JournalEntryCreateNestedOneWithoutOffboardingCasesInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedCreateWithoutOffboardingCasesInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutOffboardingCasesInput
+  connect?: Prisma.JournalEntryWhereUniqueInput
+}
+
+export type JournalEntryUpdateOneWithoutOffboardingCasesNestedInput = {
+  create?: Prisma.XOR<Prisma.JournalEntryCreateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedCreateWithoutOffboardingCasesInput>
+  connectOrCreate?: Prisma.JournalEntryCreateOrConnectWithoutOffboardingCasesInput
+  upsert?: Prisma.JournalEntryUpsertWithoutOffboardingCasesInput
+  disconnect?: Prisma.JournalEntryWhereInput | boolean
+  delete?: Prisma.JournalEntryWhereInput | boolean
+  connect?: Prisma.JournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JournalEntryUpdateToOneWithWhereWithoutOffboardingCasesInput, Prisma.JournalEntryUpdateWithoutOffboardingCasesInput>, Prisma.JournalEntryUncheckedUpdateWithoutOffboardingCasesInput>
+}
+
 export type JournalEntryCreateWithoutPostedByInput = {
   id?: string
   entryRef: string
@@ -1115,6 +1253,12 @@ export type JournalEntryCreateWithoutPostedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutPostedByInput = {
@@ -1146,6 +1290,12 @@ export type JournalEntryUncheckedCreateWithoutPostedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutPostedByInput = {
@@ -1187,6 +1337,12 @@ export type JournalEntryCreateWithoutCreatedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutCreatedByInput = {
@@ -1218,6 +1374,12 @@ export type JournalEntryUncheckedCreateWithoutCreatedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutCreatedByInput = {
@@ -1259,6 +1421,12 @@ export type JournalEntryCreateWithoutApprovedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutApprovedByInput = {
@@ -1290,6 +1458,12 @@ export type JournalEntryUncheckedCreateWithoutApprovedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutApprovedByInput = {
@@ -1407,6 +1581,12 @@ export type JournalEntryCreateWithoutLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutLinesInput = {
@@ -1438,6 +1618,12 @@ export type JournalEntryUncheckedCreateWithoutLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutLinesInput = {
@@ -1485,6 +1671,12 @@ export type JournalEntryUpdateWithoutLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutLinesInput = {
@@ -1516,6 +1708,12 @@ export type JournalEntryUncheckedUpdateWithoutLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateWithoutRecurringTemplateInput = {
@@ -1547,6 +1745,12 @@ export type JournalEntryCreateWithoutRecurringTemplateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutRecurringTemplateInput = {
@@ -1578,6 +1782,12 @@ export type JournalEntryUncheckedCreateWithoutRecurringTemplateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutRecurringTemplateInput = {
@@ -1635,6 +1845,12 @@ export type JournalEntryCreateWithoutBankFeedLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutBankFeedLinesInput = {
@@ -1666,6 +1882,12 @@ export type JournalEntryUncheckedCreateWithoutBankFeedLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutBankFeedLinesInput = {
@@ -1702,6 +1924,12 @@ export type JournalEntryCreateWithoutStatementFeedLineInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutStatementFeedLineInput = {
@@ -1733,6 +1961,12 @@ export type JournalEntryUncheckedCreateWithoutStatementFeedLineInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutStatementFeedLineInput = {
@@ -1785,6 +2019,12 @@ export type JournalEntryUpdateWithoutBankFeedLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutBankFeedLinesInput = {
@@ -1816,6 +2056,12 @@ export type JournalEntryUncheckedUpdateWithoutBankFeedLinesInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUpsertWithWhereUniqueWithoutStatementFeedLineInput = {
@@ -1863,6 +2109,12 @@ export type JournalEntryCreateWithoutVendorBillsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutVendorBillsInput = {
@@ -1894,6 +2146,12 @@ export type JournalEntryUncheckedCreateWithoutVendorBillsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutVendorBillsInput = {
@@ -1941,6 +2199,12 @@ export type JournalEntryUpdateWithoutVendorBillsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutVendorBillsInput = {
@@ -1972,6 +2236,12 @@ export type JournalEntryUncheckedUpdateWithoutVendorBillsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateWithoutVendorBillPaymentsInput = {
@@ -2003,6 +2273,12 @@ export type JournalEntryCreateWithoutVendorBillPaymentsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutVendorBillPaymentsInput = {
@@ -2034,6 +2310,12 @@ export type JournalEntryUncheckedCreateWithoutVendorBillPaymentsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutVendorBillPaymentsInput = {
@@ -2081,6 +2363,12 @@ export type JournalEntryUpdateWithoutVendorBillPaymentsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutVendorBillPaymentsInput = {
@@ -2112,6 +2400,12 @@ export type JournalEntryUncheckedUpdateWithoutVendorBillPaymentsInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateWithoutVendorCreditNotesInput = {
@@ -2143,6 +2437,12 @@ export type JournalEntryCreateWithoutVendorCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutVendorCreditNotesInput = {
@@ -2174,6 +2474,12 @@ export type JournalEntryUncheckedCreateWithoutVendorCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutVendorCreditNotesInput = {
@@ -2221,6 +2527,12 @@ export type JournalEntryUpdateWithoutVendorCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutVendorCreditNotesInput = {
@@ -2252,6 +2564,12 @@ export type JournalEntryUncheckedUpdateWithoutVendorCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateWithoutAccountingInvoicesInput = {
@@ -2283,6 +2601,12 @@ export type JournalEntryCreateWithoutAccountingInvoicesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutAccountingInvoicesInput = {
@@ -2314,6 +2638,12 @@ export type JournalEntryUncheckedCreateWithoutAccountingInvoicesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutAccountingInvoicesInput = {
@@ -2361,6 +2691,12 @@ export type JournalEntryUpdateWithoutAccountingInvoicesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutAccountingInvoicesInput = {
@@ -2392,6 +2728,12 @@ export type JournalEntryUncheckedUpdateWithoutAccountingInvoicesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateWithoutCustomerCreditNotesInput = {
@@ -2423,6 +2765,12 @@ export type JournalEntryCreateWithoutCustomerCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
   vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryUncheckedCreateWithoutCustomerCreditNotesInput = {
@@ -2454,6 +2802,12 @@ export type JournalEntryUncheckedCreateWithoutCustomerCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type JournalEntryCreateOrConnectWithoutCustomerCreditNotesInput = {
@@ -2501,6 +2855,12 @@ export type JournalEntryUpdateWithoutCustomerCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutCustomerCreditNotesInput = {
@@ -2532,6 +2892,996 @@ export type JournalEntryUncheckedUpdateWithoutCustomerCreditNotesInput = {
   vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutPieceRateSheetsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutPieceRateSheetsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutPieceRateSheetsInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedCreateWithoutPieceRateSheetsInput>
+}
+
+export type JournalEntryUpsertWithoutPieceRateSheetsInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedUpdateWithoutPieceRateSheetsInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedCreateWithoutPieceRateSheetsInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutPieceRateSheetsInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutPieceRateSheetsInput, Prisma.JournalEntryUncheckedUpdateWithoutPieceRateSheetsInput>
+}
+
+export type JournalEntryUpdateWithoutPieceRateSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutPieceRateSheetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutStaffLoansInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutStaffLoansInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutStaffLoansInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedCreateWithoutStaffLoansInput>
+}
+
+export type JournalEntryUpsertWithoutStaffLoansInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedUpdateWithoutStaffLoansInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedCreateWithoutStaffLoansInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutStaffLoansInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutStaffLoansInput, Prisma.JournalEntryUncheckedUpdateWithoutStaffLoansInput>
+}
+
+export type JournalEntryUpdateWithoutStaffLoansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutStaffLoansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutLoanRepaymentsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutLoanRepaymentsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutLoanRepaymentsInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedCreateWithoutLoanRepaymentsInput>
+}
+
+export type JournalEntryUpsertWithoutLoanRepaymentsInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedUpdateWithoutLoanRepaymentsInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedCreateWithoutLoanRepaymentsInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutLoanRepaymentsInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutLoanRepaymentsInput, Prisma.JournalEntryUncheckedUpdateWithoutLoanRepaymentsInput>
+}
+
+export type JournalEntryUpdateWithoutLoanRepaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutLoanRepaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutPayrollRunsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutPayrollRunsInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutPayrollRunsInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedCreateWithoutPayrollRunsInput>
+}
+
+export type JournalEntryUpsertWithoutPayrollRunsInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedUpdateWithoutPayrollRunsInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedCreateWithoutPayrollRunsInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutPayrollRunsInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutPayrollRunsInput, Prisma.JournalEntryUncheckedUpdateWithoutPayrollRunsInput>
+}
+
+export type JournalEntryUpdateWithoutPayrollRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutPayrollRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutRemittancesInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutRemittancesInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutRemittancesInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutRemittancesInput, Prisma.JournalEntryUncheckedCreateWithoutRemittancesInput>
+}
+
+export type JournalEntryUpsertWithoutRemittancesInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutRemittancesInput, Prisma.JournalEntryUncheckedUpdateWithoutRemittancesInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutRemittancesInput, Prisma.JournalEntryUncheckedCreateWithoutRemittancesInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutRemittancesInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutRemittancesInput, Prisma.JournalEntryUncheckedUpdateWithoutRemittancesInput>
+}
+
+export type JournalEntryUpdateWithoutRemittancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutRemittancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryCreateWithoutOffboardingCasesInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineCreateNestedOneWithoutSpawnedJournalEntriesInput
+  postedBy?: Prisma.UserCreateNestedOneWithoutPostedJournalEntriesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedJournalEntriesInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedJournalEntriesInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.JournalLineCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryUncheckedCreateWithoutOffboardingCasesInput = {
+  id?: string
+  entryRef: string
+  entryDate: Date | string
+  division?: $Enums.BusinessDivision
+  sourceType: string
+  sourceId?: string | null
+  memo: string
+  postedById?: string | null
+  createdAt?: Date | string
+  journalType?: $Enums.JournalEntryType
+  approvalStatus?: $Enums.JournalApprovalStatus
+  referenceNo?: string | null
+  isAutoReversing?: boolean
+  autoReverseDate?: Date | string | null
+  recurringTemplateId?: string | null
+  attachmentUrl?: string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  approvedById?: string | null
+  approvedAt?: Date | string | null
+  controlOverrideReason?: string | null
+  statementFeedLineId?: string | null
+  lines?: Prisma.JournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutPostedJournalEntryInput
+  vendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutJournalEntryInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutJournalEntryInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutJournalEntryInput
+  staffLoans?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutJournalEntryInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutJournalEntryInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutJournalEntryInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutJournalEntryInput
+}
+
+export type JournalEntryCreateOrConnectWithoutOffboardingCasesInput = {
+  where: Prisma.JournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedCreateWithoutOffboardingCasesInput>
+}
+
+export type JournalEntryUpsertWithoutOffboardingCasesInput = {
+  update: Prisma.XOR<Prisma.JournalEntryUpdateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedUpdateWithoutOffboardingCasesInput>
+  create: Prisma.XOR<Prisma.JournalEntryCreateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedCreateWithoutOffboardingCasesInput>
+  where?: Prisma.JournalEntryWhereInput
+}
+
+export type JournalEntryUpdateToOneWithWhereWithoutOffboardingCasesInput = {
+  where?: Prisma.JournalEntryWhereInput
+  data: Prisma.XOR<Prisma.JournalEntryUpdateWithoutOffboardingCasesInput, Prisma.JournalEntryUncheckedUpdateWithoutOffboardingCasesInput>
+}
+
+export type JournalEntryUpdateWithoutOffboardingCasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLine?: Prisma.BankStatementFeedLineUpdateOneWithoutSpawnedJournalEntriesNestedInput
+  postedBy?: Prisma.UserUpdateOneWithoutPostedJournalEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedJournalEntriesNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedJournalEntriesNestedInput
+  recurringTemplate?: Prisma.RecurringJournalTemplateUpdateOneWithoutJournalEntriesNestedInput
+  lines?: Prisma.JournalLineUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+}
+
+export type JournalEntryUncheckedUpdateWithoutOffboardingCasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryRef?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  sourceType?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  memo?: Prisma.StringFieldUpdateOperationsInput | string
+  postedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  journalType?: Prisma.EnumJournalEntryTypeFieldUpdateOperationsInput | $Enums.JournalEntryType
+  approvalStatus?: Prisma.EnumJournalApprovalStatusFieldUpdateOperationsInput | $Enums.JournalApprovalStatus
+  referenceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isAutoReversing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  autoReverseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recurringTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  controlOverrideReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementFeedLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lines?: Prisma.JournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  bankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutPostedJournalEntryNestedInput
+  vendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorBillPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryCreateManyPostedByInput = {
@@ -2635,6 +3985,12 @@ export type JournalEntryUpdateWithoutPostedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutPostedByInput = {
@@ -2666,6 +4022,12 @@ export type JournalEntryUncheckedUpdateWithoutPostedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutPostedByInput = {
@@ -2721,6 +4083,12 @@ export type JournalEntryUpdateWithoutCreatedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutCreatedByInput = {
@@ -2752,6 +4120,12 @@ export type JournalEntryUncheckedUpdateWithoutCreatedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2807,6 +4181,12 @@ export type JournalEntryUpdateWithoutApprovedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutApprovedByInput = {
@@ -2838,6 +4218,12 @@ export type JournalEntryUncheckedUpdateWithoutApprovedByInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutApprovedByInput = {
@@ -2917,6 +4303,12 @@ export type JournalEntryUpdateWithoutRecurringTemplateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutRecurringTemplateInput = {
@@ -2948,6 +4340,12 @@ export type JournalEntryUncheckedUpdateWithoutRecurringTemplateInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutRecurringTemplateInput = {
@@ -3027,6 +4425,12 @@ export type JournalEntryUpdateWithoutStatementFeedLineInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateWithoutStatementFeedLineInput = {
@@ -3058,6 +4462,12 @@ export type JournalEntryUncheckedUpdateWithoutStatementFeedLineInput = {
   vendorCreditNotes?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
   accountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutJournalEntryNestedInput
   customerCreditNotes?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutJournalEntryNestedInput
+  pieceRateSheets?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutJournalEntryNestedInput
+  staffLoans?: Prisma.StaffLoanUncheckedUpdateManyWithoutJournalEntryNestedInput
+  loanRepayments?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutJournalEntryNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutJournalEntryNestedInput
+  remittances?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutJournalEntryNestedInput
+  offboardingCases?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type JournalEntryUncheckedUpdateManyWithoutStatementFeedLineInput = {
@@ -3097,6 +4507,12 @@ export type JournalEntryCountOutputType = {
   vendorCreditNotes: number
   accountingInvoices: number
   customerCreditNotes: number
+  pieceRateSheets: number
+  staffLoans: number
+  loanRepayments: number
+  payrollRuns: number
+  remittances: number
+  offboardingCases: number
 }
 
 export type JournalEntryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3107,6 +4523,12 @@ export type JournalEntryCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   vendorCreditNotes?: boolean | JournalEntryCountOutputTypeCountVendorCreditNotesArgs
   accountingInvoices?: boolean | JournalEntryCountOutputTypeCountAccountingInvoicesArgs
   customerCreditNotes?: boolean | JournalEntryCountOutputTypeCountCustomerCreditNotesArgs
+  pieceRateSheets?: boolean | JournalEntryCountOutputTypeCountPieceRateSheetsArgs
+  staffLoans?: boolean | JournalEntryCountOutputTypeCountStaffLoansArgs
+  loanRepayments?: boolean | JournalEntryCountOutputTypeCountLoanRepaymentsArgs
+  payrollRuns?: boolean | JournalEntryCountOutputTypeCountPayrollRunsArgs
+  remittances?: boolean | JournalEntryCountOutputTypeCountRemittancesArgs
+  offboardingCases?: boolean | JournalEntryCountOutputTypeCountOffboardingCasesArgs
 }
 
 /**
@@ -3168,6 +4590,48 @@ export type JournalEntryCountOutputTypeCountCustomerCreditNotesArgs<ExtArgs exte
   where?: Prisma.CustomerCreditNoteWhereInput
 }
 
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountPieceRateSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PieceRateWorkSheetWhereInput
+}
+
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountStaffLoansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffLoanWhereInput
+}
+
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountLoanRepaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffLoanRepaymentWhereInput
+}
+
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountPayrollRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollRunWhereInput
+}
+
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountRemittancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollStatutoryRemittanceWhereInput
+}
+
+/**
+ * JournalEntryCountOutputType without action
+ */
+export type JournalEntryCountOutputTypeCountOffboardingCasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OffboardingCaseWhereInput
+}
+
 
 export type JournalEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3204,6 +4668,12 @@ export type JournalEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   vendorCreditNotes?: boolean | Prisma.JournalEntry$vendorCreditNotesArgs<ExtArgs>
   accountingInvoices?: boolean | Prisma.JournalEntry$accountingInvoicesArgs<ExtArgs>
   customerCreditNotes?: boolean | Prisma.JournalEntry$customerCreditNotesArgs<ExtArgs>
+  pieceRateSheets?: boolean | Prisma.JournalEntry$pieceRateSheetsArgs<ExtArgs>
+  staffLoans?: boolean | Prisma.JournalEntry$staffLoansArgs<ExtArgs>
+  loanRepayments?: boolean | Prisma.JournalEntry$loanRepaymentsArgs<ExtArgs>
+  payrollRuns?: boolean | Prisma.JournalEntry$payrollRunsArgs<ExtArgs>
+  remittances?: boolean | Prisma.JournalEntry$remittancesArgs<ExtArgs>
+  offboardingCases?: boolean | Prisma.JournalEntry$offboardingCasesArgs<ExtArgs>
   _count?: boolean | Prisma.JournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["journalEntry"]>
 
@@ -3306,6 +4776,12 @@ export type JournalEntryInclude<ExtArgs extends runtime.Types.Extensions.Interna
   vendorCreditNotes?: boolean | Prisma.JournalEntry$vendorCreditNotesArgs<ExtArgs>
   accountingInvoices?: boolean | Prisma.JournalEntry$accountingInvoicesArgs<ExtArgs>
   customerCreditNotes?: boolean | Prisma.JournalEntry$customerCreditNotesArgs<ExtArgs>
+  pieceRateSheets?: boolean | Prisma.JournalEntry$pieceRateSheetsArgs<ExtArgs>
+  staffLoans?: boolean | Prisma.JournalEntry$staffLoansArgs<ExtArgs>
+  loanRepayments?: boolean | Prisma.JournalEntry$loanRepaymentsArgs<ExtArgs>
+  payrollRuns?: boolean | Prisma.JournalEntry$payrollRunsArgs<ExtArgs>
+  remittances?: boolean | Prisma.JournalEntry$remittancesArgs<ExtArgs>
+  offboardingCases?: boolean | Prisma.JournalEntry$offboardingCasesArgs<ExtArgs>
   _count?: boolean | Prisma.JournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3338,6 +4814,12 @@ export type $JournalEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     vendorCreditNotes: Prisma.$VendorCreditNotePayload<ExtArgs>[]
     accountingInvoices: Prisma.$AccountingInvoicePayload<ExtArgs>[]
     customerCreditNotes: Prisma.$CustomerCreditNotePayload<ExtArgs>[]
+    pieceRateSheets: Prisma.$PieceRateWorkSheetPayload<ExtArgs>[]
+    staffLoans: Prisma.$StaffLoanPayload<ExtArgs>[]
+    loanRepayments: Prisma.$StaffLoanRepaymentPayload<ExtArgs>[]
+    payrollRuns: Prisma.$PayrollRunPayload<ExtArgs>[]
+    remittances: Prisma.$PayrollStatutoryRemittancePayload<ExtArgs>[]
+    offboardingCases: Prisma.$OffboardingCasePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3784,6 +5266,12 @@ export interface Prisma__JournalEntryClient<T, Null = never, ExtArgs extends run
   vendorCreditNotes<T extends Prisma.JournalEntry$vendorCreditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$vendorCreditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountingInvoices<T extends Prisma.JournalEntry$accountingInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$accountingInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customerCreditNotes<T extends Prisma.JournalEntry$customerCreditNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$customerCreditNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pieceRateSheets<T extends Prisma.JournalEntry$pieceRateSheetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$pieceRateSheetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PieceRateWorkSheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  staffLoans<T extends Prisma.JournalEntry$staffLoansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$staffLoansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffLoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  loanRepayments<T extends Prisma.JournalEntry$loanRepaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$loanRepaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffLoanRepaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollRuns<T extends Prisma.JournalEntry$payrollRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$payrollRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  remittances<T extends Prisma.JournalEntry$remittancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$remittancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollStatutoryRemittancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offboardingCases<T extends Prisma.JournalEntry$offboardingCasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.JournalEntry$offboardingCasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OffboardingCasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4496,6 +5984,150 @@ export type JournalEntry$customerCreditNotesArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.CustomerCreditNoteScalarFieldEnum | Prisma.CustomerCreditNoteScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.pieceRateSheets
+ */
+export type JournalEntry$pieceRateSheetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PieceRateWorkSheet
+   */
+  select?: Prisma.PieceRateWorkSheetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PieceRateWorkSheet
+   */
+  omit?: Prisma.PieceRateWorkSheetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PieceRateWorkSheetInclude<ExtArgs> | null
+  where?: Prisma.PieceRateWorkSheetWhereInput
+  orderBy?: Prisma.PieceRateWorkSheetOrderByWithRelationInput | Prisma.PieceRateWorkSheetOrderByWithRelationInput[]
+  cursor?: Prisma.PieceRateWorkSheetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PieceRateWorkSheetScalarFieldEnum | Prisma.PieceRateWorkSheetScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.staffLoans
+ */
+export type JournalEntry$staffLoansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffLoan
+   */
+  select?: Prisma.StaffLoanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffLoan
+   */
+  omit?: Prisma.StaffLoanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffLoanInclude<ExtArgs> | null
+  where?: Prisma.StaffLoanWhereInput
+  orderBy?: Prisma.StaffLoanOrderByWithRelationInput | Prisma.StaffLoanOrderByWithRelationInput[]
+  cursor?: Prisma.StaffLoanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffLoanScalarFieldEnum | Prisma.StaffLoanScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.loanRepayments
+ */
+export type JournalEntry$loanRepaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffLoanRepayment
+   */
+  select?: Prisma.StaffLoanRepaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffLoanRepayment
+   */
+  omit?: Prisma.StaffLoanRepaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffLoanRepaymentInclude<ExtArgs> | null
+  where?: Prisma.StaffLoanRepaymentWhereInput
+  orderBy?: Prisma.StaffLoanRepaymentOrderByWithRelationInput | Prisma.StaffLoanRepaymentOrderByWithRelationInput[]
+  cursor?: Prisma.StaffLoanRepaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffLoanRepaymentScalarFieldEnum | Prisma.StaffLoanRepaymentScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.payrollRuns
+ */
+export type JournalEntry$payrollRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollRun
+   */
+  select?: Prisma.PayrollRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollRun
+   */
+  omit?: Prisma.PayrollRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollRunInclude<ExtArgs> | null
+  where?: Prisma.PayrollRunWhereInput
+  orderBy?: Prisma.PayrollRunOrderByWithRelationInput | Prisma.PayrollRunOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollRunScalarFieldEnum | Prisma.PayrollRunScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.remittances
+ */
+export type JournalEntry$remittancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollStatutoryRemittance
+   */
+  select?: Prisma.PayrollStatutoryRemittanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollStatutoryRemittance
+   */
+  omit?: Prisma.PayrollStatutoryRemittanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollStatutoryRemittanceInclude<ExtArgs> | null
+  where?: Prisma.PayrollStatutoryRemittanceWhereInput
+  orderBy?: Prisma.PayrollStatutoryRemittanceOrderByWithRelationInput | Prisma.PayrollStatutoryRemittanceOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollStatutoryRemittanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollStatutoryRemittanceScalarFieldEnum | Prisma.PayrollStatutoryRemittanceScalarFieldEnum[]
+}
+
+/**
+ * JournalEntry.offboardingCases
+ */
+export type JournalEntry$offboardingCasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OffboardingCase
+   */
+  select?: Prisma.OffboardingCaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OffboardingCase
+   */
+  omit?: Prisma.OffboardingCaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OffboardingCaseInclude<ExtArgs> | null
+  where?: Prisma.OffboardingCaseWhereInput
+  orderBy?: Prisma.OffboardingCaseOrderByWithRelationInput | Prisma.OffboardingCaseOrderByWithRelationInput[]
+  cursor?: Prisma.OffboardingCaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OffboardingCaseScalarFieldEnum | Prisma.OffboardingCaseScalarFieldEnum[]
 }
 
 /**

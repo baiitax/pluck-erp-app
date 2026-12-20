@@ -14,6 +14,8 @@ import {
   BsFileEarmarkPdf, BsEggFried, BsShieldCheck, BsHouseDoor, BsCartCheck, BsPen,
   BsBook, BsJournalBookmark, BsBank2, BsCheck2Square, BsReceiptCutoff, BsFileEarmarkSpreadsheet,
   BsPercent, BsBarChartSteps, BsMagic, BsListNested,
+  BsPersonVcard, BsCalendarCheck, BsCash, BsPersonWorkspace, BsClipboardMinus,
+  BsPersonExclamation, BsBoxArrowRight, BsPersonCircle, BsClipboardPlus, BsHammer,
 } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
 import { logoutAction } from '@/actions/auth-actions';
@@ -41,6 +43,10 @@ const ICONS: Record<NavIconName, IconType> = {
   gl: BsBook, ledger: BsListNested, journal: BsJournalBookmark, bankfeed: BsBank2,
   recon: BsCheck2Square, bill: BsReceiptCutoff, invoice: BsFileEarmarkSpreadsheet,
   tax: BsPercent, budget: BsBarChartSteps, wizard: BsMagic,
+  // HR portal (0026) — one glyph per HR page.
+  hr: BsPersonWorkspace, recruit: BsClipboardPlus, employee: BsPersonVcard, attendance: BsCalendarCheck,
+  pieceRate: BsHammer, leave: BsCalendarCheck, loan: BsCash, payroll: BsCashStack,
+  performance: BsClipboardMinus, relations: BsPersonExclamation, offboarding: BsBoxArrowRight, myHr: BsPersonCircle,
 };
 
 interface SidebarProps {

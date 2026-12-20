@@ -15,7 +15,8 @@ export const Role = {
   ACCOUNTANT: 'ACCOUNTANT',
   HOD: 'HOD',
   OPERATIONS_STAFF: 'OPERATIONS_STAFF',
-  FARM_MANAGER: 'FARM_MANAGER'
+  FARM_MANAGER: 'FARM_MANAGER',
+  HR_MANAGER: 'HR_MANAGER'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
@@ -613,3 +614,200 @@ export const BankTransactionDirection = {
 } as const
 
 export type BankTransactionDirection = (typeof BankTransactionDirection)[keyof typeof BankTransactionDirection]
+
+
+export const EmploymentType = {
+  FULL_TIME: 'FULL_TIME',
+  PART_TIME: 'PART_TIME',
+  CASUAL_PIECE_RATE: 'CASUAL_PIECE_RATE',
+  CONTRACT: 'CONTRACT',
+  INTERN: 'INTERN',
+  NATIONAL_SERVICE: 'NATIONAL_SERVICE'
+} as const
+
+export type EmploymentType = (typeof EmploymentType)[keyof typeof EmploymentType]
+
+
+export const EmploymentStatus = {
+  ACTIVE: 'ACTIVE',
+  PROBATION: 'PROBATION',
+  SUSPENDED: 'SUSPENDED',
+  ON_LEAVE: 'ON_LEAVE',
+  TERMINATED: 'TERMINATED',
+  RESIGNED: 'RESIGNED',
+  RETIRED: 'RETIRED'
+} as const
+
+export type EmploymentStatus = (typeof EmploymentStatus)[keyof typeof EmploymentStatus]
+
+
+export const LaborCostBucket = {
+  DIRECT_FACTORY: 'DIRECT_FACTORY',
+  EXPORT_LOGISTICS: 'EXPORT_LOGISTICS',
+  POULTRY_OPERATIONS: 'POULTRY_OPERATIONS',
+  BIOLOGICAL_ASSET: 'BIOLOGICAL_ASSET',
+  ADMINISTRATIVE: 'ADMINISTRATIVE',
+  SELLING_DISTRIBUTION: 'SELLING_DISTRIBUTION'
+} as const
+
+export type LaborCostBucket = (typeof LaborCostBucket)[keyof typeof LaborCostBucket]
+
+
+export const RequisitionStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  HR_REVIEW: 'HR_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  FILLED: 'FILLED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RequisitionStatus = (typeof RequisitionStatus)[keyof typeof RequisitionStatus]
+
+
+export const CandidateStage = {
+  APPLIED: 'APPLIED',
+  SCREENING: 'SCREENING',
+  INTERVIEW: 'INTERVIEW',
+  OFFER: 'OFFER',
+  HIRED: 'HIRED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN'
+} as const
+
+export type CandidateStage = (typeof CandidateStage)[keyof typeof CandidateStage]
+
+
+export const AttendanceStatus = {
+  PRESENT: 'PRESENT',
+  ABSENT: 'ABSENT',
+  LATE: 'LATE',
+  HALF_DAY: 'HALF_DAY',
+  LEAVE: 'LEAVE',
+  HOLIDAY: 'HOLIDAY',
+  REST_DAY: 'REST_DAY'
+} as const
+
+export type AttendanceStatus = (typeof AttendanceStatus)[keyof typeof AttendanceStatus]
+
+
+export const PieceRateTaskType = {
+  MILLING_CLEANING: 'MILLING_CLEANING',
+  SORTING_GRADING: 'SORTING_GRADING',
+  BAGGING_LOADING: 'BAGGING_LOADING',
+  DISPATCH_HANDLING: 'DISPATCH_HANDLING',
+  FARM_HANDLING: 'FARM_HANDLING',
+  REPAIR_MAINTENANCE: 'REPAIR_MAINTENANCE',
+  OTHER: 'OTHER'
+} as const
+
+export type PieceRateTaskType = (typeof PieceRateTaskType)[keyof typeof PieceRateTaskType]
+
+
+export const LeaveRequestStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  HOD_REVIEW: 'HOD_REVIEW',
+  HR_REVIEW: 'HR_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type LeaveRequestStatus = (typeof LeaveRequestStatus)[keyof typeof LeaveRequestStatus]
+
+
+export const LoanOrAdvanceType = {
+  SALARY_ADVANCE: 'SALARY_ADVANCE',
+  STAFF_LOAN: 'STAFF_LOAN',
+  EMERGENCY_LOAN: 'EMERGENCY_LOAN',
+  EQUIPMENT_ADVANCE: 'EQUIPMENT_ADVANCE'
+} as const
+
+export type LoanOrAdvanceType = (typeof LoanOrAdvanceType)[keyof typeof LoanOrAdvanceType]
+
+
+export const StaffLoanStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DISBURSED: 'DISBURSED',
+  REPAYING: 'REPAYING',
+  SETTLED: 'SETTLED',
+  REJECTED: 'REJECTED',
+  WRITTEN_OFF: 'WRITTEN_OFF'
+} as const
+
+export type StaffLoanStatus = (typeof StaffLoanStatus)[keyof typeof StaffLoanStatus]
+
+
+export const PayrollRunStatus = {
+  DRAFT: 'DRAFT',
+  COMPUTED: 'COMPUTED',
+  HR_APPROVED: 'HR_APPROVED',
+  FINANCE_APPROVED: 'FINANCE_APPROVED',
+  PAID: 'PAID',
+  CLOSED: 'CLOSED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PayrollRunStatus = (typeof PayrollRunStatus)[keyof typeof PayrollRunStatus]
+
+
+export const PaymentChannel = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CASH: 'CASH',
+  CHEQUE: 'CHEQUE',
+  MOBILE_MONEY: 'MOBILE_MONEY'
+} as const
+
+export type PaymentChannel = (typeof PaymentChannel)[keyof typeof PaymentChannel]
+
+
+export const DisciplinaryStatus = {
+  OPEN: 'OPEN',
+  INVESTIGATING: 'INVESTIGATING',
+  HEARING: 'HEARING',
+  DECIDED: 'DECIDED',
+  APPEALED: 'APPEALED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type DisciplinaryStatus = (typeof DisciplinaryStatus)[keyof typeof DisciplinaryStatus]
+
+
+export const OffboardingReason = {
+  RESIGNATION: 'RESIGNATION',
+  TERMINATION: 'TERMINATION',
+  RETIREMENT: 'RETIREMENT',
+  REDUNDANCY: 'REDUNDANCY',
+  END_OF_CONTRACT: 'END_OF_CONTRACT',
+  DISMISSAL: 'DISMISSAL',
+  DEATH: 'DEATH'
+} as const
+
+export type OffboardingReason = (typeof OffboardingReason)[keyof typeof OffboardingReason]
+
+
+export const OffboardingStatus = {
+  INITIATED: 'INITIATED',
+  CLEARANCE: 'CLEARANCE',
+  FINAL_SETTLEMENT: 'FINAL_SETTLEMENT',
+  APPROVED: 'APPROVED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OffboardingStatus = (typeof OffboardingStatus)[keyof typeof OffboardingStatus]
+
+
+export const StatutoryRemittanceType = {
+  PAYE: 'PAYE',
+  PENSION: 'PENSION',
+  NHF: 'NHF',
+  NSITF: 'NSITF',
+  ITF: 'ITF'
+} as const
+
+export type StatutoryRemittanceType = (typeof StatutoryRemittanceType)[keyof typeof StatutoryRemittanceType]

@@ -37,6 +37,13 @@ enum Role {
   HOD
   OPERATIONS_STAFF
   FARM_MANAGER
+  /// HR & payroll administrator (migration 0026). Runs the people side of the
+  /// ERP: recruitment, onboarding, attendance, piece-rate gang sheets, leave,
+  /// loans and payroll PREPARATION. Barred from /accounting/*, export PO
+  /// approvals, treasury mandates and from every FINANCE_APPROVED signature
+  /// on payroll runs, piece-rate payouts, loan disbursements and terminal
+  /// settlements — those stay with CFO / DIRECTOR.
+  HR_MANAGER
 }
 
 /// Legacy `product_category` grades sold by Pluck Agro.
@@ -404,6 +411,46 @@ model User {
   approvedBudgets            BudgetHeader[]             @relation("BudgetApprovedBy")
   createdSharedDocumentLinks  SharedDocumentLink[]       @relation("SharedDocumentCreatedBy")
   revokedSharedDocumentLinks  SharedDocumentLink[]       @relation("SharedDocumentRevokedBy")
+
+  // ---- HR, piece-rate & payroll (0026) ----
+  employeeProfile             Employee?                    @relation("EmployeeUser")
+  createdEmployees            Employee[]                   @relation("EmployeeCreatedBy")
+  updatedEmployees            Employee[]                   @relation("EmployeeUpdatedBy")
+  guarantorsVerified          EmployeeGuarantor[]          @relation("GuarantorVerifiedBy")
+  guarantorsCreated           EmployeeGuarantor[]          @relation("GuarantorCreatedBy")
+  kycDocumentsVerified        EmployeeKycDocument[]        @relation("KycVerifiedBy")
+  kycDocumentsCreated         EmployeeKycDocument[]        @relation("KycCreatedBy")
+  requisitionsCreated         JobRequisition[]             @relation("RequisitionCreatedBy")
+  requisitionsReviewed        JobRequisition[]             @relation("RequisitionReviewedBy")
+  requisitionsApproved        JobRequisition[]             @relation("RequisitionApprovedBy")
+  candidatesCreated           JobCandidate[]               @relation("CandidateCreatedBy")
+  attendancesRecorded         ShiftAttendance[]            @relation("AttendanceRecordedBy")
+  attendancesApproved         ShiftAttendance[]            @relation("AttendanceApprovedBy")
+  pieceRateSheetsCreated      PieceRateWorkSheet[]         @relation("PieceRateCreatedBy")
+  pieceRateSheetsApproved     PieceRateWorkSheet[]         @relation("PieceRateApprovedBy")
+  leaveRequestsHodReviewed    LeaveRequest[]               @relation("LeaveHodReviewedBy")
+  leaveRequestsHrReviewed     LeaveRequest[]               @relation("LeaveHrReviewedBy")
+  leaveRequestsApproved       LeaveRequest[]               @relation("LeaveApprovedBy")
+  leaveRequestsCreated        LeaveRequest[]               @relation("LeaveCreatedBy")
+  staffLoansApproved          StaffLoan[]                  @relation("LoanApprovedBy")
+  staffLoansFinanceApproved   StaffLoan[]                  @relation("LoanFinanceApprovedBy")
+  staffLoansCreated           StaffLoan[]                  @relation("LoanCreatedBy")
+  loanRepaymentsRecorded      StaffLoanRepayment[]         @relation("LoanRepaymentRecordedBy")
+  statutoryConfigsCreated     PayrollStatutoryConfig[]     @relation("StatutoryConfigCreatedBy")
+  statutoryConfigsUpdated     PayrollStatutoryConfig[]     @relation("StatutoryConfigUpdatedBy")
+  payrollRunsCreated          PayrollRun[]                 @relation("PayrollRunCreatedBy")
+  payrollRunsHrApproved       PayrollRun[]                 @relation("PayrollRunHrApprovedBy")
+  payrollRunsFinanceApproved  PayrollRun[]                 @relation("PayrollRunFinanceApprovedBy")
+  payrollRunsPaid             PayrollRun[]                 @relation("PayrollRunPaidBy")
+  remittancesCreated          PayrollStatutoryRemittance[] @relation("RemittanceCreatedBy")
+  remittancesApproved         PayrollStatutoryRemittance[] @relation("RemittanceApprovedBy")
+  appraisalsReviewed          PerformanceAppraisal[]       @relation("AppraisalReviewer")
+  appraisalsCreated           PerformanceAppraisal[]       @relation("AppraisalCreatedBy")
+  disciplinaryCasesDecided    DisciplinaryCase[]           @relation("DisciplinaryDecidedBy")
+  disciplinaryCasesCreated    DisciplinaryCase[]           @relation("DisciplinaryCreatedBy")
+  offboardingApproved         OffboardingCase[]            @relation("OffboardingApprovedBy")
+  offboardingFinanceApproved  OffboardingCase[]            @relation("OffboardingFinanceApprovedBy")
+  offboardingCreated          OffboardingCase[]            @relation("OffboardingCreatedBy")
 
   @@index([role, isActive])
   @@map("users")
@@ -1662,6 +1709,9 @@ model FarmSite {
   templateLines       RecurringJournalTemplateLine[] @relation("TemplateLineFarmSite")
   billLines           VendorBillLine[]               @relation("VendorBillLineFarmSite")
   invoiceLines        AccountingInvoiceLine[]        @relation("InvoiceLineFarmSite")
+  employees           Employee[]                     @relation("EmployeeFarmSite")
+  jobRequisitions     JobRequisition[]               @relation("RequisitionFarmSite")
+  pieceRateSheets     PieceRateWorkSheet[]           @relation("PieceRateFarmSite")
 
   @@index([isActive])
   @@map("farm_sites")
@@ -2207,6 +2257,12 @@ model JournalEntry {
   vendorCreditNotes   VendorCreditNote[]        @relation("VendorCreditJournal")
   accountingInvoices  AccountingInvoice[]       @relation("AccountingInvoiceJournal")
   customerCreditNotes CustomerCreditNote[]      @relation("CustomerCreditJournal")
+  pieceRateSheets     PieceRateWorkSheet[]       @relation("PieceRateJournal")
+  staffLoans          StaffLoan[]                @relation("StaffLoanJournal")
+  loanRepayments      StaffLoanRepayment[]       @relation("LoanRepaymentJournal")
+  payrollRuns         PayrollRun[]               @relation("PayrollRunJournal")
+  remittances         PayrollStatutoryRemittance[] @relation("RemittanceJournal")
+  offboardingCases    OffboardingCase[]          @relation("OffboardingJournal")
 
   @@index([entryDate, division])
   @@index([sourceType, sourceId])
@@ -3173,4 +3229,883 @@ model SharedDocumentLink {
   @@index([expiresAt])
   @@index([revokedAt])
   @@map("shared_document_links")
+}
+
+// ============================================================================
+//  HR, CASUAL PIECE-RATE LABOUR & STATUTORY PAYROLL (migration 0026)
+//  ---------------------------------------------------------------------------
+//  The people side of the ERP: requisition → recruitment → onboarding/KYC →
+//  shift attendance & piece-rate gang sheets → leave & relief handover →
+//  loans/advances → multi-division Nigerian statutory payroll → appraisals and
+//  disciplinary cases → offboarding with terminal settlement.
+//
+//  Design rules held throughout:
+//    * `Employee.userId` is NULLABLE — a casual piece-rate worker exists as an
+//      Employee with NO login account. Identity and payroll are decoupled.
+//    * Every money column is NUMERIC(20,2) and every rate NUMERIC(18,4) —
+//      zero Float/Double anywhere, as with the rest of the schema.
+//    * Labour cost posts to ONE IFRS bucket GL account per cost bucket; it is
+//      never also written to `expenses` (no double counting).
+//    * Statutory parameters (PAYE bands, pension, NHF, NSITF, ITF) live in
+//      tables, not constants, so the CFO/DIRECTOR can correct them by a
+//      recorded decision rather than a deploy.
+// ============================================================================
+
+/// How an employee is engaged. `CASUAL_PIECE_RATE` is the gang labour paid from
+/// approved piece-rate work sheets — often with no login account at all.
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CASUAL_PIECE_RATE
+  CONTRACT
+  INTERN
+  NATIONAL_SERVICE
+}
+
+/// The employee's position in the workforce lifecycle.
+enum EmploymentStatus {
+  ACTIVE
+  PROBATION
+  SUSPENDED
+  ON_LEAVE
+  TERMINATED
+  RESIGNED
+  RETIRED
+}
+
+/// The IFRS cost bucket a person's labour cost is charged to. Each bucket
+/// resolves to exactly one chart-of-accounts code in the payroll engine
+/// (`LABOR_BUCKET_GL_CODE`), so payroll never guesses an expense account.
+enum LaborCostBucket {
+  DIRECT_FACTORY
+  EXPORT_LOGISTICS
+  POULTRY_OPERATIONS
+  BIOLOGICAL_ASSET
+  ADMINISTRATIVE
+  SELLING_DISTRIBUTION
+}
+
+/// Hiring requisition lifecycle: HR reviews, then the head approves.
+enum RequisitionStatus {
+  DRAFT
+  SUBMITTED
+  HR_REVIEW
+  APPROVED
+  REJECTED
+  FILLED
+  CANCELLED
+}
+
+/// Where a candidate sits in the funnel. `HIRED` links to the Employee row.
+enum CandidateStage {
+  APPLIED
+  SCREENING
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+  WITHDRAWN
+}
+
+/// One row per employee per working day (shift attendance register).
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  HALF_DAY
+  LEAVE
+  HOLIDAY
+  REST_DAY
+}
+
+/// The kind of job a piece-rate gang sheet covers.
+enum PieceRateTaskType {
+  MILLING_CLEANING
+  SORTING_GRADING
+  BAGGING_LOADING
+  DISPATCH_HANDLING
+  FARM_HANDLING
+  REPAIR_MAINTENANCE
+  OTHER
+}
+
+/// Leave request lifecycle. HOD reviews first, HR signs off.
+enum LeaveRequestStatus {
+  DRAFT
+  SUBMITTED
+  HOD_REVIEW
+  HR_REVIEW
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+/// The nature of a staff loan or salary advance.
+enum LoanOrAdvanceType {
+  SALARY_ADVANCE
+  STAFF_LOAN
+  EMERGENCY_LOAN
+  EQUIPMENT_ADVANCE
+}
+
+/// Loan lifecycle: requested → approved → disbursed → repaid → settled.
+enum StaffLoanStatus {
+  PENDING
+  APPROVED
+  DISBURSED
+  REPAYING
+  SETTLED
+  REJECTED
+  WRITTEN_OFF
+}
+
+/// Payroll run lifecycle: HR prepares and signs off, FINANCE (CFO/DIRECTOR)
+/// approves the money movement, then the run is paid and closed.
+enum PayrollRunStatus {
+  DRAFT
+  COMPUTED
+  HR_APPROVED
+  FINANCE_APPROVED
+  PAID
+  CLOSED
+  REJECTED
+  CANCELLED
+}
+
+/// How an employee is paid.
+enum PaymentChannel {
+  BANK_TRANSFER
+  CASH
+  CHEQUE
+  MOBILE_MONEY
+}
+
+/// Disciplinary case lifecycle.
+enum DisciplinaryStatus {
+  OPEN
+  INVESTIGATING
+  HEARING
+  DECIDED
+  APPEALED
+  CLOSED
+}
+
+/// Why an employee is leaving.
+enum OffboardingReason {
+  RESIGNATION
+  TERMINATION
+  RETIREMENT
+  REDUNDANCY
+  END_OF_CONTRACT
+  DISMISSAL
+  DEATH
+}
+
+/// Offboarding lifecycle ending in terminal settlement and session revocation.
+enum OffboardingStatus {
+  INITIATED
+  CLEARANCE
+  FINAL_SETTLEMENT
+  APPROVED
+  COMPLETED
+  CANCELLED
+}
+
+/// The Nigerian statutory remittance families.
+enum StatutoryRemittanceType {
+  PAYE
+  PENSION
+  NHF
+  NSITF
+  ITF
+}
+
+// ----------------------------------------------------------------------------
+//  H.1  EMPLOYEE MASTER — decoupled from `users`
+// ----------------------------------------------------------------------------
+
+/// One employee. `userId` is NULLABLE by design: casual piece-rate workers are
+/// paid and rostered without ever holding a login account.
+model Employee {
+  id                    String           @id @default(uuid()) @db.Uuid
+  employeeRef           String           @unique @map("employee_ref") @db.VarChar(40)
+  /// NULL for casual workers with no portal login.
+  userId                String?          @unique @map("user_id") @db.Uuid
+  fullName              String           @map("full_name") @db.VarChar(160)
+  email                 String?          @db.VarChar(160)
+  phone                 String?          @db.VarChar(40)
+  division              BusinessDivision @default(CORPORATE_HQ)
+  farmSiteId            String?          @map("farm_site_id") @db.Uuid
+  department            String?          @db.VarChar(120)
+  jobTitle              String           @map("job_title") @db.VarChar(160)
+  employmentType        EmploymentType   @map("employment_type")
+  employmentStatus      EmploymentStatus @default(ACTIVE) @map("employment_status")
+  hiredAt               DateTime         @map("hired_at") @db.Date
+  confirmedAt           DateTime?        @map("confirmed_at") @db.Date
+  terminatedAt          DateTime?        @map("terminated_at") @db.Date
+  laborCostBucket       LaborCostBucket  @map("labor_cost_bucket")
+  baseSalaryNgn         Decimal          @default(0) @map("base_salary_ngn") @db.Decimal(20, 2)
+  housingAllowanceNgn   Decimal          @default(0) @map("housing_allowance_ngn") @db.Decimal(20, 2)
+  transportAllowanceNgn Decimal          @default(0) @map("transport_allowance_ngn") @db.Decimal(20, 2)
+  otherAllowancesNgn    Decimal          @default(0) @map("other_allowances_ngn") @db.Decimal(20, 2)
+  standardHoursPerDay   Decimal          @default(8) @map("standard_hours_per_day") @db.Decimal(6, 2)
+  /// Default per-unit rate for piece-rate workers (NGN per unit, 4 dp).
+  pieceRateUnitRate     Decimal?         @map("piece_rate_unit_rate") @db.Decimal(18, 4)
+  paymentChannel        PaymentChannel   @default(BANK_TRANSFER) @map("payment_channel")
+  bankName              String?          @map("bank_name") @db.VarChar(120)
+  bankAccountName       String?          @map("bank_account_name") @db.VarChar(160)
+  /// Sensitive — masked in every list view (`maskAccountNumber`).
+  bankAccountNumber     String?          @map("bank_account_number") @db.VarChar(40)
+  /// Sensitive — masked in every list view (`maskNationalId`).
+  nin                   String?          @db.VarChar(40)
+  /// Sensitive — masked in every list view (`maskNationalId`).
+  bvn                   String?          @db.VarChar(40)
+  tin                   String?          @db.VarChar(40)
+  pensionRsaPin         String?          @map("pension_rsa_pin") @db.VarChar(40)
+  pensionPfa            String?          @map("pension_pfa") @db.VarChar(160)
+  nhfNumber             String?          @map("nhf_number") @db.VarChar(40)
+  isPensionExempt       Boolean          @default(false) @map("is_pension_exempt")
+  isNhfExempt           Boolean          @default(false) @map("is_nhf_exempt")
+  dateOfBirth           DateTime?        @map("date_of_birth") @db.Date
+  gender                String?          @db.VarChar(20)
+  address               String?          @db.Text
+  nextOfKinName         String?          @map("next_of_kin_name") @db.VarChar(160)
+  nextOfKinPhone        String?          @map("next_of_kin_phone") @db.VarChar(40)
+  notes                 String?          @db.Text
+  createdById           String           @map("created_by_id") @db.Uuid
+  updatedById           String?          @map("updated_by_id") @db.Uuid
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      User?     @relation("EmployeeUser", fields: [userId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  farmSite  FarmSite? @relation("EmployeeFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy User      @relation("EmployeeCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  updatedBy User?     @relation("EmployeeUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  guarantors        EmployeeGuarantor[]
+  kycDocuments      EmployeeKycDocument[]
+  attendances       ShiftAttendance[]
+  pieceRateLines    PieceRateWorkLine[]
+  leaveRequests     LeaveRequest[]         @relation("LeaveEmployee")
+  reliefRequests    LeaveRequest[]         @relation("LeaveRelief")
+  loans             StaffLoan[]            @relation("LoanEmployee")
+  repayments        StaffLoanRepayment[]
+  payslips          Payslip[]
+  appraisals        PerformanceAppraisal[] @relation("AppraisalEmployee")
+  disciplinaryCases DisciplinaryCase[]
+  offboardingCases  OffboardingCase[]
+  ledGangSheets     PieceRateWorkSheet[]   @relation("PieceRateGangLeader")
+  hiredAsCandidate  JobCandidate[]         @relation("CandidateHiredEmployee")
+
+  @@index([division, employmentStatus])
+  @@index([farmSiteId, employmentStatus])
+  @@index([laborCostBucket])
+  @@index([fullName])
+  @@map("employees")
+}
+
+/// A guarantor captured at onboarding. The identification number is stored
+/// masked-at-rest in lists; the full value is only revealed on the employee
+/// detail page to HR_MANAGER / DIRECTOR / CFO.
+model EmployeeGuarantor {
+  id           String    @id @default(uuid()) @db.Uuid
+  employeeId   String    @map("employee_id") @db.Uuid
+  name         String    @db.VarChar(160)
+  relationship String    @db.VarChar(80)
+  phone        String    @db.VarChar(40)
+  address      String    @db.Text
+  occupation   String?   @db.VarChar(120)
+  idType       String?   @map("id_type") @db.VarChar(40)
+  idNumber     String?   @map("id_number") @db.VarChar(60)
+  verifiedAt   DateTime? @map("verified_at") @db.Timestamptz(6)
+  verifiedById String?   @map("verified_by_id") @db.Uuid
+  createdById  String    @map("created_by_id") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  employee   Employee @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  verifiedBy User?    @relation("GuarantorVerifiedBy", fields: [verifiedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy  User     @relation("GuarantorCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([employeeId])
+  @@map("employee_guarantors")
+}
+
+/// A KYC / onboarding document reference (ID card, certificate, police report).
+model EmployeeKycDocument {
+  id            String    @id @default(uuid()) @db.Uuid
+  employeeId    String    @map("employee_id") @db.Uuid
+  documentType  String    @map("document_type") @db.VarChar(80)
+  documentLabel String?   @map("document_label") @db.VarChar(160)
+  /// The identifying number on the document (masked in lists).
+  documentNumber String?  @map("document_number") @db.VarChar(80)
+  issuedAt      DateTime? @map("issued_at") @db.Date
+  expiresAt     DateTime? @map("expires_at") @db.Date
+  fileUrl       String?   @map("file_url") @db.VarChar(500)
+  verifiedAt    DateTime? @map("verified_at") @db.Timestamptz(6)
+  verifiedById  String?   @map("verified_by_id") @db.Uuid
+  createdById   String    @map("created_by_id") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  employee   Employee @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  verifiedBy User?    @relation("KycVerifiedBy", fields: [verifiedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy  User     @relation("KycCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([employeeId, documentType])
+  @@map("employee_kyc_documents")
+}
+
+// ----------------------------------------------------------------------------
+//  H.2  RECRUITMENT — requisitions and candidates
+// ----------------------------------------------------------------------------
+
+/// A hiring requisition: `REQ-YYYY-NNNN`.
+model JobRequisition {
+  id               String            @id @default(uuid()) @db.Uuid
+  requisitionRef   String            @unique @map("requisition_ref") @db.VarChar(40)
+  title            String            @db.VarChar(160)
+  division         BusinessDivision  @default(CORPORATE_HQ)
+  farmSiteId       String?           @map("farm_site_id") @db.Uuid
+  department       String?           @db.VarChar(120)
+  employmentType   EmploymentType    @map("employment_type")
+  headcount        Int               @default(1)
+  budgetedSalaryNgn Decimal          @map("budgeted_salary_ngn") @db.Decimal(20, 2)
+  justification    String            @db.Text
+  status           RequisitionStatus @default(DRAFT)
+  requiredByDate   DateTime?         @map("required_by_date") @db.Date
+  createdById      String            @map("created_by_id") @db.Uuid
+  submittedAt      DateTime?         @map("submitted_at") @db.Timestamptz(6)
+  reviewedById     String?           @map("reviewed_by_id") @db.Uuid
+  reviewedAt       DateTime?         @map("reviewed_at") @db.Timestamptz(6)
+  approvedById     String?           @map("approved_by_id") @db.Uuid
+  approvedAt       DateTime?         @map("approved_at") @db.Timestamptz(6)
+  rejectionReason  String?           @map("rejection_reason") @db.Text
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite  FarmSite?     @relation("RequisitionFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy User          @relation("RequisitionCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  reviewedBy User?        @relation("RequisitionReviewedBy", fields: [reviewedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy User?        @relation("RequisitionApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  candidates JobCandidate[]
+
+  @@index([status, createdAt])
+  @@index([division, status])
+  @@map("job_requisitions")
+}
+
+/// A job candidate against a requisition: `CND-YYYY-NNNN`.
+model JobCandidate {
+  id              String         @id @default(uuid()) @db.Uuid
+  candidateRef    String         @unique @map("candidate_ref") @db.VarChar(40)
+  requisitionId   String         @map("requisition_id") @db.Uuid
+  fullName        String         @map("full_name") @db.VarChar(160)
+  email           String?        @db.VarChar(160)
+  phone           String?        @db.VarChar(40)
+  source          String?        @db.VarChar(80)
+  stage           CandidateStage @default(APPLIED)
+  interviewDate   DateTime?      @map("interview_date") @db.Date
+  interviewNotes  String?        @map("interview_notes") @db.Text
+  score           Decimal?       @db.Decimal(5, 2)
+  offerSalaryNgn  Decimal?       @map("offer_salary_ngn") @db.Decimal(20, 2)
+  offerLetterRef  String?        @map("offer_letter_ref") @db.VarChar(40)
+  hiredEmployeeId String?        @map("hired_employee_id") @db.Uuid
+  createdById     String         @map("created_by_id") @db.Uuid
+  stageChangedAt  DateTime       @default(now()) @map("stage_changed_at") @db.Timestamptz(6)
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  requisition   JobRequisition @relation(fields: [requisitionId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  hiredEmployee Employee?      @relation("CandidateHiredEmployee", fields: [hiredEmployeeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy     User           @relation("CandidateCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([requisitionId, stage])
+  @@index([stage])
+  @@map("job_candidates")
+}
+
+// ----------------------------------------------------------------------------
+//  H.3  SHIFT ATTENDANCE & PIECE-RATE GANG SHEETS
+// ----------------------------------------------------------------------------
+
+/// One employee's attendance for one working day.
+model ShiftAttendance {
+  id           String           @id @default(uuid()) @db.Uuid
+  employeeId   String           @map("employee_id") @db.Uuid
+  attendanceDate DateTime       @map("attendance_date") @db.Date
+  shiftCode    String           @default("DAY") @map("shift_code") @db.VarChar(40)
+  status       AttendanceStatus @default(PRESENT)
+  clockInAt    DateTime?        @map("clock_in_at") @db.Timestamptz(6)
+  clockOutAt   DateTime?        @map("clock_out_at") @db.Timestamptz(6)
+  hoursWorked  Decimal          @default(0) @map("hours_worked") @db.Decimal(6, 2)
+  overtimeHours Decimal         @default(0) @map("overtime_hours") @db.Decimal(6, 2)
+  isPieceRate  Boolean          @default(false) @map("is_piece_rate")
+  notes        String?          @db.VarChar(300)
+  recordedById String           @map("recorded_by_id") @db.Uuid
+  approvedById String?          @map("approved_by_id") @db.Uuid
+  approvedAt   DateTime?        @map("approved_at") @db.Timestamptz(6)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee   Employee @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  recordedBy User     @relation("AttendanceRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy User?    @relation("AttendanceApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([employeeId, attendanceDate, shiftCode])
+  @@index([attendanceDate, status])
+  @@map("shift_attendances")
+}
+
+/// A piece-rate gang sheet: `PRC-YYYY-NNNN`. The header carries the gang
+/// total; the lines carry each worker's units and rate. Approval is a
+/// maker-checker act (capturer ≠ approver unless DIRECTOR with justification).
+model PieceRateWorkSheet {
+  id              String            @id @default(uuid()) @db.Uuid
+  sheetRef        String            @unique @map("sheet_ref") @db.VarChar(40)
+  workDate        DateTime          @map("work_date") @db.Date
+  division        BusinessDivision   @default(AGRO_EXPORT)
+  farmSiteId      String?           @map("farm_site_id") @db.Uuid
+  taskType        PieceRateTaskType @map("task_type")
+  description     String            @db.VarChar(300)
+  gangLeaderId    String?           @map("gang_leader_id") @db.Uuid
+  unitLabel       String            @map("unit_label") @db.VarChar(40)
+  totalUnits      Decimal           @default(0) @map("total_units") @db.Decimal(15, 3)
+  totalAmountNgn  Decimal           @default(0) @map("total_amount_ngn") @db.Decimal(20, 2)
+  status          ApprovalStatus    @default(PENDING)
+  payrollRunId    String?           @map("payroll_run_id") @db.Uuid
+  createdById     String            @map("created_by_id") @db.Uuid
+  approvedById    String?           @map("approved_by_id") @db.Uuid
+  approvedAt      DateTime?         @map("approved_at") @db.Timestamptz(6)
+  rejectionReason String?           @map("rejection_reason") @db.Text
+  journalEntryId  String?           @map("journal_entry_id") @db.Uuid
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite     FarmSite?      @relation("PieceRateFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  gangLeader   Employee?      @relation("PieceRateGangLeader", fields: [gangLeaderId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  payrollRun   PayrollRun?    @relation("PieceRatePaidInRun", fields: [payrollRunId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy    User           @relation("PieceRateCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?          @relation("PieceRateApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry JournalEntry?  @relation("PieceRateJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  lines        PieceRateWorkLine[]
+
+  @@index([workDate, status])
+  @@index([division, status])
+  @@index([payrollRunId])
+  @@map("piece_rate_work_sheets")
+}
+
+/// One worker's line on a piece-rate gang sheet.
+model PieceRateWorkLine {
+  id           String  @id @default(uuid()) @db.Uuid
+  workSheetId  String  @map("work_sheet_id") @db.Uuid
+  employeeId   String  @map("employee_id") @db.Uuid
+  unitsCompleted Decimal @default(0) @map("units_completed") @db.Decimal(15, 3)
+  unitRate     Decimal @default(0) @map("unit_rate") @db.Decimal(18, 4)
+  lineAmountNgn Decimal @default(0) @map("line_amount_ngn") @db.Decimal(20, 2)
+  notes        String? @db.VarChar(300)
+
+  workSheet PieceRateWorkSheet @relation(fields: [workSheetId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  employee  Employee           @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([workSheetId])
+  @@index([employeeId])
+  @@map("piece_rate_work_lines")
+}
+
+// ----------------------------------------------------------------------------
+//  H.4  LEAVE & RELIEF HANDOVER
+// ----------------------------------------------------------------------------
+
+/// A leave request: `LVE-YYYY-NNNN`. `reliefEmployeeId` names the relief
+/// officer who covers the absence — the handover is the point of the record.
+model LeaveRequest {
+  id               String            @id @default(uuid()) @db.Uuid
+  leaveRef         String            @unique @map("leave_ref") @db.VarChar(40)
+  employeeId       String            @map("employee_id") @db.Uuid
+  leaveType        String            @map("leave_type") @db.VarChar(60)
+  startDate        DateTime          @map("start_date") @db.Date
+  endDate          DateTime          @map("end_date") @db.Date
+  daysRequested    Decimal           @default(0) @map("days_requested") @db.Decimal(6, 2)
+  reason           String            @db.Text
+  status           LeaveRequestStatus @default(DRAFT)
+  reliefEmployeeId String?           @map("relief_employee_id") @db.Uuid
+  handoverNotes    String?           @map("handover_notes") @db.Text
+  hodReviewedById  String?           @map("hod_reviewed_by_id") @db.Uuid
+  hodReviewedAt    DateTime?         @map("hod_reviewed_at") @db.Timestamptz(6)
+  hrReviewedById   String?           @map("hr_reviewed_by_id") @db.Uuid
+  hrReviewedAt     DateTime?         @map("hr_reviewed_at") @db.Timestamptz(6)
+  approvedById     String?           @map("approved_by_id") @db.Uuid
+  approvedAt       DateTime?         @map("approved_at") @db.Timestamptz(6)
+  rejectionReason  String?           @map("rejection_reason") @db.Text
+  createdById      String            @map("created_by_id") @db.Uuid
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee   Employee  @relation("LeaveEmployee", fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  relief     Employee? @relation("LeaveRelief", fields: [reliefEmployeeId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  hodReviewer User?    @relation("LeaveHodReviewedBy", fields: [hodReviewedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  hrReviewer  User?    @relation("LeaveHrReviewedBy", fields: [hrReviewedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy  User?    @relation("LeaveApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy   User     @relation("LeaveCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([employeeId, status])
+  @@index([status, startDate])
+  @@map("leave_requests")
+}
+
+// ----------------------------------------------------------------------------
+//  H.5  STAFF LOANS & ADVANCES
+// ----------------------------------------------------------------------------
+
+/// A staff loan or salary advance: `LON-YYYY-NNNN`. Disbursement posts
+/// Dr 1340 Staff Loans & Advances Receivable / Cr bank. Each payroll
+/// deduction credits 1340 back down.
+model StaffLoan {
+  id                  String            @id @default(uuid()) @db.Uuid
+  loanRef             String            @unique @map("loan_ref") @db.VarChar(40)
+  employeeId          String            @map("employee_id") @db.Uuid
+  loanType            LoanOrAdvanceType @map("loan_type")
+  purpose             String            @db.Text
+  principalNgn        Decimal           @map("principal_ngn") @db.Decimal(20, 2)
+  interestRatePct     Decimal           @default(0) @map("interest_rate_pct") @db.Decimal(6, 2)
+  tenorMonths         Int               @map("tenor_months")
+  monthlyDeductionNgn Decimal           @map("monthly_deduction_ngn") @db.Decimal(20, 2)
+  amountDisbursedNgn  Decimal           @default(0) @map("amount_disbursed_ngn") @db.Decimal(20, 2)
+  amountRepaidNgn     Decimal           @default(0) @map("amount_repaid_ngn") @db.Decimal(20, 2)
+  outstandingNgn      Decimal           @default(0) @map("outstanding_ngn") @db.Decimal(20, 2)
+  status              StaffLoanStatus   @default(PENDING)
+  requestedAt         DateTime          @default(now()) @map("requested_at") @db.Timestamptz(6)
+  approvedById        String?           @map("approved_by_id") @db.Uuid
+  approvedAt          DateTime?         @map("approved_at") @db.Timestamptz(6)
+  /// The FINANCE approver (CFO / DIRECTOR) who released the money — HR can
+  /// approve the request but never this signature.
+  financeApprovedById String?           @map("finance_approved_by_id") @db.Uuid
+  financeApprovedAt   DateTime?         @map("finance_approved_at") @db.Timestamptz(6)
+  disbursedAt         DateTime?         @map("disbursed_at") @db.Timestamptz(6)
+  disbursementRef     String?           @map("disbursement_ref") @db.VarChar(80)
+  journalEntryId      String?           @map("journal_entry_id") @db.Uuid
+  rejectionReason     String?           @map("rejection_reason") @db.Text
+  createdById         String            @map("created_by_id") @db.Uuid
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee          Employee             @relation("LoanEmployee", fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy        User?                @relation("LoanApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  financeApprovedBy User?                @relation("LoanFinanceApprovedBy", fields: [financeApprovedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy         User                 @relation("LoanCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  journalEntry      JournalEntry?        @relation("StaffLoanJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  repayments        StaffLoanRepayment[]
+
+  @@index([employeeId, status])
+  @@index([status])
+  @@map("staff_loans")
+}
+
+/// One repayment of a staff loan — from payroll or direct cash: `LNR-YYYY-NNNN`.
+model StaffLoanRepayment {
+  id            String    @id @default(uuid()) @db.Uuid
+  repaymentRef  String    @unique @map("repayment_ref") @db.VarChar(40)
+  loanId        String    @map("loan_id") @db.Uuid
+  employeeId    String    @map("employee_id") @db.Uuid
+  repaymentDate DateTime  @map("repayment_date") @db.Date
+  amountNgn     Decimal   @map("amount_ngn") @db.Decimal(20, 2)
+  source        String    @default("PAYROLL") @db.VarChar(20)
+  payrollRunId  String?   @map("payroll_run_id") @db.Uuid
+  payslipId     String?   @map("payslip_id") @db.Uuid
+  journalEntryId String?  @map("journal_entry_id") @db.Uuid
+  notes         String?   @db.VarChar(300)
+  recordedById  String    @map("recorded_by_id") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  loan         StaffLoan     @relation(fields: [loanId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  employee     Employee      @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  payrollRun   PayrollRun?   @relation("LoanRepaymentRun", fields: [payrollRunId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  payslip      Payslip?      @relation("LoanRepaymentPayslip", fields: [payslipId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry JournalEntry? @relation("LoanRepaymentJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  recordedBy   User          @relation("LoanRepaymentRecordedBy", fields: [recordedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([loanId, repaymentDate])
+  @@index([employeeId])
+  @@map("staff_loan_repayments")
+}
+
+// ----------------------------------------------------------------------------
+//  H.6  NIGERIAN STATUTORY PARAMETERS (table-driven, CFO/DIRECTOR editable)
+// ----------------------------------------------------------------------------
+
+/// One effective-dated set of Nigerian statutory payroll parameters. Nothing
+/// statutory is hard-coded in the engine: the CFO/DIRECTOR edits these rows
+/// and the change is written to `audit_logs` with before/after JSON.
+model PayrollStatutoryConfig {
+  id                          String    @id @default(uuid()) @db.Uuid
+  name                        String    @db.VarChar(120)
+  effectiveFrom               DateTime  @map("effective_from") @db.Date
+  effectiveTo                 DateTime? @map("effective_to") @db.Date
+  /// Pension contribution rates (employee / employer) on qualifying emolument.
+  pensionEmployeeRatePct      Decimal   @default(8) @map("pension_employee_rate_pct") @db.Decimal(6, 2)
+  pensionEmployerRatePct      Decimal   @default(10) @map("pension_employer_rate_pct") @db.Decimal(6, 2)
+  /// NHF (National Housing Fund) deduction rate.
+  nhfRatePct                  Decimal   @default(2.5) @map("nhf_rate_pct") @db.Decimal(6, 2)
+  /// Employer-only statutory levies.
+  nsitfRatePct                Decimal   @default(1) @map("nsitf_rate_pct") @db.Decimal(6, 2)
+  itfRatePct                  Decimal   @default(1) @map("itf_rate_pct") @db.Decimal(6, 2)
+  /// Consolidated rent relief: a share of basic, capped per annum.
+  rentReliefRatePct           Decimal   @default(20) @map("rent_relief_rate_pct") @db.Decimal(6, 2)
+  rentReliefCapAnnualNgn      Decimal   @default(500000) @map("rent_relief_cap_annual_ngn") @db.Decimal(20, 2)
+  /// Statutory minimum wage (informational floor).
+  minimumWageNgn              Decimal   @default(70000) @map("minimum_wage_ngn") @db.Decimal(20, 2)
+  isActive                    Boolean   @default(true) @map("is_active")
+  notes                       String?   @db.Text
+  createdById                 String    @map("created_by_id") @db.Uuid
+  updatedById                 String?   @map("updated_by_id") @db.Uuid
+  createdAt                   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy     User           @relation("StatutoryConfigCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  updatedBy     User?          @relation("StatutoryConfigUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  taxBands      PayeTaxBand[]
+  payrollRuns   PayrollRun[]
+
+  @@index([isActive, effectiveFrom])
+  @@map("payroll_statutory_configs")
+}
+
+/// One PAYE band within a statutory config. Bounds are ANNUAL NGN; the top
+/// band leaves `upperBoundAnnualNgn` NULL (unbounded).
+model PayeTaxBand {
+  id                    String  @id @default(uuid()) @db.Uuid
+  configId              String  @map("config_id") @db.Uuid
+  bandOrder             Int     @map("band_order")
+  lowerBoundAnnualNgn   Decimal @map("lower_bound_annual_ngn") @db.Decimal(20, 2)
+  upperBoundAnnualNgn   Decimal? @map("upper_bound_annual_ngn") @db.Decimal(20, 2)
+  ratePct               Decimal @map("rate_pct") @db.Decimal(6, 2)
+  description           String? @db.VarChar(160)
+
+  config PayrollStatutoryConfig @relation(fields: [configId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+
+  @@unique([configId, bandOrder])
+  @@index([configId])
+  @@map("paye_tax_bands")
+}
+
+// ----------------------------------------------------------------------------
+//  H.7  PAYROLL RUNS & PAYSLIPS
+// ----------------------------------------------------------------------------
+
+/// A payroll run for one calendar month: `PAY-YYYY-NNNN`.
+model PayrollRun {
+  id                   String           @id @default(uuid()) @db.Uuid
+  runRef               String           @unique @map("run_ref") @db.VarChar(40)
+  payrollMonth         String           @map("payroll_month") @db.VarChar(7)
+  division             BusinessDivision?
+  periodStart          DateTime         @map("period_start") @db.Date
+  periodEnd            DateTime         @map("period_end") @db.Date
+  status               PayrollRunStatus @default(DRAFT)
+  statutoryConfigId    String           @map("statutory_config_id") @db.Uuid
+  employeeCount        Int              @default(0) @map("employee_count")
+  grossPayNgn          Decimal          @default(0) @map("gross_pay_ngn") @db.Decimal(20, 2)
+  taxablePayNgn        Decimal          @default(0) @map("taxable_pay_ngn") @db.Decimal(20, 2)
+  payeNgn              Decimal          @default(0) @map("paye_ngn") @db.Decimal(20, 2)
+  pensionEmployeeNgn   Decimal          @default(0) @map("pension_employee_ngn") @db.Decimal(20, 2)
+  pensionEmployerNgn   Decimal          @default(0) @map("pension_employer_ngn") @db.Decimal(20, 2)
+  nhfNgn               Decimal          @default(0) @map("nhf_ngn") @db.Decimal(20, 2)
+  nsitfNgn             Decimal          @default(0) @map("nsitf_ngn") @db.Decimal(20, 2)
+  itfNgn               Decimal          @default(0) @map("itf_ngn") @db.Decimal(20, 2)
+  loanDeductionsNgn    Decimal          @default(0) @map("loan_deductions_ngn") @db.Decimal(20, 2)
+  otherDeductionsNgn   Decimal          @default(0) @map("other_deductions_ngn") @db.Decimal(20, 2)
+  totalDeductionsNgn   Decimal          @default(0) @map("total_deductions_ngn") @db.Decimal(20, 2)
+  netPayNgn            Decimal          @default(0) @map("net_pay_ngn") @db.Decimal(20, 2)
+  employerCostNgn      Decimal          @default(0) @map("employer_cost_ngn") @db.Decimal(20, 2)
+  createdById          String           @map("created_by_id") @db.Uuid
+  computedAt           DateTime?        @map("computed_at") @db.Timestamptz(6)
+  hrApprovedById       String?          @map("hr_approved_by_id") @db.Uuid
+  hrApprovedAt         DateTime?        @map("hr_approved_at") @db.Timestamptz(6)
+  financeApprovedById  String?          @map("finance_approved_by_id") @db.Uuid
+  financeApprovedAt    DateTime?        @map("finance_approved_at") @db.Timestamptz(6)
+  paidAt               DateTime?        @map("paid_at") @db.Timestamptz(6)
+  paidById             String?          @map("paid_by_id") @db.Uuid
+  paymentReference     String?          @map("payment_reference") @db.VarChar(80)
+  journalEntryId       String?          @map("journal_entry_id") @db.Uuid
+  rejectionReason      String?          @map("rejection_reason") @db.Text
+  notes                String?          @db.Text
+  createdAt            DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  statutoryConfig     PayrollStatutoryConfig  @relation(fields: [statutoryConfigId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy           User                   @relation("PayrollRunCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  hrApprovedBy        User?                  @relation("PayrollRunHrApprovedBy", fields: [hrApprovedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  financeApprovedBy   User?                  @relation("PayrollRunFinanceApprovedBy", fields: [financeApprovedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  paidBy              User?                  @relation("PayrollRunPaidBy", fields: [paidById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry        JournalEntry?          @relation("PayrollRunJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  payslips            Payslip[]
+  pieceRateSheets     PieceRateWorkSheet[]   @relation("PieceRatePaidInRun")
+  loanRepayments      StaffLoanRepayment[]   @relation("LoanRepaymentRun")
+  remittances         PayrollStatutoryRemittance[]
+
+  @@index([status, payrollMonth])
+  @@index([payrollMonth, division])
+  @@map("payroll_runs")
+}
+
+/// One employee's payslip inside a payroll run: `PSL-YYYY-NNNN`.
+model Payslip {
+  id                  String    @id @default(uuid()) @db.Uuid
+  payslipRef          String    @unique @map("payslip_ref") @db.VarChar(40)
+  payrollRunId        String    @map("payroll_run_id") @db.Uuid
+  employeeId          String    @map("employee_id") @db.Uuid
+  basicNgn            Decimal   @default(0) @map("basic_ngn") @db.Decimal(20, 2)
+  housingNgn          Decimal   @default(0) @map("housing_ngn") @db.Decimal(20, 2)
+  transportNgn        Decimal   @default(0) @map("transport_ngn") @db.Decimal(20, 2)
+  otherAllowancesNgn  Decimal   @default(0) @map("other_allowances_ngn") @db.Decimal(20, 2)
+  overtimeNgn         Decimal   @default(0) @map("overtime_ngn") @db.Decimal(20, 2)
+  pieceRateNgn        Decimal   @default(0) @map("piece_rate_ngn") @db.Decimal(20, 2)
+  grossNgn            Decimal   @default(0) @map("gross_ngn") @db.Decimal(20, 2)
+  taxableNgn          Decimal   @default(0) @map("taxable_ngn") @db.Decimal(20, 2)
+  payeNgn             Decimal   @default(0) @map("paye_ngn") @db.Decimal(20, 2)
+  pensionEmployeeNgn  Decimal   @default(0) @map("pension_employee_ngn") @db.Decimal(20, 2)
+  pensionEmployerNgn  Decimal   @default(0) @map("pension_employer_ngn") @db.Decimal(20, 2)
+  nhfNgn              Decimal   @default(0) @map("nhf_ngn") @db.Decimal(20, 2)
+  loanRepaymentNgn    Decimal   @default(0) @map("loan_repayment_ngn") @db.Decimal(20, 2)
+  otherDeductionsNgn  Decimal   @default(0) @map("other_deductions_ngn") @db.Decimal(20, 2)
+  totalDeductionsNgn  Decimal   @default(0) @map("total_deductions_ngn") @db.Decimal(20, 2)
+  netPayNgn           Decimal   @default(0) @map("net_pay_ngn") @db.Decimal(20, 2)
+  employerCostNgn     Decimal   @default(0) @map("employer_cost_ngn") @db.Decimal(20, 2)
+  laborCostBucket     LaborCostBucket @map("labor_cost_bucket")
+  glCode              String    @map("gl_code") @db.VarChar(20)
+  paymentChannel      PaymentChannel @map("payment_channel")
+  daysWorked          Decimal   @default(0) @map("days_worked") @db.Decimal(6, 2)
+  status              ApprovalStatus @default(PENDING)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  payrollRun       PayrollRun             @relation(fields: [payrollRunId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  employee         Employee               @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  loanRepayments   StaffLoanRepayment[]   @relation("LoanRepaymentPayslip")
+
+  @@unique([payrollRunId, employeeId])
+  @@index([employeeId])
+  @@map("payslips")
+}
+
+/// A statutory remittance instruction per agency: `REM-YYYY-NNNN`.
+model PayrollStatutoryRemittance {
+  id             String                   @id @default(uuid()) @db.Uuid
+  remittanceRef  String                   @unique @map("remittance_ref") @db.VarChar(40)
+  remittanceType StatutoryRemittanceType  @map("remittance_type")
+  agency         String                   @db.VarChar(120)
+  periodMonth    String                   @map("period_month") @db.VarChar(7)
+  amountNgn      Decimal                  @map("amount_ngn") @db.Decimal(20, 2)
+  payrollRunId   String?                  @map("payroll_run_id") @db.Uuid
+  dueDate        DateTime                 @map("due_date") @db.Date
+  remittanceDate DateTime?                @map("remittance_date") @db.Date
+  status         ApprovalStatus           @default(PENDING)
+  paymentReference String?                @map("payment_reference") @db.VarChar(80)
+  journalEntryId String?                  @map("journal_entry_id") @db.Uuid
+  notes          String?                  @db.Text
+  createdById    String                   @map("created_by_id") @db.Uuid
+  approvedById   String?                  @map("approved_by_id") @db.Uuid
+  approvedAt     DateTime?                @map("approved_at") @db.Timestamptz(6)
+  createdAt      DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  payrollRun   PayrollRun?   @relation(fields: [payrollRunId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy    User          @relation("RemittanceCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?         @relation("RemittanceApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  journalEntry JournalEntry? @relation("RemittanceJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([remittanceType, periodMonth])
+  @@index([status, dueDate])
+  @@map("payroll_statutory_remittances")
+}
+
+// ----------------------------------------------------------------------------
+//  H.8  PERFORMANCE, DISCIPLINE & OFFBOARDING
+// ----------------------------------------------------------------------------
+
+/// A periodic performance appraisal recorded by HR or a line manager.
+model PerformanceAppraisal {
+  id              String    @id @default(uuid()) @db.Uuid
+  employeeId      String    @map("employee_id") @db.Uuid
+  periodLabel     String    @map("period_label") @db.VarChar(40)
+  appraisalDate   DateTime  @map("appraisal_date") @db.Date
+  reviewerId      String    @map("reviewer_id") @db.Uuid
+  score           Decimal   @default(0) @db.Decimal(5, 2)
+  rating          String?   @db.VarChar(40)
+  strengths       String?   @db.Text
+  improvementAreas String?  @map("improvement_areas") @db.Text
+  goals           String?   @db.Text
+  employeeComment String?   @map("employee_comment") @db.Text
+  createdById     String    @map("created_by_id") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee  Employee @relation("AppraisalEmployee", fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  reviewer  User     @relation("AppraisalReviewer", fields: [reviewerId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  createdBy User     @relation("AppraisalCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([employeeId, appraisalDate])
+  @@map("performance_appraisals")
+}
+
+/// A disciplinary case: `DSC-YYYY-NNNN`.
+model DisciplinaryCase {
+  id           String             @id @default(uuid()) @db.Uuid
+  caseRef      String             @unique @map("case_ref") @db.VarChar(40)
+  employeeId   String             @map("employee_id") @db.Uuid
+  incidentDate DateTime           @map("incident_date") @db.Date
+  category     String             @db.VarChar(80)
+  description  String             @db.Text
+  status       DisciplinaryStatus @default(OPEN)
+  hearingDate  DateTime?          @map("hearing_date") @db.Date
+  sanction     String?            @db.VarChar(200)
+  decision     String?            @db.Text
+  decidedById  String?            @map("decided_by_id") @db.Uuid
+  decidedAt    DateTime?          @map("decided_at") @db.Timestamptz(6)
+  closedAt     DateTime?          @map("closed_at") @db.Timestamptz(6)
+  createdById  String             @map("created_by_id") @db.Uuid
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee  Employee @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  decidedBy User?    @relation("DisciplinaryDecidedBy", fields: [decidedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy User     @relation("DisciplinaryCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  @@index([employeeId, status])
+  @@map("disciplinary_cases")
+}
+
+/// An offboarding / exit case: `EXT-YYYY-NNNN`. Completion revokes the linked
+/// login (`User.isActive = false`, `session_version + 1`) and posts the
+/// terminal settlement in the SAME transaction.
+model OffboardingCase {
+  id                     String            @id @default(uuid()) @db.Uuid
+  offboardingRef         String            @unique @map("offboarding_ref") @db.VarChar(40)
+  employeeId             String            @map("employee_id") @db.Uuid
+  reason                 OffboardingReason
+  status                 OffboardingStatus @default(INITIATED)
+  noticeDate             DateTime          @map("notice_date") @db.Date
+  lastWorkingDay         DateTime          @map("last_working_day") @db.Date
+  clearanceNotes         String?           @map("clearance_notes") @db.Text
+  terminalSettlementNgn  Decimal           @default(0) @map("terminal_settlement_ngn") @db.Decimal(20, 2)
+  settlementNotes        String?           @map("settlement_notes") @db.Text
+  approvedById           String?           @map("approved_by_id") @db.Uuid
+  approvedAt             DateTime?         @map("approved_at") @db.Timestamptz(6)
+  financeApprovedById    String?           @map("finance_approved_by_id") @db.Uuid
+  financeApprovedAt      DateTime?         @map("finance_approved_at") @db.Timestamptz(6)
+  completedAt            DateTime?         @map("completed_at") @db.Timestamptz(6)
+  sessionRevoked         Boolean           @default(false) @map("session_revoked")
+  journalEntryId         String?           @map("journal_entry_id") @db.Uuid
+  createdById            String            @map("created_by_id") @db.Uuid
+  createdAt              DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  employee          Employee      @relation(fields: [employeeId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy        User?         @relation("OffboardingApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  financeApprovedBy User?         @relation("OffboardingFinanceApprovedBy", fields: [financeApprovedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  createdBy         User          @relation("OffboardingCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  journalEntry      JournalEntry? @relation("OffboardingJournal", fields: [journalEntryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([employeeId, status])
+  @@index([status, lastWorkingDay])
+  @@map("offboarding_cases")
 }

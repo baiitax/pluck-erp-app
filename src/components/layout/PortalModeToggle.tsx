@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   BsArrowLeftRight, BsBank2, BsBook, BsCaretDownFill, BsCheck2Square, BsClipboardData, BsGraphUp, BsJournalBookmark,
+  BsPersonWorkspace,
 } from 'react-icons/bs';
 
 /**
@@ -31,7 +32,14 @@ export interface PortalBadgesProp {
   draftReconciliations: number;
   pendingManualJournals: number;
   total: number;
+  /** HR/payroll queues awaiting a decision — the HR mode badge total. */
+  hrPending?: number;
 }
+
+type PortalModeKey = 'EXECUTIVE' | 'ACCOUNTING' | 'HR';
+
+/** Where the three modes land, per role. */
+function roleHrLanding(): string { return '/hr'; }
 
 export const PORTAL_MODE_COOKIE = 'pluck_portal_mode';
 
@@ -52,7 +60,7 @@ const ACCOUNTING_LINKS: Array<{
   { href: '/accounting/period-close', label: 'Period Close', hint: 'Soft-close & hard-lock', icon: BsArrowLeftRight },
 ];
 
-function writeModeCookie(mode: 'EXECUTIVE' | 'ACCOUNTING') {
+function writeModeCookie(mode: PortalModeKey) {
   document.cookie = `${PORTAL_MODE_COOKIE}=${mode}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
 }
 
@@ -68,6 +76,7 @@ export default function PortalModeToggle({
   const router = useRouter();
   const pathname = usePathname() ?? '/';
   const isAccountingRoute = pathname === '/accounting' || pathname.startsWith('/accounting/');
+  const isHrRoute = pathname === '/hr' || pathname.startsWith('/hr/');
   const [menuOpen, setMenuOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -85,6 +94,12 @@ export default function PortalModeToggle({
     router.push(href);
   }, [router]);
 
+  const goHr = useCallback(() => {
+    writeModeCookie('HR');
+    setMenuOpen(false);
+    router.push(roleHrLanding());
+  }, [router]);
+
   // Alt+A flips the mode. Skip when typing in a field.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -94,11 +109,13 @@ export default function PortalModeToggle({
       const editing = target?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '');
       if (editing) return;
       event.preventDefault();
-      if (isAccountingRoute) goExecutive(); else goAccounting();
+      if (isHrRoute) goExecutive();
+      else if (isAccountingRoute) goHr();
+      else goAccounting();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isAccountingRoute, goExecutive, goAccounting]);
+  }, [isAccountingRoute, isHrRoute, goExecutive, goAccounting, goHr]);
 
   // Close the popover on outside click.
   useEffect(() => {
@@ -108,7 +125,10 @@ export default function PortalModeToggle({
     return () => document.removeEventListener('mousedown', onClick);
   }, [menuOpen]);
 
-  const mode = useMemo<'EXECUTIVE' | 'ACCOUNTING'>(() => (isAccountingRoute ? 'ACCOUNTING' : 'EXECUTIVE'), [isAccountingRoute]);
+  const mode = useMemo<PortalModeKey>(
+    () => (isHrRoute ? 'HR' : isAccountingRoute ? 'ACCOUNTING' : 'EXECUTIVE'),
+    [isAccountingRoute, isHrRoute],
+  );
 
   if (variant === 'sidebar') {
     return (
@@ -122,7 +142,34 @@ export default function PortalModeToggle({
             >
               <BsArrowLeftRight size={12} aria-hidden /> ← Back to Executive Control
             </button>
+            <button
+              type="button"
+              onClick={goHr}
+              className="mt-1 flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] font-semibold text-slate-200 hover:bg-white/10"
+            >
+              <span className="flex items-center gap-2"><BsPersonWorkspace size={12} aria-hidden /> HR &amp; Payroll</span>
+              {(badges.hrPending ?? 0) > 0 ? <span className="num rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{badges.hrPending}</span> : null}
+            </button>
             <p className="mt-1.5 px-1.5 text-[10px] text-slate-400">Accounting &amp; Recon mode · Alt+A to flip</p>
+          </div>
+        ) : mode === 'HR' ? (
+          <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+            <button
+              type="button"
+              onClick={goExecutive}
+              className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] font-semibold text-slate-200 hover:bg-white/10"
+            >
+              <BsArrowLeftRight size={12} aria-hidden /> ← Back to Executive Control
+            </button>
+            <button
+              type="button"
+              onClick={() => goAccounting()}
+              className="mt-1 flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] font-semibold text-slate-200 hover:bg-white/10"
+            >
+              <span className="flex items-center gap-2"><BsCheck2Square size={12} aria-hidden /> Accounting &amp; Recon</span>
+              {badges.total > 0 ? <span className="num rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{badges.total}</span> : null}
+            </button>
+            <p className="mt-1.5 px-1.5 text-[10px] text-slate-400">HR &amp; Payroll mode · Alt+A to flip</p>
           </div>
         ) : (
           <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
@@ -133,6 +180,14 @@ export default function PortalModeToggle({
             >
               <span className="flex items-center gap-2"><BsCheck2Square size={12} aria-hidden /> Accounting &amp; Recon</span>
               {badges.total > 0 ? <span className="num rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{badges.total}</span> : null}
+            </button>
+            <button
+              type="button"
+              onClick={goHr}
+              className="mt-1 flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] font-semibold text-slate-200 hover:bg-white/10"
+            >
+              <span className="flex items-center gap-2"><BsPersonWorkspace size={12} aria-hidden /> HR &amp; Payroll</span>
+              {(badges.hrPending ?? 0) > 0 ? <span className="num rounded-full bg-amber-400/15 px-1.5 text-[10px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/25">{badges.hrPending}</span> : null}
             </button>
             <p className="mt-1.5 px-1.5 text-[10px] text-slate-400">Executive Control mode · Alt+A to flip</p>
           </div>
@@ -165,6 +220,16 @@ export default function PortalModeToggle({
           <BsCheck2Square size={11} aria-hidden /> Accounting &amp; Recon
           {badges.total > 0 ? <span className="num rounded-full bg-amber-400/20 px-1.5 text-[10px] font-bold text-amber-700">{badges.total}</span> : null}
           <BsCaretDownFill size={8} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={goHr}
+          aria-pressed={mode === 'HR'}
+          className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11.5px] font-semibold transition-colors ${mode === 'HR' ? 'bg-[#111C09] text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-slate-900'}`}
+          title="HR & Payroll (Alt+A)"
+        >
+          <BsPersonWorkspace size={11} aria-hidden /> HR &amp; Payroll
+          {(badges.hrPending ?? 0) > 0 ? <span className="num rounded-full bg-amber-400/20 px-1.5 text-[10px] font-bold text-amber-700">{badges.hrPending}</span> : null}
         </button>
       </div>
 

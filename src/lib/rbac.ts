@@ -14,7 +14,7 @@
  * ============================================================================
  */
 
-export type Role = 'DIRECTOR' | 'CFO' | 'ACCOUNTANT' | 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER';
+export type Role = 'DIRECTOR' | 'CFO' | 'ACCOUNTANT' | 'HOD' | 'OPERATIONS_STAFF' | 'FARM_MANAGER' | 'HR_MANAGER';
 
 export const ROLES: readonly Role[] = [
   'DIRECTOR',
@@ -23,6 +23,7 @@ export const ROLES: readonly Role[] = [
   'HOD',
   'OPERATIONS_STAFF',
   'FARM_MANAGER',
+  'HR_MANAGER',
 ] as const;
 
 export type Permission =
@@ -106,7 +107,27 @@ export type Permission =
   // `accounting.approve` — the checker: approve journals/bills, lock periods.
   | 'accounting.read'
   | 'accounting.capture'
-  | 'accounting.approve';
+  | 'accounting.approve'
+  // ---- HR, piece-rate & statutory payroll (0026) ----
+  // `hr.read`       — open the HR suite (employees, attendance, leave, …).
+  // `hr.capture`    — the maker: raise requisitions, onboard an employee, log
+  //                   attendance, draw a piece-rate gang sheet, file a leave
+  //                   request, request a loan.
+  // `hr.approve`    — HR sign-off: approve a requisition, sign a leave
+  //                   request, HR_APPROVED on a payroll run.
+  // `payroll.prepare` — build the monthly payroll register (compute the run).
+  // `payroll.approve` — the FINANCE signature: FINANCE_APPROVED on a payroll
+  //                   run, a piece-rate payout, a loan disbursement and a
+  //                   terminal settlement. Held by CFO and DIRECTOR ONLY —
+  //                   an HR_MANAGER can prepare but can never release money.
+  // `hr.leave.review` — the HOD's review step on a team member's leave. The
+  //                   HOD never sees salary; the leave queue is salary-free.
+  | 'hr.read'
+  | 'hr.capture'
+  | 'hr.approve'
+  | 'hr.leave.review'
+  | 'payroll.prepare'
+  | 'payroll.approve';
 
 /**
  * Permission matrix.
@@ -185,6 +206,12 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'accounting.read',
     'accounting.capture',
     'accounting.approve',
+    'hr.read',
+    'hr.capture',
+    'hr.approve',
+    'hr.leave.review',
+    'payroll.prepare',
+    'payroll.approve',
   ],
   CFO: [
     'master.read',
@@ -247,6 +274,12 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'accounting.read',
     'accounting.capture',
     'accounting.approve',
+    'hr.read',
+    'hr.capture',
+    'hr.approve',
+    'hr.leave.review',
+    'payroll.prepare',
+    'payroll.approve',
   ],
   ACCOUNTANT: [
     // The bookkeeper: the maker on every accounting sub-ledger, but not the
@@ -306,6 +339,10 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'tickets.approve',
     'customers.write',
     'suppliers.write',
+    // The HOD's one HR touchpoint: first-line review of a team member's leave
+    // request. The leave queue is salary-free, and every other /hr route is
+    // closed to the HOD at the proxy, the page guard and the action.
+    'hr.leave.review',
   ],
   OPERATIONS_STAFF: [
     'master.read',
@@ -340,6 +377,21 @@ const MATRIX: Record<Role, readonly Permission[]> = {
     'farm.capture',
     'expenses.read',
     'expenses.capture',
+    'reports.view',
+    'tickets.create',
+  ],
+  // HR_MANAGER — the people desk. It runs the HR lifecycle end to end and
+  // prepares the payroll register, but it holds NO accounting permission, no
+  // export PO approval, no treasury mandate and — critically — NO
+  // `payroll.approve`: every money-release signature (payroll, piece-rate
+  // payout, loan disbursement, terminal settlement) stays with CFO/DIRECTOR.
+  HR_MANAGER: [
+    'hr.read',
+    'hr.capture',
+    'hr.approve',
+    'hr.leave.review',
+    'payroll.prepare',
+    'master.read',
     'reports.view',
     'tickets.create',
   ],
@@ -384,4 +436,5 @@ export const ROLE_LABEL: Record<Role, string> = {
   HOD: 'Head of Department',
   OPERATIONS_STAFF: 'Operations Staff',
   FARM_MANAGER: 'Farm Manager',
+  HR_MANAGER: 'HR Manager',
 };

@@ -29,6 +29,7 @@ export const ROLE_LANDING: Record<Role, string> = {
   HOD: '/dashboard/stock',
   OPERATIONS_STAFF: '/dashboard/stock',
   FARM_MANAGER: '/farm',
+  HR_MANAGER: '/hr',
 };
 
 /**
@@ -92,6 +93,18 @@ const ACCOUNTING_PREFIXES: readonly string[] = ['/accounting'];
 export const ACCOUNTING_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'ACCOUNTANT'];
 
 /**
+ * The HR & payroll suite (`/hr/*` and `/my-hr`). DIRECTOR, CFO and the
+ * dedicated HR_MANAGER may open it; the HOD reaches exactly one page in it
+ * (the leave queue, on `hr.leave.review`) and every other role is refused.
+ * `payroll.approve` is CFO/DIRECTOR-only, so an HR_MANAGER can prepare a run
+ * but never release the money.
+ */
+export const HR_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'HR_MANAGER'];
+
+/** `/my-hr` — the employee's own record. Every signed-in user with an Employee row. */
+const MY_HR_PREFIXES: readonly string[] = ['/my-hr'];
+
+/**
  * The Farm Manager's own allow-list. A FARM_MANAGER is confined to the farm
  * suite plus the account page and the internal ticket desk — it is refused
  * `/`, `/dashboard/*`, `/finance/*`, `/treasury/*`, `/sales/*`, `/procurement/*`,
@@ -100,7 +113,9 @@ export const ACCOUNTING_ROLES: readonly Role[] = ['DIRECTOR', 'CFO', 'ACCOUNTANT
  * page added tomorrow is closed to the farm role by default rather than open
  * until somebody remembers to close it.
  */
-const FARM_MANAGER_PREFIXES: readonly string[] = ['/farm', '/governance/tickets'];
+const HR_PREFIXES: readonly string[] = ['/hr'];
+
+const FARM_MANAGER_PREFIXES: readonly string[] = ['/farm', '/governance/tickets', '/my-hr'];
 
 /** Fetch/Action/asset paths the proxy must never intercept. */
 const BYPASS_PREFIXES: readonly string[] = ['/_next', '/api', '/favicon', '/robots.txt', '/sitemap.xml'];
@@ -131,6 +146,16 @@ export function isAccountingPath(pathname: string): boolean {
   return ACCOUNTING_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+/** TRUE when the path is inside the HR & payroll suite. */
+export function isHrPath(pathname: string): boolean {
+  return HR_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
+/** TRUE when the path is the employee's own self-service record. */
+export function isMyHrPath(pathname: string): boolean {
+  return MY_HR_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 /** TRUE when the path is inside the Farm Manager's own allow-list. */
 function isFarmManagerAllowedPath(pathname: string): boolean {
   return FARM_MANAGER_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -139,6 +164,11 @@ function isFarmManagerAllowedPath(pathname: string): boolean {
 /** TRUE when `role` may open `pathname` (ignoring the password-rotation flag). */
 export function canRoleAccessPath(role: Role, pathname: string): boolean {
   if (isAlwaysAllowedPath(pathname)) return true;
+
+  // `/my-hr` is self-service: every signed-in role may reach its OWN record.
+  // The page itself resolves the Employee row from `session.userId` and never
+  // accepts an employee id from the URL.
+  if (isMyHrPath(pathname)) return true;
 
   // The Farm Manager is an allow-listed role: the farm suite, the account
   // page (above) and the internal ticket desk — nothing else. Every
@@ -153,6 +183,14 @@ export function canRoleAccessPath(role: Role, pathname: string): boolean {
   if (isFarmPath(pathname) && !FARM_ROLES.includes(role)) return false;
   // The accounting suite is for DIRECTOR, CFO and ACCOUNTANT only.
   if (isAccountingPath(pathname) && !ACCOUNTING_ROLES.includes(role)) return false;
+  // The HR & payroll suite: DIRECTOR, CFO and HR_MANAGER — plus the HOD, but
+  // only on the leave-approval queue page (they hold `hr.leave.review` and no
+  // other HR permission). Everything else under /hr is closed to the HOD.
+  if (isHrPath(pathname)) {
+    if (HR_ROLES.includes(role)) return true;
+    if (role === 'HOD') return pathname === '/hr/leave' || pathname.startsWith('/hr/leave/');
+    return false;
+  }
   // An ACCOUNTANT works in `/accounting/*` and the account page only — every
   // export-side and farm surface is closed to the bookkeeper role.
   if (role === 'ACCOUNTANT' && !isAccountingPath(pathname)) return false;

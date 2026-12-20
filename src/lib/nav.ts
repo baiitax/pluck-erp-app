@@ -16,7 +16,9 @@ export type NavIconName =
   | 'ticket' | 'users' | 'profile' | 'documents'
   | 'farm' | 'flock' | 'penlog' | 'eggs' | 'feed' | 'health' | 'farmsale' | 'farmexpense'
   // Accounting module (0022)
-  | 'gl' | 'journal' | 'bankfeed' | 'recon' | 'bill' | 'invoice' | 'tax' | 'budget' | 'wizard' | 'ledger';
+  | 'gl' | 'journal' | 'bankfeed' | 'recon' | 'bill' | 'invoice' | 'tax' | 'budget' | 'wizard' | 'ledger'
+  // HR portal (0026)
+  | 'hr' | 'recruit' | 'employee' | 'attendance' | 'pieceRate' | 'leave' | 'loan' | 'payroll' | 'performance' | 'relations' | 'offboarding' | 'myHr';
 
 export interface NavItem {
   label: string;
@@ -138,6 +140,31 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Period Close', href: '/accounting/period-close', roles: ['DIRECTOR', 'CFO', 'ACCOUNTANT'], icon: 'wizard', permission: 'accounting.read' },
     ],
   },
+  // ---------------------------------------------------------------------------
+  //  HR & PAYROLL — the people desk (migration 0026). Added AFTER the accounting
+  //  suite: DIRECTOR/CFO reach HR from the bottom of their rail without the
+  //  page order changing for any other role. The HR_MANAGER's whole workspace
+  //  is this section plus `/my-hr` (see visibleNavigation).
+  // ---------------------------------------------------------------------------
+  {
+    id: 'hr', title: 'HR & Payroll', icon: 'hr',
+    items: [
+      { label: 'HR Dashboard', href: '/hr', icon: 'hr', permission: 'hr.read' },
+      { label: 'Recruitment', href: '/hr/recruitment', icon: 'recruit', permission: 'hr.read' },
+      { label: 'Employees', href: '/hr/employees', icon: 'employee', permission: 'hr.read' },
+      { label: 'Attendance', href: '/hr/attendance', icon: 'attendance', permission: 'hr.read' },
+      { label: 'Piece-Rate Sheets', href: '/hr/piece-rate', icon: 'pieceRate', permission: 'hr.read', badge: 'pending' },
+      // The one HR page the HOD may open (hr.leave.review) — no salary on it.
+      { label: 'Leave & Relief', href: '/hr/leave', icon: 'leave', permission: 'hr.read', roles: ['DIRECTOR', 'CFO', 'HR_MANAGER'] },
+      { label: 'Leave Approvals', href: '/hr/leave', icon: 'leave', permission: 'hr.leave.review', roles: ['HOD'] },
+      { label: 'Loans & Advances', href: '/hr/loans-advances', icon: 'loan', permission: 'hr.read' },
+      { label: 'Payroll', href: '/hr/payroll', icon: 'payroll', permission: 'hr.read', badge: 'pending' },
+      { label: 'Performance', href: '/hr/performance', icon: 'performance', permission: 'hr.read' },
+      { label: 'Employee Relations', href: '/hr/relations', icon: 'relations', permission: 'hr.read' },
+      { label: 'Offboarding', href: '/hr/offboarding', icon: 'offboarding', permission: 'hr.read' },
+      { label: 'My HR Record', href: '/my-hr', icon: 'myHr', permission: 'hr.read' },
+    ],
+  },
   {
     id: 'documents', title: 'Documents', icon: 'documents',
     items: [
@@ -183,6 +210,8 @@ export function visibleNavigation(role: Role): NavSection[] {
     // The Accountant is an accounting-only role: its sidebar is the Accounting
     // & GL section and nothing else.
     .filter((section) => role !== 'ACCOUNTANT' || section.id === 'accounting')
+    // The HR Manager's workspace is the HR & Payroll section and nothing else.
+    .filter((section) => role !== 'HR_MANAGER' || section.id === 'hr')
     .map((section) => ({
       ...section,
       items: section.items.filter(

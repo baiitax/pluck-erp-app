@@ -493,3 +493,111 @@ export type BankReconciliation = Prisma.BankReconciliationModel
  * ============================================================================
  */
 export type SharedDocumentLink = Prisma.SharedDocumentLinkModel
+/**
+ * Model Employee
+ * One employee. `userId` is NULLABLE by design: casual piece-rate workers are
+ * paid and rostered without ever holding a login account.
+ */
+export type Employee = Prisma.EmployeeModel
+/**
+ * Model EmployeeGuarantor
+ * A guarantor captured at onboarding. The identification number is stored
+ * masked-at-rest in lists; the full value is only revealed on the employee
+ * detail page to HR_MANAGER / DIRECTOR / CFO.
+ */
+export type EmployeeGuarantor = Prisma.EmployeeGuarantorModel
+/**
+ * Model EmployeeKycDocument
+ * A KYC / onboarding document reference (ID card, certificate, police report).
+ */
+export type EmployeeKycDocument = Prisma.EmployeeKycDocumentModel
+/**
+ * Model JobRequisition
+ * A hiring requisition: `REQ-YYYY-NNNN`.
+ */
+export type JobRequisition = Prisma.JobRequisitionModel
+/**
+ * Model JobCandidate
+ * A job candidate against a requisition: `CND-YYYY-NNNN`.
+ */
+export type JobCandidate = Prisma.JobCandidateModel
+/**
+ * Model ShiftAttendance
+ * One employee's attendance for one working day.
+ */
+export type ShiftAttendance = Prisma.ShiftAttendanceModel
+/**
+ * Model PieceRateWorkSheet
+ * A piece-rate gang sheet: `PRC-YYYY-NNNN`. The header carries the gang
+ * total; the lines carry each worker's units and rate. Approval is a
+ * maker-checker act (capturer ≠ approver unless DIRECTOR with justification).
+ */
+export type PieceRateWorkSheet = Prisma.PieceRateWorkSheetModel
+/**
+ * Model PieceRateWorkLine
+ * One worker's line on a piece-rate gang sheet.
+ */
+export type PieceRateWorkLine = Prisma.PieceRateWorkLineModel
+/**
+ * Model LeaveRequest
+ * A leave request: `LVE-YYYY-NNNN`. `reliefEmployeeId` names the relief
+ * officer who covers the absence — the handover is the point of the record.
+ */
+export type LeaveRequest = Prisma.LeaveRequestModel
+/**
+ * Model StaffLoan
+ * A staff loan or salary advance: `LON-YYYY-NNNN`. Disbursement posts
+ * Dr 1340 Staff Loans & Advances Receivable / Cr bank. Each payroll
+ * deduction credits 1340 back down.
+ */
+export type StaffLoan = Prisma.StaffLoanModel
+/**
+ * Model StaffLoanRepayment
+ * One repayment of a staff loan — from payroll or direct cash: `LNR-YYYY-NNNN`.
+ */
+export type StaffLoanRepayment = Prisma.StaffLoanRepaymentModel
+/**
+ * Model PayrollStatutoryConfig
+ * One effective-dated set of Nigerian statutory payroll parameters. Nothing
+ * statutory is hard-coded in the engine: the CFO/DIRECTOR edits these rows
+ * and the change is written to `audit_logs` with before/after JSON.
+ */
+export type PayrollStatutoryConfig = Prisma.PayrollStatutoryConfigModel
+/**
+ * Model PayeTaxBand
+ * One PAYE band within a statutory config. Bounds are ANNUAL NGN; the top
+ * band leaves `upperBoundAnnualNgn` NULL (unbounded).
+ */
+export type PayeTaxBand = Prisma.PayeTaxBandModel
+/**
+ * Model PayrollRun
+ * A payroll run for one calendar month: `PAY-YYYY-NNNN`.
+ */
+export type PayrollRun = Prisma.PayrollRunModel
+/**
+ * Model Payslip
+ * One employee's payslip inside a payroll run: `PSL-YYYY-NNNN`.
+ */
+export type Payslip = Prisma.PayslipModel
+/**
+ * Model PayrollStatutoryRemittance
+ * A statutory remittance instruction per agency: `REM-YYYY-NNNN`.
+ */
+export type PayrollStatutoryRemittance = Prisma.PayrollStatutoryRemittanceModel
+/**
+ * Model PerformanceAppraisal
+ * A periodic performance appraisal recorded by HR or a line manager.
+ */
+export type PerformanceAppraisal = Prisma.PerformanceAppraisalModel
+/**
+ * Model DisciplinaryCase
+ * A disciplinary case: `DSC-YYYY-NNNN`.
+ */
+export type DisciplinaryCase = Prisma.DisciplinaryCaseModel
+/**
+ * Model OffboardingCase
+ * An offboarding / exit case: `EXT-YYYY-NNNN`. Completion revokes the linked
+ * login (`User.isActive = false`, `session_version + 1`) and posts the
+ * terminal settlement in the SAME transaction.
+ */
+export type OffboardingCase = Prisma.OffboardingCaseModel

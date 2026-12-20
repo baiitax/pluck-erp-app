@@ -125,7 +125,26 @@ export const ModelName = {
   BudgetLine: 'BudgetLine',
   BankTransaction: 'BankTransaction',
   BankReconciliation: 'BankReconciliation',
-  SharedDocumentLink: 'SharedDocumentLink'
+  SharedDocumentLink: 'SharedDocumentLink',
+  Employee: 'Employee',
+  EmployeeGuarantor: 'EmployeeGuarantor',
+  EmployeeKycDocument: 'EmployeeKycDocument',
+  JobRequisition: 'JobRequisition',
+  JobCandidate: 'JobCandidate',
+  ShiftAttendance: 'ShiftAttendance',
+  PieceRateWorkSheet: 'PieceRateWorkSheet',
+  PieceRateWorkLine: 'PieceRateWorkLine',
+  LeaveRequest: 'LeaveRequest',
+  StaffLoan: 'StaffLoan',
+  StaffLoanRepayment: 'StaffLoanRepayment',
+  PayrollStatutoryConfig: 'PayrollStatutoryConfig',
+  PayeTaxBand: 'PayeTaxBand',
+  PayrollRun: 'PayrollRun',
+  Payslip: 'Payslip',
+  PayrollStatutoryRemittance: 'PayrollStatutoryRemittance',
+  PerformanceAppraisal: 'PerformanceAppraisal',
+  DisciplinaryCase: 'DisciplinaryCase',
+  OffboardingCase: 'OffboardingCase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1775,6 +1794,487 @@ export const SharedDocumentLinkScalarFieldEnum = {
 } as const
 
 export type SharedDocumentLinkScalarFieldEnum = (typeof SharedDocumentLinkScalarFieldEnum)[keyof typeof SharedDocumentLinkScalarFieldEnum]
+
+
+export const EmployeeScalarFieldEnum = {
+  id: 'id',
+  employeeRef: 'employeeRef',
+  userId: 'userId',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  department: 'department',
+  jobTitle: 'jobTitle',
+  employmentType: 'employmentType',
+  employmentStatus: 'employmentStatus',
+  hiredAt: 'hiredAt',
+  confirmedAt: 'confirmedAt',
+  terminatedAt: 'terminatedAt',
+  laborCostBucket: 'laborCostBucket',
+  baseSalaryNgn: 'baseSalaryNgn',
+  housingAllowanceNgn: 'housingAllowanceNgn',
+  transportAllowanceNgn: 'transportAllowanceNgn',
+  otherAllowancesNgn: 'otherAllowancesNgn',
+  standardHoursPerDay: 'standardHoursPerDay',
+  pieceRateUnitRate: 'pieceRateUnitRate',
+  paymentChannel: 'paymentChannel',
+  bankName: 'bankName',
+  bankAccountName: 'bankAccountName',
+  bankAccountNumber: 'bankAccountNumber',
+  nin: 'nin',
+  bvn: 'bvn',
+  tin: 'tin',
+  pensionRsaPin: 'pensionRsaPin',
+  pensionPfa: 'pensionPfa',
+  nhfNumber: 'nhfNumber',
+  isPensionExempt: 'isPensionExempt',
+  isNhfExempt: 'isNhfExempt',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  address: 'address',
+  nextOfKinName: 'nextOfKinName',
+  nextOfKinPhone: 'nextOfKinPhone',
+  notes: 'notes',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
+
+
+export const EmployeeGuarantorScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  name: 'name',
+  relationship: 'relationship',
+  phone: 'phone',
+  address: 'address',
+  occupation: 'occupation',
+  idType: 'idType',
+  idNumber: 'idNumber',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type EmployeeGuarantorScalarFieldEnum = (typeof EmployeeGuarantorScalarFieldEnum)[keyof typeof EmployeeGuarantorScalarFieldEnum]
+
+
+export const EmployeeKycDocumentScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  documentType: 'documentType',
+  documentLabel: 'documentLabel',
+  documentNumber: 'documentNumber',
+  issuedAt: 'issuedAt',
+  expiresAt: 'expiresAt',
+  fileUrl: 'fileUrl',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type EmployeeKycDocumentScalarFieldEnum = (typeof EmployeeKycDocumentScalarFieldEnum)[keyof typeof EmployeeKycDocumentScalarFieldEnum]
+
+
+export const JobRequisitionScalarFieldEnum = {
+  id: 'id',
+  requisitionRef: 'requisitionRef',
+  title: 'title',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  department: 'department',
+  employmentType: 'employmentType',
+  headcount: 'headcount',
+  budgetedSalaryNgn: 'budgetedSalaryNgn',
+  justification: 'justification',
+  status: 'status',
+  requiredByDate: 'requiredByDate',
+  createdById: 'createdById',
+  submittedAt: 'submittedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobRequisitionScalarFieldEnum = (typeof JobRequisitionScalarFieldEnum)[keyof typeof JobRequisitionScalarFieldEnum]
+
+
+export const JobCandidateScalarFieldEnum = {
+  id: 'id',
+  candidateRef: 'candidateRef',
+  requisitionId: 'requisitionId',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  source: 'source',
+  stage: 'stage',
+  interviewDate: 'interviewDate',
+  interviewNotes: 'interviewNotes',
+  score: 'score',
+  offerSalaryNgn: 'offerSalaryNgn',
+  offerLetterRef: 'offerLetterRef',
+  hiredEmployeeId: 'hiredEmployeeId',
+  createdById: 'createdById',
+  stageChangedAt: 'stageChangedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobCandidateScalarFieldEnum = (typeof JobCandidateScalarFieldEnum)[keyof typeof JobCandidateScalarFieldEnum]
+
+
+export const ShiftAttendanceScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  attendanceDate: 'attendanceDate',
+  shiftCode: 'shiftCode',
+  status: 'status',
+  clockInAt: 'clockInAt',
+  clockOutAt: 'clockOutAt',
+  hoursWorked: 'hoursWorked',
+  overtimeHours: 'overtimeHours',
+  isPieceRate: 'isPieceRate',
+  notes: 'notes',
+  recordedById: 'recordedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ShiftAttendanceScalarFieldEnum = (typeof ShiftAttendanceScalarFieldEnum)[keyof typeof ShiftAttendanceScalarFieldEnum]
+
+
+export const PieceRateWorkSheetScalarFieldEnum = {
+  id: 'id',
+  sheetRef: 'sheetRef',
+  workDate: 'workDate',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  taskType: 'taskType',
+  description: 'description',
+  gangLeaderId: 'gangLeaderId',
+  unitLabel: 'unitLabel',
+  totalUnits: 'totalUnits',
+  totalAmountNgn: 'totalAmountNgn',
+  status: 'status',
+  payrollRunId: 'payrollRunId',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  journalEntryId: 'journalEntryId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PieceRateWorkSheetScalarFieldEnum = (typeof PieceRateWorkSheetScalarFieldEnum)[keyof typeof PieceRateWorkSheetScalarFieldEnum]
+
+
+export const PieceRateWorkLineScalarFieldEnum = {
+  id: 'id',
+  workSheetId: 'workSheetId',
+  employeeId: 'employeeId',
+  unitsCompleted: 'unitsCompleted',
+  unitRate: 'unitRate',
+  lineAmountNgn: 'lineAmountNgn',
+  notes: 'notes'
+} as const
+
+export type PieceRateWorkLineScalarFieldEnum = (typeof PieceRateWorkLineScalarFieldEnum)[keyof typeof PieceRateWorkLineScalarFieldEnum]
+
+
+export const LeaveRequestScalarFieldEnum = {
+  id: 'id',
+  leaveRef: 'leaveRef',
+  employeeId: 'employeeId',
+  leaveType: 'leaveType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  daysRequested: 'daysRequested',
+  reason: 'reason',
+  status: 'status',
+  reliefEmployeeId: 'reliefEmployeeId',
+  handoverNotes: 'handoverNotes',
+  hodReviewedById: 'hodReviewedById',
+  hodReviewedAt: 'hodReviewedAt',
+  hrReviewedById: 'hrReviewedById',
+  hrReviewedAt: 'hrReviewedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LeaveRequestScalarFieldEnum = (typeof LeaveRequestScalarFieldEnum)[keyof typeof LeaveRequestScalarFieldEnum]
+
+
+export const StaffLoanScalarFieldEnum = {
+  id: 'id',
+  loanRef: 'loanRef',
+  employeeId: 'employeeId',
+  loanType: 'loanType',
+  purpose: 'purpose',
+  principalNgn: 'principalNgn',
+  interestRatePct: 'interestRatePct',
+  tenorMonths: 'tenorMonths',
+  monthlyDeductionNgn: 'monthlyDeductionNgn',
+  amountDisbursedNgn: 'amountDisbursedNgn',
+  amountRepaidNgn: 'amountRepaidNgn',
+  outstandingNgn: 'outstandingNgn',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  financeApprovedById: 'financeApprovedById',
+  financeApprovedAt: 'financeApprovedAt',
+  disbursedAt: 'disbursedAt',
+  disbursementRef: 'disbursementRef',
+  journalEntryId: 'journalEntryId',
+  rejectionReason: 'rejectionReason',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffLoanScalarFieldEnum = (typeof StaffLoanScalarFieldEnum)[keyof typeof StaffLoanScalarFieldEnum]
+
+
+export const StaffLoanRepaymentScalarFieldEnum = {
+  id: 'id',
+  repaymentRef: 'repaymentRef',
+  loanId: 'loanId',
+  employeeId: 'employeeId',
+  repaymentDate: 'repaymentDate',
+  amountNgn: 'amountNgn',
+  source: 'source',
+  payrollRunId: 'payrollRunId',
+  payslipId: 'payslipId',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type StaffLoanRepaymentScalarFieldEnum = (typeof StaffLoanRepaymentScalarFieldEnum)[keyof typeof StaffLoanRepaymentScalarFieldEnum]
+
+
+export const PayrollStatutoryConfigScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  pensionEmployeeRatePct: 'pensionEmployeeRatePct',
+  pensionEmployerRatePct: 'pensionEmployerRatePct',
+  nhfRatePct: 'nhfRatePct',
+  nsitfRatePct: 'nsitfRatePct',
+  itfRatePct: 'itfRatePct',
+  rentReliefRatePct: 'rentReliefRatePct',
+  rentReliefCapAnnualNgn: 'rentReliefCapAnnualNgn',
+  minimumWageNgn: 'minimumWageNgn',
+  isActive: 'isActive',
+  notes: 'notes',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollStatutoryConfigScalarFieldEnum = (typeof PayrollStatutoryConfigScalarFieldEnum)[keyof typeof PayrollStatutoryConfigScalarFieldEnum]
+
+
+export const PayeTaxBandScalarFieldEnum = {
+  id: 'id',
+  configId: 'configId',
+  bandOrder: 'bandOrder',
+  lowerBoundAnnualNgn: 'lowerBoundAnnualNgn',
+  upperBoundAnnualNgn: 'upperBoundAnnualNgn',
+  ratePct: 'ratePct',
+  description: 'description'
+} as const
+
+export type PayeTaxBandScalarFieldEnum = (typeof PayeTaxBandScalarFieldEnum)[keyof typeof PayeTaxBandScalarFieldEnum]
+
+
+export const PayrollRunScalarFieldEnum = {
+  id: 'id',
+  runRef: 'runRef',
+  payrollMonth: 'payrollMonth',
+  division: 'division',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  statutoryConfigId: 'statutoryConfigId',
+  employeeCount: 'employeeCount',
+  grossPayNgn: 'grossPayNgn',
+  taxablePayNgn: 'taxablePayNgn',
+  payeNgn: 'payeNgn',
+  pensionEmployeeNgn: 'pensionEmployeeNgn',
+  pensionEmployerNgn: 'pensionEmployerNgn',
+  nhfNgn: 'nhfNgn',
+  nsitfNgn: 'nsitfNgn',
+  itfNgn: 'itfNgn',
+  loanDeductionsNgn: 'loanDeductionsNgn',
+  otherDeductionsNgn: 'otherDeductionsNgn',
+  totalDeductionsNgn: 'totalDeductionsNgn',
+  netPayNgn: 'netPayNgn',
+  employerCostNgn: 'employerCostNgn',
+  createdById: 'createdById',
+  computedAt: 'computedAt',
+  hrApprovedById: 'hrApprovedById',
+  hrApprovedAt: 'hrApprovedAt',
+  financeApprovedById: 'financeApprovedById',
+  financeApprovedAt: 'financeApprovedAt',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  paymentReference: 'paymentReference',
+  journalEntryId: 'journalEntryId',
+  rejectionReason: 'rejectionReason',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollRunScalarFieldEnum = (typeof PayrollRunScalarFieldEnum)[keyof typeof PayrollRunScalarFieldEnum]
+
+
+export const PayslipScalarFieldEnum = {
+  id: 'id',
+  payslipRef: 'payslipRef',
+  payrollRunId: 'payrollRunId',
+  employeeId: 'employeeId',
+  basicNgn: 'basicNgn',
+  housingNgn: 'housingNgn',
+  transportNgn: 'transportNgn',
+  otherAllowancesNgn: 'otherAllowancesNgn',
+  overtimeNgn: 'overtimeNgn',
+  pieceRateNgn: 'pieceRateNgn',
+  grossNgn: 'grossNgn',
+  taxableNgn: 'taxableNgn',
+  payeNgn: 'payeNgn',
+  pensionEmployeeNgn: 'pensionEmployeeNgn',
+  pensionEmployerNgn: 'pensionEmployerNgn',
+  nhfNgn: 'nhfNgn',
+  loanRepaymentNgn: 'loanRepaymentNgn',
+  otherDeductionsNgn: 'otherDeductionsNgn',
+  totalDeductionsNgn: 'totalDeductionsNgn',
+  netPayNgn: 'netPayNgn',
+  employerCostNgn: 'employerCostNgn',
+  laborCostBucket: 'laborCostBucket',
+  glCode: 'glCode',
+  paymentChannel: 'paymentChannel',
+  daysWorked: 'daysWorked',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayslipScalarFieldEnum = (typeof PayslipScalarFieldEnum)[keyof typeof PayslipScalarFieldEnum]
+
+
+export const PayrollStatutoryRemittanceScalarFieldEnum = {
+  id: 'id',
+  remittanceRef: 'remittanceRef',
+  remittanceType: 'remittanceType',
+  agency: 'agency',
+  periodMonth: 'periodMonth',
+  amountNgn: 'amountNgn',
+  payrollRunId: 'payrollRunId',
+  dueDate: 'dueDate',
+  remittanceDate: 'remittanceDate',
+  status: 'status',
+  paymentReference: 'paymentReference',
+  journalEntryId: 'journalEntryId',
+  notes: 'notes',
+  createdById: 'createdById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollStatutoryRemittanceScalarFieldEnum = (typeof PayrollStatutoryRemittanceScalarFieldEnum)[keyof typeof PayrollStatutoryRemittanceScalarFieldEnum]
+
+
+export const PerformanceAppraisalScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  periodLabel: 'periodLabel',
+  appraisalDate: 'appraisalDate',
+  reviewerId: 'reviewerId',
+  score: 'score',
+  rating: 'rating',
+  strengths: 'strengths',
+  improvementAreas: 'improvementAreas',
+  goals: 'goals',
+  employeeComment: 'employeeComment',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PerformanceAppraisalScalarFieldEnum = (typeof PerformanceAppraisalScalarFieldEnum)[keyof typeof PerformanceAppraisalScalarFieldEnum]
+
+
+export const DisciplinaryCaseScalarFieldEnum = {
+  id: 'id',
+  caseRef: 'caseRef',
+  employeeId: 'employeeId',
+  incidentDate: 'incidentDate',
+  category: 'category',
+  description: 'description',
+  status: 'status',
+  hearingDate: 'hearingDate',
+  sanction: 'sanction',
+  decision: 'decision',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  closedAt: 'closedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DisciplinaryCaseScalarFieldEnum = (typeof DisciplinaryCaseScalarFieldEnum)[keyof typeof DisciplinaryCaseScalarFieldEnum]
+
+
+export const OffboardingCaseScalarFieldEnum = {
+  id: 'id',
+  offboardingRef: 'offboardingRef',
+  employeeId: 'employeeId',
+  reason: 'reason',
+  status: 'status',
+  noticeDate: 'noticeDate',
+  lastWorkingDay: 'lastWorkingDay',
+  clearanceNotes: 'clearanceNotes',
+  terminalSettlementNgn: 'terminalSettlementNgn',
+  settlementNotes: 'settlementNotes',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  financeApprovedById: 'financeApprovedById',
+  financeApprovedAt: 'financeApprovedAt',
+  completedAt: 'completedAt',
+  sessionRevoked: 'sessionRevoked',
+  journalEntryId: 'journalEntryId',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OffboardingCaseScalarFieldEnum = (typeof OffboardingCaseScalarFieldEnum)[keyof typeof OffboardingCaseScalarFieldEnum]
 
 
 export const SortOrder = {
