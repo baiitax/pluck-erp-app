@@ -49,10 +49,25 @@ function dmy(d: Date | null | undefined): string {
 }
 
 /** A required id from the query string — a missing one is a 400, not a silent default. */
+/**
+ * The document id this query string must carry. The refusal code is spelled
+ * out per type (`MISSING_PAYSLIPID`, `MISSING_RUNID`, …) so the API's 400 body
+ * names the missing parameter rather than a generic `MISSING_` prefix — and so
+ * every one of those codes is a literal in the operator-facing allowlist.
+ */
+const MISSING_ID_CODES: Record<string, string> = {
+  payslipId: 'MISSING_PAYSLIPID',
+  runId: 'MISSING_RUNID',
+  employeeId: 'MISSING_EMPLOYEEID',
+  leaveId: 'MISSING_LEAVEID',
+  loanId: 'MISSING_LOANID',
+};
+
 function requireId(searchParams: URLSearchParams, key: string, label: string): string {
   const v = (searchParams.get(key) ?? '').trim();
   if (!v) {
-    const err = new Error(`MISSING_${key.toUpperCase()}: supply the ${label} id (?${key}=…).`) as Error & { code?: string };
+    const code = MISSING_ID_CODES[key] ?? 'BAD_REQUEST';
+    const err = new Error(`${code}: supply the ${label} id (?${key}=…).`) as Error & { code?: string };
     err.code = 'BAD_REQUEST';
     throw err;
   }
@@ -129,7 +144,7 @@ export async function buildHrPdfModel(type: HrPdfType, searchParams: URLSearchPa
           },
         ],
         proof: {
-          label: `Gross − deductions = net (${money2(toDecimal(slip.grossNgn).minus(toDecimal(slip.totalDeductionsNgn).minus(toDecimal(slip.netPayNgn)).plus(toDecimal(slip.netPayNgn))))})`,
+          label: `Gross − deductions = net (${money2(toDecimal(slip.grossNgn).minus(toDecimal(slip.totalDeductionsNgn)))})`,
           ok: toDecimal(slip.grossNgn).minus(toDecimal(slip.totalDeductionsNgn)).eq(toDecimal(slip.netPayNgn)),
         },
         signatures: ['Prepared by (HR Manager)', 'Received by (Employee)'],

@@ -60,6 +60,18 @@ const KNOWN_CODES = new Set([
   'BANK_TX_ALREADY_MATCHED',
   'CATEGORIZE_NEEDS_LEGS', 'CATEGORIZE_SPLIT_MISMATCH', 'CATEGORIZE_EMPTY',
   'REVERSAL_EMPTY', 'TEMPLATE_NEEDS_LINES',
+  // Bank-statement & reconciliation workflows (services/accounting/
+  // bank-statement-workflows.ts, statement-import.ts, posting-engine.ts) —
+  // every one is a PostingError with a sentence written for the operator.
+  'ALLOCATION_NOT_POSITIVE', 'ALLOCATION_MISMATCH',
+  'BANK_FEE_EXCEEDS_LINE', 'BANK_FEE_ON_INFLOW', 'BANK_FEE_TAX_EXCEEDS_FEE',
+  'BANK_NO_ACCOUNT_NUMBER', 'SAME_BANK_ACCOUNT', 'DESTINATION_BANK_REQUIRED',
+  'ENTITY_TYPE_NOT_FOR_INFLOW', 'ENTITY_TYPE_NOT_FOR_OUTFLOW',
+  'FEED_LINE_EXCLUDED', 'FEED_LINE_OPEN', 'PAIRED_LINE_ALREADY_RESOLVED',
+  'FX_AMOUNT_INVALID', 'FX_RATE_INVALID', 'FX_RATE_REQUIRED',
+  'GL_ACCOUNT_MISSING', 'JOURNAL_EMPTY', 'TAX_CODE_MISSING', 'TAX_EXCEEDS_ALLOCATION',
+  'IMPORT_NO_ROWS', 'IMPREST_NOT_FOUND', 'IMPREST_REQUIRED',
+  'PAYABLE_NOT_FOUND', 'PAYABLE_OVERPAYMENT', 'PO_NOT_FOUND',
   // Codes raised as plain Error in src/actions/accounting.ts.
   'ACCOUNT_CODE_EXISTS', 'BUDGET_NOT_FOUND', 'BUDGET_NOT_DRAFT', 'DUAL_CONTROL',
   // HR & payroll (services/hr/*). Every code below is raised on purpose with a

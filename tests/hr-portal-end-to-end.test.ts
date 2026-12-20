@@ -23,6 +23,7 @@
  *    6. THE DOCUMENTS — 6 HR PDF types, one route, role-gated, on letterhead.
  * ============================================================================
  */
+import { execSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -766,5 +767,58 @@ describe('recruitment — requisition workflow and candidate funnel are guarded 
     const exported = (actions.match(/export async function \w+Action\(_prev: HrActionState/g) ?? []).length;
     const catches = (actions.match(/describeActionError\(e\)/g) ?? []).length;
     expect(catches).toBe(exported);
+  });
+});
+
+// ===========================================================================
+//  10.  THE DOCUMENT LAYER — the proof line and the missing-id refusal
+// ===========================================================================
+
+describe('the HR documents prove their own arithmetic and name the missing id', () => {
+  it('the payslip proof line reads the real difference, not a cancelling expression', () => {
+    const models = read('src/lib/pdf/hr-models.ts');
+    // `gross − (deductions − net) + net` collapses to `gross` — a nonsense figure.
+    expect(models).not.toMatch(/totalDeductionsNgn\)\.minus\(toDecimal\(slip\.netPayNgn\)\)\.plus\(toDecimal\(slip\.netPayNgn\)\)/);
+    // The payslip proof must read `gross − total deductions`.
+    expect(models).toMatch(/label: `Gross − deductions = net \(\$\{money2\(toDecimal\(slip\.grossNgn\)\.minus\(toDecimal\(slip\.totalDeductionsNgn\)\)\)\}\)`/);
+    // And the register proof matches it exactly.
+    expect(models).toMatch(/label: `Gross − deductions = net \(\$\{money2\(toDecimal\(run\.grossPayNgn\)\.minus\(toDecimal\(run\.totalDeductionsNgn\)\)\)\}\)`/);
+  });
+
+  it('the proof flag is the same arithmetic the label prints', () => {
+    const models = read('src/lib/pdf/hr-models.ts');
+    const slip = models.slice(models.indexOf("case 'payslip'"), models.indexOf("case 'payroll-register'"));
+    expect(slip).toMatch(/ok: toDecimal\(slip\.grossNgn\)\.minus\(toDecimal\(slip\.totalDeductionsNgn\)\)\.eq\(toDecimal\(slip\.netPayNgn\)\)/);
+  });
+
+  it('a payslip or register rendered with no id refuses with the code that names the parameter', () => {
+    const models = read('src/lib/pdf/hr-models.ts');
+    for (const [key, code] of [
+      ['payslipId', 'MISSING_PAYSLIPID'], ['runId', 'MISSING_RUNID'], ['employeeId', 'MISSING_EMPLOYEEID'],
+      ['leaveId', 'MISSING_LEAVEID'], ['loanId', 'MISSING_LOANID'],
+    ] as const) {
+      expect(models, key).toContain(`${key}: '${code}'`);
+      // The code is a literal in the allowlist, so a 400 body actually reads it.
+      expect(describeActionError(new Error(`${code}: supply the id.`)), code).toBe('supply the id.');
+    }
+    expect(models).toMatch(/MISSING_ID_CODES\[key\] \?\? 'BAD_REQUEST'/);
+  });
+
+  it('every code raised as a PostingError anywhere in src is in the allowlist', () => {
+    // Guard against drift: the allowlist is what turns `CODE: sentence` into a
+    // sentence an operator can read; a missing code silently falls back to the
+    // generic "The action failed" text.
+    const thrown = execSync("grep -rhoE \"new PostingError\\(\\s*'[A-Z_0-9]+'\" src/services src/lib src/actions", { cwd: root, encoding: 'utf8' })
+      .split('\n')
+      .map((l) => /'([A-Z_0-9]+)'/.exec(l)?.[1])
+      .filter((c): c is string => Boolean(c) && c !== 'FORBIDDEN');
+    expect(thrown.length).toBeGreaterThan(50);
+    const allowlist = read('src/lib/action-error-text.ts');
+    for (const code of new Set(thrown)) {
+      if (code === 'FORBIDDEN') continue;
+      expect(allowlist, code).toContain(`'${code}'`);
+      expect(describeActionError(new Error(`${code}: a sentence written for the operator.`)), code)
+        .toBe('a sentence written for the operator.');
+    }
   });
 });
