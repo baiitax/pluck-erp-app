@@ -50,7 +50,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <PageHeader
         eyebrow="Settings & Administration"
         title="Users, Roles & Audit Log"
-        description="Role-based access control across DIRECTOR, CFO, HOD, OPERATIONS_STAFF and FARM_MANAGER. Financial audit events are shown below; transaction coverage is still being verified."
+        description="Role-based access control across DIRECTOR, CFO, HOD, OPERATIONS_STAFF, FARM_MANAGER and HR_MANAGER. Financial audit events are shown below; transaction coverage is still being verified."
       />
       {!res.ok ? (
         <DataUnavailable message="User administration could not be loaded." detail={res.error} />
@@ -121,6 +121,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <option value="HOD">{ROLE_LABEL.HOD}</option>
                   <option value="OPERATIONS_STAFF">{ROLE_LABEL.OPERATIONS_STAFF}</option>
                   <option value="FARM_MANAGER">{ROLE_LABEL.FARM_MANAGER}</option>
+                  <option value="HR_MANAGER">{ROLE_LABEL.HR_MANAGER}</option>
                 </Select>
               </Field>
               <Field label="Initial password" hint="Minimum 8 characters"><TextInput name="password" type="password" minLength={8} required /></Field>
