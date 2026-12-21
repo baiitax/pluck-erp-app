@@ -32,3 +32,13 @@ cf/.dev.vars.*
 docs/manual-assets/print/
 docs/manual-assets/manual.html
 scripts/manual/__pycache__/
+
+# The Master Operations Manual is a working internal document: it carries the
+# live manual credentials and full screenshots of production data, so it is
+# never committed. Kept out of git; regenerate locally with
+# scripts/generate-master-operations-manual.ts + scripts/manual/render_manual.py.
+docs/manual-assets/
+docs/manuals/
+# Supabase's Root 2021 CA is a public trust anchor, not a secret — the PEM is
+# supplied through DB_SSL_CA at deploy time, so no copy is tracked in the repo.
+certs/
