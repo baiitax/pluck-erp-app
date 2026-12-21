@@ -258,7 +258,7 @@ export async function loadAnalyticsContext(request: AnalyticsRequest, now = new 
     glCurrent, glPrior, glPriorYear,
     priorPayloadSettled, pyPayloadSettled,
     targets, trace, cashSeries, twelveGl,
-    budgetLines, headcount, labourAgg, statutoryAgg,
+    budgetLines, headcount,
     poultrySites, flock, eggs, sales, dressing, feedOnHand, layingCurve, biosecurity, cratesOnHand,
     signOff,
     topLinesFull,
@@ -286,9 +286,9 @@ export async function loadAnalyticsContext(request: AnalyticsRequest, now = new 
     loadGlByAccountDivision(twelveStart, twelveEnd),
     loadBudgetSummary(fiscalYear),
     db.user.count({ where: { isActive: true } }),
-    // Payroll cash cost posted in the window (GL 5210 + 6110 + 6120).
-    loadGlByAccountDivision(start, end),
-    loadGlByAccountDivision(start, end),
+    // (Payroll cash cost and statutory payables are read from `glCurrent`
+    //  below — two duplicate GL loads used to sit here for two variables that
+    //  were never referenced. Each was a full GL aggregation per render.)
     loadPoultrySites(),
     loadFlockAggregates(start, end),
     loadEggAggregates(start, end),
