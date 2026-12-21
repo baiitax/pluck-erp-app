@@ -625,3 +625,8 @@ export type DisciplinaryCase = Prisma.DisciplinaryCaseModel
  * terminal settlement in the SAME transaction.
  */
 export type OffboardingCase = Prisma.OffboardingCaseModel
+/**
+ * Model BoardKpiTarget
+ * A single Board-approved KPI target with its watch and critical thresholds.
+ */
+export type BoardKpiTarget = Prisma.BoardKpiTargetModel

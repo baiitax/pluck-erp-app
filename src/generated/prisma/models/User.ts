@@ -388,6 +388,7 @@ export type UserWhereInput = {
   offboardingApproved?: Prisma.OffboardingCaseListRelationFilter
   offboardingFinanceApproved?: Prisma.OffboardingCaseListRelationFilter
   offboardingCreated?: Prisma.OffboardingCaseListRelationFilter
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -519,6 +520,7 @@ export type UserOrderByWithRelationInput = {
   offboardingApproved?: Prisma.OffboardingCaseOrderByRelationAggregateInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseOrderByRelationAggregateInput
   offboardingCreated?: Prisma.OffboardingCaseOrderByRelationAggregateInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -653,6 +655,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   offboardingApproved?: Prisma.OffboardingCaseListRelationFilter
   offboardingFinanceApproved?: Prisma.OffboardingCaseListRelationFilter
   offboardingCreated?: Prisma.OffboardingCaseListRelationFilter
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetListRelationFilter
 }, "id" | "staffCode" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -822,6 +825,7 @@ export type UserCreateInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -953,6 +957,7 @@ export type UserUncheckedCreateInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUpdateInput = {
@@ -1084,6 +1089,7 @@ export type UserUpdateInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -1215,6 +1221,7 @@ export type UserUncheckedUpdateInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -3097,6 +3104,22 @@ export type UserUpdateOneRequiredWithoutOffboardingCreatedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOffboardingCreatedInput, Prisma.UserUpdateWithoutOffboardingCreatedInput>, Prisma.UserUncheckedUpdateWithoutOffboardingCreatedInput>
 }
 
+export type UserCreateNestedOneWithoutBoardKpiTargetsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedCreateWithoutBoardKpiTargetsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardKpiTargetsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutBoardKpiTargetsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedCreateWithoutBoardKpiTargetsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardKpiTargetsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutBoardKpiTargetsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUpdateWithoutBoardKpiTargetsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutBoardKpiTargetsUpdatedInput>
+}
+
 export type UserCreateWithoutRequestedTicketsInput = {
   id?: string
   staffCode: string
@@ -3225,6 +3248,7 @@ export type UserCreateWithoutRequestedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedTicketsInput = {
@@ -3355,6 +3379,7 @@ export type UserUncheckedCreateWithoutRequestedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedTicketsInput = {
@@ -3490,6 +3515,7 @@ export type UserCreateWithoutDecidedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutDecidedTicketsInput = {
@@ -3620,6 +3646,7 @@ export type UserUncheckedCreateWithoutDecidedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutDecidedTicketsInput = {
@@ -3766,6 +3793,7 @@ export type UserUpdateWithoutRequestedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
@@ -3896,6 +3924,7 @@ export type UserUncheckedUpdateWithoutRequestedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutDecidedTicketsInput = {
@@ -4037,6 +4066,7 @@ export type UserUpdateWithoutDecidedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
@@ -4167,6 +4197,7 @@ export type UserUncheckedUpdateWithoutDecidedTicketsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedStockPurchasesInput = {
@@ -4297,6 +4328,7 @@ export type UserCreateWithoutCreatedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
@@ -4427,6 +4459,7 @@ export type UserUncheckedCreateWithoutCreatedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockPurchasesInput = {
@@ -4562,6 +4595,7 @@ export type UserCreateWithoutApprovedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
@@ -4692,6 +4726,7 @@ export type UserUncheckedCreateWithoutApprovedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockPurchasesInput = {
@@ -4838,6 +4873,7 @@ export type UserUpdateWithoutCreatedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
@@ -4968,6 +5004,7 @@ export type UserUncheckedUpdateWithoutCreatedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockPurchasesInput = {
@@ -5109,6 +5146,7 @@ export type UserUpdateWithoutApprovedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
@@ -5239,6 +5277,7 @@ export type UserUncheckedUpdateWithoutApprovedStockPurchasesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedSupplierAdvancesInput = {
@@ -5369,6 +5408,7 @@ export type UserCreateWithoutRecordedSupplierAdvancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
@@ -5499,6 +5539,7 @@ export type UserUncheckedCreateWithoutRecordedSupplierAdvancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedSupplierAdvancesInput = {
@@ -5645,6 +5686,7 @@ export type UserUpdateWithoutRecordedSupplierAdvancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
@@ -5775,6 +5817,7 @@ export type UserUncheckedUpdateWithoutRecordedSupplierAdvancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCleaningLogsInput = {
@@ -5905,6 +5948,7 @@ export type UserCreateWithoutRecordedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
@@ -6035,6 +6079,7 @@ export type UserUncheckedCreateWithoutRecordedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCleaningLogsInput = {
@@ -6170,6 +6215,7 @@ export type UserCreateWithoutApprovedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
@@ -6300,6 +6346,7 @@ export type UserUncheckedCreateWithoutApprovedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCleaningLogsInput = {
@@ -6446,6 +6493,7 @@ export type UserUpdateWithoutRecordedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
@@ -6576,6 +6624,7 @@ export type UserUncheckedUpdateWithoutRecordedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCleaningLogsInput = {
@@ -6717,6 +6766,7 @@ export type UserUpdateWithoutApprovedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
@@ -6847,6 +6897,7 @@ export type UserUncheckedUpdateWithoutApprovedCleaningLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTransfersInput = {
@@ -6977,6 +7028,7 @@ export type UserCreateWithoutCreatedTransfersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTransfersInput = {
@@ -7107,6 +7159,7 @@ export type UserUncheckedCreateWithoutCreatedTransfersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTransfersInput = {
@@ -7253,6 +7306,7 @@ export type UserUpdateWithoutCreatedTransfersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
@@ -7383,6 +7437,7 @@ export type UserUncheckedUpdateWithoutCreatedTransfersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCountedStockCountsInput = {
@@ -7513,6 +7568,7 @@ export type UserCreateWithoutCountedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCountedStockCountsInput = {
@@ -7643,6 +7699,7 @@ export type UserUncheckedCreateWithoutCountedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCountedStockCountsInput = {
@@ -7778,6 +7835,7 @@ export type UserCreateWithoutVerifiedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
@@ -7908,6 +7966,7 @@ export type UserUncheckedCreateWithoutVerifiedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedStockCountsInput = {
@@ -8043,6 +8102,7 @@ export type UserCreateWithoutApprovedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
@@ -8173,6 +8233,7 @@ export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
@@ -8319,6 +8380,7 @@ export type UserUpdateWithoutCountedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
@@ -8449,6 +8511,7 @@ export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutVerifiedStockCountsInput = {
@@ -8590,6 +8653,7 @@ export type UserUpdateWithoutVerifiedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
@@ -8720,6 +8784,7 @@ export type UserUncheckedUpdateWithoutVerifiedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedStockCountsInput = {
@@ -8861,6 +8926,7 @@ export type UserUpdateWithoutApprovedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
@@ -8991,6 +9057,7 @@ export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedReconciliationsInput = {
@@ -9121,6 +9188,7 @@ export type UserCreateWithoutCreatedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
@@ -9251,6 +9319,7 @@ export type UserUncheckedCreateWithoutCreatedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedReconciliationsInput = {
@@ -9386,6 +9455,7 @@ export type UserCreateWithoutApprovedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
@@ -9516,6 +9586,7 @@ export type UserUncheckedCreateWithoutApprovedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedReconciliationsInput = {
@@ -9662,6 +9733,7 @@ export type UserUpdateWithoutCreatedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
@@ -9792,6 +9864,7 @@ export type UserUncheckedUpdateWithoutCreatedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedReconciliationsInput = {
@@ -9933,6 +10006,7 @@ export type UserUpdateWithoutApprovedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
@@ -10063,6 +10137,7 @@ export type UserUncheckedUpdateWithoutApprovedReconciliationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutApprovedPurchaseOrdersInput = {
@@ -10193,6 +10268,7 @@ export type UserCreateWithoutApprovedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
@@ -10323,6 +10399,7 @@ export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedPurchaseOrdersInput = {
@@ -10458,6 +10535,7 @@ export type UserCreateWithoutCreatedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
@@ -10588,6 +10666,7 @@ export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPurchaseOrdersInput = {
@@ -10734,6 +10813,7 @@ export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
@@ -10864,6 +10944,7 @@ export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedPurchaseOrdersInput = {
@@ -11005,6 +11086,7 @@ export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
@@ -11135,6 +11217,7 @@ export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedCustomerPaymentsInput = {
@@ -11265,6 +11348,7 @@ export type UserCreateWithoutRecordedCustomerPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
@@ -11395,6 +11479,7 @@ export type UserUncheckedCreateWithoutRecordedCustomerPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedCustomerPaymentsInput = {
@@ -11541,6 +11626,7 @@ export type UserUpdateWithoutRecordedCustomerPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
@@ -11671,6 +11757,7 @@ export type UserUncheckedUpdateWithoutRecordedCustomerPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedDispatchesInput = {
@@ -11801,6 +11888,7 @@ export type UserCreateWithoutCreatedDispatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
@@ -11931,6 +12019,7 @@ export type UserUncheckedCreateWithoutCreatedDispatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedDispatchesInput = {
@@ -12077,6 +12166,7 @@ export type UserUpdateWithoutCreatedDispatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
@@ -12207,6 +12297,7 @@ export type UserUncheckedUpdateWithoutCreatedDispatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteSalesInput = {
@@ -12337,6 +12428,7 @@ export type UserCreateWithoutRecordedWasteSalesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
@@ -12467,6 +12559,7 @@ export type UserUncheckedCreateWithoutRecordedWasteSalesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteSalesInput = {
@@ -12613,6 +12706,7 @@ export type UserUpdateWithoutRecordedWasteSalesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
@@ -12743,6 +12837,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteSalesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedWasteNrvRatesInput = {
@@ -12873,6 +12968,7 @@ export type UserCreateWithoutRecordedWasteNrvRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
@@ -13003,6 +13099,7 @@ export type UserUncheckedCreateWithoutRecordedWasteNrvRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedWasteNrvRatesInput = {
@@ -13149,6 +13246,7 @@ export type UserUpdateWithoutRecordedWasteNrvRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
@@ -13279,6 +13377,7 @@ export type UserUncheckedUpdateWithoutRecordedWasteNrvRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFxRatesInput = {
@@ -13409,6 +13508,7 @@ export type UserCreateWithoutCreatedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
@@ -13539,6 +13639,7 @@ export type UserUncheckedCreateWithoutCreatedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFxRatesInput = {
@@ -13674,6 +13775,7 @@ export type UserCreateWithoutApprovedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
@@ -13804,6 +13906,7 @@ export type UserUncheckedCreateWithoutApprovedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFxRatesInput = {
@@ -13950,6 +14053,7 @@ export type UserUpdateWithoutCreatedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
@@ -14080,6 +14184,7 @@ export type UserUncheckedUpdateWithoutCreatedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFxRatesInput = {
@@ -14221,6 +14326,7 @@ export type UserUpdateWithoutApprovedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
@@ -14351,6 +14457,7 @@ export type UserUncheckedUpdateWithoutApprovedFxRatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedClosingBalancesInput = {
@@ -14481,6 +14588,7 @@ export type UserCreateWithoutRecordedClosingBalancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
@@ -14611,6 +14719,7 @@ export type UserUncheckedCreateWithoutRecordedClosingBalancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedClosingBalancesInput = {
@@ -14757,6 +14866,7 @@ export type UserUpdateWithoutRecordedClosingBalancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
@@ -14887,6 +14997,7 @@ export type UserUncheckedUpdateWithoutRecordedClosingBalancesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBankInstructionsInput = {
@@ -15017,6 +15128,7 @@ export type UserCreateWithoutCreatedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
@@ -15147,6 +15259,7 @@ export type UserUncheckedCreateWithoutCreatedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBankInstructionsInput = {
@@ -15282,6 +15395,7 @@ export type UserCreateWithoutApprovedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
@@ -15412,6 +15526,7 @@ export type UserUncheckedCreateWithoutApprovedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBankInstructionsInput = {
@@ -15558,6 +15673,7 @@ export type UserUpdateWithoutCreatedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
@@ -15688,6 +15804,7 @@ export type UserUncheckedUpdateWithoutCreatedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBankInstructionsInput = {
@@ -15829,6 +15946,7 @@ export type UserUpdateWithoutApprovedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
@@ -15959,6 +16077,7 @@ export type UserUncheckedUpdateWithoutApprovedBankInstructionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedImprestTransactionsInput = {
@@ -16089,6 +16208,7 @@ export type UserCreateWithoutRecordedImprestTransactionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
@@ -16219,6 +16339,7 @@ export type UserUncheckedCreateWithoutRecordedImprestTransactionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedImprestTransactionsInput = {
@@ -16365,6 +16486,7 @@ export type UserUpdateWithoutRecordedImprestTransactionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
@@ -16495,6 +16617,7 @@ export type UserUncheckedUpdateWithoutRecordedImprestTransactionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedExpensesInput = {
@@ -16625,6 +16748,7 @@ export type UserCreateWithoutRecordedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedExpensesInput = {
@@ -16755,6 +16879,7 @@ export type UserUncheckedCreateWithoutRecordedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedExpensesInput = {
@@ -16890,6 +17015,7 @@ export type UserCreateWithoutApprovedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedExpensesInput = {
@@ -17020,6 +17146,7 @@ export type UserUncheckedCreateWithoutApprovedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedExpensesInput = {
@@ -17166,6 +17293,7 @@ export type UserUpdateWithoutRecordedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
@@ -17296,6 +17424,7 @@ export type UserUncheckedUpdateWithoutRecordedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedExpensesInput = {
@@ -17437,6 +17566,7 @@ export type UserUpdateWithoutApprovedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
@@ -17567,6 +17697,7 @@ export type UserUncheckedUpdateWithoutApprovedExpensesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCorporatePayablesInput = {
@@ -17697,6 +17828,7 @@ export type UserCreateWithoutCreatedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
@@ -17827,6 +17959,7 @@ export type UserUncheckedCreateWithoutCreatedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCorporatePayablesInput = {
@@ -17962,6 +18095,7 @@ export type UserCreateWithoutApprovedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
@@ -18092,6 +18226,7 @@ export type UserUncheckedCreateWithoutApprovedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCorporatePayablesInput = {
@@ -18238,6 +18373,7 @@ export type UserUpdateWithoutCreatedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
@@ -18368,6 +18504,7 @@ export type UserUncheckedUpdateWithoutCreatedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCorporatePayablesInput = {
@@ -18509,6 +18646,7 @@ export type UserUpdateWithoutApprovedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
@@ -18639,6 +18777,7 @@ export type UserUncheckedUpdateWithoutApprovedCorporatePayablesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedPayableSettlementsInput = {
@@ -18769,6 +18908,7 @@ export type UserCreateWithoutRecordedPayableSettlementsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
@@ -18899,6 +19039,7 @@ export type UserUncheckedCreateWithoutRecordedPayableSettlementsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPayableSettlementsInput = {
@@ -19045,6 +19186,7 @@ export type UserUpdateWithoutRecordedPayableSettlementsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
@@ -19175,6 +19317,7 @@ export type UserUncheckedUpdateWithoutRecordedPayableSettlementsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRegisteredFixedAssetsInput = {
@@ -19305,6 +19448,7 @@ export type UserCreateWithoutRegisteredFixedAssetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
@@ -19435,6 +19579,7 @@ export type UserUncheckedCreateWithoutRegisteredFixedAssetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRegisteredFixedAssetsInput = {
@@ -19581,6 +19726,7 @@ export type UserUpdateWithoutRegisteredFixedAssetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
@@ -19711,6 +19857,7 @@ export type UserUncheckedUpdateWithoutRegisteredFixedAssetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPostedDepreciationsInput = {
@@ -19841,6 +19988,7 @@ export type UserCreateWithoutPostedDepreciationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
@@ -19971,6 +20119,7 @@ export type UserUncheckedCreateWithoutPostedDepreciationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPostedDepreciationsInput = {
@@ -20117,6 +20266,7 @@ export type UserUpdateWithoutPostedDepreciationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
@@ -20247,6 +20397,7 @@ export type UserUncheckedUpdateWithoutPostedDepreciationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutManagedInvestmentsInput = {
@@ -20377,6 +20528,7 @@ export type UserCreateWithoutManagedInvestmentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
@@ -20507,6 +20659,7 @@ export type UserUncheckedCreateWithoutManagedInvestmentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutManagedInvestmentsInput = {
@@ -20653,6 +20806,7 @@ export type UserUpdateWithoutManagedInvestmentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
@@ -20783,6 +20937,7 @@ export type UserUncheckedUpdateWithoutManagedInvestmentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -20913,6 +21068,7 @@ export type UserCreateWithoutAuditLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -21043,6 +21199,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -21189,6 +21346,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -21319,6 +21477,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -21449,6 +21608,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -21579,6 +21739,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -21725,6 +21886,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -21855,6 +22017,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPowderMillingLogsInput = {
@@ -21985,6 +22148,7 @@ export type UserCreateWithoutPowderMillingLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
@@ -22115,6 +22279,7 @@ export type UserUncheckedCreateWithoutPowderMillingLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPowderMillingLogsInput = {
@@ -22261,6 +22426,7 @@ export type UserUpdateWithoutPowderMillingLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
@@ -22391,6 +22557,7 @@ export type UserUncheckedUpdateWithoutPowderMillingLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -22521,6 +22688,7 @@ export type UserCreateWithoutCreatedExportLedgerEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
@@ -22651,6 +22819,7 @@ export type UserUncheckedCreateWithoutCreatedExportLedgerEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExportLedgerEntriesInput = {
@@ -22797,6 +22966,7 @@ export type UserUpdateWithoutCreatedExportLedgerEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
@@ -22927,6 +23097,7 @@ export type UserUncheckedUpdateWithoutCreatedExportLedgerEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutUploadedExportDocumentsInput = {
@@ -23057,6 +23228,7 @@ export type UserCreateWithoutUploadedExportDocumentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
@@ -23187,6 +23359,7 @@ export type UserUncheckedCreateWithoutUploadedExportDocumentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedExportDocumentsInput = {
@@ -23333,6 +23506,7 @@ export type UserUpdateWithoutUploadedExportDocumentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
@@ -23463,6 +23637,7 @@ export type UserUncheckedUpdateWithoutUploadedExportDocumentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutImprestAccountsInput = {
@@ -23593,6 +23768,7 @@ export type UserCreateWithoutImprestAccountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutImprestAccountsInput = {
@@ -23723,6 +23899,7 @@ export type UserUncheckedCreateWithoutImprestAccountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutImprestAccountsInput = {
@@ -23869,6 +24046,7 @@ export type UserUpdateWithoutImprestAccountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImprestAccountsInput = {
@@ -23999,6 +24177,7 @@ export type UserUncheckedUpdateWithoutImprestAccountsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutFarmManagerProfileInput = {
@@ -24129,6 +24308,7 @@ export type UserCreateWithoutFarmManagerProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
@@ -24259,6 +24439,7 @@ export type UserUncheckedCreateWithoutFarmManagerProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutFarmManagerProfileInput = {
@@ -24394,6 +24575,7 @@ export type UserCreateWithoutAppointedFarmManagersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
@@ -24524,6 +24706,7 @@ export type UserUncheckedCreateWithoutAppointedFarmManagersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAppointedFarmManagersInput = {
@@ -24670,6 +24853,7 @@ export type UserUpdateWithoutFarmManagerProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
@@ -24800,6 +24984,7 @@ export type UserUncheckedUpdateWithoutFarmManagerProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutAppointedFarmManagersInput = {
@@ -24941,6 +25126,7 @@ export type UserUpdateWithoutAppointedFarmManagersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
@@ -25071,6 +25257,7 @@ export type UserUncheckedUpdateWithoutAppointedFarmManagersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFlockBatchesInput = {
@@ -25201,6 +25388,7 @@ export type UserCreateWithoutCreatedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
@@ -25331,6 +25519,7 @@ export type UserUncheckedCreateWithoutCreatedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFlockBatchesInput = {
@@ -25466,6 +25655,7 @@ export type UserCreateWithoutApprovedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
@@ -25596,6 +25786,7 @@ export type UserUncheckedCreateWithoutApprovedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFlockBatchesInput = {
@@ -25742,6 +25933,7 @@ export type UserUpdateWithoutCreatedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
@@ -25872,6 +26064,7 @@ export type UserUncheckedUpdateWithoutCreatedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFlockBatchesInput = {
@@ -26013,6 +26206,7 @@ export type UserUpdateWithoutApprovedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
@@ -26143,6 +26337,7 @@ export type UserUncheckedUpdateWithoutApprovedFlockBatchesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFarmInputTxsInput = {
@@ -26273,6 +26468,7 @@ export type UserCreateWithoutCreatedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
@@ -26403,6 +26599,7 @@ export type UserUncheckedCreateWithoutCreatedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFarmInputTxsInput = {
@@ -26538,6 +26735,7 @@ export type UserCreateWithoutApprovedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
@@ -26668,6 +26866,7 @@ export type UserUncheckedCreateWithoutApprovedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFarmInputTxsInput = {
@@ -26814,6 +27013,7 @@ export type UserUpdateWithoutCreatedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
@@ -26944,6 +27144,7 @@ export type UserUncheckedUpdateWithoutCreatedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFarmInputTxsInput = {
@@ -27085,6 +27286,7 @@ export type UserUpdateWithoutApprovedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
@@ -27215,6 +27417,7 @@ export type UserUncheckedUpdateWithoutApprovedFarmInputTxsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFeedMillingRunsInput = {
@@ -27345,6 +27548,7 @@ export type UserCreateWithoutCreatedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
@@ -27475,6 +27679,7 @@ export type UserUncheckedCreateWithoutCreatedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFeedMillingRunsInput = {
@@ -27610,6 +27815,7 @@ export type UserCreateWithoutApprovedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
@@ -27740,6 +27946,7 @@ export type UserUncheckedCreateWithoutApprovedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFeedMillingRunsInput = {
@@ -27886,6 +28093,7 @@ export type UserUpdateWithoutCreatedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
@@ -28016,6 +28224,7 @@ export type UserUncheckedUpdateWithoutCreatedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFeedMillingRunsInput = {
@@ -28157,6 +28366,7 @@ export type UserUpdateWithoutApprovedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
@@ -28287,6 +28497,7 @@ export type UserUncheckedUpdateWithoutApprovedFeedMillingRunsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedDailyFlockLogsInput = {
@@ -28417,6 +28628,7 @@ export type UserCreateWithoutRecordedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
@@ -28547,6 +28759,7 @@ export type UserUncheckedCreateWithoutRecordedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedDailyFlockLogsInput = {
@@ -28682,6 +28895,7 @@ export type UserCreateWithoutApprovedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
@@ -28812,6 +29026,7 @@ export type UserUncheckedCreateWithoutApprovedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedDailyFlockLogsInput = {
@@ -28958,6 +29173,7 @@ export type UserUpdateWithoutRecordedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
@@ -29088,6 +29304,7 @@ export type UserUncheckedUpdateWithoutRecordedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedDailyFlockLogsInput = {
@@ -29229,6 +29446,7 @@ export type UserUpdateWithoutApprovedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
@@ -29359,6 +29577,7 @@ export type UserUncheckedUpdateWithoutApprovedDailyFlockLogsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecordedEggCollectionsInput = {
@@ -29489,6 +29708,7 @@ export type UserCreateWithoutRecordedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
@@ -29619,6 +29839,7 @@ export type UserUncheckedCreateWithoutRecordedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedEggCollectionsInput = {
@@ -29754,6 +29975,7 @@ export type UserCreateWithoutApprovedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
@@ -29884,6 +30106,7 @@ export type UserUncheckedCreateWithoutApprovedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedEggCollectionsInput = {
@@ -30030,6 +30253,7 @@ export type UserUpdateWithoutRecordedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
@@ -30160,6 +30384,7 @@ export type UserUncheckedUpdateWithoutRecordedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedEggCollectionsInput = {
@@ -30301,6 +30526,7 @@ export type UserUpdateWithoutApprovedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
@@ -30431,6 +30657,7 @@ export type UserUncheckedUpdateWithoutApprovedEggCollectionsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAdministeredVaccinationsInput = {
@@ -30561,6 +30788,7 @@ export type UserCreateWithoutAdministeredVaccinationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
@@ -30691,6 +30919,7 @@ export type UserUncheckedCreateWithoutAdministeredVaccinationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAdministeredVaccinationsInput = {
@@ -30837,6 +31066,7 @@ export type UserUpdateWithoutAdministeredVaccinationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
@@ -30967,6 +31197,7 @@ export type UserUncheckedUpdateWithoutAdministeredVaccinationsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
@@ -31097,6 +31328,7 @@ export type UserCreateWithoutCreatedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
@@ -31227,6 +31459,7 @@ export type UserUncheckedCreateWithoutCreatedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFarmSaleOrdersInput = {
@@ -31362,6 +31595,7 @@ export type UserCreateWithoutApprovedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
@@ -31492,6 +31726,7 @@ export type UserUncheckedCreateWithoutApprovedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedFarmSaleOrdersInput = {
@@ -31638,6 +31873,7 @@ export type UserUpdateWithoutCreatedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
@@ -31768,6 +32004,7 @@ export type UserUncheckedUpdateWithoutCreatedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedFarmSaleOrdersInput = {
@@ -31909,6 +32146,7 @@ export type UserUpdateWithoutApprovedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
@@ -32039,6 +32277,7 @@ export type UserUncheckedUpdateWithoutApprovedFarmSaleOrdersInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPostedJournalEntriesInput = {
@@ -32169,6 +32408,7 @@ export type UserCreateWithoutPostedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
@@ -32299,6 +32539,7 @@ export type UserUncheckedCreateWithoutPostedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPostedJournalEntriesInput = {
@@ -32434,6 +32675,7 @@ export type UserCreateWithoutCreatedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedJournalEntriesInput = {
@@ -32564,6 +32806,7 @@ export type UserUncheckedCreateWithoutCreatedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedJournalEntriesInput = {
@@ -32699,6 +32942,7 @@ export type UserCreateWithoutApprovedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedJournalEntriesInput = {
@@ -32829,6 +33073,7 @@ export type UserUncheckedCreateWithoutApprovedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedJournalEntriesInput = {
@@ -32975,6 +33220,7 @@ export type UserUpdateWithoutPostedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
@@ -33105,6 +33351,7 @@ export type UserUncheckedUpdateWithoutPostedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedJournalEntriesInput = {
@@ -33246,6 +33493,7 @@ export type UserUpdateWithoutCreatedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedJournalEntriesInput = {
@@ -33376,6 +33624,7 @@ export type UserUncheckedUpdateWithoutCreatedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedJournalEntriesInput = {
@@ -33517,6 +33766,7 @@ export type UserUpdateWithoutApprovedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedJournalEntriesInput = {
@@ -33647,6 +33897,7 @@ export type UserUncheckedUpdateWithoutApprovedJournalEntriesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutGeneratedFarmDailyReportsInput = {
@@ -33777,6 +34028,7 @@ export type UserCreateWithoutGeneratedFarmDailyReportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedFarmDailyReportsInput = {
@@ -33907,6 +34159,7 @@ export type UserUncheckedCreateWithoutGeneratedFarmDailyReportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedFarmDailyReportsInput = {
@@ -34053,6 +34306,7 @@ export type UserUpdateWithoutGeneratedFarmDailyReportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedFarmDailyReportsInput = {
@@ -34183,6 +34437,7 @@ export type UserUncheckedUpdateWithoutGeneratedFarmDailyReportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutSoftClosedFiscalPeriodsInput = {
@@ -34313,6 +34568,7 @@ export type UserCreateWithoutSoftClosedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutSoftClosedFiscalPeriodsInput = {
@@ -34443,6 +34699,7 @@ export type UserUncheckedCreateWithoutSoftClosedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutSoftClosedFiscalPeriodsInput = {
@@ -34578,6 +34835,7 @@ export type UserCreateWithoutHardLockedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutHardLockedFiscalPeriodsInput = {
@@ -34708,6 +34966,7 @@ export type UserUncheckedCreateWithoutHardLockedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutHardLockedFiscalPeriodsInput = {
@@ -34854,6 +35113,7 @@ export type UserUpdateWithoutSoftClosedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSoftClosedFiscalPeriodsInput = {
@@ -34984,6 +35244,7 @@ export type UserUncheckedUpdateWithoutSoftClosedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutHardLockedFiscalPeriodsInput = {
@@ -35125,6 +35386,7 @@ export type UserUpdateWithoutHardLockedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHardLockedFiscalPeriodsInput = {
@@ -35255,6 +35517,7 @@ export type UserUncheckedUpdateWithoutHardLockedFiscalPeriodsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRecurringTemplatesInput = {
@@ -35385,6 +35648,7 @@ export type UserCreateWithoutRecurringTemplatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRecurringTemplatesInput = {
@@ -35515,6 +35779,7 @@ export type UserUncheckedCreateWithoutRecurringTemplatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRecurringTemplatesInput = {
@@ -35661,6 +35926,7 @@ export type UserUpdateWithoutRecurringTemplatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecurringTemplatesInput = {
@@ -35791,6 +36057,7 @@ export type UserUncheckedUpdateWithoutRecurringTemplatesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutBankStatementImportsInput = {
@@ -35921,6 +36188,7 @@ export type UserCreateWithoutBankStatementImportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutBankStatementImportsInput = {
@@ -36051,6 +36319,7 @@ export type UserUncheckedCreateWithoutBankStatementImportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutBankStatementImportsInput = {
@@ -36197,6 +36466,7 @@ export type UserUpdateWithoutBankStatementImportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBankStatementImportsInput = {
@@ -36327,6 +36597,7 @@ export type UserUncheckedUpdateWithoutBankStatementImportsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutProcessedBankFeedLinesInput = {
@@ -36457,6 +36728,7 @@ export type UserCreateWithoutProcessedBankFeedLinesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutProcessedBankFeedLinesInput = {
@@ -36587,6 +36859,7 @@ export type UserUncheckedCreateWithoutProcessedBankFeedLinesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutProcessedBankFeedLinesInput = {
@@ -36733,6 +37006,7 @@ export type UserUpdateWithoutProcessedBankFeedLinesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcessedBankFeedLinesInput = {
@@ -36863,6 +37137,7 @@ export type UserUncheckedUpdateWithoutProcessedBankFeedLinesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorBillsInput = {
@@ -36993,6 +37268,7 @@ export type UserCreateWithoutCreatedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorBillsInput = {
@@ -37123,6 +37399,7 @@ export type UserUncheckedCreateWithoutCreatedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorBillsInput = {
@@ -37258,6 +37535,7 @@ export type UserCreateWithoutApprovedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorBillsInput = {
@@ -37388,6 +37666,7 @@ export type UserUncheckedCreateWithoutApprovedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorBillsInput = {
@@ -37534,6 +37813,7 @@ export type UserUpdateWithoutCreatedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorBillsInput = {
@@ -37664,6 +37944,7 @@ export type UserUncheckedUpdateWithoutCreatedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorBillsInput = {
@@ -37805,6 +38086,7 @@ export type UserUpdateWithoutApprovedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorBillsInput = {
@@ -37935,6 +38217,7 @@ export type UserUncheckedUpdateWithoutApprovedVendorBillsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorPaymentsInput = {
@@ -38065,6 +38348,7 @@ export type UserCreateWithoutCreatedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorPaymentsInput = {
@@ -38195,6 +38479,7 @@ export type UserUncheckedCreateWithoutCreatedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorPaymentsInput = {
@@ -38330,6 +38615,7 @@ export type UserCreateWithoutApprovedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorPaymentsInput = {
@@ -38460,6 +38746,7 @@ export type UserUncheckedCreateWithoutApprovedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorPaymentsInput = {
@@ -38606,6 +38893,7 @@ export type UserUpdateWithoutCreatedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorPaymentsInput = {
@@ -38736,6 +39024,7 @@ export type UserUncheckedUpdateWithoutCreatedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorPaymentsInput = {
@@ -38877,6 +39166,7 @@ export type UserUpdateWithoutApprovedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorPaymentsInput = {
@@ -39007,6 +39297,7 @@ export type UserUncheckedUpdateWithoutApprovedVendorPaymentsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVendorCreditsInput = {
@@ -39137,6 +39428,7 @@ export type UserCreateWithoutCreatedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedVendorCreditsInput = {
@@ -39267,6 +39559,7 @@ export type UserUncheckedCreateWithoutCreatedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedVendorCreditsInput = {
@@ -39402,6 +39695,7 @@ export type UserCreateWithoutApprovedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedVendorCreditsInput = {
@@ -39532,6 +39826,7 @@ export type UserUncheckedCreateWithoutApprovedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedVendorCreditsInput = {
@@ -39678,6 +39973,7 @@ export type UserUpdateWithoutCreatedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedVendorCreditsInput = {
@@ -39808,6 +40104,7 @@ export type UserUncheckedUpdateWithoutCreatedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedVendorCreditsInput = {
@@ -39949,6 +40246,7 @@ export type UserUpdateWithoutApprovedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedVendorCreditsInput = {
@@ -40079,6 +40377,7 @@ export type UserUncheckedUpdateWithoutApprovedVendorCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedAccountingInvoicesInput = {
@@ -40209,6 +40508,7 @@ export type UserCreateWithoutCreatedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedAccountingInvoicesInput = {
@@ -40339,6 +40639,7 @@ export type UserUncheckedCreateWithoutCreatedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedAccountingInvoicesInput = {
@@ -40474,6 +40775,7 @@ export type UserCreateWithoutApprovedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedAccountingInvoicesInput = {
@@ -40604,6 +40906,7 @@ export type UserUncheckedCreateWithoutApprovedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedAccountingInvoicesInput = {
@@ -40750,6 +41053,7 @@ export type UserUpdateWithoutCreatedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedAccountingInvoicesInput = {
@@ -40880,6 +41184,7 @@ export type UserUncheckedUpdateWithoutCreatedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedAccountingInvoicesInput = {
@@ -41021,6 +41326,7 @@ export type UserUpdateWithoutApprovedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedAccountingInvoicesInput = {
@@ -41151,6 +41457,7 @@ export type UserUncheckedUpdateWithoutApprovedAccountingInvoicesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedInvoiceReceiptsInput = {
@@ -41281,6 +41588,7 @@ export type UserCreateWithoutCreatedInvoiceReceiptsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvoiceReceiptsInput = {
@@ -41411,6 +41719,7 @@ export type UserUncheckedCreateWithoutCreatedInvoiceReceiptsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvoiceReceiptsInput = {
@@ -41557,6 +41866,7 @@ export type UserUpdateWithoutCreatedInvoiceReceiptsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvoiceReceiptsInput = {
@@ -41687,6 +41997,7 @@ export type UserUncheckedUpdateWithoutCreatedInvoiceReceiptsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomerCreditsInput = {
@@ -41817,6 +42128,7 @@ export type UserCreateWithoutCreatedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomerCreditsInput = {
@@ -41947,6 +42259,7 @@ export type UserUncheckedCreateWithoutCreatedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomerCreditsInput = {
@@ -42082,6 +42395,7 @@ export type UserCreateWithoutApprovedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCustomerCreditsInput = {
@@ -42212,6 +42526,7 @@ export type UserUncheckedCreateWithoutApprovedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCustomerCreditsInput = {
@@ -42358,6 +42673,7 @@ export type UserUpdateWithoutCreatedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomerCreditsInput = {
@@ -42488,6 +42804,7 @@ export type UserUncheckedUpdateWithoutCreatedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedCustomerCreditsInput = {
@@ -42629,6 +42946,7 @@ export type UserUpdateWithoutApprovedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCustomerCreditsInput = {
@@ -42759,6 +43077,7 @@ export type UserUncheckedUpdateWithoutApprovedCustomerCreditsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBudgetsInput = {
@@ -42889,6 +43208,7 @@ export type UserCreateWithoutCreatedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBudgetsInput = {
@@ -43019,6 +43339,7 @@ export type UserUncheckedCreateWithoutCreatedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBudgetsInput = {
@@ -43154,6 +43475,7 @@ export type UserCreateWithoutApprovedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedBudgetsInput = {
@@ -43284,6 +43606,7 @@ export type UserUncheckedCreateWithoutApprovedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedBudgetsInput = {
@@ -43430,6 +43753,7 @@ export type UserUpdateWithoutCreatedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBudgetsInput = {
@@ -43560,6 +43884,7 @@ export type UserUncheckedUpdateWithoutCreatedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedBudgetsInput = {
@@ -43701,6 +44026,7 @@ export type UserUpdateWithoutApprovedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedBudgetsInput = {
@@ -43831,6 +44157,7 @@ export type UserUncheckedUpdateWithoutApprovedBudgetsInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedSharedDocumentLinksInput = {
@@ -43961,6 +44288,7 @@ export type UserCreateWithoutCreatedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput = {
@@ -44091,6 +44419,7 @@ export type UserUncheckedCreateWithoutCreatedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedSharedDocumentLinksInput = {
@@ -44226,6 +44555,7 @@ export type UserCreateWithoutRevokedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput = {
@@ -44356,6 +44686,7 @@ export type UserUncheckedCreateWithoutRevokedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRevokedSharedDocumentLinksInput = {
@@ -44502,6 +44833,7 @@ export type UserUpdateWithoutCreatedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput = {
@@ -44632,6 +44964,7 @@ export type UserUncheckedUpdateWithoutCreatedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutRevokedSharedDocumentLinksInput = {
@@ -44773,6 +45106,7 @@ export type UserUpdateWithoutRevokedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput = {
@@ -44903,6 +45237,7 @@ export type UserUncheckedUpdateWithoutRevokedSharedDocumentLinksInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeProfileInput = {
@@ -45033,6 +45368,7 @@ export type UserCreateWithoutEmployeeProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeProfileInput = {
@@ -45163,6 +45499,7 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeProfileInput = {
@@ -45298,6 +45635,7 @@ export type UserCreateWithoutCreatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedEmployeesInput = {
@@ -45428,6 +45766,7 @@ export type UserUncheckedCreateWithoutCreatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedEmployeesInput = {
@@ -45563,6 +45902,7 @@ export type UserCreateWithoutUpdatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedEmployeesInput = {
@@ -45693,6 +46033,7 @@ export type UserUncheckedCreateWithoutUpdatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedEmployeesInput = {
@@ -45839,6 +46180,7 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
@@ -45969,6 +46311,7 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedEmployeesInput = {
@@ -46110,6 +46453,7 @@ export type UserUpdateWithoutCreatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedEmployeesInput = {
@@ -46240,6 +46584,7 @@ export type UserUncheckedUpdateWithoutCreatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutUpdatedEmployeesInput = {
@@ -46381,6 +46726,7 @@ export type UserUpdateWithoutUpdatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedEmployeesInput = {
@@ -46511,6 +46857,7 @@ export type UserUncheckedUpdateWithoutUpdatedEmployeesInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutGuarantorsVerifiedInput = {
@@ -46641,6 +46988,7 @@ export type UserCreateWithoutGuarantorsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutGuarantorsVerifiedInput = {
@@ -46771,6 +47119,7 @@ export type UserUncheckedCreateWithoutGuarantorsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutGuarantorsVerifiedInput = {
@@ -46906,6 +47255,7 @@ export type UserCreateWithoutGuarantorsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutGuarantorsCreatedInput = {
@@ -47036,6 +47386,7 @@ export type UserUncheckedCreateWithoutGuarantorsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutGuarantorsCreatedInput = {
@@ -47182,6 +47533,7 @@ export type UserUpdateWithoutGuarantorsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGuarantorsVerifiedInput = {
@@ -47312,6 +47664,7 @@ export type UserUncheckedUpdateWithoutGuarantorsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutGuarantorsCreatedInput = {
@@ -47453,6 +47806,7 @@ export type UserUpdateWithoutGuarantorsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGuarantorsCreatedInput = {
@@ -47583,6 +47937,7 @@ export type UserUncheckedUpdateWithoutGuarantorsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutKycDocumentsVerifiedInput = {
@@ -47713,6 +48068,7 @@ export type UserCreateWithoutKycDocumentsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutKycDocumentsVerifiedInput = {
@@ -47843,6 +48199,7 @@ export type UserUncheckedCreateWithoutKycDocumentsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutKycDocumentsVerifiedInput = {
@@ -47978,6 +48335,7 @@ export type UserCreateWithoutKycDocumentsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutKycDocumentsCreatedInput = {
@@ -48108,6 +48466,7 @@ export type UserUncheckedCreateWithoutKycDocumentsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutKycDocumentsCreatedInput = {
@@ -48254,6 +48613,7 @@ export type UserUpdateWithoutKycDocumentsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKycDocumentsVerifiedInput = {
@@ -48384,6 +48744,7 @@ export type UserUncheckedUpdateWithoutKycDocumentsVerifiedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutKycDocumentsCreatedInput = {
@@ -48525,6 +48886,7 @@ export type UserUpdateWithoutKycDocumentsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutKycDocumentsCreatedInput = {
@@ -48655,6 +49017,7 @@ export type UserUncheckedUpdateWithoutKycDocumentsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRequisitionsCreatedInput = {
@@ -48785,6 +49148,7 @@ export type UserCreateWithoutRequisitionsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsCreatedInput = {
@@ -48915,6 +49279,7 @@ export type UserUncheckedCreateWithoutRequisitionsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsCreatedInput = {
@@ -49050,6 +49415,7 @@ export type UserCreateWithoutRequisitionsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsReviewedInput = {
@@ -49180,6 +49546,7 @@ export type UserUncheckedCreateWithoutRequisitionsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsReviewedInput = {
@@ -49315,6 +49682,7 @@ export type UserCreateWithoutRequisitionsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsApprovedInput = {
@@ -49445,6 +49813,7 @@ export type UserUncheckedCreateWithoutRequisitionsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsApprovedInput = {
@@ -49591,6 +49960,7 @@ export type UserUpdateWithoutRequisitionsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsCreatedInput = {
@@ -49721,6 +50091,7 @@ export type UserUncheckedUpdateWithoutRequisitionsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionsReviewedInput = {
@@ -49862,6 +50233,7 @@ export type UserUpdateWithoutRequisitionsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsReviewedInput = {
@@ -49992,6 +50364,7 @@ export type UserUncheckedUpdateWithoutRequisitionsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionsApprovedInput = {
@@ -50133,6 +50506,7 @@ export type UserUpdateWithoutRequisitionsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsApprovedInput = {
@@ -50263,6 +50637,7 @@ export type UserUncheckedUpdateWithoutRequisitionsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutCandidatesCreatedInput = {
@@ -50393,6 +50768,7 @@ export type UserCreateWithoutCandidatesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutCandidatesCreatedInput = {
@@ -50523,6 +50899,7 @@ export type UserUncheckedCreateWithoutCandidatesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutCandidatesCreatedInput = {
@@ -50669,6 +51046,7 @@ export type UserUpdateWithoutCandidatesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCandidatesCreatedInput = {
@@ -50799,6 +51177,7 @@ export type UserUncheckedUpdateWithoutCandidatesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAttendancesRecordedInput = {
@@ -50929,6 +51308,7 @@ export type UserCreateWithoutAttendancesRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendancesRecordedInput = {
@@ -51059,6 +51439,7 @@ export type UserUncheckedCreateWithoutAttendancesRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendancesRecordedInput = {
@@ -51194,6 +51575,7 @@ export type UserCreateWithoutAttendancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendancesApprovedInput = {
@@ -51324,6 +51706,7 @@ export type UserUncheckedCreateWithoutAttendancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendancesApprovedInput = {
@@ -51470,6 +51853,7 @@ export type UserUpdateWithoutAttendancesRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendancesRecordedInput = {
@@ -51600,6 +51984,7 @@ export type UserUncheckedUpdateWithoutAttendancesRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutAttendancesApprovedInput = {
@@ -51741,6 +52126,7 @@ export type UserUpdateWithoutAttendancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendancesApprovedInput = {
@@ -51871,6 +52257,7 @@ export type UserUncheckedUpdateWithoutAttendancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPieceRateSheetsCreatedInput = {
@@ -52001,6 +52388,7 @@ export type UserCreateWithoutPieceRateSheetsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPieceRateSheetsCreatedInput = {
@@ -52131,6 +52519,7 @@ export type UserUncheckedCreateWithoutPieceRateSheetsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPieceRateSheetsCreatedInput = {
@@ -52266,6 +52655,7 @@ export type UserCreateWithoutPieceRateSheetsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPieceRateSheetsApprovedInput = {
@@ -52396,6 +52786,7 @@ export type UserUncheckedCreateWithoutPieceRateSheetsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPieceRateSheetsApprovedInput = {
@@ -52542,6 +52933,7 @@ export type UserUpdateWithoutPieceRateSheetsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPieceRateSheetsCreatedInput = {
@@ -52672,6 +53064,7 @@ export type UserUncheckedUpdateWithoutPieceRateSheetsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutPieceRateSheetsApprovedInput = {
@@ -52813,6 +53206,7 @@ export type UserUpdateWithoutPieceRateSheetsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPieceRateSheetsApprovedInput = {
@@ -52943,6 +53337,7 @@ export type UserUncheckedUpdateWithoutPieceRateSheetsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLeaveRequestsHodReviewedInput = {
@@ -53073,6 +53468,7 @@ export type UserCreateWithoutLeaveRequestsHodReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveRequestsHodReviewedInput = {
@@ -53203,6 +53599,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsHodReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveRequestsHodReviewedInput = {
@@ -53338,6 +53735,7 @@ export type UserCreateWithoutLeaveRequestsHrReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveRequestsHrReviewedInput = {
@@ -53468,6 +53866,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsHrReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveRequestsHrReviewedInput = {
@@ -53603,6 +54002,7 @@ export type UserCreateWithoutLeaveRequestsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveRequestsApprovedInput = {
@@ -53733,6 +54133,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveRequestsApprovedInput = {
@@ -53868,6 +54269,7 @@ export type UserCreateWithoutLeaveRequestsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveRequestsCreatedInput = {
@@ -53998,6 +54400,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveRequestsCreatedInput = {
@@ -54144,6 +54547,7 @@ export type UserUpdateWithoutLeaveRequestsHodReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveRequestsHodReviewedInput = {
@@ -54274,6 +54678,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsHodReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutLeaveRequestsHrReviewedInput = {
@@ -54415,6 +54820,7 @@ export type UserUpdateWithoutLeaveRequestsHrReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveRequestsHrReviewedInput = {
@@ -54545,6 +54951,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsHrReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutLeaveRequestsApprovedInput = {
@@ -54686,6 +55093,7 @@ export type UserUpdateWithoutLeaveRequestsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveRequestsApprovedInput = {
@@ -54816,6 +55224,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutLeaveRequestsCreatedInput = {
@@ -54957,6 +55366,7 @@ export type UserUpdateWithoutLeaveRequestsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveRequestsCreatedInput = {
@@ -55087,6 +55497,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutStaffLoansApprovedInput = {
@@ -55217,6 +55628,7 @@ export type UserCreateWithoutStaffLoansApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffLoansApprovedInput = {
@@ -55347,6 +55759,7 @@ export type UserUncheckedCreateWithoutStaffLoansApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffLoansApprovedInput = {
@@ -55482,6 +55895,7 @@ export type UserCreateWithoutStaffLoansFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffLoansFinanceApprovedInput = {
@@ -55612,6 +56026,7 @@ export type UserUncheckedCreateWithoutStaffLoansFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffLoansFinanceApprovedInput = {
@@ -55747,6 +56162,7 @@ export type UserCreateWithoutStaffLoansCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutStaffLoansCreatedInput = {
@@ -55877,6 +56293,7 @@ export type UserUncheckedCreateWithoutStaffLoansCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutStaffLoansCreatedInput = {
@@ -56023,6 +56440,7 @@ export type UserUpdateWithoutStaffLoansApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffLoansApprovedInput = {
@@ -56153,6 +56571,7 @@ export type UserUncheckedUpdateWithoutStaffLoansApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutStaffLoansFinanceApprovedInput = {
@@ -56294,6 +56713,7 @@ export type UserUpdateWithoutStaffLoansFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffLoansFinanceApprovedInput = {
@@ -56424,6 +56844,7 @@ export type UserUncheckedUpdateWithoutStaffLoansFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutStaffLoansCreatedInput = {
@@ -56565,6 +56986,7 @@ export type UserUpdateWithoutStaffLoansCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffLoansCreatedInput = {
@@ -56695,6 +57117,7 @@ export type UserUncheckedUpdateWithoutStaffLoansCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutLoanRepaymentsRecordedInput = {
@@ -56825,6 +57248,7 @@ export type UserCreateWithoutLoanRepaymentsRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutLoanRepaymentsRecordedInput = {
@@ -56955,6 +57379,7 @@ export type UserUncheckedCreateWithoutLoanRepaymentsRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutLoanRepaymentsRecordedInput = {
@@ -57101,6 +57526,7 @@ export type UserUpdateWithoutLoanRepaymentsRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLoanRepaymentsRecordedInput = {
@@ -57231,6 +57657,7 @@ export type UserUncheckedUpdateWithoutLoanRepaymentsRecordedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutStatutoryConfigsCreatedInput = {
@@ -57361,6 +57788,7 @@ export type UserCreateWithoutStatutoryConfigsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutStatutoryConfigsCreatedInput = {
@@ -57491,6 +57919,7 @@ export type UserUncheckedCreateWithoutStatutoryConfigsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutStatutoryConfigsCreatedInput = {
@@ -57626,6 +58055,7 @@ export type UserCreateWithoutStatutoryConfigsUpdatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutStatutoryConfigsUpdatedInput = {
@@ -57756,6 +58186,7 @@ export type UserUncheckedCreateWithoutStatutoryConfigsUpdatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutStatutoryConfigsUpdatedInput = {
@@ -57902,6 +58333,7 @@ export type UserUpdateWithoutStatutoryConfigsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStatutoryConfigsCreatedInput = {
@@ -58032,6 +58464,7 @@ export type UserUncheckedUpdateWithoutStatutoryConfigsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutStatutoryConfigsUpdatedInput = {
@@ -58173,6 +58606,7 @@ export type UserUpdateWithoutStatutoryConfigsUpdatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStatutoryConfigsUpdatedInput = {
@@ -58303,6 +58737,7 @@ export type UserUncheckedUpdateWithoutStatutoryConfigsUpdatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutPayrollRunsCreatedInput = {
@@ -58433,6 +58868,7 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
@@ -58563,6 +58999,7 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPayrollRunsCreatedInput = {
@@ -58698,6 +59135,7 @@ export type UserCreateWithoutPayrollRunsHrApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPayrollRunsHrApprovedInput = {
@@ -58828,6 +59266,7 @@ export type UserUncheckedCreateWithoutPayrollRunsHrApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPayrollRunsHrApprovedInput = {
@@ -58963,6 +59402,7 @@ export type UserCreateWithoutPayrollRunsFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPayrollRunsFinanceApprovedInput = {
@@ -59093,6 +59533,7 @@ export type UserUncheckedCreateWithoutPayrollRunsFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPayrollRunsFinanceApprovedInput = {
@@ -59228,6 +59669,7 @@ export type UserCreateWithoutPayrollRunsPaidInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutPayrollRunsPaidInput = {
@@ -59358,6 +59800,7 @@ export type UserUncheckedCreateWithoutPayrollRunsPaidInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutPayrollRunsPaidInput = {
@@ -59504,6 +59947,7 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
@@ -59634,6 +60078,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutPayrollRunsHrApprovedInput = {
@@ -59775,6 +60220,7 @@ export type UserUpdateWithoutPayrollRunsHrApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayrollRunsHrApprovedInput = {
@@ -59905,6 +60351,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsHrApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutPayrollRunsFinanceApprovedInput = {
@@ -60046,6 +60493,7 @@ export type UserUpdateWithoutPayrollRunsFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayrollRunsFinanceApprovedInput = {
@@ -60176,6 +60624,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsFinanceApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutPayrollRunsPaidInput = {
@@ -60317,6 +60766,7 @@ export type UserUpdateWithoutPayrollRunsPaidInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayrollRunsPaidInput = {
@@ -60447,6 +60897,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsPaidInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutRemittancesCreatedInput = {
@@ -60577,6 +61028,7 @@ export type UserCreateWithoutRemittancesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRemittancesCreatedInput = {
@@ -60707,6 +61159,7 @@ export type UserUncheckedCreateWithoutRemittancesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRemittancesCreatedInput = {
@@ -60842,6 +61295,7 @@ export type UserCreateWithoutRemittancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutRemittancesApprovedInput = {
@@ -60972,6 +61426,7 @@ export type UserUncheckedCreateWithoutRemittancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutRemittancesApprovedInput = {
@@ -61118,6 +61573,7 @@ export type UserUpdateWithoutRemittancesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemittancesCreatedInput = {
@@ -61248,6 +61704,7 @@ export type UserUncheckedUpdateWithoutRemittancesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutRemittancesApprovedInput = {
@@ -61389,6 +61846,7 @@ export type UserUpdateWithoutRemittancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemittancesApprovedInput = {
@@ -61519,6 +61977,7 @@ export type UserUncheckedUpdateWithoutRemittancesApprovedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAppraisalsReviewedInput = {
@@ -61649,6 +62108,7 @@ export type UserCreateWithoutAppraisalsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAppraisalsReviewedInput = {
@@ -61779,6 +62239,7 @@ export type UserUncheckedCreateWithoutAppraisalsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAppraisalsReviewedInput = {
@@ -61914,6 +62375,7 @@ export type UserCreateWithoutAppraisalsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutAppraisalsCreatedInput = {
@@ -62044,6 +62506,7 @@ export type UserUncheckedCreateWithoutAppraisalsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutAppraisalsCreatedInput = {
@@ -62190,6 +62653,7 @@ export type UserUpdateWithoutAppraisalsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppraisalsReviewedInput = {
@@ -62320,6 +62784,7 @@ export type UserUncheckedUpdateWithoutAppraisalsReviewedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutAppraisalsCreatedInput = {
@@ -62461,6 +62926,7 @@ export type UserUpdateWithoutAppraisalsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAppraisalsCreatedInput = {
@@ -62591,6 +63057,7 @@ export type UserUncheckedUpdateWithoutAppraisalsCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutDisciplinaryCasesDecidedInput = {
@@ -62721,6 +63188,7 @@ export type UserCreateWithoutDisciplinaryCasesDecidedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutDisciplinaryCasesDecidedInput = {
@@ -62851,6 +63319,7 @@ export type UserUncheckedCreateWithoutDisciplinaryCasesDecidedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutDisciplinaryCasesDecidedInput = {
@@ -62986,6 +63455,7 @@ export type UserCreateWithoutDisciplinaryCasesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutDisciplinaryCasesCreatedInput = {
@@ -63116,6 +63586,7 @@ export type UserUncheckedCreateWithoutDisciplinaryCasesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutDisciplinaryCasesCreatedInput = {
@@ -63262,6 +63733,7 @@ export type UserUpdateWithoutDisciplinaryCasesDecidedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDisciplinaryCasesDecidedInput = {
@@ -63392,6 +63864,7 @@ export type UserUncheckedUpdateWithoutDisciplinaryCasesDecidedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutDisciplinaryCasesCreatedInput = {
@@ -63533,6 +64006,7 @@ export type UserUpdateWithoutDisciplinaryCasesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDisciplinaryCasesCreatedInput = {
@@ -63663,6 +64137,7 @@ export type UserUncheckedUpdateWithoutDisciplinaryCasesCreatedInput = {
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutOffboardingApprovedInput = {
@@ -63793,6 +64268,7 @@ export type UserCreateWithoutOffboardingApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseCreateNestedManyWithoutCreatedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutOffboardingApprovedInput = {
@@ -63923,6 +64399,7 @@ export type UserUncheckedCreateWithoutOffboardingApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedCreateNestedManyWithoutCreatedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutOffboardingApprovedInput = {
@@ -64058,6 +64535,7 @@ export type UserCreateWithoutOffboardingFinanceApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseCreateNestedManyWithoutCreatedByInput
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutOffboardingFinanceApprovedInput = {
@@ -64188,6 +64666,7 @@ export type UserUncheckedCreateWithoutOffboardingFinanceApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedCreateNestedManyWithoutCreatedByInput
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutOffboardingFinanceApprovedInput = {
@@ -64323,6 +64802,7 @@ export type UserCreateWithoutOffboardingCreatedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseCreateNestedManyWithoutCreatedByInput
   offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserUncheckedCreateWithoutOffboardingCreatedInput = {
@@ -64453,6 +64933,7 @@ export type UserUncheckedCreateWithoutOffboardingCreatedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedCreateNestedManyWithoutCreatedByInput
   offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedCreateNestedManyWithoutUpdatedByInput
 }
 
 export type UserCreateOrConnectWithoutOffboardingCreatedInput = {
@@ -64599,6 +65080,7 @@ export type UserUpdateWithoutOffboardingApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUpdateManyWithoutCreatedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOffboardingApprovedInput = {
@@ -64729,6 +65211,7 @@ export type UserUncheckedUpdateWithoutOffboardingApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedUpdateManyWithoutCreatedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutOffboardingFinanceApprovedInput = {
@@ -64870,6 +65353,7 @@ export type UserUpdateWithoutOffboardingFinanceApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUpdateManyWithoutCreatedByNestedInput
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOffboardingFinanceApprovedInput = {
@@ -65000,6 +65484,7 @@ export type UserUncheckedUpdateWithoutOffboardingFinanceApprovedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedUpdateManyWithoutCreatedByNestedInput
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUpsertWithoutOffboardingCreatedInput = {
@@ -65141,6 +65626,7 @@ export type UserUpdateWithoutOffboardingCreatedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUpdateManyWithoutCreatedByNestedInput
   offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOffboardingCreatedInput = {
@@ -65271,6 +65757,547 @@ export type UserUncheckedUpdateWithoutOffboardingCreatedInput = {
   disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedUpdateManyWithoutCreatedByNestedInput
   offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
   offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
+  boardKpiTargetsUpdated?: Prisma.BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserCreateWithoutBoardKpiTargetsUpdatedInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkCreateNestedManyWithoutRevokedByInput
+  employeeProfile?: Prisma.EmployeeCreateNestedOneWithoutUserInput
+  createdEmployees?: Prisma.EmployeeCreateNestedManyWithoutCreatedByInput
+  updatedEmployees?: Prisma.EmployeeCreateNestedManyWithoutUpdatedByInput
+  guarantorsVerified?: Prisma.EmployeeGuarantorCreateNestedManyWithoutVerifiedByInput
+  guarantorsCreated?: Prisma.EmployeeGuarantorCreateNestedManyWithoutCreatedByInput
+  kycDocumentsVerified?: Prisma.EmployeeKycDocumentCreateNestedManyWithoutVerifiedByInput
+  kycDocumentsCreated?: Prisma.EmployeeKycDocumentCreateNestedManyWithoutCreatedByInput
+  requisitionsCreated?: Prisma.JobRequisitionCreateNestedManyWithoutCreatedByInput
+  requisitionsReviewed?: Prisma.JobRequisitionCreateNestedManyWithoutReviewedByInput
+  requisitionsApproved?: Prisma.JobRequisitionCreateNestedManyWithoutApprovedByInput
+  candidatesCreated?: Prisma.JobCandidateCreateNestedManyWithoutCreatedByInput
+  attendancesRecorded?: Prisma.ShiftAttendanceCreateNestedManyWithoutRecordedByInput
+  attendancesApproved?: Prisma.ShiftAttendanceCreateNestedManyWithoutApprovedByInput
+  pieceRateSheetsCreated?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutCreatedByInput
+  pieceRateSheetsApproved?: Prisma.PieceRateWorkSheetCreateNestedManyWithoutApprovedByInput
+  leaveRequestsHodReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutHodReviewerInput
+  leaveRequestsHrReviewed?: Prisma.LeaveRequestCreateNestedManyWithoutHrReviewerInput
+  leaveRequestsApproved?: Prisma.LeaveRequestCreateNestedManyWithoutApprovedByInput
+  leaveRequestsCreated?: Prisma.LeaveRequestCreateNestedManyWithoutCreatedByInput
+  staffLoansApproved?: Prisma.StaffLoanCreateNestedManyWithoutApprovedByInput
+  staffLoansFinanceApproved?: Prisma.StaffLoanCreateNestedManyWithoutFinanceApprovedByInput
+  staffLoansCreated?: Prisma.StaffLoanCreateNestedManyWithoutCreatedByInput
+  loanRepaymentsRecorded?: Prisma.StaffLoanRepaymentCreateNestedManyWithoutRecordedByInput
+  statutoryConfigsCreated?: Prisma.PayrollStatutoryConfigCreateNestedManyWithoutCreatedByInput
+  statutoryConfigsUpdated?: Prisma.PayrollStatutoryConfigCreateNestedManyWithoutUpdatedByInput
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatedByInput
+  payrollRunsHrApproved?: Prisma.PayrollRunCreateNestedManyWithoutHrApprovedByInput
+  payrollRunsFinanceApproved?: Prisma.PayrollRunCreateNestedManyWithoutFinanceApprovedByInput
+  payrollRunsPaid?: Prisma.PayrollRunCreateNestedManyWithoutPaidByInput
+  remittancesCreated?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutCreatedByInput
+  remittancesApproved?: Prisma.PayrollStatutoryRemittanceCreateNestedManyWithoutApprovedByInput
+  appraisalsReviewed?: Prisma.PerformanceAppraisalCreateNestedManyWithoutReviewerInput
+  appraisalsCreated?: Prisma.PerformanceAppraisalCreateNestedManyWithoutCreatedByInput
+  disciplinaryCasesDecided?: Prisma.DisciplinaryCaseCreateNestedManyWithoutDecidedByInput
+  disciplinaryCasesCreated?: Prisma.DisciplinaryCaseCreateNestedManyWithoutCreatedByInput
+  offboardingApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutApprovedByInput
+  offboardingFinanceApproved?: Prisma.OffboardingCaseCreateNestedManyWithoutFinanceApprovedByInput
+  offboardingCreated?: Prisma.OffboardingCaseCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutBoardKpiTargetsUpdatedInput = {
+  id?: string
+  staffCode: string
+  fullName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  mustChangePassword?: boolean
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutRequestedByInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedCreateNestedManyWithoutDecidedByInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedCreateNestedManyWithoutApprovedByInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedCreateNestedManyWithoutCreatedByInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCountedByInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApprovedByInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedCreateNestedManyWithoutApprovedByInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  createdDispatches?: Prisma.DispatchUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedCreateNestedManyWithoutRecordedByInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutExpenseByInput
+  approvedExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedCreateNestedManyWithoutRecordedByInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedCreateNestedManyWithoutRegisteredByInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedCreateNestedManyWithoutPostedByInput
+  managedInvestments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutManagedByInput
+  createdFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedFxRates?: Prisma.FxRateUncheckedCreateNestedManyWithoutApprovedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutVerifiedByInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedCreateNestedManyWithoutRecordedByInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedCreateNestedManyWithoutCustodianInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedCreateNestedManyWithoutCreatedByInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedCreateNestedManyWithoutRecordedByInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedCreateNestedOneWithoutUserInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedCreateNestedManyWithoutGeneratedByInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedCreateNestedManyWithoutAppointedByInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedCreateNestedManyWithoutApprovedByInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedCreateNestedManyWithoutApprovedByInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutRecordedByInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedCreateNestedManyWithoutApprovedByInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedCreateNestedManyWithoutAdministeredByInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedCreateNestedManyWithoutApprovedByInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutPostedByInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutSoftClosedByInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedCreateNestedManyWithoutHardLockedByInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutApprovedByInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedCreateNestedManyWithoutCreatedByInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedCreateNestedManyWithoutImportedByInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedCreateNestedManyWithoutProcessedByInput
+  createdVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedCreateNestedManyWithoutApprovedByInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedCreateNestedManyWithoutApprovedByInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedCreateNestedManyWithoutApprovedByInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedCreateNestedManyWithoutRevokedByInput
+  employeeProfile?: Prisma.EmployeeUncheckedCreateNestedOneWithoutUserInput
+  createdEmployees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedEmployees?: Prisma.EmployeeUncheckedCreateNestedManyWithoutUpdatedByInput
+  guarantorsVerified?: Prisma.EmployeeGuarantorUncheckedCreateNestedManyWithoutVerifiedByInput
+  guarantorsCreated?: Prisma.EmployeeGuarantorUncheckedCreateNestedManyWithoutCreatedByInput
+  kycDocumentsVerified?: Prisma.EmployeeKycDocumentUncheckedCreateNestedManyWithoutVerifiedByInput
+  kycDocumentsCreated?: Prisma.EmployeeKycDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  requisitionsCreated?: Prisma.JobRequisitionUncheckedCreateNestedManyWithoutCreatedByInput
+  requisitionsReviewed?: Prisma.JobRequisitionUncheckedCreateNestedManyWithoutReviewedByInput
+  requisitionsApproved?: Prisma.JobRequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  candidatesCreated?: Prisma.JobCandidateUncheckedCreateNestedManyWithoutCreatedByInput
+  attendancesRecorded?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutRecordedByInput
+  attendancesApproved?: Prisma.ShiftAttendanceUncheckedCreateNestedManyWithoutApprovedByInput
+  pieceRateSheetsCreated?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutCreatedByInput
+  pieceRateSheetsApproved?: Prisma.PieceRateWorkSheetUncheckedCreateNestedManyWithoutApprovedByInput
+  leaveRequestsHodReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutHodReviewerInput
+  leaveRequestsHrReviewed?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutHrReviewerInput
+  leaveRequestsApproved?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  leaveRequestsCreated?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutCreatedByInput
+  staffLoansApproved?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutApprovedByInput
+  staffLoansFinanceApproved?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutFinanceApprovedByInput
+  staffLoansCreated?: Prisma.StaffLoanUncheckedCreateNestedManyWithoutCreatedByInput
+  loanRepaymentsRecorded?: Prisma.StaffLoanRepaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  statutoryConfigsCreated?: Prisma.PayrollStatutoryConfigUncheckedCreateNestedManyWithoutCreatedByInput
+  statutoryConfigsUpdated?: Prisma.PayrollStatutoryConfigUncheckedCreateNestedManyWithoutUpdatedByInput
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatedByInput
+  payrollRunsHrApproved?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutHrApprovedByInput
+  payrollRunsFinanceApproved?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutFinanceApprovedByInput
+  payrollRunsPaid?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutPaidByInput
+  remittancesCreated?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutCreatedByInput
+  remittancesApproved?: Prisma.PayrollStatutoryRemittanceUncheckedCreateNestedManyWithoutApprovedByInput
+  appraisalsReviewed?: Prisma.PerformanceAppraisalUncheckedCreateNestedManyWithoutReviewerInput
+  appraisalsCreated?: Prisma.PerformanceAppraisalUncheckedCreateNestedManyWithoutCreatedByInput
+  disciplinaryCasesDecided?: Prisma.DisciplinaryCaseUncheckedCreateNestedManyWithoutDecidedByInput
+  disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedCreateNestedManyWithoutCreatedByInput
+  offboardingApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutApprovedByInput
+  offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutFinanceApprovedByInput
+  offboardingCreated?: Prisma.OffboardingCaseUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutBoardKpiTargetsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedCreateWithoutBoardKpiTargetsUpdatedInput>
+}
+
+export type UserUpsertWithoutBoardKpiTargetsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedUpdateWithoutBoardKpiTargetsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedCreateWithoutBoardKpiTargetsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBoardKpiTargetsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBoardKpiTargetsUpdatedInput, Prisma.UserUncheckedUpdateWithoutBoardKpiTargetsUpdatedInput>
+}
+
+export type UserUpdateWithoutBoardKpiTargetsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUpdateManyWithoutRevokedByNestedInput
+  employeeProfile?: Prisma.EmployeeUpdateOneWithoutUserNestedInput
+  createdEmployees?: Prisma.EmployeeUpdateManyWithoutCreatedByNestedInput
+  updatedEmployees?: Prisma.EmployeeUpdateManyWithoutUpdatedByNestedInput
+  guarantorsVerified?: Prisma.EmployeeGuarantorUpdateManyWithoutVerifiedByNestedInput
+  guarantorsCreated?: Prisma.EmployeeGuarantorUpdateManyWithoutCreatedByNestedInput
+  kycDocumentsVerified?: Prisma.EmployeeKycDocumentUpdateManyWithoutVerifiedByNestedInput
+  kycDocumentsCreated?: Prisma.EmployeeKycDocumentUpdateManyWithoutCreatedByNestedInput
+  requisitionsCreated?: Prisma.JobRequisitionUpdateManyWithoutCreatedByNestedInput
+  requisitionsReviewed?: Prisma.JobRequisitionUpdateManyWithoutReviewedByNestedInput
+  requisitionsApproved?: Prisma.JobRequisitionUpdateManyWithoutApprovedByNestedInput
+  candidatesCreated?: Prisma.JobCandidateUpdateManyWithoutCreatedByNestedInput
+  attendancesRecorded?: Prisma.ShiftAttendanceUpdateManyWithoutRecordedByNestedInput
+  attendancesApproved?: Prisma.ShiftAttendanceUpdateManyWithoutApprovedByNestedInput
+  pieceRateSheetsCreated?: Prisma.PieceRateWorkSheetUpdateManyWithoutCreatedByNestedInput
+  pieceRateSheetsApproved?: Prisma.PieceRateWorkSheetUpdateManyWithoutApprovedByNestedInput
+  leaveRequestsHodReviewed?: Prisma.LeaveRequestUpdateManyWithoutHodReviewerNestedInput
+  leaveRequestsHrReviewed?: Prisma.LeaveRequestUpdateManyWithoutHrReviewerNestedInput
+  leaveRequestsApproved?: Prisma.LeaveRequestUpdateManyWithoutApprovedByNestedInput
+  leaveRequestsCreated?: Prisma.LeaveRequestUpdateManyWithoutCreatedByNestedInput
+  staffLoansApproved?: Prisma.StaffLoanUpdateManyWithoutApprovedByNestedInput
+  staffLoansFinanceApproved?: Prisma.StaffLoanUpdateManyWithoutFinanceApprovedByNestedInput
+  staffLoansCreated?: Prisma.StaffLoanUpdateManyWithoutCreatedByNestedInput
+  loanRepaymentsRecorded?: Prisma.StaffLoanRepaymentUpdateManyWithoutRecordedByNestedInput
+  statutoryConfigsCreated?: Prisma.PayrollStatutoryConfigUpdateManyWithoutCreatedByNestedInput
+  statutoryConfigsUpdated?: Prisma.PayrollStatutoryConfigUpdateManyWithoutUpdatedByNestedInput
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatedByNestedInput
+  payrollRunsHrApproved?: Prisma.PayrollRunUpdateManyWithoutHrApprovedByNestedInput
+  payrollRunsFinanceApproved?: Prisma.PayrollRunUpdateManyWithoutFinanceApprovedByNestedInput
+  payrollRunsPaid?: Prisma.PayrollRunUpdateManyWithoutPaidByNestedInput
+  remittancesCreated?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutCreatedByNestedInput
+  remittancesApproved?: Prisma.PayrollStatutoryRemittanceUpdateManyWithoutApprovedByNestedInput
+  appraisalsReviewed?: Prisma.PerformanceAppraisalUpdateManyWithoutReviewerNestedInput
+  appraisalsCreated?: Prisma.PerformanceAppraisalUpdateManyWithoutCreatedByNestedInput
+  disciplinaryCasesDecided?: Prisma.DisciplinaryCaseUpdateManyWithoutDecidedByNestedInput
+  disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUpdateManyWithoutCreatedByNestedInput
+  offboardingApproved?: Prisma.OffboardingCaseUpdateManyWithoutApprovedByNestedInput
+  offboardingFinanceApproved?: Prisma.OffboardingCaseUpdateManyWithoutFinanceApprovedByNestedInput
+  offboardingCreated?: Prisma.OffboardingCaseUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBoardKpiTargetsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  staffCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutRequestedByNestedInput
+  decidedTickets?: Prisma.ApprovalTicketUncheckedUpdateManyWithoutDecidedByNestedInput
+  createdStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedStockPurchases?: Prisma.StockPurchaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedSupplierAdvances?: Prisma.SupplierAdvanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedCleaningLogs?: Prisma.DailyCleaningLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdTransfers?: Prisma.CleanProductTransferUncheckedUpdateManyWithoutCreatedByNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCountedByNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedReconciliations?: Prisma.StockReconciliationUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedCustomerPayments?: Prisma.CustomerPaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdDispatches?: Prisma.DispatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteSales?: Prisma.WasteSaleUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBankInstructions?: Prisma.BankInstructionUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedImprestTransactions?: Prisma.ImprestTransactionUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutExpenseByNestedInput
+  approvedExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCorporatePayables?: Prisma.CorporatePayableUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedPayableSettlements?: Prisma.PayableSettlementUncheckedUpdateManyWithoutRecordedByNestedInput
+  registeredFixedAssets?: Prisma.FixedAssetUncheckedUpdateManyWithoutRegisteredByNestedInput
+  postedDepreciations?: Prisma.FixedAssetDepreciationUncheckedUpdateManyWithoutPostedByNestedInput
+  managedInvestments?: Prisma.InvestmentUncheckedUpdateManyWithoutManagedByNestedInput
+  createdFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedClosingBalances?: Prisma.BankClosingBalanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedFxRates?: Prisma.FxRateUncheckedUpdateManyWithoutApprovedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verifiedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutVerifiedByNestedInput
+  powderMillingLogs?: Prisma.PowderMillingLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  imprestAccounts?: Prisma.ImprestAccountUncheckedUpdateManyWithoutCustodianNestedInput
+  uploadedExportDocuments?: Prisma.ExportDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdExportLedgerEntries?: Prisma.ExportLedgerUncheckedUpdateManyWithoutCreatedByNestedInput
+  recordedWasteNrvRates?: Prisma.ProductWasteNrvRateUncheckedUpdateManyWithoutRecordedByNestedInput
+  farmManagerProfile?: Prisma.FarmManagerUncheckedUpdateOneWithoutUserNestedInput
+  generatedFarmDailyReports?: Prisma.FarmDailyReportUncheckedUpdateManyWithoutGeneratedByNestedInput
+  appointedFarmManagers?: Prisma.FarmManagerUncheckedUpdateManyWithoutAppointedByNestedInput
+  createdFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFlockBatches?: Prisma.FlockBatchUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmInputTxs?: Prisma.FarmInputTransactionUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFeedMillingRuns?: Prisma.FeedMillingRunUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedDailyFlockLogs?: Prisma.DailyFlockLogUncheckedUpdateManyWithoutApprovedByNestedInput
+  recordedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutRecordedByNestedInput
+  approvedEggCollections?: Prisma.DailyEggCollectionUncheckedUpdateManyWithoutApprovedByNestedInput
+  administeredVaccinations?: Prisma.VaccinationScheduleUncheckedUpdateManyWithoutAdministeredByNestedInput
+  createdFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedFarmSaleOrders?: Prisma.FarmSaleOrderUncheckedUpdateManyWithoutApprovedByNestedInput
+  postedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutPostedByNestedInput
+  softClosedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutSoftClosedByNestedInput
+  hardLockedFiscalPeriods?: Prisma.FiscalPeriodUncheckedUpdateManyWithoutHardLockedByNestedInput
+  createdJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedJournalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutApprovedByNestedInput
+  recurringTemplates?: Prisma.RecurringJournalTemplateUncheckedUpdateManyWithoutCreatedByNestedInput
+  bankStatementImports?: Prisma.BankStatementImportUncheckedUpdateManyWithoutImportedByNestedInput
+  processedBankFeedLines?: Prisma.BankStatementFeedLineUncheckedUpdateManyWithoutProcessedByNestedInput
+  createdVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorBills?: Prisma.VendorBillUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorPayments?: Prisma.VendorBillPaymentUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedVendorCredits?: Prisma.VendorCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedAccountingInvoices?: Prisma.AccountingInvoiceUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdInvoiceReceipts?: Prisma.AccountingInvoiceReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedCustomerCredits?: Prisma.CustomerCreditNoteUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput
+  approvedBudgets?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedSharedDocumentLinks?: Prisma.SharedDocumentLinkUncheckedUpdateManyWithoutRevokedByNestedInput
+  employeeProfile?: Prisma.EmployeeUncheckedUpdateOneWithoutUserNestedInput
+  createdEmployees?: Prisma.EmployeeUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedEmployees?: Prisma.EmployeeUncheckedUpdateManyWithoutUpdatedByNestedInput
+  guarantorsVerified?: Prisma.EmployeeGuarantorUncheckedUpdateManyWithoutVerifiedByNestedInput
+  guarantorsCreated?: Prisma.EmployeeGuarantorUncheckedUpdateManyWithoutCreatedByNestedInput
+  kycDocumentsVerified?: Prisma.EmployeeKycDocumentUncheckedUpdateManyWithoutVerifiedByNestedInput
+  kycDocumentsCreated?: Prisma.EmployeeKycDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  requisitionsCreated?: Prisma.JobRequisitionUncheckedUpdateManyWithoutCreatedByNestedInput
+  requisitionsReviewed?: Prisma.JobRequisitionUncheckedUpdateManyWithoutReviewedByNestedInput
+  requisitionsApproved?: Prisma.JobRequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  candidatesCreated?: Prisma.JobCandidateUncheckedUpdateManyWithoutCreatedByNestedInput
+  attendancesRecorded?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutRecordedByNestedInput
+  attendancesApproved?: Prisma.ShiftAttendanceUncheckedUpdateManyWithoutApprovedByNestedInput
+  pieceRateSheetsCreated?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutCreatedByNestedInput
+  pieceRateSheetsApproved?: Prisma.PieceRateWorkSheetUncheckedUpdateManyWithoutApprovedByNestedInput
+  leaveRequestsHodReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutHodReviewerNestedInput
+  leaveRequestsHrReviewed?: Prisma.LeaveRequestUncheckedUpdateManyWithoutHrReviewerNestedInput
+  leaveRequestsApproved?: Prisma.LeaveRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  leaveRequestsCreated?: Prisma.LeaveRequestUncheckedUpdateManyWithoutCreatedByNestedInput
+  staffLoansApproved?: Prisma.StaffLoanUncheckedUpdateManyWithoutApprovedByNestedInput
+  staffLoansFinanceApproved?: Prisma.StaffLoanUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
+  staffLoansCreated?: Prisma.StaffLoanUncheckedUpdateManyWithoutCreatedByNestedInput
+  loanRepaymentsRecorded?: Prisma.StaffLoanRepaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  statutoryConfigsCreated?: Prisma.PayrollStatutoryConfigUncheckedUpdateManyWithoutCreatedByNestedInput
+  statutoryConfigsUpdated?: Prisma.PayrollStatutoryConfigUncheckedUpdateManyWithoutUpdatedByNestedInput
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatedByNestedInput
+  payrollRunsHrApproved?: Prisma.PayrollRunUncheckedUpdateManyWithoutHrApprovedByNestedInput
+  payrollRunsFinanceApproved?: Prisma.PayrollRunUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
+  payrollRunsPaid?: Prisma.PayrollRunUncheckedUpdateManyWithoutPaidByNestedInput
+  remittancesCreated?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  remittancesApproved?: Prisma.PayrollStatutoryRemittanceUncheckedUpdateManyWithoutApprovedByNestedInput
+  appraisalsReviewed?: Prisma.PerformanceAppraisalUncheckedUpdateManyWithoutReviewerNestedInput
+  appraisalsCreated?: Prisma.PerformanceAppraisalUncheckedUpdateManyWithoutCreatedByNestedInput
+  disciplinaryCasesDecided?: Prisma.DisciplinaryCaseUncheckedUpdateManyWithoutDecidedByNestedInput
+  disciplinaryCasesCreated?: Prisma.DisciplinaryCaseUncheckedUpdateManyWithoutCreatedByNestedInput
+  offboardingApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutApprovedByNestedInput
+  offboardingFinanceApproved?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutFinanceApprovedByNestedInput
+  offboardingCreated?: Prisma.OffboardingCaseUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -65393,6 +66420,7 @@ export type UserCountOutputType = {
   offboardingApproved: number
   offboardingFinanceApproved: number
   offboardingCreated: number
+  boardKpiTargetsUpdated: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -65510,6 +66538,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   offboardingApproved?: boolean | UserCountOutputTypeCountOffboardingApprovedArgs
   offboardingFinanceApproved?: boolean | UserCountOutputTypeCountOffboardingFinanceApprovedArgs
   offboardingCreated?: boolean | UserCountOutputTypeCountOffboardingCreatedArgs
+  boardKpiTargetsUpdated?: boolean | UserCountOutputTypeCountBoardKpiTargetsUpdatedArgs
 }
 
 /**
@@ -66320,6 +67349,13 @@ export type UserCountOutputTypeCountOffboardingCreatedArgs<ExtArgs extends runti
   where?: Prisma.OffboardingCaseWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBoardKpiTargetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BoardKpiTargetWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -66450,6 +67486,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   offboardingApproved?: boolean | Prisma.User$offboardingApprovedArgs<ExtArgs>
   offboardingFinanceApproved?: boolean | Prisma.User$offboardingFinanceApprovedArgs<ExtArgs>
   offboardingCreated?: boolean | Prisma.User$offboardingCreatedArgs<ExtArgs>
+  boardKpiTargetsUpdated?: boolean | Prisma.User$boardKpiTargetsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -66616,6 +67653,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   offboardingApproved?: boolean | Prisma.User$offboardingApprovedArgs<ExtArgs>
   offboardingFinanceApproved?: boolean | Prisma.User$offboardingFinanceApprovedArgs<ExtArgs>
   offboardingCreated?: boolean | Prisma.User$offboardingCreatedArgs<ExtArgs>
+  boardKpiTargetsUpdated?: boolean | Prisma.User$boardKpiTargetsUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -66740,6 +67778,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     offboardingApproved: Prisma.$OffboardingCasePayload<ExtArgs>[]
     offboardingFinanceApproved: Prisma.$OffboardingCasePayload<ExtArgs>[]
     offboardingCreated: Prisma.$OffboardingCasePayload<ExtArgs>[]
+    boardKpiTargetsUpdated: Prisma.$BoardKpiTargetPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -67275,6 +68314,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   offboardingApproved<T extends Prisma.User$offboardingApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$offboardingApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OffboardingCasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   offboardingFinanceApproved<T extends Prisma.User$offboardingFinanceApprovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$offboardingFinanceApprovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OffboardingCasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   offboardingCreated<T extends Prisma.User$offboardingCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$offboardingCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OffboardingCasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  boardKpiTargetsUpdated<T extends Prisma.User$boardKpiTargetsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$boardKpiTargetsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardKpiTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -70480,6 +71520,30 @@ export type User$offboardingCreatedArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.OffboardingCaseScalarFieldEnum | Prisma.OffboardingCaseScalarFieldEnum[]
+}
+
+/**
+ * User.boardKpiTargetsUpdated
+ */
+export type User$boardKpiTargetsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardKpiTarget
+   */
+  select?: Prisma.BoardKpiTargetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BoardKpiTarget
+   */
+  omit?: Prisma.BoardKpiTargetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoardKpiTargetInclude<ExtArgs> | null
+  where?: Prisma.BoardKpiTargetWhereInput
+  orderBy?: Prisma.BoardKpiTargetOrderByWithRelationInput | Prisma.BoardKpiTargetOrderByWithRelationInput[]
+  cursor?: Prisma.BoardKpiTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BoardKpiTargetScalarFieldEnum | Prisma.BoardKpiTargetScalarFieldEnum[]
 }
 
 /**

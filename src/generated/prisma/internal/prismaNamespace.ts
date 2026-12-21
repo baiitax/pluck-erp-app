@@ -490,7 +490,8 @@ export const ModelName = {
   PayrollStatutoryRemittance: 'PayrollStatutoryRemittance',
   PerformanceAppraisal: 'PerformanceAppraisal',
   DisciplinaryCase: 'DisciplinaryCase',
-  OffboardingCase: 'OffboardingCase'
+  OffboardingCase: 'OffboardingCase',
+  BoardKpiTarget: 'BoardKpiTarget'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -506,7 +507,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase" | "boardKpiTarget"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7466,6 +7467,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BoardKpiTarget: {
+      payload: Prisma.$BoardKpiTargetPayload<ExtArgs>
+      fields: Prisma.BoardKpiTargetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BoardKpiTargetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BoardKpiTargetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        findFirst: {
+          args: Prisma.BoardKpiTargetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BoardKpiTargetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        findMany: {
+          args: Prisma.BoardKpiTargetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>[]
+        }
+        create: {
+          args: Prisma.BoardKpiTargetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        createMany: {
+          args: Prisma.BoardKpiTargetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BoardKpiTargetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>[]
+        }
+        delete: {
+          args: Prisma.BoardKpiTargetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        update: {
+          args: Prisma.BoardKpiTargetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        deleteMany: {
+          args: Prisma.BoardKpiTargetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BoardKpiTargetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BoardKpiTargetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>[]
+        }
+        upsert: {
+          args: Prisma.BoardKpiTargetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoardKpiTargetPayload>
+        }
+        aggregate: {
+          args: Prisma.BoardKpiTargetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBoardKpiTarget>
+        }
+        groupBy: {
+          args: Prisma.BoardKpiTargetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BoardKpiTargetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BoardKpiTargetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BoardKpiTargetCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -9619,6 +9694,33 @@ export const OffboardingCaseScalarFieldEnum = {
 export type OffboardingCaseScalarFieldEnum = (typeof OffboardingCaseScalarFieldEnum)[keyof typeof OffboardingCaseScalarFieldEnum]
 
 
+export const BoardKpiTargetScalarFieldEnum = {
+  id: 'id',
+  metricKey: 'metricKey',
+  category: 'category',
+  label: 'label',
+  description: 'description',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  fiscalYear: 'fiscalYear',
+  direction: 'direction',
+  unit: 'unit',
+  targetValue: 'targetValue',
+  warningThreshold: 'warningThreshold',
+  criticalThreshold: 'criticalThreshold',
+  bandUpperTarget: 'bandUpperTarget',
+  boardResolutionRef: 'boardResolutionRef',
+  notes: 'notes',
+  isActive: 'isActive',
+  version: 'version',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BoardKpiTargetScalarFieldEnum = (typeof BoardKpiTargetScalarFieldEnum)[keyof typeof BoardKpiTargetScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -10773,6 +10875,34 @@ export type ListEnumOffboardingStatusFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'KpiTargetDirection'
+ */
+export type EnumKpiTargetDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KpiTargetDirection'>
+    
+
+
+/**
+ * Reference to a field of type 'KpiTargetDirection[]'
+ */
+export type ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KpiTargetDirection[]'>
+    
+
+
+/**
+ * Reference to a field of type 'KpiTargetUnit'
+ */
+export type EnumKpiTargetUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KpiTargetUnit'>
+    
+
+
+/**
+ * Reference to a field of type 'KpiTargetUnit[]'
+ */
+export type ListEnumKpiTargetUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KpiTargetUnit[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -11030,6 +11160,7 @@ export type GlobalOmitConfig = {
   performanceAppraisal?: Prisma.PerformanceAppraisalOmit
   disciplinaryCase?: Prisma.DisciplinaryCaseOmit
   offboardingCase?: Prisma.OffboardingCaseOmit
+  boardKpiTarget?: Prisma.BoardKpiTargetOmit
 }
 
 /* Types for Logging */

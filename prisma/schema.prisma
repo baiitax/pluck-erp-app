@@ -451,6 +451,7 @@ model User {
   offboardingApproved         OffboardingCase[]            @relation("OffboardingApprovedBy")
   offboardingFinanceApproved  OffboardingCase[]            @relation("OffboardingFinanceApprovedBy")
   offboardingCreated          OffboardingCase[]            @relation("OffboardingCreatedBy")
+  boardKpiTargetsUpdated      BoardKpiTarget[]             @relation("BoardKpiTargetUpdatedBy")
 
   @@index([role, isActive])
   @@map("users")
@@ -1712,6 +1713,7 @@ model FarmSite {
   employees           Employee[]                     @relation("EmployeeFarmSite")
   jobRequisitions     JobRequisition[]               @relation("RequisitionFarmSite")
   pieceRateSheets     PieceRateWorkSheet[]           @relation("PieceRateFarmSite")
+  boardKpiTargets     BoardKpiTarget[]               @relation("BoardKpiTargetFarmSite")
 
   @@index([isActive])
   @@map("farm_sites")
@@ -4108,4 +4110,84 @@ model OffboardingCase {
   @@index([employeeId, status])
   @@index([status, lastWorkingDay])
   @@map("offboarding_cases")
+}
+
+// ----------------------------------------------------------------------------
+//  K. BOARD KPI TARGETS (0027) — the governance layer behind the CFO Control
+//  Center and Executive Command analytics suite.
+//
+//  ONE row per metric per scope: a group evergreen default (division NULL,
+//  farmSiteId NULL, fiscalYear NULL), a division default (division set),
+//  a site override (farmSiteId set), or a fiscal-year-specific variant
+//  (fiscalYear set). `resolveEffectiveTargets` picks the most specific active
+//  row: farmSiteId > division > group, and fiscalYear > evergreen.
+//
+//  Threshold order is enforced in PostgreSQL by three directional CHECKs —
+//  HIGHER_IS_BETTER: target >= warning >= critical; LOWER_IS_BETTER: the
+//  reverse; TARGET_BAND: critical <= warning <= target <= band_upper_target.
+// ----------------------------------------------------------------------------
+
+/// Which side of the target is good news.
+enum KpiTargetDirection {
+  HIGHER_IS_BETTER
+  LOWER_IS_BETTER
+  TARGET_BAND
+}
+
+/// The unit the three thresholds are expressed in.
+enum KpiTargetUnit {
+  PERCENT
+  DAYS
+  RATIO
+  MONTHS
+  USD
+  NGN
+}
+
+/// A single Board-approved KPI target with its watch and critical thresholds.
+model BoardKpiTarget {
+  id                  String             @id @default(uuid()) @db.Uuid
+  /// Stable machine key, e.g. CLEAN_MILLING_YIELD_PCT. Not a FK — the metric
+  /// catalogue lives in `services/analytics/board-targets-engine.ts`.
+  metricKey           String             @map("metric_key") @db.VarChar(64)
+  /// Reporting bucket the metric belongs to: AGRO_EXPORT | POULTRY_FARM |
+  /// WORKING_CAPITAL | GROUP_FINANCIAL (a plain varchar — no enum, so a new
+  /// category never needs a migration).
+  category            String             @db.VarChar(40)
+  label               String             @db.VarChar(120)
+  description         String             @db.VarChar(255)
+  /// NULL = group-wide (applies to every division).
+  division            BusinessDivision?  @map("division")
+  /// NULL = applies to all farm sites. Set = a single-site override.
+  farmSiteId          String?            @map("farm_site_id") @db.Uuid
+  /// NULL = evergreen. Set = this target applies to that fiscal year only.
+  fiscalYear          Int?               @map("fiscal_year")
+  direction           KpiTargetDirection @map("direction")
+  unit                KpiTargetUnit      @map("unit")
+  /// The Board target: at or beyond this value the metric is ON_TARGET.
+  targetValue         Decimal            @map("target_value") @db.Decimal(18, 4)
+  /// Crossing this value moves the metric from ON_TARGET to WATCH.
+  warningThreshold    Decimal            @map("warning_threshold") @db.Decimal(18, 4)
+  /// Crossing this value moves the metric from WATCH to BREACH.
+  criticalThreshold   Decimal            @map("critical_threshold") @db.Decimal(18, 4)
+  /// TARGET_BAND only: the upper bound of the acceptable band.
+  bandUpperTarget     Decimal?           @map("band_upper_target") @db.Decimal(18, 4)
+  /// Board resolution or memo the target was set under, e.g. BRD-2026-Q4-01.
+  boardResolutionRef  String             @map("board_resolution_ref") @db.VarChar(80)
+  notes               String?            @db.Text
+  isActive            Boolean            @default(true) @map("is_active")
+  version             Int                @default(1)
+  updatedById         String?            @map("updated_by_id") @db.Uuid
+  createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  farmSite  FarmSite? @relation("BoardKpiTargetFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  updatedBy User?     @relation("BoardKpiTargetUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([metricKey, isActive])
+  @@index([category, isActive])
+  @@index([division, isActive])
+  @@index([farmSiteId, isActive])
+  @@index([fiscalYear])
+  @@map("board_kpi_targets")
 }

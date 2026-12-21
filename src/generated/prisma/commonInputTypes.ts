@@ -1738,6 +1738,40 @@ export type EnumOffboardingStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumOffboardingStatusFilter<$PrismaModel>
 }
 
+export type EnumKpiTargetDirectionFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetDirection | Prisma.EnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel> | $Enums.KpiTargetDirection
+}
+
+export type EnumKpiTargetUnitFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetUnit | Prisma.EnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel> | $Enums.KpiTargetUnit
+}
+
+export type EnumKpiTargetDirectionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetDirection | Prisma.EnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetDirectionWithAggregatesFilter<$PrismaModel> | $Enums.KpiTargetDirection
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel>
+}
+
+export type EnumKpiTargetUnitWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetUnit | Prisma.EnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetUnitWithAggregatesFilter<$PrismaModel> | $Enums.KpiTargetUnit
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -3415,6 +3449,40 @@ export type NestedEnumOffboardingStatusWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOffboardingStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOffboardingStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumKpiTargetDirectionFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetDirection | Prisma.EnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel> | $Enums.KpiTargetDirection
+}
+
+export type NestedEnumKpiTargetUnitFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetUnit | Prisma.EnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel> | $Enums.KpiTargetUnit
+}
+
+export type NestedEnumKpiTargetDirectionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetDirection | Prisma.EnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetDirection[] | Prisma.ListEnumKpiTargetDirectionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetDirectionWithAggregatesFilter<$PrismaModel> | $Enums.KpiTargetDirection
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKpiTargetDirectionFilter<$PrismaModel>
+}
+
+export type NestedEnumKpiTargetUnitWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KpiTargetUnit | Prisma.EnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  in?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KpiTargetUnit[] | Prisma.ListEnumKpiTargetUnitFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKpiTargetUnitWithAggregatesFilter<$PrismaModel> | $Enums.KpiTargetUnit
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
 }
 
 

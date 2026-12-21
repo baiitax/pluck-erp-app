@@ -1,137 +1,369 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LuArrowRight, LuArrowUpRight, LuChartNoAxesCombined, LuLandmark, LuLayers3, LuScale, LuWallet } from 'react-icons/lu';
-import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
-import ExecutiveAccountingSchedules from '@/components/cfo/ExecutiveAccountingSchedules';
-import { hasIncompleteBankEvidence } from '@/lib/executive-accounting';
-import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import { LuArrowRight } from 'react-icons/lu';
+
+import AnalyticalKpiGrid from '@/components/analytics/AnalyticalKpiGrid';
+import AnalyticsMasthead from '@/components/analytics/AnalyticsMasthead';
+import InstitutionalChartFrame from '@/components/analytics/InstitutionalChartFrame';
+import { PoultrySiteBars, VarianceWaterfall } from '@/components/analytics/InstitutionalCharts';
+import SimulatorPanel from '@/components/analytics/SimulatorPanel';
+import { ContainerStackTable, CrateCostBreakdownTable, PoultryMatrixTable } from '@/components/analytics/AnalyticsSchedules';
 import DivisionSegmentedControl, { type DivisionView } from '@/components/cfo/DivisionSegmentedControl';
-import FarmDivisionBand from '@/components/cfo/FarmDivisionBand';
-import FarmValuationCard from '@/components/cfo/FarmValuationCard';
+import FinancialFailSafe from '@/components/cfo/FinancialFailSafe';
+import PeriodFilterBar from '@/components/cfo/PeriodFilterBar';
+import { db } from '@/lib/db';
 import { runQuery } from '@/lib/data-result';
-import { Decimal, kgFormat, moneyNGN, toDecimal } from '@/lib/money';
-import { defaultYearFor, parseSeason, parseYear, resolvePeriod, yearOptions } from '@/lib/period';
-import { getControlCenterDataResilient, type ControlCenterData } from '@/lib/queries/control-center';
+import { defaultYearFor, parseSeason, parseYear, yearOptions } from '@/lib/period';
 import { requireFinanceOrRedirect } from '@/lib/session';
-import { getExecutiveActions, type ExecutiveAction } from '@/services/executive-actions';
+import {
+  buildExecutiveCommand,
+  loadAnalyticsContext,
+} from '@/services/analytics/cfo-executive-analytics';
+import { loadBoardKpiTargets } from '@/services/analytics/board-targets-engine';
 
-export const metadata: Metadata = { title: 'Executive Dashboard' };
+export const metadata: Metadata = { title: 'Executive Command Dashboard' };
 
-/**
- * The control center runs ~48 statements across six engines. A cold Neon
- * compute can add a few seconds, so the route gets headroom rather than being
- * cut off mid-render (which the user would see as a failed page, not a slow one).
- */
 export const maxDuration = 30;
 
-const card = 'min-w-0 rounded-2xl border border-slate-200 bg-white shadow-[0_2px_14px_rgba(15,23,42,0.04)] print:break-inside-avoid print:rounded-none print:border-slate-400 print:shadow-none';
-const money = (value: string) => moneyNGN(value, { code: false });
+const pct = (v: string | null) => (v === null ? '—' : `${v}%`);
+const ngn = (v: string) => {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  return `${n < 0 ? '−' : ''}₦${Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+};
+const usd = (v: string) => `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 
-export default async function ExecutiveDashboard({ searchParams }: { searchParams: Promise<{ season?: string; year?: string; division?: string }> }) {
-  await requireFinanceOrRedirect();
+export default async function ExecutiveDashboard({
+  searchParams,
+}: {
+  searchParams: Promise<{ season?: string; year?: string; division?: string }>;
+}) {
+  const session = await requireFinanceOrRedirect();
   const params = await searchParams;
-  const division: DivisionView = params.division === 'POULTRY_FARM' ? 'POULTRY_FARM' : params.division === 'AGRO_EXPORT' ? 'AGRO_EXPORT' : 'CONSOLIDATED';
+  const division: DivisionView =
+    params.division === 'POULTRY_FARM' ? 'POULTRY_FARM' : params.division === 'AGRO_EXPORT' ? 'AGRO_EXPORT' : 'CONSOLIDATED';
   const season = parseSeason(params.season);
   const year = parseYear(params.year, defaultYearFor(season));
-  const period = resolvePeriod(season, year);
-  const [result, actions] = await Promise.all([
-    runQuery(() => getControlCenterDataResilient(season, year), 'ExecutiveDashboard'),
-    getExecutiveActions(),
-  ]);
-  return <div className="space-y-5 text-slate-900">
-    <header className="obsidian overflow-hidden rounded-2xl print:rounded-none print:border print:border-slate-400 print:bg-white print:text-black">
-      <div className="grid gap-5 p-5 sm:p-7 xl:grid-cols-[1fr_auto] xl:items-end">
-        <div><div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#00BC60] print:text-black"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.18)] print:hidden" />Pluck Agro Allied Limited <span className="text-white/40 print:text-black">/</span> Executive intelligence</div>
-          <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em] sm:text-[28px]">Decision overview</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 print:text-black">Financial position, operating performance and the decisions requiring attention — in one place.</p>
-          <p className="num mt-4 text-[11px] font-medium tracking-[0.02em] text-[#00BC60] print:text-black">{period.label} <span className="mx-2 text-white/40">·</span> NGN reporting <span className="mx-2 text-white/40">·</span> Director / CFO</p>
-        </div>
-        <div className="flex flex-col items-end gap-2 print:hidden">
-          <DivisionSegmentedControl value={division} />
-          <div className="rounded-xl bg-white p-1.5 shadow-sm"><PeriodFilterBar season={season} year={year} years={yearOptions(new Date().getUTCFullYear(), 2023)} /></div>
-        </div>
-      </div>
-      <div className="num flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 bg-white/[0.04] px-5 py-2.5 text-[11px] text-slate-300 sm:px-7 print:border-slate-300 print:text-black">
-        <span>Period: {period.start.toISOString().slice(0, 10)} to {period.lastDay.toISOString().slice(0, 10)}</span>
-        <span>Reporting date: {period.reportingDate.toISOString().slice(0, 10)}</span>
-        <span>Source: ERP financial engines</span>
-      </div>
-    </header>
-    <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950"><strong>Decision-use caution:</strong> Independent reconciliation is outstanding. Existing source engines use different date cutoffs for some balances and period movements; figures are not a certified statement. Confirm cash snapshots, FX dates and ledger completeness before acting.</div>
-    {division === 'POULTRY_FARM' && result.ok && <FarmDivisionBand data={result.data} season={season} year={year} href="/finance/farm-house" />}
-    {result.ok && <FarmValuationCard data={result.data} season={season} year={year} href="/finance/farm-house" />}
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDE3DA] bg-white px-4 py-2.5 print:hidden">
-      <p className="text-[11.5px] text-[#5F6B57]">
-        Poultry division master data and farm records — create, edit and retire from the Director dashboard.
-      </p>
-      <Link href="/dashboard/executive/farm-records" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#0C8838] px-3 text-[11.5px] font-bold text-white hover:bg-[#0A6B2C]">
-        Open Farm Records (CRUD) <LuArrowRight aria-hidden />
-      </Link>
-    </div>
-    {!result.ok ? <FinancialFailSafe
-      source="The Executive Dashboard"
-      detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}
-      onRetryHref={`/dashboard/executive?season=${season}&year=${year}`}
-    /> : <ExecutiveContent data={result.data} actions={actions} season={season} year={year} />}
-  </div>;
-}
+  const years = yearOptions(new Date().getUTCFullYear(), 2023);
+  const canGovernBoard = session.role === 'DIRECTOR' || session.role === 'CFO';
 
-function ExecutiveContent({ data, actions, season, year }: { data: ControlCenterData; actions: ExecutiveAction[]; season: string; year: number }) {
-  const cashIncomplete = hasIncompleteBankEvidence(data.banks, data.period.reportingDate);
-  const pendingUnavailable = actions.some(a => a.count === null);
-  const pending = actions.reduce((sum, a) => sum + (a.count ?? 0), 0);
-  const indicators = [
-    { label: 'Book net assets', value: cashIncomplete ? 'Unavailable' : money(data.valuation.enterpriseValueNgn), detail: 'Assets less liabilities', icon: LuScale, href: '/' },
-    { label: 'Cash & equivalents', value: cashIncomplete ? 'Unavailable' : money(data.balanceSheet.cashNgn), detail: 'Bank closing balances', icon: LuWallet, href: '/treasury/banks' },
-    { label: 'Trade receivables', value: money(data.balanceSheet.tradeReceivablesNgn), detail: 'Outstanding customer positions', icon: LuArrowUpRight, href: '/sales/customer-payments' },
-    {
-      label: 'Inventory valuation',
-      value: money(data.balanceSheet.totalInventoriesNgn),
-      // A season that closed with a physical count holds zero stock — say so,
-      // otherwise ₦0.00 reads like a failed query.
-      detail: data.balanceSheet.inventoryClosingNote ?? 'Raw, clean and by-product',
-      icon: LuLayers3,
-      href: '/dashboard/stock',
-    },
-    // The card leads with the CURRENT corporate payable balance: what is still
-    // unpaid today, read from the settlement record at today's date. The
-    // reporting-date balance (which includes the portion settled since the
-    // period end) and trade creditors are stated in the detail line so the
-    // card still reconciles to the balance sheet.
-    {
-      label: 'Payables',
-      value: money(data.payableTotals.corporateTodayNgn),
-      detail: `Corporate payables outstanding today, ${data.period.today} · reporting-date balance ${money(data.payableTotals.corporateNgn)} · trade creditors ${money(data.payableTotals.tradeCreditorNgn)}`,
-      icon: LuLandmark,
-      href: '/finance/payables',
-    },
+  const result = await runQuery(async () => {
+    const ctx = await loadAnalyticsContext({
+      season,
+      year,
+      division: division === 'CONSOLIDATED' ? null : division,
+    });
+    const payload = buildExecutiveCommand(ctx);
+    const boardRows = await loadBoardKpiTargets().catch(() => []);
+    const sites = await db.farmSite
+      .findMany({ where: { isActive: true }, orderBy: { siteCode: 'asc' }, select: { id: true, siteCode: true, name: true } })
+      .catch(() => []);
+    return {
+      payload,
+      boardTargets: boardRows.map((r) => ({
+        id: r.id,
+        metricKey: r.metricKey,
+        category: r.category as 'AGRO_EXPORT' | 'POULTRY_FARM' | 'WORKING_CAPITAL' | 'GROUP_FINANCIAL',
+        label: r.label,
+        description: r.description,
+        formulaHint: r.metricKey,
+        division: (r.division as 'AGRO_EXPORT' | 'POULTRY_FARM' | 'CORPORATE_HQ' | null) ?? null,
+        direction: r.direction,
+        unit: r.unit,
+        targetValue: String(r.targetValue),
+        warningThreshold: String(r.warningThreshold),
+        criticalThreshold: String(r.criticalThreshold),
+        bandUpperTarget: r.bandUpperTarget === null ? '' : String(r.bandUpperTarget),
+        boardResolutionRef: r.boardResolutionRef,
+        notes: r.notes ?? '',
+        isActive: r.isActive,
+        version: r.version,
+        farmSiteId: r.farmSiteId ?? null,
+        fiscalYear: r.fiscalYear ?? null,
+      })),
+      sites: sites.map((s) => ({ siteId: s.id, siteCode: s.siteCode, siteName: s.name })),
+    };
+  }, 'ExecutiveCommand');
+
+  if (!result.ok) {
+    return (
+      <div className="space-y-5">
+        <FinancialFailSafe
+          source="The Executive Command Dashboard"
+          detail={result.code ? `Reference ${result.code} — ${result.error}` : result.error}
+          onRetryHref={`/dashboard/executive?season=${season}&year=${year}`}
+        />
+      </div>
+    );
+  }
+
+  const { payload: e, boardTargets, sites } = result.data;
+  const jumpNav = [
+    { id: 'exec-1', label: '1 · Board breaches' },
+    { id: 'exec-2', label: '2 · GP bridge' },
+    { id: 'exec-3', label: '3 · Container & deal desk' },
+    { id: 'exec-4', label: '4 · Stress test' },
   ];
-  const maxRevenue = data.monthly.reduce((max, row) => Decimal.max(max, toDecimal(row.revenueNgn).abs()), new Decimal(0));
-  const hasRawInput = toDecimal(data.chain.rawProcessedKg).gt(0);
-  return <>
-    {cashIncomplete && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"><strong>Bank evidence incomplete or outside the reporting date.</strong> One or more active accounts has no eligible closing snapshot, or there are no active accounts. Cash-dependent indicators are withheld; verify bank records before relying on valuation.</div>}
-    <section aria-label="Executive indicators" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-      {indicators.map(item => <article key={item.label} className={`${card} p-4`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold text-slate-600">{item.label}</p><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-800"><item.icon size={17} aria-hidden /></span></div><p className="mt-4 break-words text-xl font-bold tracking-tight tabular-nums text-slate-950">{item.value}</p><p className="mt-1 text-xs text-slate-500">{item.detail}</p><Link href={item.href} className="mt-4 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Review details <LuArrowRight aria-hidden /></Link></article>)}
-    </section>
-    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.85fr)]">
-      <section className={`${card} p-5`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Performance</p><h2 className="mt-1 text-lg font-bold tracking-tight">Revenue &amp; gross profit</h2><p className="mt-1 text-xs leading-5 text-slate-500">Selected-period activity · NGN · monthly totals from the valuation engine</p></div><LuChartNoAxesCombined className="text-emerald-700" size={20} aria-hidden /></div>
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">{[{ label: 'Net export revenue', value: data.pnl.netExportRevenueNgn }, { label: 'Cost of goods sold', value: data.pnl.cogsNgn }, { label: 'Gross profit', value: data.pnl.grossProfitNgn }].map(v => <div key={v.label} className="rounded-xl bg-slate-50 p-3"><p className="text-xs text-slate-600">{v.label}</p><p className="mt-1 break-words text-base font-bold tabular-nums">{money(v.value)}</p></div>)}</div>
-        <div className="mt-5 space-y-2" aria-label="Monthly net export revenue"><p className="text-xs font-semibold text-slate-600">Monthly net export revenue</p>{data.monthly.length === 0 ? <p className="text-sm text-slate-500">No monthly records for this period.</p> : data.monthly.map(row => {
-          const val = toDecimal(row.revenueNgn); const width = maxRevenue.isZero() ? '0' : val.abs().div(maxRevenue).times(100).toDecimalPlaces(2).toFixed(2);
-          return <div key={row.month} className="grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-2 text-xs"><span className="text-slate-600">{row.label}</span><span className="h-2 overflow-hidden rounded-full bg-slate-100"><span className={`block h-full rounded-full ${val.isNegative() ? 'bg-rose-500' : 'bg-emerald-600'}`} style={{ width: `${width}%` }} /></span><span className="text-right font-semibold tabular-nums">{money(row.revenueNgn)}</span></div>;
-        })}</div><p className="mt-3 text-[11px] leading-5 text-slate-500">Bar lengths use absolute amounts; negative values are shown in red. No trend forecast is implied.</p>
+
+  const gpSteps = e.gpBridge.steps.map((s) => ({ ...s, amountNgn: Number(s.amountNgn), runningNgn: Number(s.runningNgn) }));
+  const container = e.container;
+
+  return (
+    <div className="space-y-5 text-cfo-ink">
+      <AnalyticsMasthead
+        eyebrow="Executive Command Dashboard"
+        title="Decision overview"
+        standfirst="Board-level breaches, the gross-profit bridge, container unit economics, the poultry site matrix and a live stress-test simulator — in one command surface."
+        scope={e.scope}
+        boardCounts={{
+          onTarget: e.strategicKpis.filter((k) => k.target.status === 'ON_TARGET').length,
+          watch: e.strategicKpis.filter((k) => k.target.status === 'WATCH').length,
+          breach: e.strategicKpis.filter((k) => k.target.status === 'BREACH').length,
+          noData: e.strategicKpis.filter((k) => k.target.status === 'NO_DATA').length,
+          total: e.strategicKpis.length,
+        }}
+        jumpNav={jumpNav}
+        pdfHref={`/api/pdf/cfo-executive-pack?type=executive&season=${season}&year=${year}${division !== 'CONSOLIDATED' ? `&division=${division}` : ''}`}
+        divisionSlot={<DivisionSegmentedControl value={division} />}
+        periodSlot={<div className="rounded-xl bg-white p-1.5 shadow-sm"><PeriodFilterBar season={season} year={year} years={years} /></div>}
+        boardRows={boardTargets}
+        boardSites={sites}
+        canGovernBoard={canGovernBoard}
+      />
+
+      {/* ZONE 1 — Board breaches & sign-off */}
+      <section id="exec-1" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <InstitutionalChartFrame
+          index="01"
+          kicker="Board scorecard exceptions"
+          title="Targets at watch or breach"
+          subtitle="Every Board-resolved KPI that is not on target, with the actual, the target and the resolution behind the threshold."
+          footnote="A threshold is only changed through the Board KPI targets drawer in the masthead; every change writes an audit row."
+          tone={e.boardBreaches.some((b) => b.status === 'BREACH') ? 'alert' : 'default'}
+        >
+          {e.boardBreaches.length === 0 ? (
+            <p className="rounded-lg border border-cfo-line bg-cfo-surface-2 px-3 py-2.5 text-[12px] text-cfo-ink">Every Board-resolved KPI is on target for this period.</p>
+          ) : (
+            <ul className="divide-y divide-cfo-line">
+              {e.boardBreaches.map((b) => (
+                <li key={b.metricKey} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                  <div className="min-w-0">
+                    <p className="text-[12.5px] font-bold text-cfo-ink">{b.label}</p>
+                    <p className="num mt-0.5 text-[11px] text-cfo-muted">
+                      {b.actual} vs target {b.target}
+                      {b.resolutionRef ? <> · <span className="font-semibold">{b.resolutionRef}</span></> : null}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {b.deltaLabel ? <span className="num text-[11px] text-cfo-muted">{b.deltaLabel}</span> : null}
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] ${b.status === 'BREACH' ? 'bg-cfo-red-soft text-cfo-red' : 'bg-cfo-orange-soft text-cfo-orange'}`}>{b.status.toLowerCase()}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </InstitutionalChartFrame>
+
+        <InstitutionalChartFrame
+          index="01"
+          kicker="Decision latency"
+          title="Approval sign-off queue"
+          subtitle={`${e.signOff.total} open approval tickets. ${e.signOff.under24h} under 24h, ${e.signOff.over24h} over 24h, ${e.signOff.over48h} over 48h.`}
+          footnote="Aging is measured from requested_at to now across every pending approval ticket."
+        >
+          <dl className="grid grid-cols-3 gap-3">
+            {[
+              { label: 'Under 24h', value: e.signOff.under24h, tone: 'text-cfo-green' },
+              { label: 'Over 24h', value: e.signOff.over24h, tone: 'text-cfo-orange' },
+              { label: 'Over 48h', value: e.signOff.over48h, tone: 'text-cfo-red' },
+            ].map((s) => (
+              <div key={s.label} className="rounded-lg border border-cfo-line bg-white p-3 text-center">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{s.label}</dt>
+                <dd className={`num mt-1 text-[22px] font-bold ${s.tone}`}>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-3 divide-y divide-cfo-line">
+            {e.signOff.oldest.map((o) => (
+              <li key={o.ref} className="flex items-center justify-between gap-2 py-2">
+                <span className="min-w-0">
+                  <span className="block text-[12px] font-semibold text-cfo-ink">{o.label}</span>
+                  <span className="num block text-[10.5px] text-cfo-muted">{o.ref}</span>
+                </span>
+                <span className="num shrink-0 rounded bg-cfo-red-soft px-2 py-0.5 text-[10.5px] font-bold text-cfo-red">{o.ageHours}h old</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/finance/payables" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+            Open the approval queue <LuArrowRight aria-hidden />
+          </Link>
+        </InstitutionalChartFrame>
       </section>
-      <section className={`${card} p-5`}><div className="flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Attention required</p><h2 className="mt-1 text-lg font-bold tracking-tight">Decision queue</h2><p className="mt-1 text-xs leading-5 text-slate-500">Current open items, independent of selected period</p></div><span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold tabular-nums text-amber-900">{pendingUnavailable ? 'Partial' : `${pending} open`}</span></div>
-        <ul className="mt-4 divide-y divide-slate-100">{actions.map(a => <li key={a.href}><Link href={a.href} className="flex min-h-14 items-center justify-between gap-3 py-3 print:text-black"><span className="min-w-0"><span className="block text-sm font-semibold text-slate-800">{a.label}</span><span className="mt-1 block text-xs text-slate-500">{a.count === null ? 'Source unavailable' : [a.exposureNgn !== null ? money(a.exposureNgn) : null, a.exposureKg !== null ? kgFormat(a.exposureKg) : null].filter(Boolean).join(' · ') || 'Review records'}</span></span><span className="shrink-0 rounded-lg bg-slate-100 px-2 py-1 text-sm font-bold tabular-nums">{a.count === null ? '—' : a.count}</span></Link></li>)}</ul>
-        <p className="mt-3 text-[11px] leading-5 text-slate-500">Ticket count covers all pending tickets, not assignments. Values are queue exposures, not approved liabilities.</p>
+
+      <section className="space-y-3">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cfo-green">Zone 1 · Strategic KPIs</p>
+          <h2 className="text-[19px] font-bold tracking-[-0.01em] text-cfo-ink">The Board&apos;s strategic scorecard</h2>
+        </div>
+        <AnalyticalKpiGrid kpis={e.strategicKpis} provenance={e.provenance} columns={4} />
       </section>
+
+      {/* ZONE 2 — GP bridge & ROCE by division */}
+      <section id="exec-2" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <InstitutionalChartFrame
+          index="02"
+          kicker="Gross-profit bridge"
+          title={`${e.gpBridge.priorLabel} → current gross profit`}
+          subtitle={`Prior ${ngn(e.gpBridge.priorGrossProfitNgn)} → current ${ngn(e.gpBridge.currentGrossProfitNgn)}; volume, price, raw-cost, yield and FX steps bridge the gap.`}
+          footnote={e.gpBridge.ties ? 'Every bridge step sums to the gross-profit movement; the residual is zero.' : `Bridge residual ${ngn(e.gpBridge.residualNgn)} — a step is missing and is shown, not absorbed.`}
+          tone={e.gpBridge.ties ? 'default' : 'alert'}
+        >
+          <VarianceWaterfall steps={gpSteps} height={250} />
+          <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-cfo-line pt-3 text-[11.5px] sm:grid-cols-4">
+            <div><dt className="text-cfo-muted">Dispatched volume</dt><dd className="num font-semibold">{Number(e.gpBridge.inputs.currentDispatchedKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })} kg</dd></div>
+            <div><dt className="text-cfo-muted">Avg selling ₦/kg</dt><dd className="num font-semibold">{e.gpBridge.inputs.currentAvgSellingPerKg ?? '—'}</dd></div>
+            <div><dt className="text-cfo-muted">Raw cost ₦/kg</dt><dd className="num font-semibold">{e.gpBridge.inputs.currentRawCostPerKg ?? '—'}</dd></div>
+            <div><dt className="text-cfo-muted">Clean yield</dt><dd className="num font-semibold">{pct(e.gpBridge.inputs.currentCleanYieldPct)}</dd></div>
+          </dl>
+        </InstitutionalChartFrame>
+
+        <InstitutionalChartFrame
+          index="02"
+          kicker="Returns by division"
+          title="ROCE by division"
+          subtitle="Operating margin × asset turnover for each division, against the Board's annualised ROCE target."
+          footnote="Capital employed = total assets less current liabilities attributable to the division."
+        >
+          <div className="space-y-2.5">
+            {e.roceByDivision.map((d) => (
+              <div key={d.division} className="rounded-lg border border-cfo-line bg-white p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[12.5px] font-bold text-cfo-ink">{d.label}</p>
+                  <span className="num text-[15px] font-bold text-cfo-ink">{pct(d.rocePct)}</span>
+                </div>
+                <div className="num mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[10.5px] text-cfo-muted">
+                  <span>margin {pct(d.operatingMarginPct)}</span>
+                  <span>turnover {d.assetTurnover ?? '—'}</span>
+                  <span>capital {ngn(d.capitalEmployedNgn)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 3 — Container economics, deal desk, poultry matrix */}
+      <section id="exec-3" className="scroll-mt-16 space-y-4">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <InstitutionalChartFrame
+            index="03"
+            kicker="Container unit economics"
+            title={`One ${container.mtPerContainer} MT FCL container`}
+            subtitle={`Realised FOB ${container.realizedFobUsdPerMt ? usd(container.realizedFobUsdPerMt) : '—'}/MT against a ${usd(container.targetFobUsdPerMt)}/MT target; breakeven ${usd(container.breakevenFobUsdPerMt)}/MT.`}
+            footnote={`${container.period.containersShipped} container${container.period.containersShipped === 1 ? '' : 's'} shipped this period (${Number(container.period.shippedKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })} kg).`}
+          >
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { label: 'Revenue', value: ngn(container.revenueNgn) },
+                { label: 'Total cost', value: ngn(container.totalCostNgn) },
+                { label: 'Net profit', value: ngn(container.netProfitNgn) },
+                { label: 'Net profit (USD)', value: usd(container.netProfitUsd) },
+              ].map((v) => (
+                <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+                  <p className="num mt-1 break-words text-[15px] font-bold text-cfo-ink">{v.value}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3"><ContainerStackTable lines={container.lines} /></div>
+          </InstitutionalChartFrame>
+
+          <InstitutionalChartFrame
+            index="03"
+            kicker="Deal desk"
+            title="Pipeline, buyers and supplier advances"
+            subtitle="Open purchase-order funnel by stage, the largest outstanding buyer balances, and advances out to suppliers."
+            footnote="Buyer aging badge: CURRENT ≤ 30 days, WATCH 31–45, BREACH > 45 (or the Board DSO threshold)."
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">PO funnel</p>
+                <ul className="mt-1.5 space-y-1.5">
+                  {e.dealDesk.poFunnel.map((f) => (
+                    <li key={f.stage} className="flex items-center justify-between gap-2 border-b border-cfo-line pb-1.5 text-[12px]">
+                      <span className="text-cfo-muted">{f.stage.toLowerCase()} <span className="num text-cfo-ink">×{f.count}</span></span>
+                      <span className="num font-semibold text-cfo-ink">{ngn(f.valueNgn)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[11px] text-cfo-muted">Supplier advances out: <span className="num font-semibold text-cfo-ink">{ngn(e.dealDesk.supplierAdvancesNgn)}</span> across <span className="num font-semibold text-cfo-ink">{e.dealDesk.supplierAdvanceCount}</span> supplier{e.dealDesk.supplierAdvanceCount === 1 ? '' : 's'}.</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">Top buyers outstanding</p>
+                <ul className="mt-1.5 space-y-1.5">
+                  {e.dealDesk.topBuyers.map((b) => (
+                    <li key={b.customerName} className="border-b border-cfo-line pb-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[12px]">
+                        <span className="truncate font-semibold text-cfo-ink">{b.customerName}</span>
+                        <span className="num shrink-0 font-semibold text-cfo-ink">{ngn(b.outstandingNgn)}</span>
+                      </div>
+                      <div className="num mt-0.5 flex items-center justify-between text-[10.5px] text-cfo-muted">
+                        <span>{b.ageDays} days</span>
+                        <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.06em] ${b.dsoBadge === 'BREACH' ? 'bg-cfo-red-soft text-cfo-red' : b.dsoBadge === 'WATCH' ? 'bg-cfo-orange-soft text-cfo-orange' : 'bg-cfo-green-soft text-cfo-green'}`}>{b.dsoBadge}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </InstitutionalChartFrame>
+        </div>
+
+        <InstitutionalChartFrame
+          index="03"
+          kicker="Poultry site matrix"
+          title="Farm-site operating matrix"
+          subtitle="Hen-day, crate margin, FCR, mortality, dressing yield and feed runway, site by site."
+          footnote={`Group hen-day ${pct(e.poultry.group.henDayPct)} · group crate/egg revenue ${ngn(e.poultry.group.revenueNgn)} · feed cost ${ngn(e.poultry.group.feedCostNgn)} · cold-room stock ${ngn(e.poultry.coldRoom.eggRoomStockNgn)}.`}
+        >
+          <PoultrySiteBars
+            data={e.poultry.sites.map((s) => ({
+              siteCode: s.siteCode,
+              henDayPct: s.henDayPct === null ? null : Number(s.henDayPct),
+              crateMarginPct: s.crateMarginPct === null ? null : Number(s.crateMarginPct),
+            }))}
+            height={190}
+          />
+          <div className="mt-4"><PoultryMatrixTable matrix={e.poultry} /></div>
+        </InstitutionalChartFrame>
+
+        <InstitutionalChartFrame
+          index="03"
+          kicker="Crate cost"
+          title="Egg crate cost breakdown"
+          subtitle="Where the cost of a crate of eggs is built from, per crate and as a share of the total."
+          footnote="Cost components are read from the per-site egg cost transferred out of the layer houses."
+        >
+          <CrateCostBreakdownTable rows={e.poultry.crateCostBreakdown} />
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 4 — Stress-test simulator */}
+      <section id="exec-4" className="scroll-mt-16">
+        <InstitutionalChartFrame
+          index="04"
+          kicker="Stress test"
+          title="Scenario simulator"
+          subtitle="Slide six inputs — FX, FOB price, raw gum price, clean yield, feed cost and layer hen-day — and see the consolidated margin, container economics, crate margin, cash runway and projected enterprise value move."
+          footnote="Projection only: conversion cost, overhead and the balance sheet are held fixed. The model is pure and deterministic — the same inputs always produce the same scorecard."
+        >
+          <SimulatorPanel baseline={e.simulatorInputs} />
+        </InstitutionalChartFrame>
+      </section>
+
+      <p className="pb-2 text-[11px] leading-5 text-cfo-muted">
+        Internal management instrument · amounts in NGN unless stated · every figure is read from the posted ledger through the Phase 2 engines and scored against the Board-resolved KPI thresholds · the simulator is a projection, not a forecast.
+      </p>
     </div>
-    <div className="grid min-w-0 gap-5 lg:grid-cols-3">
-      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Capital &amp; exposure</p><h2 className="mt-1 text-lg font-bold">Balance sheet lens</h2><div className="mt-4 space-y-3">{[{ label: 'Total assets', value: cashIncomplete ? 'Unavailable' : money(data.valuation.totalAssetsNgn) }, { label: 'Total liabilities at ' + data.period.reportingDate, value: money(data.valuation.totalLiabilitiesNgn) }, { label: 'Corporate payables at ' + data.period.reportingDate, value: money(data.payableTotals.corporateNgn) }, { label: 'Corporate payables outstanding today (' + data.period.today + ')', value: money(data.payableTotals.corporateTodayNgn) }, { label: 'Trade creditors', value: money(data.balanceSheet.tradeCreditorsNgn) }, { label: 'Overdue corporate payables at ' + data.period.reportingDate, value: money(data.payableTotals.overdueNgn) }, { label: 'Open PO pipeline', value: money(data.pipelineTotalNgn) }].map(v => <div key={v.label} className="flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-slate-100 pb-2 text-sm"><span className="text-slate-600">{v.label}</span><span className="font-semibold tabular-nums">{v.value}</span></div>)}</div><p className="mt-3 text-[11px] leading-5 text-slate-500">Total liabilities = corporate payables + trade creditors at the reporting date; the "outstanding today" line reads the settlement record at {data.period.today} and excludes what has been paid since. Overdue covers corporate payables only. Pipeline is not recognised revenue.</p></section>
-      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Factory to market</p><h2 className="mt-1 text-lg font-bold">Physical movement</h2><div className="mt-4 space-y-3">{[{ label: 'Raw purchased', value: kgFormat(data.chain.rawPurchasedKg) }, { label: 'Raw processed', value: kgFormat(data.chain.rawProcessedKg) }, { label: 'Clean generated', value: kgFormat(data.chain.cleanGeneratedKg) }, { label: 'Clean dispatched', value: kgFormat(data.chain.cleanDispatchedKg) }, { label: 'Clean yield', value: hasRawInput ? data.chain.yieldPct : 'Not available — no raw input' }].map(v => <div key={v.label} className="flex flex-wrap justify-between gap-x-2 gap-y-1 border-b border-slate-100 pb-2 text-sm"><span className="text-slate-600">{v.label}</span><span className="font-semibold tabular-nums">{v.value}</span></div>)}</div><Link href="/dashboard/stock" className="mt-4 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Open operations <LuArrowRight aria-hidden /></Link></section>
-      <section className={`${card} p-5`}><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Control &amp; provenance</p><h2 className="mt-1 text-lg font-bold">Reporting context</h2><div className="mt-4 space-y-3 text-sm"><p className="flex justify-between gap-3"><span className="text-slate-600">Valuation bridge</span><strong>{cashIncomplete ? 'Unavailable' : data.valuation.ties ? 'Ties' : 'Variance'}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">Closing FX / USD</span><strong className="tabular-nums">₦{data.fx.closing}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">FX effective date</span><strong>{data.fx.closingDate}</strong></p><p className="flex justify-between gap-3"><span className="text-slate-600">Reporting date</span><strong>{data.period.reportingDate}</strong></p></div><Link href={`/?season=${season}&year=${year}`} className="mt-5 inline-flex min-h-10 items-center gap-1 text-xs font-bold text-emerald-800 print:hidden">Open CFO control center <LuArrowRight aria-hidden /></Link></section>
-    </div>
-    <ExecutiveAccountingSchedules data={data} />
-    <p className="text-xs leading-5 text-slate-500">Internal management view · Amounts are NGN unless otherwise stated · Book net assets represent recorded assets less recorded liabilities, not market value. Figures remain subject to reconciliation.</p>
-  </>;
+  );
 }

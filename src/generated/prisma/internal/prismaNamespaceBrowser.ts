@@ -144,7 +144,8 @@ export const ModelName = {
   PayrollStatutoryRemittance: 'PayrollStatutoryRemittance',
   PerformanceAppraisal: 'PerformanceAppraisal',
   DisciplinaryCase: 'DisciplinaryCase',
-  OffboardingCase: 'OffboardingCase'
+  OffboardingCase: 'OffboardingCase',
+  BoardKpiTarget: 'BoardKpiTarget'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2275,6 +2276,33 @@ export const OffboardingCaseScalarFieldEnum = {
 } as const
 
 export type OffboardingCaseScalarFieldEnum = (typeof OffboardingCaseScalarFieldEnum)[keyof typeof OffboardingCaseScalarFieldEnum]
+
+
+export const BoardKpiTargetScalarFieldEnum = {
+  id: 'id',
+  metricKey: 'metricKey',
+  category: 'category',
+  label: 'label',
+  description: 'description',
+  division: 'division',
+  farmSiteId: 'farmSiteId',
+  fiscalYear: 'fiscalYear',
+  direction: 'direction',
+  unit: 'unit',
+  targetValue: 'targetValue',
+  warningThreshold: 'warningThreshold',
+  criticalThreshold: 'criticalThreshold',
+  bandUpperTarget: 'bandUpperTarget',
+  boardResolutionRef: 'boardResolutionRef',
+  notes: 'notes',
+  isActive: 'isActive',
+  version: 'version',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BoardKpiTargetScalarFieldEnum = (typeof BoardKpiTargetScalarFieldEnum)[keyof typeof BoardKpiTargetScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -811,3 +811,24 @@ export const StatutoryRemittanceType = {
 } as const
 
 export type StatutoryRemittanceType = (typeof StatutoryRemittanceType)[keyof typeof StatutoryRemittanceType]
+
+
+export const KpiTargetDirection = {
+  HIGHER_IS_BETTER: 'HIGHER_IS_BETTER',
+  LOWER_IS_BETTER: 'LOWER_IS_BETTER',
+  TARGET_BAND: 'TARGET_BAND'
+} as const
+
+export type KpiTargetDirection = (typeof KpiTargetDirection)[keyof typeof KpiTargetDirection]
+
+
+export const KpiTargetUnit = {
+  PERCENT: 'PERCENT',
+  DAYS: 'DAYS',
+  RATIO: 'RATIO',
+  MONTHS: 'MONTHS',
+  USD: 'USD',
+  NGN: 'NGN'
+} as const
+
+export type KpiTargetUnit = (typeof KpiTargetUnit)[keyof typeof KpiTargetUnit]
