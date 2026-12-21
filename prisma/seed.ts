@@ -140,8 +140,12 @@ async function main() {
   //     Farm sites are created by migration 0015; the manager profile is
   //     attached only when the site exists.
   // ---------------------------------------------------------------------
-  const MANUAL_PASSWORD = 'MANUAL_PASSWORD_REDACTED';
-  const manualHash = await hashPassword(MANUAL_PASSWORD);
+  // Never committed: the seed reads the manual password from the environment.
+  // If it is absent the manual accounts are skipped entirely rather than pinned
+  // to a guessable literal.
+  const MANUAL_PASSWORD = process.env.MANUAL_PASSWORD?.trim() ?? '';
+  const manualHash = MANUAL_PASSWORD ? await hashPassword(MANUAL_PASSWORD) : null;
+
   const manualRoles = [
     { staffCode: 'PLK-MAN-0001', fullName: 'Aminu Bello (Manual — Director)', email: 'director.manual@pluckagro.com', role: 'DIRECTOR' as const },
     { staffCode: 'PLK-MAN-0002', fullName: 'Zainab Yusuf (Manual — CFO)', email: 'cfo.manual@pluckagro.com', role: 'CFO' as const },
@@ -152,26 +156,28 @@ async function main() {
     { staffCode: 'PLK-MAN-0007', fullName: 'Sadiq Lawal (Manual)', email: 'hod.manual@pluckagro.com', role: 'HOD' as const },
     { staffCode: 'PLK-MAN-0008', fullName: 'Rukayat Adeniyi (Manual)', email: 'ops.manual@pluckagro.com', role: 'OPERATIONS_STAFF' as const },
   ];
-  for (const m of manualRoles) {
-    const u = await db.user.upsert({
-      where: { email: m.email },
-      update: { staffCode: m.staffCode, fullName: m.fullName, role: m.role, passwordHash: manualHash, isActive: true, mustChangePassword: false },
-      create: { staffCode: m.staffCode, fullName: m.fullName, email: m.email, passwordHash: manualHash, role: m.role, isActive: true, mustChangePassword: false },
-    });
-    if (m.role === 'FARM_MANAGER' && m.siteCode) {
-      const site = await db.farmSite.findFirst({ where: { siteCode: m.siteCode }, select: { id: true } });
-      if (site) {
-        const existingProfile = await db.farmManager.findUnique({ where: { userId: u.id }, select: { id: true } });
-        if (existingProfile) {
-          await db.farmManager.update({ where: { id: existingProfile.id }, data: { primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, isActive: true } });
-        } else {
-          const managerCode = await db.$transaction(async (tx) => allocateRef(tx, { prefix: 'FM', table: 'farm_managers', column: 'manager_code', width: 3 }));
-          await db.farmManager.create({ data: { managerCode, userId: u.id, primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, appointedAt: new Date(), appointedById: director.id, isActive: true } });
+  if (manualHash) {
+    for (const m of manualRoles) {
+        const u = await db.user.upsert({
+          where: { email: m.email },
+          update: { staffCode: m.staffCode, fullName: m.fullName, role: m.role, passwordHash: manualHash, isActive: true, mustChangePassword: false },
+          create: { staffCode: m.staffCode, fullName: m.fullName, email: m.email, passwordHash: manualHash, role: m.role, isActive: true, mustChangePassword: false },
+        });
+        if (m.role === 'FARM_MANAGER' && m.siteCode) {
+          const site = await db.farmSite.findFirst({ where: { siteCode: m.siteCode }, select: { id: true } });
+          if (site) {
+            const existingProfile = await db.farmManager.findUnique({ where: { userId: u.id }, select: { id: true } });
+            if (existingProfile) {
+              await db.farmManager.update({ where: { id: existingProfile.id }, data: { primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, isActive: true } });
+            } else {
+              const managerCode = await db.$transaction(async (tx) => allocateRef(tx, { prefix: 'FM', table: 'farm_managers', column: 'manager_code', width: 3 }));
+              await db.farmManager.create({ data: { managerCode, userId: u.id, primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, appointedAt: new Date(), appointedById: director.id, isActive: true } });
+            }
+          }
         }
       }
     }
-  }
-  console.log(`  ✓ ${manualRoles.length} manual role accounts upserted (password ${MANUAL_PASSWORD})`);
+  console.log(manualHash ? `  ✓ ${manualRoles.length} manual role accounts upserted` : '  · manual role accounts skipped (set MANUAL_PASSWORD to provision them)');
 
   // ---------------------------------------------------------------------
   // 2. Products

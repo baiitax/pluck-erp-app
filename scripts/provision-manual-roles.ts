@@ -42,8 +42,13 @@ import { hashPassword, verifyPassword } from '../src/lib/password';
 import { allocateRef } from '../src/lib/ref-sequence';
 import { recordAuditLog } from '../src/services/audit-service';
 
-/** The password every manual account is pinned to. Rotate after the build. */
-const MANUAL_PASSWORD = 'MANUAL_PASSWORD_REDACTED';
+/** The password every manual account is pinned to. Supplied by the environment
+ *  via MANUAL_PASSWORD — never committed. Rotate after the build. */
+const MANUAL_PASSWORD = process.env.MANUAL_PASSWORD?.trim() ?? '';
+if (!MANUAL_PASSWORD) {
+  console.error('Set MANUAL_PASSWORD in the environment before running this script.');
+  process.exit(1);
+}
 
 interface ManualAccount {
   role: 'DIRECTOR' | 'CFO' | 'ACCOUNTANT' | 'HR_MANAGER' | 'FARM_MANAGER' | 'HOD' | 'OPERATIONS_STAFF';

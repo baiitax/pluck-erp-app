@@ -9,7 +9,7 @@
  *    - 390x844 phone viewport for the mobile dock and the /share/[token]
  *      Smart Mobile View,
  *    - authenticated sequentially as one of the seven MANUAL role accounts
- *      (password `MANUAL_PASSWORD_REDACTED`, provisioned by
+ *      (password read from MANUAL_PASSWORD in the environment, provisioned by
  *      scripts/provision-manual-roles.ts — verified by verifyPassword()),
  *
  *  Every capture waits for network idle + fonts + Recharts SVGs, records the
@@ -51,7 +51,7 @@ const ACCOUNTS = {
   ops: 'ops.manual@pluckagro.com',
 } as const;
 type RoleKey = keyof typeof ACCOUNTS;
-const PASSWORD = process.env.MANUAL_PASSWORD ?? 'MANUAL_PASSWORD_REDACTED';
+const PASSWORD = process.env.MANUAL_PASSWORD ?? '';
 
 interface Shot {
   key: string;

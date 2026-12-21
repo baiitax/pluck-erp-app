@@ -5,7 +5,7 @@ const { chromium } = require('playwright-core');
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3131";
 const USER = process.env.PROBE_USER ?? 'cfo.manual@pluckagro.com';
-const PASS = process.env.PROBE_PASS ?? 'MANUAL_PASSWORD_REDACTED';
+const PASS = process.env.PROBE_PASS ?? '';
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
