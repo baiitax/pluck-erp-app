@@ -8,8 +8,13 @@
 #
 # Optional repo configuration:
 #   vars.DB_BASE_URL      — defaults to https://pluck-erp.vercel.app
-#   secrets.TARGET_TOKEN  — if set, sent as ?token= (only needed when CRON_SECRET
-#                           is configured and /api/cron/warm is secret-gated)
+#   secrets.TARGET_TOKEN  — if set, sent as `Authorization: Bearer` (only needed
+#                           when CRON_SECRET is configured on the deployment)
+#
+# AUTH: /api/cron/warm accepts either a CRON_SECRET Bearer token or, while no
+# secret is configured, the scheduler identity. GitHub's runner is not Vercel's
+# scheduler, so this job sends that identity itself — otherwise every run is a
+# 401 (which is exactly what happened until 2026-12-21: 25 of 25 runs failed).
 name: db-keepalive
 
 on:
@@ -32,8 +37,17 @@ jobs:
           TOKEN: ${{ secrets.TARGET_TOKEN }}
         run: |
           url="$BASE/api/cron/warm"
-          if [ -n "$TOKEN" ]; then url="$url?token=$TOKEN"; fi
-          code=$(curl -s -o /tmp/warm.json -w '%{http_code}' --max-time 25 "$url")
+          args=()
+          if [ -n "$TOKEN" ]; then
+            # CRON_SECRET is configured: the only accepted credential.
+            args+=(-H "Authorization: Bearer $TOKEN")
+          else
+            # No CRON_SECRET on the deployment: the route accepts the scheduler
+            # identity for this cheap SELECT 1. Without these headers the route
+            # correctly answers 401 and the ping is wasted.
+            args+=(-H "x-vercel-cron: 1" -A "vercel-cron/1.0")
+          fi
+          code=$(curl -s -o /tmp/warm.json -w '%{http_code}' --max-time 25 "${args[@]}" "$url")
           echo "HTTP $code"
           cat /tmp/warm.json || true
           echo
