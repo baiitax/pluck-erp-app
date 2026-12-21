@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "types": ["node"]
+  },
+  "include": [
+    "scripts/generate-master-operations-manual.ts",
+    "scripts/capture-manual-screenshots.ts",
+    "scripts/provision-manual-roles.ts",
+    "scripts/manual/md.ts",
+    "scripts/manual/content/*.ts"
+  ]
+}

@@ -23,6 +23,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { hashPassword } from '../src/lib/password.js';
+import { allocateRef } from '../src/lib/ref-sequence.js';
 import { toKgString, toMoneyString, toRateString, toDecimal } from '../src/lib/money.js';
 import { boundedSeedFollowup } from '../src/services/seed-receipts.js';
 
@@ -130,6 +131,47 @@ async function main() {
     db.user.create({ data: { staffCode: 'PLK-EMP-0004', fullName: 'Grace Okonkwo', email: 'ops@pluckagro.ng', phone: '+234-803-100-0004', passwordHash: passwordHashes[3]!, role: 'OPERATIONS_STAFF' } }),
   ]);
   console.log('  ✓ 4 users (scrypt hashes; passwords documented in README)');
+
+  // ---------------------------------------------------------------------
+  // 1b. The remaining roles — one account per role so every persona has a
+  //     verified sign-in on a fresh install (ACCOUNTANT, HR_MANAGER and the
+  //     two site-scoped FARM_MANAGERs). Idempotent upserts: re-running the
+  //     seed re-pins the documented manual password rather than duplicating.
+  //     Farm sites are created by migration 0015; the manager profile is
+  //     attached only when the site exists.
+  // ---------------------------------------------------------------------
+  const MANUAL_PASSWORD = 'MANUAL_PASSWORD_REDACTED';
+  const manualHash = await hashPassword(MANUAL_PASSWORD);
+  const manualRoles = [
+    { staffCode: 'PLK-MAN-0001', fullName: 'Aminu Bello (Manual — Director)', email: 'director.manual@pluckagro.com', role: 'DIRECTOR' as const },
+    { staffCode: 'PLK-MAN-0002', fullName: 'Zainab Yusuf (Manual — CFO)', email: 'cfo.manual@pluckagro.com', role: 'CFO' as const },
+    { staffCode: 'PLK-MAN-0003', fullName: 'Tunde Okafor (Manual — Accountant)', email: 'accountant.manual@pluckagro.com', role: 'ACCOUNTANT' as const },
+    { staffCode: 'PLK-MAN-0004', fullName: 'Ngozi Eze (Manual — HR Manager)', email: 'hr.manager@pluckagro.ng', role: 'HR_MANAGER' as const },
+    { staffCode: 'PLK-MAN-0005', fullName: 'Hauwa Sani (Manual)', email: 'hr.manual@pluckagro.com', role: 'HR_MANAGER' as const },
+    { staffCode: 'PLK-MAN-0006', fullName: 'Emeka Nwosu (Manual — Abuja)', email: 'farm.abuja.manual@pluckagro.com', role: 'FARM_MANAGER' as const, siteCode: 'FRM-ABUJA-01' },
+    { staffCode: 'PLK-MAN-0007', fullName: 'Sadiq Lawal (Manual)', email: 'hod.manual@pluckagro.com', role: 'HOD' as const },
+    { staffCode: 'PLK-MAN-0008', fullName: 'Rukayat Adeniyi (Manual)', email: 'ops.manual@pluckagro.com', role: 'OPERATIONS_STAFF' as const },
+  ];
+  for (const m of manualRoles) {
+    const u = await db.user.upsert({
+      where: { email: m.email },
+      update: { staffCode: m.staffCode, fullName: m.fullName, role: m.role, passwordHash: manualHash, isActive: true, mustChangePassword: false },
+      create: { staffCode: m.staffCode, fullName: m.fullName, email: m.email, passwordHash: manualHash, role: m.role, isActive: true, mustChangePassword: false },
+    });
+    if (m.role === 'FARM_MANAGER' && m.siteCode) {
+      const site = await db.farmSite.findFirst({ where: { siteCode: m.siteCode }, select: { id: true } });
+      if (site) {
+        const existingProfile = await db.farmManager.findUnique({ where: { userId: u.id }, select: { id: true } });
+        if (existingProfile) {
+          await db.farmManager.update({ where: { id: existingProfile.id }, data: { primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, isActive: true } });
+        } else {
+          const managerCode = await db.$transaction(async (tx) => allocateRef(tx, { prefix: 'FM', table: 'farm_managers', column: 'manager_code', width: 3 }));
+          await db.farmManager.create({ data: { managerCode, userId: u.id, primaryFarmSiteId: site.id, assignedSiteIds: [site.id], canViewAllSites: false, appointedAt: new Date(), appointedById: director.id, isActive: true } });
+        }
+      }
+    }
+  }
+  console.log(`  ✓ ${manualRoles.length} manual role accounts upserted (password ${MANUAL_PASSWORD})`);
 
   // ---------------------------------------------------------------------
   // 2. Products

@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["next-env.d.ts", "prisma/seed.ts", "scripts/provision-manual-roles.ts"],
+  "exclude": ["node_modules", ".next"]
+}

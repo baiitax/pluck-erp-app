@@ -26,3 +26,9 @@ cloudflare-env.d.ts
 # Wrangler local secrets
 cf/.dev.vars
 cf/.dev.vars.*
+
+# Manual build intermediates: the print/ JPEGs and manual.html are derived
+# from docs/manual-assets/screenshots + manual.css by scripts/manual/render_manual.py
+docs/manual-assets/print/
+docs/manual-assets/manual.html
+scripts/manual/__pycache__/
