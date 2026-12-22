@@ -630,3 +630,39 @@ export type OffboardingCase = Prisma.OffboardingCaseModel
  * A single Board-approved KPI target with its watch and critical thresholds.
  */
 export type BoardKpiTarget = Prisma.BoardKpiTargetModel
+/**
+ * Model ExecutiveTargetPlan
+ * The governing executive target plan for a fiscal year.
+ * 
+ * A plan carries the Board resolution it was set under, an optional link to
+ * the budget header that derives its financial targets, and a maker-checker
+ * approval lifecycle. The KPI values themselves live on `BoardKpiTarget` rows
+ * tagged with this plan's id — the plan is the envelope, not the values.
+ */
+export type ExecutiveTargetPlan = Prisma.ExecutiveTargetPlanModel
+/**
+ * Model ExecutiveKpiTargetRevision
+ * Immutable trail of every KPI target value change, whether typed by an
+ * executive or derived from a budget sync.
+ */
+export type ExecutiveKpiTargetRevision = Prisma.ExecutiveKpiTargetRevisionModel
+/**
+ * Model BudgetOperationalDriver
+ * The non-financial volume driver layer beneath a budget: FOB containers of
+ * gum arabic, hen-days in lay, egg crates, milling tonnes. A driver compiles
+ * DOWN to GL budget lines via its rate.
+ */
+export type BudgetOperationalDriver = Prisma.BudgetOperationalDriverModel
+/**
+ * Model BudgetVirement
+ * A maker-checker budget transfer: reduce one line's revised amount, increase
+ * another's, by the same amount. Reference `VIR-YYMM-XXX`.
+ */
+export type BudgetVirement = Prisma.BudgetVirementModel
+/**
+ * Model BudgetOverrideLog
+ * Every pre-spend budget guard evaluation that needed (or was refused) an
+ * override — an immutable record of what was asked, against which budget,
+ * under which enforcement mode, and whether a CFO override was granted.
+ */
+export type BudgetOverrideLog = Prisma.BudgetOverrideLogModel

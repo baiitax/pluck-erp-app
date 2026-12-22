@@ -318,16 +318,39 @@ export async function getProfitAndLoss(filters: StatementFilters, client: Db = r
     monthly.set(mk, m);
   }
 
-  // Budget lookup (approved/draft budget header is matched by fiscal year).
+  // Budget lookup — the LIVE budget for the fiscal year.
+  //
+  //  0028 introduced several budget statuses, and the partial unique index
+  //  `uq_budget_headers_active_scope` guarantees at most ONE ACTIVE_APPROVED
+  //  header per (fiscal_year, division_scope). The comparison therefore reads
+  //  the ACTIVE_APPROVED (or LOCKED_CLOSED) budget where one exists and falls
+  //  back to a DRAFT so a pre-approval what-if still renders. The line amount
+  //  is the live REVISED figure (original + virement net), not the original.
   const year = utcDate(filters.endDate).getUTCFullYear();
   const budgetLines = filters.comparisonMode === 'BUDGET'
     ? await client.budgetLine.findMany({
-        where: { budgetHeader: { fiscalYear: year, ...(filters.division === 'ALL_CONSOLIDATED' ? {} : { divisionScope: filters.division }) } },
-        select: { glAccountId: true, division: true, budgetAmountNgn: true },
+        where: {
+          budgetHeader: {
+            fiscalYear: year,
+            status: { in: ['ACTIVE_APPROVED', 'LOCKED_CLOSED', 'DRAFT'] },
+            ...(filters.division === 'ALL_CONSOLIDATED' ? {} : { divisionScope: filters.division }),
+          },
+        },
+        select: { glAccountId: true, division: true, budgetAmountNgn: true, revisedAmountNgn: true, budgetHeader: { select: { status: true } } },
       })
     : [];
+  // Prefer the live approved budget; only when none exists, use the drafts.
+  const hasLive = budgetLines.some((b) => b.budgetHeader.status === 'ACTIVE_APPROVED' || b.budgetHeader.status === 'LOCKED_CLOSED');
+  const chosen = hasLive
+    ? budgetLines.filter((b) => b.budgetHeader.status === 'ACTIVE_APPROVED' || b.budgetHeader.status === 'LOCKED_CLOSED')
+    : budgetLines;
   const budgetByAccount = new Map<string, Decimal>();
-  for (const b of budgetLines) budgetByAccount.set(b.glAccountId, (budgetByAccount.get(b.glAccountId) ?? toDecimal(0)).plus(toDecimal(b.budgetAmountNgn)));
+  for (const b of chosen) {
+    const original = toDecimal(b.budgetAmountNgn);
+    const revised = toDecimal(b.revisedAmountNgn);
+    const amount = revised.isZero() && !original.isZero() ? original : revised;
+    budgetByAccount.set(b.glAccountId, (budgetByAccount.get(b.glAccountId) ?? toDecimal(0)).plus(amount));
+  }
 
   const buckets: Record<'revenue' | 'cogs' | 'expenses' | 'otherIncome' | 'otherExpenses', PnlAccountRow[]> = { revenue: [], cogs: [], expenses: [], otherIncome: [], otherExpenses: [] };
   for (const acc of accounts) {

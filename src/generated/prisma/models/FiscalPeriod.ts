@@ -316,6 +316,7 @@ export type FiscalPeriodWhereInput = {
   softClosedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   hardLockedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   budgetLines?: Prisma.BudgetLineListRelationFilter
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
 }
 
 export type FiscalPeriodOrderByWithRelationInput = {
@@ -335,6 +336,7 @@ export type FiscalPeriodOrderByWithRelationInput = {
   softClosedBy?: Prisma.UserOrderByWithRelationInput
   hardLockedBy?: Prisma.UserOrderByWithRelationInput
   budgetLines?: Prisma.BudgetLineOrderByRelationAggregateInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogOrderByRelationAggregateInput
 }
 
 export type FiscalPeriodWhereUniqueInput = Prisma.AtLeast<{
@@ -357,6 +359,7 @@ export type FiscalPeriodWhereUniqueInput = Prisma.AtLeast<{
   softClosedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   hardLockedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   budgetLines?: Prisma.BudgetLineListRelationFilter
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
 }, "id" | "periodCode">
 
 export type FiscalPeriodOrderByWithAggregationInput = {
@@ -414,6 +417,7 @@ export type FiscalPeriodCreateInput = {
   softClosedBy?: Prisma.UserCreateNestedOneWithoutSoftClosedFiscalPeriodsInput
   hardLockedBy?: Prisma.UserCreateNestedOneWithoutHardLockedFiscalPeriodsInput
   budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodUncheckedCreateInput = {
@@ -431,6 +435,7 @@ export type FiscalPeriodUncheckedCreateInput = {
   closingNotes?: string | null
   version?: number
   budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodUpdateInput = {
@@ -448,6 +453,7 @@ export type FiscalPeriodUpdateInput = {
   softClosedBy?: Prisma.UserUpdateOneWithoutSoftClosedFiscalPeriodsNestedInput
   hardLockedBy?: Prisma.UserUpdateOneWithoutHardLockedFiscalPeriodsNestedInput
   budgetLines?: Prisma.BudgetLineUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateInput = {
@@ -465,6 +471,7 @@ export type FiscalPeriodUncheckedUpdateInput = {
   closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
   budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodCreateManyInput = {
@@ -586,6 +593,11 @@ export type FiscalPeriodScalarRelationFilter = {
   isNot?: Prisma.FiscalPeriodWhereInput
 }
 
+export type FiscalPeriodNullableScalarRelationFilter = {
+  is?: Prisma.FiscalPeriodWhereInput | null
+  isNot?: Prisma.FiscalPeriodWhereInput | null
+}
+
 export type FiscalPeriodCreateNestedManyWithoutSoftClosedByInput = {
   create?: Prisma.XOR<Prisma.FiscalPeriodCreateWithoutSoftClosedByInput, Prisma.FiscalPeriodUncheckedCreateWithoutSoftClosedByInput> | Prisma.FiscalPeriodCreateWithoutSoftClosedByInput[] | Prisma.FiscalPeriodUncheckedCreateWithoutSoftClosedByInput[]
   connectOrCreate?: Prisma.FiscalPeriodCreateOrConnectWithoutSoftClosedByInput | Prisma.FiscalPeriodCreateOrConnectWithoutSoftClosedByInput[]
@@ -688,6 +700,22 @@ export type FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FiscalPeriodUpdateToOneWithWhereWithoutBudgetLinesInput, Prisma.FiscalPeriodUpdateWithoutBudgetLinesInput>, Prisma.FiscalPeriodUncheckedUpdateWithoutBudgetLinesInput>
 }
 
+export type FiscalPeriodCreateNestedOneWithoutBudgetOverrideLogsInput = {
+  create?: Prisma.XOR<Prisma.FiscalPeriodCreateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedCreateWithoutBudgetOverrideLogsInput>
+  connectOrCreate?: Prisma.FiscalPeriodCreateOrConnectWithoutBudgetOverrideLogsInput
+  connect?: Prisma.FiscalPeriodWhereUniqueInput
+}
+
+export type FiscalPeriodUpdateOneWithoutBudgetOverrideLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.FiscalPeriodCreateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedCreateWithoutBudgetOverrideLogsInput>
+  connectOrCreate?: Prisma.FiscalPeriodCreateOrConnectWithoutBudgetOverrideLogsInput
+  upsert?: Prisma.FiscalPeriodUpsertWithoutBudgetOverrideLogsInput
+  disconnect?: Prisma.FiscalPeriodWhereInput | boolean
+  delete?: Prisma.FiscalPeriodWhereInput | boolean
+  connect?: Prisma.FiscalPeriodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FiscalPeriodUpdateToOneWithWhereWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUpdateWithoutBudgetOverrideLogsInput>, Prisma.FiscalPeriodUncheckedUpdateWithoutBudgetOverrideLogsInput>
+}
+
 export type FiscalPeriodCreateWithoutSoftClosedByInput = {
   id?: string
   periodCode: string
@@ -702,6 +730,7 @@ export type FiscalPeriodCreateWithoutSoftClosedByInput = {
   version?: number
   hardLockedBy?: Prisma.UserCreateNestedOneWithoutHardLockedFiscalPeriodsInput
   budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodUncheckedCreateWithoutSoftClosedByInput = {
@@ -718,6 +747,7 @@ export type FiscalPeriodUncheckedCreateWithoutSoftClosedByInput = {
   closingNotes?: string | null
   version?: number
   budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodCreateOrConnectWithoutSoftClosedByInput = {
@@ -744,6 +774,7 @@ export type FiscalPeriodCreateWithoutHardLockedByInput = {
   version?: number
   softClosedBy?: Prisma.UserCreateNestedOneWithoutSoftClosedFiscalPeriodsInput
   budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodUncheckedCreateWithoutHardLockedByInput = {
@@ -760,6 +791,7 @@ export type FiscalPeriodUncheckedCreateWithoutHardLockedByInput = {
   closingNotes?: string | null
   version?: number
   budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutFiscalPeriodInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodCreateOrConnectWithoutHardLockedByInput = {
@@ -837,6 +869,7 @@ export type FiscalPeriodCreateWithoutBudgetLinesInput = {
   version?: number
   softClosedBy?: Prisma.UserCreateNestedOneWithoutSoftClosedFiscalPeriodsInput
   hardLockedBy?: Prisma.UserCreateNestedOneWithoutHardLockedFiscalPeriodsInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodUncheckedCreateWithoutBudgetLinesInput = {
@@ -853,6 +886,7 @@ export type FiscalPeriodUncheckedCreateWithoutBudgetLinesInput = {
   hardLockedAt?: Date | string | null
   closingNotes?: string | null
   version?: number
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutFiscalPeriodInput
 }
 
 export type FiscalPeriodCreateOrConnectWithoutBudgetLinesInput = {
@@ -885,6 +919,7 @@ export type FiscalPeriodUpdateWithoutBudgetLinesInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   softClosedBy?: Prisma.UserUpdateOneWithoutSoftClosedFiscalPeriodsNestedInput
   hardLockedBy?: Prisma.UserUpdateOneWithoutHardLockedFiscalPeriodsNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateWithoutBudgetLinesInput = {
@@ -901,6 +936,91 @@ export type FiscalPeriodUncheckedUpdateWithoutBudgetLinesInput = {
   hardLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutFiscalPeriodNestedInput
+}
+
+export type FiscalPeriodCreateWithoutBudgetOverrideLogsInput = {
+  id?: string
+  periodCode: string
+  name: string
+  fiscalYear: number
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.FiscalPeriodStatus
+  softClosedAt?: Date | string | null
+  hardLockedAt?: Date | string | null
+  closingNotes?: string | null
+  version?: number
+  softClosedBy?: Prisma.UserCreateNestedOneWithoutSoftClosedFiscalPeriodsInput
+  hardLockedBy?: Prisma.UserCreateNestedOneWithoutHardLockedFiscalPeriodsInput
+  budgetLines?: Prisma.BudgetLineCreateNestedManyWithoutFiscalPeriodInput
+}
+
+export type FiscalPeriodUncheckedCreateWithoutBudgetOverrideLogsInput = {
+  id?: string
+  periodCode: string
+  name: string
+  fiscalYear: number
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.FiscalPeriodStatus
+  softClosedById?: string | null
+  softClosedAt?: Date | string | null
+  hardLockedById?: string | null
+  hardLockedAt?: Date | string | null
+  closingNotes?: string | null
+  version?: number
+  budgetLines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutFiscalPeriodInput
+}
+
+export type FiscalPeriodCreateOrConnectWithoutBudgetOverrideLogsInput = {
+  where: Prisma.FiscalPeriodWhereUniqueInput
+  create: Prisma.XOR<Prisma.FiscalPeriodCreateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedCreateWithoutBudgetOverrideLogsInput>
+}
+
+export type FiscalPeriodUpsertWithoutBudgetOverrideLogsInput = {
+  update: Prisma.XOR<Prisma.FiscalPeriodUpdateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedUpdateWithoutBudgetOverrideLogsInput>
+  create: Prisma.XOR<Prisma.FiscalPeriodCreateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedCreateWithoutBudgetOverrideLogsInput>
+  where?: Prisma.FiscalPeriodWhereInput
+}
+
+export type FiscalPeriodUpdateToOneWithWhereWithoutBudgetOverrideLogsInput = {
+  where?: Prisma.FiscalPeriodWhereInput
+  data: Prisma.XOR<Prisma.FiscalPeriodUpdateWithoutBudgetOverrideLogsInput, Prisma.FiscalPeriodUncheckedUpdateWithoutBudgetOverrideLogsInput>
+}
+
+export type FiscalPeriodUpdateWithoutBudgetOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumFiscalPeriodStatusFieldUpdateOperationsInput | $Enums.FiscalPeriodStatus
+  softClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hardLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  softClosedBy?: Prisma.UserUpdateOneWithoutSoftClosedFiscalPeriodsNestedInput
+  hardLockedBy?: Prisma.UserUpdateOneWithoutHardLockedFiscalPeriodsNestedInput
+  budgetLines?: Prisma.BudgetLineUpdateManyWithoutFiscalPeriodNestedInput
+}
+
+export type FiscalPeriodUncheckedUpdateWithoutBudgetOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  periodCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumFiscalPeriodStatusFieldUpdateOperationsInput | $Enums.FiscalPeriodStatus
+  softClosedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  softClosedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  hardLockedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hardLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodCreateManySoftClosedByInput = {
@@ -947,6 +1067,7 @@ export type FiscalPeriodUpdateWithoutSoftClosedByInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   hardLockedBy?: Prisma.UserUpdateOneWithoutHardLockedFiscalPeriodsNestedInput
   budgetLines?: Prisma.BudgetLineUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateWithoutSoftClosedByInput = {
@@ -963,6 +1084,7 @@ export type FiscalPeriodUncheckedUpdateWithoutSoftClosedByInput = {
   closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
   budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateManyWithoutSoftClosedByInput = {
@@ -994,6 +1116,7 @@ export type FiscalPeriodUpdateWithoutHardLockedByInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   softClosedBy?: Prisma.UserUpdateOneWithoutSoftClosedFiscalPeriodsNestedInput
   budgetLines?: Prisma.BudgetLineUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateWithoutHardLockedByInput = {
@@ -1010,6 +1133,7 @@ export type FiscalPeriodUncheckedUpdateWithoutHardLockedByInput = {
   closingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
   budgetLines?: Prisma.BudgetLineUncheckedUpdateManyWithoutFiscalPeriodNestedInput
+  budgetOverrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutFiscalPeriodNestedInput
 }
 
 export type FiscalPeriodUncheckedUpdateManyWithoutHardLockedByInput = {
@@ -1034,10 +1158,12 @@ export type FiscalPeriodUncheckedUpdateManyWithoutHardLockedByInput = {
 
 export type FiscalPeriodCountOutputType = {
   budgetLines: number
+  budgetOverrideLogs: number
 }
 
 export type FiscalPeriodCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   budgetLines?: boolean | FiscalPeriodCountOutputTypeCountBudgetLinesArgs
+  budgetOverrideLogs?: boolean | FiscalPeriodCountOutputTypeCountBudgetOverrideLogsArgs
 }
 
 /**
@@ -1055,6 +1181,13 @@ export type FiscalPeriodCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
  */
 export type FiscalPeriodCountOutputTypeCountBudgetLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BudgetLineWhereInput
+}
+
+/**
+ * FiscalPeriodCountOutputType without action
+ */
+export type FiscalPeriodCountOutputTypeCountBudgetOverrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetOverrideLogWhereInput
 }
 
 
@@ -1075,6 +1208,7 @@ export type FiscalPeriodSelect<ExtArgs extends runtime.Types.Extensions.Internal
   softClosedBy?: boolean | Prisma.FiscalPeriod$softClosedByArgs<ExtArgs>
   hardLockedBy?: boolean | Prisma.FiscalPeriod$hardLockedByArgs<ExtArgs>
   budgetLines?: boolean | Prisma.FiscalPeriod$budgetLinesArgs<ExtArgs>
+  budgetOverrideLogs?: boolean | Prisma.FiscalPeriod$budgetOverrideLogsArgs<ExtArgs>
   _count?: boolean | Prisma.FiscalPeriodCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fiscalPeriod"]>
 
@@ -1135,6 +1269,7 @@ export type FiscalPeriodInclude<ExtArgs extends runtime.Types.Extensions.Interna
   softClosedBy?: boolean | Prisma.FiscalPeriod$softClosedByArgs<ExtArgs>
   hardLockedBy?: boolean | Prisma.FiscalPeriod$hardLockedByArgs<ExtArgs>
   budgetLines?: boolean | Prisma.FiscalPeriod$budgetLinesArgs<ExtArgs>
+  budgetOverrideLogs?: boolean | Prisma.FiscalPeriod$budgetOverrideLogsArgs<ExtArgs>
   _count?: boolean | Prisma.FiscalPeriodCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FiscalPeriodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1152,6 +1287,7 @@ export type $FiscalPeriodPayload<ExtArgs extends runtime.Types.Extensions.Intern
     softClosedBy: Prisma.$UserPayload<ExtArgs> | null
     hardLockedBy: Prisma.$UserPayload<ExtArgs> | null
     budgetLines: Prisma.$BudgetLinePayload<ExtArgs>[]
+    budgetOverrideLogs: Prisma.$BudgetOverrideLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1567,6 +1703,7 @@ export interface Prisma__FiscalPeriodClient<T, Null = never, ExtArgs extends run
   softClosedBy<T extends Prisma.FiscalPeriod$softClosedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FiscalPeriod$softClosedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   hardLockedBy<T extends Prisma.FiscalPeriod$hardLockedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FiscalPeriod$hardLockedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   budgetLines<T extends Prisma.FiscalPeriod$budgetLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FiscalPeriod$budgetLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  budgetOverrideLogs<T extends Prisma.FiscalPeriod$budgetOverrideLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FiscalPeriod$budgetOverrideLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetOverrideLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2069,6 +2206,30 @@ export type FiscalPeriod$budgetLinesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.BudgetLineScalarFieldEnum | Prisma.BudgetLineScalarFieldEnum[]
+}
+
+/**
+ * FiscalPeriod.budgetOverrideLogs
+ */
+export type FiscalPeriod$budgetOverrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetOverrideLog
+   */
+  select?: Prisma.BudgetOverrideLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetOverrideLog
+   */
+  omit?: Prisma.BudgetOverrideLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetOverrideLogInclude<ExtArgs> | null
+  where?: Prisma.BudgetOverrideLogWhereInput
+  orderBy?: Prisma.BudgetOverrideLogOrderByWithRelationInput | Prisma.BudgetOverrideLogOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetOverrideLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetOverrideLogScalarFieldEnum | Prisma.BudgetOverrideLogScalarFieldEnum[]
 }
 
 /**

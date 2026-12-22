@@ -41,6 +41,10 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'control-center', title: 'Executive Analytics', icon: 'dashboard',
     items: [
       { label: 'Executive Dashboard', href: '/dashboard/executive', roles: ['DIRECTOR', 'CFO'], icon: 'dashboard', permission: 'reports.view' },
+      // The executive target-setting workbench (0028) — one governing plan per
+      // fiscal year, its five tabs of KPI targets and the budget-derived
+      // coherence panel. DIRECTOR/CFO only.
+      { label: 'Target Setting', href: '/dashboard/executive/targets', roles: ['DIRECTOR', 'CFO'], icon: 'report', permission: 'reports.view' },
       // The Director's CRUD console for the poultry division. It existed at this
       // route and was guarded (`requireFinanceOrRedirect`) but appeared in no nav
       // section, so the only way to reach it was to type the URL.

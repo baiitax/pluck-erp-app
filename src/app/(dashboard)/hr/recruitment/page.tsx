@@ -15,6 +15,8 @@ import { addCandidateAction, createRequisitionAction, decideRequisitionAction, s
 import { requireHrOrRedirect, sessionCan } from '@/lib/session';
 import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
+import GuardPill from '@/components/fpa/GuardPill';
+import { guardForRequest, loadGuardContext } from '@/services/fpa/pre-spend';
 
 export const metadata: Metadata = { title: 'Recruitment' };
 
@@ -41,6 +43,25 @@ export default async function HrRecruitmentPage() {
     ]);
     return { requisitions, candidates };
   }, 'Recruitment');
+
+  //  Pre-spend budget guard for requisitions awaiting approval: a hire is a
+  //  spend against the 6110 workforce line, so the approver sees whether the
+  //  budgeted salary still fits inside the approved workforce budget.
+  const guards = new Map<string, { status: string; message: string }>();
+  if (res.ok) {
+    const pending = res.data.requisitions.filter((r) => r.status === 'SUBMITTED' || r.status === 'HR_REVIEW');
+    if (pending.length > 0) {
+      try {
+        const ctx = await loadGuardContext(new Date().getUTCFullYear());
+        for (const r of pending) {
+          const g = guardForRequest(ctx, { glAccountCode: '6110', division: r.division, amountNgn: r.budgetedSalaryNgn });
+          guards.set(r.id, { status: g.status, message: g.message });
+        }
+      } catch {
+        // A guard failure must never block the recruitment page.
+      }
+    }
+  }
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -71,7 +92,10 @@ export default async function HrRecruitmentPage() {
                     <td className="cfo-num"><Money value={r.budgetedSalaryNgn} currency="NGN" /></td>
                     <td className="cfo-num">{r._count.candidates}</td>
                     <td className="text-[11px]">{r.requiredByDate ? r.requiredByDate.toLocaleDateString('en-GB') : '—'}</td>
-                    <td><Pill status={r.status} /></td>
+                    <td>
+                      <Pill status={r.status} />
+                      <GuardPill guard={guards.get(r.id) ?? null} />
+                    </td>
                     <td className="text-[11px]">{r.createdBy.fullName}</td>
                     <td>
                       {canCapture && r.status === 'DRAFT' && (

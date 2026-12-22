@@ -9,6 +9,8 @@ import { assertDualControl, dualControlAuditFields, readJustification, selfAppro
 import { toMoneyString, toDecimal } from '@/lib/money';
 import { batchExpenseSchema, ticketSchema, userSchema } from '@/schemas';
 import { allocateRef } from '@/lib/ref-sequence';
+import { COST_BUCKET_TO_GL_CODE } from '@/services/fpa/pre-spend';
+import { evaluatePreSpendBudgetGuard, type EnforcementMode } from '@/services/fpa/enterprise-budget-engine';
 
 export interface ActionState { error?: string; ok?: boolean; message?: string }
 
@@ -59,6 +61,10 @@ export async function decideExpenseAction(formData: FormData): Promise<void> {
   const decision = String(formData.get('decision') ?? 'APPROVED');
   if (!id) return;
   const justification = readJustification(formData);
+  //  A CFO or Director may grant the budget override for a soft block; anyone
+  //  else's checkbox is ignored. A strict hard cap cannot be overridden.
+  const cfoOverrideRequested = String(formData.get('budgetOverride') ?? '').toUpperCase() === 'YES';
+  const cfoOverrideGranted = cfoOverrideRequested && (session.role === 'CFO' || session.role === 'DIRECTOR');
   await db.$transaction(async (tx) => {
     // FOR UPDATE: two approvers clicking at the same moment both read PENDING
     // without the lock, both wrote APPROVED, and the audit trail showed two
@@ -75,6 +81,80 @@ export async function decideExpenseAction(formData: FormData): Promise<void> {
     const dual = decision === 'APPROVED'
       ? assertDualControl({ role: session.role, actorId: session.userId, capturedById: e.expenseById, justification })
       : { selfApproval: false, reason: null };
+    //  PRE-SPEND BUDGET GUARD — approving an expense is the moment the spend
+    //  becomes committed. Resolve the governing ACTIVE_APPROVED budget for the
+    //  expense's fiscal year, map its cost bucket onto the GL account the budget
+    //  guards, and evaluate the guard INSIDE this transaction so the row lock we
+    //  already hold on the expense is the same serialisation point.
+    if (decision === 'APPROVED') {
+      const fiscalYear = e.expenseDate.getUTCFullYear();
+      const header = await tx.budgetHeader.findFirst({
+        where: { fiscalYear, status: 'ACTIVE_APPROVED' },
+        orderBy: [{ divisionScope: 'asc' }],
+        select: { id: true, enforcementMode: true, watchUtilizationPct: true },
+      });
+      if (header) {
+        const glCode = COST_BUCKET_TO_GL_CODE[e.costBucket] ?? null;
+        const gl = glCode
+          ? await tx.glAccount.findFirst({ where: { accountCode: glCode }, select: { id: true } })
+          : null;
+        let budgetNgn = toDecimal(0);
+        let actualNgn = toDecimal(0);
+        if (gl) {
+          const line = await tx.budgetLine.findFirst({
+            where: { budgetHeaderId: header.id, glAccountId: gl.id, division: e.division },
+            select: { id: true, budgetAmountNgn: true, revisedAmountNgn: true },
+          });
+          if (line) {
+            const original = toDecimal(line.budgetAmountNgn);
+            const revised = toDecimal(line.revisedAmountNgn);
+            budgetNgn = revised.isZero() && !original.isZero() ? original : revised;
+          }
+          const spent = await tx.$queryRawUnsafe<Array<{ amount: string }>>(
+            `SELECT COALESCE(SUM(jl.debit_ngn - jl.credit_ngn), 0)::text AS amount
+               FROM public.journal_lines jl
+               JOIN public.journal_entries je ON je.id = jl.journal_entry_id
+              WHERE jl.gl_account_id = $1::uuid AND jl.division = $2::"BusinessDivision"
+                AND EXTRACT(YEAR FROM je.entry_date)::int = $3`,
+            gl.id, e.division, fiscalYear,
+          );
+          actualNgn = toDecimal(spent[0]?.amount ?? 0).abs();
+        }
+        const guard = evaluatePreSpendBudgetGuard({
+          requestedAmountNgn: e.amountNgn,
+          budgetNgn,
+          actualToDateNgn: actualNgn,
+          enforcementMode: header.enforcementMode as EnforcementMode,
+          watchUtilizationPct: header.watchUtilizationPct,
+          cfoOverrideGranted,
+        });
+        //  Persist the verdict: an allowed WATCH/WARN is still evidence an
+        //  approver saw the overrun; a BLOCK is a refused spend the audit trail
+        //  must show even though nothing was written to the expense.
+        await tx.budgetOverrideLog.create({
+          data: {
+            budgetHeaderId: header.id,
+            glAccountId: gl?.id ?? null,
+            division: e.division,
+            fiscalYear,
+            requestedAmountNgn: toDecimal(e.amountNgn).toFixed(2),
+            availableBudgetNgn: guard.availableBeforeNgn.toFixed(2),
+            utilizationPct: guard.utilizationAfterPct ? guard.utilizationAfterPct.toFixed(3) : null,
+            guardStatus: guard.status,
+            enforcementMode: guard.enforcementMode,
+            overrideGranted: guard.allow && guard.requiresCfoOverride && cfoOverrideGranted,
+            sourceType: 'EXPENSE_APPROVAL',
+            sourceRef: e.expenseRef,
+            sourceId: e.id,
+            reason: justification || (cfoOverrideRequested ? 'CFO budget override granted at approval.' : null),
+            actorId: session.userId,
+          },
+        });
+        if (!guard.allow) {
+          throw new Error(`Budget guard blocked this approval: ${guard.message}`);
+        }
+      }
+    }
     await tx.expense.update({ where: { id }, data: { status: decision === 'APPROVED' ? 'APPROVED' : 'REJECTED', approvedById: session.userId, approvedAt: new Date() } });
     await writeAudit(tx, { actorId: session.userId, actorRole: session.role, entityType: 'EXPENSE', entityId: id, action: decision === 'APPROVED' ? 'APPROVE' : 'REJECT', before: { status: e.status }, after: { status: decision, ...dualControlAuditFields(dual) } });
   });

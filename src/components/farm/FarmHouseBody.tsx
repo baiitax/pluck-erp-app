@@ -8,6 +8,7 @@ import { approveDailyLogAction, approveEggCollectionAction, approveFarmSaleActio
 import { db } from '@/lib/db';
 import { moneyNGN, toDecimal } from '@/lib/money';
 import type { FarmHousePack } from '@/lib/queries/farm-house';
+import { COST_BUCKET_TO_GL_CODE, guardForRequest, loadGuardContext } from '@/services/fpa/pre-spend';
 
 const money = (v: string) => moneyNGN(v, { code: false });
 
@@ -96,7 +97,7 @@ export function FinancialsTab({ pack }: { pack: FarmHousePack }) {
 /** Tab 2 — the five approval queues with inline approve actions. */
 export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
   const q = pack.approvalQueues;
-  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs, pendingMillingRuns, pendingExpenses] = await Promise.all([
+  const [pendingFlocks, pendingInputs, pendingSales, pendingLogs, pendingEggs, pendingMillingRuns, pendingExpensesRows] = await Promise.all([
     db.flockBatch.findMany({ where: { status: 'PENDING_APPROVAL' }, include: { farmSite: { select: { siteCode: true } } }, take: 50 }),
     db.farmInputTransaction.findMany({ where: { status: 'PENDING' }, include: { item: { select: { name: true } } }, take: 50 }),
     db.farmSaleOrder.findMany({ where: { approvalStatus: 'PENDING' }, take: 50 }),
@@ -121,11 +122,40 @@ export async function ApprovalsTab({ pack }: { pack: FarmHousePack }) {
       orderBy: { millingDate: 'desc' },
       take: 50,
     }),
-    db.expense.count({ where: { division: 'POULTRY_FARM', status: 'PENDING' } }),
+    db.expense.findMany({ where: { division: 'POULTRY_FARM', status: 'PENDING' }, select: { id: true, costBucket: true, amountNgn: true }, take: 50 }),
   ]);
+
+  const pendingExpenses = pendingExpensesRows.length;
+
+  //  Pre-spend budget guard against the POULTRY_FARM approved budget: a farm
+  //  overhead awaiting sign-off is a real spend against the 5130/5140 budget,
+  //  so the queue shows whether approving it busts the line before it posts.
+  const farmGuards = new Map<string, { status: string; message: string }>();
+  if (pendingExpensesRows.length > 0) {
+    try {
+      const ctx = await loadGuardContext(new Date().getUTCFullYear());
+      for (const x of pendingExpensesRows) {
+        const code = COST_BUCKET_TO_GL_CODE[x.costBucket] ?? null;
+        const g = guardForRequest(ctx, { glAccountCode: code, division: 'POULTRY_FARM', amountNgn: x.amountNgn });
+        farmGuards.set(x.id, { status: g.status, message: g.message });
+      }
+    } catch {
+      // A guard failure must never break the approvals tab.
+    }
+  }
+  const farmGuardOver = [...farmGuards.values()].filter((g) => g.status === 'WARN' || g.status === 'BLOCK').length;
+  const farmGuardBlocked = [...farmGuards.values()].filter((g) => g.status === 'BLOCK').length;
 
   return (
     <div className="space-y-5">
+      {pendingExpenses > 0 && (
+        <div className={`rounded-xl border px-4 py-2.5 text-[12px] ${farmGuardBlocked > 0 ? 'border-rose-200 bg-rose-50 text-rose-900' : farmGuardOver > 0 ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-[#DDE3DA] bg-[#EFF3ED] text-[#2C4418]'}`}>
+          <span className="font-bold">Farm overhead queue: {pendingExpenses}</span>
+          <span className="ml-2">budget guard — {farmGuardBlocked} blocked, {farmGuardOver} over budget line</span>
+          <span className="ml-1 text-[11px]">(approve at <Link href="/finance/expenses" className="font-semibold text-[#0C8838] hover:underline">/finance/expenses</Link>).</span>
+        </div>
+      )}
+
       <Queue title={`1 · Flock / DOC capitalisation (${q.flockCapitalisation})`} empty="No flocks awaiting capitalisation." columns={['Batch', 'Site', 'Birds', 'DOC cost', 'Decision']}>
         {pendingFlocks.map((f) => (
           <tr key={f.id}>

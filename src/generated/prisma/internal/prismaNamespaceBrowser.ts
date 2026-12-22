@@ -145,7 +145,12 @@ export const ModelName = {
   PerformanceAppraisal: 'PerformanceAppraisal',
   DisciplinaryCase: 'DisciplinaryCase',
   OffboardingCase: 'OffboardingCase',
-  BoardKpiTarget: 'BoardKpiTarget'
+  BoardKpiTarget: 'BoardKpiTarget',
+  ExecutiveTargetPlan: 'ExecutiveTargetPlan',
+  ExecutiveKpiTargetRevision: 'ExecutiveKpiTargetRevision',
+  BudgetOperationalDriver: 'BudgetOperationalDriver',
+  BudgetVirement: 'BudgetVirement',
+  BudgetOverrideLog: 'BudgetOverrideLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1708,7 +1713,20 @@ export const BudgetHeaderScalarFieldEnum = {
   createdById: 'createdById',
   approvedById: 'approvedById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  versionType: 'versionType',
+  parentBaselineBudgetId: 'parentBaselineBudgetId',
+  planningFxRateUsdNgn: 'planningFxRateUsdNgn',
+  inflationEscalationPct: 'inflationEscalationPct',
+  enforcementMode: 'enforcementMode',
+  watchUtilizationPct: 'watchUtilizationPct',
+  revisionNo: 'revisionNo',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  approvedAt: 'approvedAt',
+  lockedAt: 'lockedAt'
 } as const
 
 export type BudgetHeaderScalarFieldEnum = (typeof BudgetHeaderScalarFieldEnum)[keyof typeof BudgetHeaderScalarFieldEnum]
@@ -1721,7 +1739,11 @@ export const BudgetLineScalarFieldEnum = {
   division: 'division',
   fiscalPeriodId: 'fiscalPeriodId',
   budgetAmountNgn: 'budgetAmountNgn',
-  notes: 'notes'
+  notes: 'notes',
+  virementNetNgn: 'virementNetNgn',
+  revisedAmountNgn: 'revisedAmountNgn',
+  spreadMethod: 'spreadMethod',
+  varianceCommentary: 'varianceCommentary'
 } as const
 
 export type BudgetLineScalarFieldEnum = (typeof BudgetLineScalarFieldEnum)[keyof typeof BudgetLineScalarFieldEnum]
@@ -2299,10 +2321,136 @@ export const BoardKpiTargetScalarFieldEnum = {
   version: 'version',
   updatedById: 'updatedById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  planId: 'planId',
+  stretchTargetValue: 'stretchTargetValue',
+  isDerivedFromBudget: 'isDerivedFromBudget',
+  derivedFormulaKey: 'derivedFormulaKey',
+  scorecardWeight: 'scorecardWeight',
+  ownerRole: 'ownerRole'
 } as const
 
 export type BoardKpiTargetScalarFieldEnum = (typeof BoardKpiTargetScalarFieldEnum)[keyof typeof BoardKpiTargetScalarFieldEnum]
+
+
+export const ExecutiveTargetPlanScalarFieldEnum = {
+  id: 'id',
+  planRef: 'planRef',
+  name: 'name',
+  fiscalYear: 'fiscalYear',
+  divisionScope: 'divisionScope',
+  status: 'status',
+  boardResolutionRef: 'boardResolutionRef',
+  mandateNarrative: 'mandateNarrative',
+  linkedBudgetHeaderId: 'linkedBudgetHeaderId',
+  autoSyncFinancialTargets: 'autoSyncFinancialTargets',
+  parentBaselinePlanId: 'parentBaselinePlanId',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  notes: 'notes',
+  version: 'version',
+  createdById: 'createdById',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExecutiveTargetPlanScalarFieldEnum = (typeof ExecutiveTargetPlanScalarFieldEnum)[keyof typeof ExecutiveTargetPlanScalarFieldEnum]
+
+
+export const ExecutiveKpiTargetRevisionScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  boardKpiTargetId: 'boardKpiTargetId',
+  metricKey: 'metricKey',
+  revisionNo: 'revisionNo',
+  previousTargetValue: 'previousTargetValue',
+  newTargetValue: 'newTargetValue',
+  previousWarning: 'previousWarning',
+  newWarning: 'newWarning',
+  previousCritical: 'previousCritical',
+  newCritical: 'newCritical',
+  changeReason: 'changeReason',
+  source: 'source',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ExecutiveKpiTargetRevisionScalarFieldEnum = (typeof ExecutiveKpiTargetRevisionScalarFieldEnum)[keyof typeof ExecutiveKpiTargetRevisionScalarFieldEnum]
+
+
+export const BudgetOperationalDriverScalarFieldEnum = {
+  id: 'id',
+  budgetHeaderId: 'budgetHeaderId',
+  driverKey: 'driverKey',
+  label: 'label',
+  unit: 'unit',
+  division: 'division',
+  driverQuantity: 'driverQuantity',
+  rateNgn: 'rateNgn',
+  rateUsd: 'rateUsd',
+  glAccountId: 'glAccountId',
+  glAccountCode: 'glAccountCode',
+  periodScope: 'periodScope',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetOperationalDriverScalarFieldEnum = (typeof BudgetOperationalDriverScalarFieldEnum)[keyof typeof BudgetOperationalDriverScalarFieldEnum]
+
+
+export const BudgetVirementScalarFieldEnum = {
+  id: 'id',
+  virementRef: 'virementRef',
+  budgetHeaderId: 'budgetHeaderId',
+  fromBudgetLineId: 'fromBudgetLineId',
+  toBudgetLineId: 'toBudgetLineId',
+  fromGlAccountId: 'fromGlAccountId',
+  toGlAccountId: 'toGlAccountId',
+  fromDivision: 'fromDivision',
+  toDivision: 'toDivision',
+  amountNgn: 'amountNgn',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  approvalNotes: 'approvalNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetVirementScalarFieldEnum = (typeof BudgetVirementScalarFieldEnum)[keyof typeof BudgetVirementScalarFieldEnum]
+
+
+export const BudgetOverrideLogScalarFieldEnum = {
+  id: 'id',
+  budgetHeaderId: 'budgetHeaderId',
+  budgetLineId: 'budgetLineId',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  fiscalYear: 'fiscalYear',
+  fiscalPeriodId: 'fiscalPeriodId',
+  requestedAmountNgn: 'requestedAmountNgn',
+  availableBudgetNgn: 'availableBudgetNgn',
+  utilizationPct: 'utilizationPct',
+  guardStatus: 'guardStatus',
+  enforcementMode: 'enforcementMode',
+  overrideGranted: 'overrideGranted',
+  sourceType: 'sourceType',
+  sourceRef: 'sourceRef',
+  sourceId: 'sourceId',
+  reason: 'reason',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type BudgetOverrideLogScalarFieldEnum = (typeof BudgetOverrideLogScalarFieldEnum)[keyof typeof BudgetOverrideLogScalarFieldEnum]
 
 
 export const SortOrder = {

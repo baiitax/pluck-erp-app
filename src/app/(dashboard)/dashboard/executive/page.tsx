@@ -19,7 +19,7 @@ import {
   buildExecutiveCommand,
   loadAnalyticsContext,
 } from '@/services/analytics/cfo-executive-analytics';
-import { loadBoardKpiTargets } from '@/services/analytics/board-targets-engine';
+import { loadGoverningTargets } from '@/services/analytics/board-targets-engine';
 
 export const metadata: Metadata = { title: 'Executive Command Dashboard' };
 
@@ -54,7 +54,10 @@ export default async function ExecutiveDashboard({
       division: division === 'CONSOLIDATED' ? null : division,
     });
     const payload = buildExecutiveCommand(ctx);
-    const boardRows = await loadBoardKpiTargets().catch(() => []);
+    //  The governing target set — an ACTIVE_APPROVED target plan wins over the
+    //  evergreen seed, so an edit on /dashboard/executive/targets is reflected
+    //  here on the next render (cards, ribbons, reference lines, breach badges).
+    const boardRows = await loadGoverningTargets({ fiscalYear: year }).then((b) => b.targets).catch(() => []);
     const sites = await db.farmSite
       .findMany({ where: { isActive: true }, orderBy: { siteCode: 'asc' }, select: { id: true, siteCode: true, name: true } })
       .catch(() => []);

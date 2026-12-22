@@ -66,7 +66,7 @@ const targetRowSchema = z
     farmSiteId: z.union([z.literal(''), z.string().uuid()]).nullable(),
     fiscalYear: z.union([z.literal(''), z.coerce.number().int().min(2000).max(2100)]).nullable(),
     direction: z.enum(['HIGHER_IS_BETTER', 'LOWER_IS_BETTER', 'TARGET_BAND']),
-    unit: z.enum(['PERCENT', 'DAYS', 'RATIO', 'MONTHS', 'USD', 'NGN']),
+    unit: z.enum(['PERCENT', 'DAYS', 'RATIO', 'MONTHS', 'USD', 'NGN', 'MT']),
     targetValue: decimalField,
     warningThreshold: decimalField,
     criticalThreshold: decimalField,

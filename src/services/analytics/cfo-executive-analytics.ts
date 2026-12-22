@@ -33,6 +33,7 @@ import { resolvePeriod, type PeriodBounds, type Season } from '@/lib/period';
 import {
   evaluateMetricsAgainstTargets,
   loadBoardKpiTargets,
+  loadGoverningTargets,
   type BoardTargetEvaluation,
   type BoardTargetRow,
   type TargetScopeRequest,
@@ -280,7 +281,12 @@ export async function loadAnalyticsContext(request: AnalyticsRequest, now = new 
     loadGlByAccountDivision(pyStart, pyEnd),
     settle(() => getValuationPayload(priorStart, priorEnd, priorAsOf, { season: request.season, label: prior.label })),
     settle(() => getValuationPayload(pyStart, pyEnd, utcDay(priorYear.reportingDate), { season: request.season, label: priorYear.label })),
-    loadBoardKpiTargets(),
+    //  The executive target engine is the governing source: an ACTIVE_APPROVED
+    //  plan's KPI rows win over the evergreen seed, so an edit on
+    //  /dashboard/executive/targets takes effect on every card, ribbon, chart
+    //  reference line and breach badge on the next render. Falls back to the
+    //  evergreen rows (never a hardcoded constant) when no plan is active.
+    loadGoverningTargets({ division, farmSiteId, fiscalYear }).then((b) => b.targets),
     loadStatementTrace(start, end),
     loadMonthlyCashSeries(asOf, 12),
     loadGlByAccountDivision(twelveStart, twelveEnd),
@@ -483,12 +489,16 @@ async function loadBurnRowsForContext(asOf: Date): Promise<Decimal[]> {
 async function loadBudgetSummary(fiscalYear: number): Promise<AnalyticsContext['budget']> {
   try {
     const lines = await db.$queryRawUnsafe<Array<{ account_code: string; account_type: string; amount: string }>>(
-      `SELECT ga.account_code, ga.account_type, COALESCE(SUM(bl.budget_amount_ngn), 0)::text AS amount
+      //  Live (revised) amount: original + virement net. A legacy row whose
+      //  revised field is still zero falls back to its original budget.
+      `SELECT ga.account_code, ga.account_type,
+              COALESCE(SUM(CASE WHEN bl.revised_amount_ngn = 0 AND bl.budget_amount_ngn <> 0
+                                THEN bl.budget_amount_ngn ELSE bl.revised_amount_ngn END), 0)::text AS amount
          FROM public.budget_lines bl
          JOIN public.budget_headers bh ON bh.id = bl.budget_header_id
          JOIN public.gl_accounts ga ON ga.id = bl.gl_account_id
         WHERE bh.fiscal_year = $1::int
-          AND bh.status = 'ACTIVE_APPROVED'
+          AND bh.status IN ('ACTIVE_APPROVED','LOCKED_CLOSED')
         GROUP BY ga.account_code, ga.account_type`,
       fiscalYear,
     );

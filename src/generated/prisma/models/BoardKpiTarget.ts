@@ -33,6 +33,8 @@ export type BoardKpiTargetAvgAggregateOutputType = {
   criticalThreshold: runtime.Decimal | null
   bandUpperTarget: runtime.Decimal | null
   version: number | null
+  stretchTargetValue: runtime.Decimal | null
+  scorecardWeight: runtime.Decimal | null
 }
 
 export type BoardKpiTargetSumAggregateOutputType = {
@@ -42,6 +44,8 @@ export type BoardKpiTargetSumAggregateOutputType = {
   criticalThreshold: runtime.Decimal | null
   bandUpperTarget: runtime.Decimal | null
   version: number | null
+  stretchTargetValue: runtime.Decimal | null
+  scorecardWeight: runtime.Decimal | null
 }
 
 export type BoardKpiTargetMinAggregateOutputType = {
@@ -66,6 +70,12 @@ export type BoardKpiTargetMinAggregateOutputType = {
   updatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  planId: string | null
+  stretchTargetValue: runtime.Decimal | null
+  isDerivedFromBudget: boolean | null
+  derivedFormulaKey: string | null
+  scorecardWeight: runtime.Decimal | null
+  ownerRole: string | null
 }
 
 export type BoardKpiTargetMaxAggregateOutputType = {
@@ -90,6 +100,12 @@ export type BoardKpiTargetMaxAggregateOutputType = {
   updatedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  planId: string | null
+  stretchTargetValue: runtime.Decimal | null
+  isDerivedFromBudget: boolean | null
+  derivedFormulaKey: string | null
+  scorecardWeight: runtime.Decimal | null
+  ownerRole: string | null
 }
 
 export type BoardKpiTargetCountAggregateOutputType = {
@@ -114,6 +130,12 @@ export type BoardKpiTargetCountAggregateOutputType = {
   updatedById: number
   createdAt: number
   updatedAt: number
+  planId: number
+  stretchTargetValue: number
+  isDerivedFromBudget: number
+  derivedFormulaKey: number
+  scorecardWeight: number
+  ownerRole: number
   _all: number
 }
 
@@ -125,6 +147,8 @@ export type BoardKpiTargetAvgAggregateInputType = {
   criticalThreshold?: true
   bandUpperTarget?: true
   version?: true
+  stretchTargetValue?: true
+  scorecardWeight?: true
 }
 
 export type BoardKpiTargetSumAggregateInputType = {
@@ -134,6 +158,8 @@ export type BoardKpiTargetSumAggregateInputType = {
   criticalThreshold?: true
   bandUpperTarget?: true
   version?: true
+  stretchTargetValue?: true
+  scorecardWeight?: true
 }
 
 export type BoardKpiTargetMinAggregateInputType = {
@@ -158,6 +184,12 @@ export type BoardKpiTargetMinAggregateInputType = {
   updatedById?: true
   createdAt?: true
   updatedAt?: true
+  planId?: true
+  stretchTargetValue?: true
+  isDerivedFromBudget?: true
+  derivedFormulaKey?: true
+  scorecardWeight?: true
+  ownerRole?: true
 }
 
 export type BoardKpiTargetMaxAggregateInputType = {
@@ -182,6 +214,12 @@ export type BoardKpiTargetMaxAggregateInputType = {
   updatedById?: true
   createdAt?: true
   updatedAt?: true
+  planId?: true
+  stretchTargetValue?: true
+  isDerivedFromBudget?: true
+  derivedFormulaKey?: true
+  scorecardWeight?: true
+  ownerRole?: true
 }
 
 export type BoardKpiTargetCountAggregateInputType = {
@@ -206,6 +244,12 @@ export type BoardKpiTargetCountAggregateInputType = {
   updatedById?: true
   createdAt?: true
   updatedAt?: true
+  planId?: true
+  stretchTargetValue?: true
+  isDerivedFromBudget?: true
+  derivedFormulaKey?: true
+  scorecardWeight?: true
+  ownerRole?: true
   _all?: true
 }
 
@@ -317,6 +361,12 @@ export type BoardKpiTargetGroupByOutputType = {
   updatedById: string | null
   createdAt: Date
   updatedAt: Date
+  planId: string | null
+  stretchTargetValue: runtime.Decimal | null
+  isDerivedFromBudget: boolean
+  derivedFormulaKey: string | null
+  scorecardWeight: runtime.Decimal
+  ownerRole: string | null
   _count: BoardKpiTargetCountAggregateOutputType | null
   _avg: BoardKpiTargetAvgAggregateOutputType | null
   _sum: BoardKpiTargetSumAggregateOutputType | null
@@ -364,8 +414,16 @@ export type BoardKpiTargetWhereInput = {
   updatedById?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
+  planId?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
+  stretchTargetValue?: Prisma.DecimalNullableFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFilter<"BoardKpiTarget"> | boolean
+  derivedFormulaKey?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
+  scorecardWeight?: Prisma.DecimalFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
   farmSite?: Prisma.XOR<Prisma.FarmSiteNullableScalarRelationFilter, Prisma.FarmSiteWhereInput> | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  plan?: Prisma.XOR<Prisma.ExecutiveTargetPlanNullableScalarRelationFilter, Prisma.ExecutiveTargetPlanWhereInput> | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionListRelationFilter
 }
 
 export type BoardKpiTargetOrderByWithRelationInput = {
@@ -390,8 +448,16 @@ export type BoardKpiTargetOrderByWithRelationInput = {
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDerivedFromBudget?: Prisma.SortOrder
+  derivedFormulaKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+  ownerRole?: Prisma.SortOrderInput | Prisma.SortOrder
   farmSite?: Prisma.FarmSiteOrderByWithRelationInput
   updatedBy?: Prisma.UserOrderByWithRelationInput
+  plan?: Prisma.ExecutiveTargetPlanOrderByWithRelationInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionOrderByRelationAggregateInput
 }
 
 export type BoardKpiTargetWhereUniqueInput = Prisma.AtLeast<{
@@ -419,8 +485,16 @@ export type BoardKpiTargetWhereUniqueInput = Prisma.AtLeast<{
   updatedById?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
+  planId?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
+  stretchTargetValue?: Prisma.DecimalNullableFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFilter<"BoardKpiTarget"> | boolean
+  derivedFormulaKey?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
+  scorecardWeight?: Prisma.DecimalFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
   farmSite?: Prisma.XOR<Prisma.FarmSiteNullableScalarRelationFilter, Prisma.FarmSiteWhereInput> | null
   updatedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  plan?: Prisma.XOR<Prisma.ExecutiveTargetPlanNullableScalarRelationFilter, Prisma.ExecutiveTargetPlanWhereInput> | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionListRelationFilter
 }, "id">
 
 export type BoardKpiTargetOrderByWithAggregationInput = {
@@ -445,6 +519,12 @@ export type BoardKpiTargetOrderByWithAggregationInput = {
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDerivedFromBudget?: Prisma.SortOrder
+  derivedFormulaKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+  ownerRole?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BoardKpiTargetCountOrderByAggregateInput
   _avg?: Prisma.BoardKpiTargetAvgOrderByAggregateInput
   _max?: Prisma.BoardKpiTargetMaxOrderByAggregateInput
@@ -477,6 +557,12 @@ export type BoardKpiTargetScalarWhereWithAggregatesInput = {
   updatedById?: Prisma.UuidNullableWithAggregatesFilter<"BoardKpiTarget"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BoardKpiTarget"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BoardKpiTarget"> | Date | string
+  planId?: Prisma.UuidNullableWithAggregatesFilter<"BoardKpiTarget"> | string | null
+  stretchTargetValue?: Prisma.DecimalNullableWithAggregatesFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolWithAggregatesFilter<"BoardKpiTarget"> | boolean
+  derivedFormulaKey?: Prisma.StringNullableWithAggregatesFilter<"BoardKpiTarget"> | string | null
+  scorecardWeight?: Prisma.DecimalWithAggregatesFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.StringNullableWithAggregatesFilter<"BoardKpiTarget"> | string | null
 }
 
 export type BoardKpiTargetCreateInput = {
@@ -499,8 +585,15 @@ export type BoardKpiTargetCreateInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
   farmSite?: Prisma.FarmSiteCreateNestedOneWithoutBoardKpiTargetsInput
   updatedBy?: Prisma.UserCreateNestedOneWithoutBoardKpiTargetsUpdatedInput
+  plan?: Prisma.ExecutiveTargetPlanCreateNestedOneWithoutTargetsInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetUncheckedCreateInput = {
@@ -525,6 +618,13 @@ export type BoardKpiTargetUncheckedCreateInput = {
   updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetUpdateInput = {
@@ -547,8 +647,15 @@ export type BoardKpiTargetUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   farmSite?: Prisma.FarmSiteUpdateOneWithoutBoardKpiTargetsNestedInput
   updatedBy?: Prisma.UserUpdateOneWithoutBoardKpiTargetsUpdatedNestedInput
+  plan?: Prisma.ExecutiveTargetPlanUpdateOneWithoutTargetsNestedInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetUncheckedUpdateInput = {
@@ -573,6 +680,13 @@ export type BoardKpiTargetUncheckedUpdateInput = {
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetCreateManyInput = {
@@ -597,6 +711,12 @@ export type BoardKpiTargetCreateManyInput = {
   updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
 }
 
 export type BoardKpiTargetUpdateManyMutationInput = {
@@ -619,6 +739,11 @@ export type BoardKpiTargetUpdateManyMutationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BoardKpiTargetUncheckedUpdateManyInput = {
@@ -643,6 +768,12 @@ export type BoardKpiTargetUncheckedUpdateManyInput = {
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BoardKpiTargetListRelationFilter = {
@@ -677,6 +808,12 @@ export type BoardKpiTargetCountOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrder
+  isDerivedFromBudget?: Prisma.SortOrder
+  derivedFormulaKey?: Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+  ownerRole?: Prisma.SortOrder
 }
 
 export type BoardKpiTargetAvgOrderByAggregateInput = {
@@ -686,6 +823,8 @@ export type BoardKpiTargetAvgOrderByAggregateInput = {
   criticalThreshold?: Prisma.SortOrder
   bandUpperTarget?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
 }
 
 export type BoardKpiTargetMaxOrderByAggregateInput = {
@@ -710,6 +849,12 @@ export type BoardKpiTargetMaxOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrder
+  isDerivedFromBudget?: Prisma.SortOrder
+  derivedFormulaKey?: Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+  ownerRole?: Prisma.SortOrder
 }
 
 export type BoardKpiTargetMinOrderByAggregateInput = {
@@ -734,6 +879,12 @@ export type BoardKpiTargetMinOrderByAggregateInput = {
   updatedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrder
+  isDerivedFromBudget?: Prisma.SortOrder
+  derivedFormulaKey?: Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+  ownerRole?: Prisma.SortOrder
 }
 
 export type BoardKpiTargetSumOrderByAggregateInput = {
@@ -743,6 +894,13 @@ export type BoardKpiTargetSumOrderByAggregateInput = {
   criticalThreshold?: Prisma.SortOrder
   bandUpperTarget?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  stretchTargetValue?: Prisma.SortOrder
+  scorecardWeight?: Prisma.SortOrder
+}
+
+export type BoardKpiTargetNullableScalarRelationFilter = {
+  is?: Prisma.BoardKpiTargetWhereInput | null
+  isNot?: Prisma.BoardKpiTargetWhereInput | null
 }
 
 export type BoardKpiTargetCreateNestedManyWithoutUpdatedByInput = {
@@ -837,6 +995,64 @@ export type EnumKpiTargetUnitFieldUpdateOperationsInput = {
   set?: $Enums.KpiTargetUnit
 }
 
+export type BoardKpiTargetCreateNestedManyWithoutPlanInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput> | Prisma.BoardKpiTargetCreateWithoutPlanInput[] | Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput | Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.BoardKpiTargetCreateManyPlanInputEnvelope
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+}
+
+export type BoardKpiTargetUncheckedCreateNestedManyWithoutPlanInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput> | Prisma.BoardKpiTargetCreateWithoutPlanInput[] | Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput | Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.BoardKpiTargetCreateManyPlanInputEnvelope
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+}
+
+export type BoardKpiTargetUpdateManyWithoutPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput> | Prisma.BoardKpiTargetCreateWithoutPlanInput[] | Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput | Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.BoardKpiTargetUpsertWithWhereUniqueWithoutPlanInput | Prisma.BoardKpiTargetUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.BoardKpiTargetCreateManyPlanInputEnvelope
+  set?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  disconnect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  delete?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  update?: Prisma.BoardKpiTargetUpdateWithWhereUniqueWithoutPlanInput | Prisma.BoardKpiTargetUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.BoardKpiTargetUpdateManyWithWhereWithoutPlanInput | Prisma.BoardKpiTargetUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.BoardKpiTargetScalarWhereInput | Prisma.BoardKpiTargetScalarWhereInput[]
+}
+
+export type BoardKpiTargetUncheckedUpdateManyWithoutPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput> | Prisma.BoardKpiTargetCreateWithoutPlanInput[] | Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput | Prisma.BoardKpiTargetCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.BoardKpiTargetUpsertWithWhereUniqueWithoutPlanInput | Prisma.BoardKpiTargetUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.BoardKpiTargetCreateManyPlanInputEnvelope
+  set?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  disconnect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  delete?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput | Prisma.BoardKpiTargetWhereUniqueInput[]
+  update?: Prisma.BoardKpiTargetUpdateWithWhereUniqueWithoutPlanInput | Prisma.BoardKpiTargetUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.BoardKpiTargetUpdateManyWithWhereWithoutPlanInput | Prisma.BoardKpiTargetUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.BoardKpiTargetScalarWhereInput | Prisma.BoardKpiTargetScalarWhereInput[]
+}
+
+export type BoardKpiTargetCreateNestedOneWithoutRevisionsInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutRevisionsInput
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput
+}
+
+export type BoardKpiTargetUpdateOneWithoutRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedCreateWithoutRevisionsInput>
+  connectOrCreate?: Prisma.BoardKpiTargetCreateOrConnectWithoutRevisionsInput
+  upsert?: Prisma.BoardKpiTargetUpsertWithoutRevisionsInput
+  disconnect?: Prisma.BoardKpiTargetWhereInput | boolean
+  delete?: Prisma.BoardKpiTargetWhereInput | boolean
+  connect?: Prisma.BoardKpiTargetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BoardKpiTargetUpdateToOneWithWhereWithoutRevisionsInput, Prisma.BoardKpiTargetUpdateWithoutRevisionsInput>, Prisma.BoardKpiTargetUncheckedUpdateWithoutRevisionsInput>
+}
+
 export type BoardKpiTargetCreateWithoutUpdatedByInput = {
   id?: string
   metricKey: string
@@ -857,7 +1073,14 @@ export type BoardKpiTargetCreateWithoutUpdatedByInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
   farmSite?: Prisma.FarmSiteCreateNestedOneWithoutBoardKpiTargetsInput
+  plan?: Prisma.ExecutiveTargetPlanCreateNestedOneWithoutTargetsInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetUncheckedCreateWithoutUpdatedByInput = {
@@ -881,6 +1104,13 @@ export type BoardKpiTargetUncheckedCreateWithoutUpdatedByInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetCreateOrConnectWithoutUpdatedByInput = {
@@ -934,6 +1164,12 @@ export type BoardKpiTargetScalarWhereInput = {
   updatedById?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BoardKpiTarget"> | Date | string
+  planId?: Prisma.UuidNullableFilter<"BoardKpiTarget"> | string | null
+  stretchTargetValue?: Prisma.DecimalNullableFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFilter<"BoardKpiTarget"> | boolean
+  derivedFormulaKey?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
+  scorecardWeight?: Prisma.DecimalFilter<"BoardKpiTarget"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.StringNullableFilter<"BoardKpiTarget"> | string | null
 }
 
 export type BoardKpiTargetCreateWithoutFarmSiteInput = {
@@ -956,7 +1192,14 @@ export type BoardKpiTargetCreateWithoutFarmSiteInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
   updatedBy?: Prisma.UserCreateNestedOneWithoutBoardKpiTargetsUpdatedInput
+  plan?: Prisma.ExecutiveTargetPlanCreateNestedOneWithoutTargetsInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetUncheckedCreateWithoutFarmSiteInput = {
@@ -980,6 +1223,13 @@ export type BoardKpiTargetUncheckedCreateWithoutFarmSiteInput = {
   updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedCreateNestedManyWithoutBoardKpiTargetInput
 }
 
 export type BoardKpiTargetCreateOrConnectWithoutFarmSiteInput = {
@@ -1008,6 +1258,228 @@ export type BoardKpiTargetUpdateManyWithWhereWithoutFarmSiteInput = {
   data: Prisma.XOR<Prisma.BoardKpiTargetUpdateManyMutationInput, Prisma.BoardKpiTargetUncheckedUpdateManyWithoutFarmSiteInput>
 }
 
+export type BoardKpiTargetCreateWithoutPlanInput = {
+  id?: string
+  metricKey: string
+  category: string
+  label: string
+  description: string
+  division?: $Enums.BusinessDivision | null
+  fiscalYear?: number | null
+  direction: $Enums.KpiTargetDirection
+  unit: $Enums.KpiTargetUnit
+  targetValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef: string
+  notes?: string | null
+  isActive?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutBoardKpiTargetsInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutBoardKpiTargetsUpdatedInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionCreateNestedManyWithoutBoardKpiTargetInput
+}
+
+export type BoardKpiTargetUncheckedCreateWithoutPlanInput = {
+  id?: string
+  metricKey: string
+  category: string
+  label: string
+  description: string
+  division?: $Enums.BusinessDivision | null
+  farmSiteId?: string | null
+  fiscalYear?: number | null
+  direction: $Enums.KpiTargetDirection
+  unit: $Enums.KpiTargetUnit
+  targetValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef: string
+  notes?: string | null
+  isActive?: boolean
+  version?: number
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedCreateNestedManyWithoutBoardKpiTargetInput
+}
+
+export type BoardKpiTargetCreateOrConnectWithoutPlanInput = {
+  where: Prisma.BoardKpiTargetWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput>
+}
+
+export type BoardKpiTargetCreateManyPlanInputEnvelope = {
+  data: Prisma.BoardKpiTargetCreateManyPlanInput | Prisma.BoardKpiTargetCreateManyPlanInput[]
+  skipDuplicates?: boolean
+}
+
+export type BoardKpiTargetUpsertWithWhereUniqueWithoutPlanInput = {
+  where: Prisma.BoardKpiTargetWhereUniqueInput
+  update: Prisma.XOR<Prisma.BoardKpiTargetUpdateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedUpdateWithoutPlanInput>
+  create: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedCreateWithoutPlanInput>
+}
+
+export type BoardKpiTargetUpdateWithWhereUniqueWithoutPlanInput = {
+  where: Prisma.BoardKpiTargetWhereUniqueInput
+  data: Prisma.XOR<Prisma.BoardKpiTargetUpdateWithoutPlanInput, Prisma.BoardKpiTargetUncheckedUpdateWithoutPlanInput>
+}
+
+export type BoardKpiTargetUpdateManyWithWhereWithoutPlanInput = {
+  where: Prisma.BoardKpiTargetScalarWhereInput
+  data: Prisma.XOR<Prisma.BoardKpiTargetUpdateManyMutationInput, Prisma.BoardKpiTargetUncheckedUpdateManyWithoutPlanInput>
+}
+
+export type BoardKpiTargetCreateWithoutRevisionsInput = {
+  id?: string
+  metricKey: string
+  category: string
+  label: string
+  description: string
+  division?: $Enums.BusinessDivision | null
+  fiscalYear?: number | null
+  direction: $Enums.KpiTargetDirection
+  unit: $Enums.KpiTargetUnit
+  targetValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef: string
+  notes?: string | null
+  isActive?: boolean
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+  farmSite?: Prisma.FarmSiteCreateNestedOneWithoutBoardKpiTargetsInput
+  updatedBy?: Prisma.UserCreateNestedOneWithoutBoardKpiTargetsUpdatedInput
+  plan?: Prisma.ExecutiveTargetPlanCreateNestedOneWithoutTargetsInput
+}
+
+export type BoardKpiTargetUncheckedCreateWithoutRevisionsInput = {
+  id?: string
+  metricKey: string
+  category: string
+  label: string
+  description: string
+  division?: $Enums.BusinessDivision | null
+  farmSiteId?: string | null
+  fiscalYear?: number | null
+  direction: $Enums.KpiTargetDirection
+  unit: $Enums.KpiTargetUnit
+  targetValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef: string
+  notes?: string | null
+  isActive?: boolean
+  version?: number
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+}
+
+export type BoardKpiTargetCreateOrConnectWithoutRevisionsInput = {
+  where: Prisma.BoardKpiTargetWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedCreateWithoutRevisionsInput>
+}
+
+export type BoardKpiTargetUpsertWithoutRevisionsInput = {
+  update: Prisma.XOR<Prisma.BoardKpiTargetUpdateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedUpdateWithoutRevisionsInput>
+  create: Prisma.XOR<Prisma.BoardKpiTargetCreateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedCreateWithoutRevisionsInput>
+  where?: Prisma.BoardKpiTargetWhereInput
+}
+
+export type BoardKpiTargetUpdateToOneWithWhereWithoutRevisionsInput = {
+  where?: Prisma.BoardKpiTargetWhereInput
+  data: Prisma.XOR<Prisma.BoardKpiTargetUpdateWithoutRevisionsInput, Prisma.BoardKpiTargetUncheckedUpdateWithoutRevisionsInput>
+}
+
+export type BoardKpiTargetUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  metricKey?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  fiscalYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direction?: Prisma.EnumKpiTargetDirectionFieldUpdateOperationsInput | $Enums.KpiTargetDirection
+  unit?: Prisma.EnumKpiTargetUnitFieldUpdateOperationsInput | $Enums.KpiTargetUnit
+  targetValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutBoardKpiTargetsNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutBoardKpiTargetsUpdatedNestedInput
+  plan?: Prisma.ExecutiveTargetPlanUpdateOneWithoutTargetsNestedInput
+}
+
+export type BoardKpiTargetUncheckedUpdateWithoutRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  metricKey?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direction?: Prisma.EnumKpiTargetDirectionFieldUpdateOperationsInput | $Enums.KpiTargetDirection
+  unit?: Prisma.EnumKpiTargetUnitFieldUpdateOperationsInput | $Enums.KpiTargetUnit
+  targetValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
 export type BoardKpiTargetCreateManyUpdatedByInput = {
   id?: string
   metricKey: string
@@ -1029,6 +1501,12 @@ export type BoardKpiTargetCreateManyUpdatedByInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
 }
 
 export type BoardKpiTargetUpdateWithoutUpdatedByInput = {
@@ -1051,7 +1529,14 @@ export type BoardKpiTargetUpdateWithoutUpdatedByInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   farmSite?: Prisma.FarmSiteUpdateOneWithoutBoardKpiTargetsNestedInput
+  plan?: Prisma.ExecutiveTargetPlanUpdateOneWithoutTargetsNestedInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetUncheckedUpdateWithoutUpdatedByInput = {
@@ -1075,6 +1560,13 @@ export type BoardKpiTargetUncheckedUpdateWithoutUpdatedByInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByInput = {
@@ -1098,6 +1590,12 @@ export type BoardKpiTargetUncheckedUpdateManyWithoutUpdatedByInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BoardKpiTargetCreateManyFarmSiteInput = {
@@ -1121,6 +1619,12 @@ export type BoardKpiTargetCreateManyFarmSiteInput = {
   updatedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  planId?: string | null
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
 }
 
 export type BoardKpiTargetUpdateWithoutFarmSiteInput = {
@@ -1143,7 +1647,14 @@ export type BoardKpiTargetUpdateWithoutFarmSiteInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedBy?: Prisma.UserUpdateOneWithoutBoardKpiTargetsUpdatedNestedInput
+  plan?: Prisma.ExecutiveTargetPlanUpdateOneWithoutTargetsNestedInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetUncheckedUpdateWithoutFarmSiteInput = {
@@ -1167,6 +1678,13 @@ export type BoardKpiTargetUncheckedUpdateWithoutFarmSiteInput = {
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedUpdateManyWithoutBoardKpiTargetNestedInput
 }
 
 export type BoardKpiTargetUncheckedUpdateManyWithoutFarmSiteInput = {
@@ -1190,8 +1708,161 @@ export type BoardKpiTargetUncheckedUpdateManyWithoutFarmSiteInput = {
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+export type BoardKpiTargetCreateManyPlanInput = {
+  id?: string
+  metricKey: string
+  category: string
+  label: string
+  description: string
+  division?: $Enums.BusinessDivision | null
+  farmSiteId?: string | null
+  fiscalYear?: number | null
+  direction: $Enums.KpiTargetDirection
+  unit: $Enums.KpiTargetUnit
+  targetValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold: runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef: string
+  notes?: string | null
+  isActive?: boolean
+  version?: number
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stretchTargetValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: string | null
+  scorecardWeight?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: string | null
+}
+
+export type BoardKpiTargetUpdateWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  metricKey?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  fiscalYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direction?: Prisma.EnumKpiTargetDirectionFieldUpdateOperationsInput | $Enums.KpiTargetDirection
+  unit?: Prisma.EnumKpiTargetUnitFieldUpdateOperationsInput | $Enums.KpiTargetUnit
+  targetValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  farmSite?: Prisma.FarmSiteUpdateOneWithoutBoardKpiTargetsNestedInput
+  updatedBy?: Prisma.UserUpdateOneWithoutBoardKpiTargetsUpdatedNestedInput
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUpdateManyWithoutBoardKpiTargetNestedInput
+}
+
+export type BoardKpiTargetUncheckedUpdateWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  metricKey?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direction?: Prisma.EnumKpiTargetDirectionFieldUpdateOperationsInput | $Enums.KpiTargetDirection
+  unit?: Prisma.EnumKpiTargetUnitFieldUpdateOperationsInput | $Enums.KpiTargetUnit
+  targetValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisions?: Prisma.ExecutiveKpiTargetRevisionUncheckedUpdateManyWithoutBoardKpiTargetNestedInput
+}
+
+export type BoardKpiTargetUncheckedUpdateManyWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  metricKey?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  farmSiteId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direction?: Prisma.EnumKpiTargetDirectionFieldUpdateOperationsInput | $Enums.KpiTargetDirection
+  unit?: Prisma.EnumKpiTargetUnitFieldUpdateOperationsInput | $Enums.KpiTargetUnit
+  targetValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  warningThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  criticalThreshold?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  bandUpperTarget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  boardResolutionRef?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stretchTargetValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDerivedFromBudget?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  derivedFormulaKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scorecardWeight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  ownerRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+
+/**
+ * Count Type BoardKpiTargetCountOutputType
+ */
+
+export type BoardKpiTargetCountOutputType = {
+  revisions: number
+}
+
+export type BoardKpiTargetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  revisions?: boolean | BoardKpiTargetCountOutputTypeCountRevisionsArgs
+}
+
+/**
+ * BoardKpiTargetCountOutputType without action
+ */
+export type BoardKpiTargetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardKpiTargetCountOutputType
+   */
+  select?: Prisma.BoardKpiTargetCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BoardKpiTargetCountOutputType without action
+ */
+export type BoardKpiTargetCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExecutiveKpiTargetRevisionWhereInput
+}
 
 
 export type BoardKpiTargetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1216,8 +1887,17 @@ export type BoardKpiTargetSelect<ExtArgs extends runtime.Types.Extensions.Intern
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  planId?: boolean
+  stretchTargetValue?: boolean
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: boolean
+  scorecardWeight?: boolean
+  ownerRole?: boolean
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
+  revisions?: boolean | Prisma.BoardKpiTarget$revisionsArgs<ExtArgs>
+  _count?: boolean | Prisma.BoardKpiTargetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["boardKpiTarget"]>
 
 export type BoardKpiTargetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1242,8 +1922,15 @@ export type BoardKpiTargetSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  planId?: boolean
+  stretchTargetValue?: boolean
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: boolean
+  scorecardWeight?: boolean
+  ownerRole?: boolean
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
 }, ExtArgs["result"]["boardKpiTarget"]>
 
 export type BoardKpiTargetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1268,8 +1955,15 @@ export type BoardKpiTargetSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  planId?: boolean
+  stretchTargetValue?: boolean
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: boolean
+  scorecardWeight?: boolean
+  ownerRole?: boolean
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
 }, ExtArgs["result"]["boardKpiTarget"]>
 
 export type BoardKpiTargetSelectScalar = {
@@ -1294,20 +1988,31 @@ export type BoardKpiTargetSelectScalar = {
   updatedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  planId?: boolean
+  stretchTargetValue?: boolean
+  isDerivedFromBudget?: boolean
+  derivedFormulaKey?: boolean
+  scorecardWeight?: boolean
+  ownerRole?: boolean
 }
 
-export type BoardKpiTargetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "metricKey" | "category" | "label" | "description" | "division" | "farmSiteId" | "fiscalYear" | "direction" | "unit" | "targetValue" | "warningThreshold" | "criticalThreshold" | "bandUpperTarget" | "boardResolutionRef" | "notes" | "isActive" | "version" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["boardKpiTarget"]>
+export type BoardKpiTargetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "metricKey" | "category" | "label" | "description" | "division" | "farmSiteId" | "fiscalYear" | "direction" | "unit" | "targetValue" | "warningThreshold" | "criticalThreshold" | "bandUpperTarget" | "boardResolutionRef" | "notes" | "isActive" | "version" | "updatedById" | "createdAt" | "updatedAt" | "planId" | "stretchTargetValue" | "isDerivedFromBudget" | "derivedFormulaKey" | "scorecardWeight" | "ownerRole", ExtArgs["result"]["boardKpiTarget"]>
 export type BoardKpiTargetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
+  revisions?: boolean | Prisma.BoardKpiTarget$revisionsArgs<ExtArgs>
+  _count?: boolean | Prisma.BoardKpiTargetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BoardKpiTargetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
 }
 export type BoardKpiTargetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   farmSite?: boolean | Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>
   updatedBy?: boolean | Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>
+  plan?: boolean | Prisma.BoardKpiTarget$planArgs<ExtArgs>
 }
 
 export type $BoardKpiTargetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1315,6 +2020,8 @@ export type $BoardKpiTargetPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     farmSite: Prisma.$FarmSitePayload<ExtArgs> | null
     updatedBy: Prisma.$UserPayload<ExtArgs> | null
+    plan: Prisma.$ExecutiveTargetPlanPayload<ExtArgs> | null
+    revisions: Prisma.$ExecutiveKpiTargetRevisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1371,6 +2078,30 @@ export type $BoardKpiTargetPayload<ExtArgs extends runtime.Types.Extensions.Inte
     updatedById: string | null
     createdAt: Date
     updatedAt: Date
+    /**
+     * The plan this target row belongs to. NULL for a legacy standalone row.
+     */
+    planId: string | null
+    /**
+     * The stretch ("what excellence looks like") value, beyond the base target.
+     */
+    stretchTargetValue: runtime.Decimal | null
+    /**
+     * TRUE when this value was DERIVED from the linked budget rather than typed.
+     */
+    isDerivedFromBudget: boolean
+    /**
+     * The formula key that derived the value, e.g. GROSS_MARGIN_PCT.
+     */
+    derivedFormulaKey: string | null
+    /**
+     * Executive scorecard weight, 0–100. Weights are normalised across metrics.
+     */
+    scorecardWeight: runtime.Decimal
+    /**
+     * The role accountable for this metric, e.g. FARM_MANAGER.
+     */
+    ownerRole: string | null
   }, ExtArgs["result"]["boardKpiTarget"]>
   composites: {}
 }
@@ -1767,6 +2498,8 @@ export interface Prisma__BoardKpiTargetClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   farmSite<T extends Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BoardKpiTarget$farmSiteArgs<ExtArgs>>): Prisma.Prisma__FarmSiteClient<runtime.Types.Result.GetResult<Prisma.$FarmSitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   updatedBy<T extends Prisma.BoardKpiTarget$updatedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BoardKpiTarget$updatedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  plan<T extends Prisma.BoardKpiTarget$planArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BoardKpiTarget$planArgs<ExtArgs>>): Prisma.Prisma__ExecutiveTargetPlanClient<runtime.Types.Result.GetResult<Prisma.$ExecutiveTargetPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  revisions<T extends Prisma.BoardKpiTarget$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BoardKpiTarget$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExecutiveKpiTargetRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1817,6 +2550,12 @@ export interface BoardKpiTargetFieldRefs {
   readonly updatedById: Prisma.FieldRef<"BoardKpiTarget", 'String'>
   readonly createdAt: Prisma.FieldRef<"BoardKpiTarget", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BoardKpiTarget", 'DateTime'>
+  readonly planId: Prisma.FieldRef<"BoardKpiTarget", 'String'>
+  readonly stretchTargetValue: Prisma.FieldRef<"BoardKpiTarget", 'Decimal'>
+  readonly isDerivedFromBudget: Prisma.FieldRef<"BoardKpiTarget", 'Boolean'>
+  readonly derivedFormulaKey: Prisma.FieldRef<"BoardKpiTarget", 'String'>
+  readonly scorecardWeight: Prisma.FieldRef<"BoardKpiTarget", 'Decimal'>
+  readonly ownerRole: Prisma.FieldRef<"BoardKpiTarget", 'String'>
 }
     
 
@@ -2253,6 +2992,49 @@ export type BoardKpiTarget$updatedByArgs<ExtArgs extends runtime.Types.Extension
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * BoardKpiTarget.plan
+ */
+export type BoardKpiTarget$planArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExecutiveTargetPlan
+   */
+  select?: Prisma.ExecutiveTargetPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExecutiveTargetPlan
+   */
+  omit?: Prisma.ExecutiveTargetPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExecutiveTargetPlanInclude<ExtArgs> | null
+  where?: Prisma.ExecutiveTargetPlanWhereInput
+}
+
+/**
+ * BoardKpiTarget.revisions
+ */
+export type BoardKpiTarget$revisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExecutiveKpiTargetRevision
+   */
+  select?: Prisma.ExecutiveKpiTargetRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExecutiveKpiTargetRevision
+   */
+  omit?: Prisma.ExecutiveKpiTargetRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExecutiveKpiTargetRevisionInclude<ExtArgs> | null
+  where?: Prisma.ExecutiveKpiTargetRevisionWhereInput
+  orderBy?: Prisma.ExecutiveKpiTargetRevisionOrderByWithRelationInput | Prisma.ExecutiveKpiTargetRevisionOrderByWithRelationInput[]
+  cursor?: Prisma.ExecutiveKpiTargetRevisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExecutiveKpiTargetRevisionScalarFieldEnum | Prisma.ExecutiveKpiTargetRevisionScalarFieldEnum[]
 }
 
 /**

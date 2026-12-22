@@ -1215,7 +1215,10 @@ export async function createBudgetAction(_prev: AccountingActionState, form: For
       const budgetCode = await allocateRef(tx, { prefix: 'BUD', table: 'budget_headers', column: 'budget_code', width: 4 });
       const header = await tx.budgetHeader.create({ data: { budgetCode, name: name.slice(0, 150), fiscalYear, divisionScope: num(form, 'divisionScope') ? division(form, 'divisionScope') : null, status: 'DRAFT', notes: num(form, 'notes') || null, createdById: session.userId } });
       for (const l of lines) {
-        await tx.budgetLine.create({ data: { budgetHeaderId: header.id, glAccountId: l.glAccountId, fiscalPeriodId: l.fiscalPeriodId, division: l.division, budgetAmountNgn: l.budgetAmountNgn } });
+        //  `revised_amount_ngn` starts equal to the original: the 0028 CHECK
+        //  revised = original + virement_net (0 at creation) must hold from
+        //  the first insert, not be back-filled later.
+        await tx.budgetLine.create({ data: { budgetHeaderId: header.id, glAccountId: l.glAccountId, fiscalPeriodId: l.fiscalPeriodId, division: l.division, budgetAmountNgn: l.budgetAmountNgn, revisedAmountNgn: l.budgetAmountNgn, virementNetNgn: 0 } });
       }
       await recordAuditLog(tx, { actorId: session.userId, actorRole: session.role, entityType: 'BUDGET_HEADER', entityId: header.id, action: 'CREATE', after: { budgetCode, name, fiscalYear, lines: lines.length } });
       return { budgetCode };

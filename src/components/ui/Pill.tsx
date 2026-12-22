@@ -19,6 +19,9 @@ const MAP: Record<string, string> = {
   INITIATED: 'cfo-pill-slate', CLEARANCE: 'cfo-pill-orange', FINAL_SETTLEMENT: 'cfo-pill-orange',
   SCREENING: 'cfo-pill-blue', INTERVIEW: 'cfo-pill-blue', OFFER: 'cfo-pill-blue', HIRED: 'cfo-pill-green', WITHDRAWN: 'cfo-pill-slate',
   APPROVED_HR: 'cfo-pill-blue', FILLED: 'cfo-pill-green', HR_REJECTED: 'cfo-pill-red',
+  // FP&A target-plan & budget lifecycle (0028).
+  ACTIVE_APPROVED: 'cfo-pill-green', SUPERSEDED: 'cfo-pill-slate', ARCHIVED: 'cfo-pill-slate',
+  IN_REVIEW: 'cfo-pill-orange', LOCKED_CLOSED: 'cfo-pill-red',
 };
 
 const LABELS: Record<string, string> = {
@@ -38,6 +41,8 @@ const LABELS: Record<string, string> = {
   HR_REVIEW: 'HR Review', HOD_REVIEW: 'HOD Review', DISBURSED: 'Disbursed', REPAYING: 'Repaying',
   PRESENT: 'Present', ABSENT: 'Absent', LATE: 'Late', HALF_DAY: 'Half Day', LEAVE: 'Leave', HOLIDAY: 'Holiday', REST_DAY: 'Rest Day',
   BANK_TRANSFER: 'Bank Transfer', CASH: 'Cash', CHEQUE: 'Cheque', MOBILE_MONEY: 'Mobile Money',
+  ACTIVE_APPROVED: 'Active Approved', SUPERSEDED: 'Superseded', IN_REVIEW: 'In Review', LOCKED_CLOSED: 'Locked',
+  PENDING_APPROVAL: 'Pending Approval', BASELINE: 'Baseline', REFORECAST: 'Reforecast',
 };
 
 export default function Pill({ status }: { status: string }) {

@@ -28,10 +28,18 @@ export type AggregateBudgetHeader = {
 
 export type BudgetHeaderAvgAggregateOutputType = {
   fiscalYear: number | null
+  planningFxRateUsdNgn: runtime.Decimal | null
+  inflationEscalationPct: runtime.Decimal | null
+  watchUtilizationPct: runtime.Decimal | null
+  revisionNo: number | null
 }
 
 export type BudgetHeaderSumAggregateOutputType = {
   fiscalYear: number | null
+  planningFxRateUsdNgn: runtime.Decimal | null
+  inflationEscalationPct: runtime.Decimal | null
+  watchUtilizationPct: runtime.Decimal | null
+  revisionNo: number | null
 }
 
 export type BudgetHeaderMinAggregateOutputType = {
@@ -46,6 +54,19 @@ export type BudgetHeaderMinAggregateOutputType = {
   approvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  versionType: string | null
+  parentBaselineBudgetId: string | null
+  planningFxRateUsdNgn: runtime.Decimal | null
+  inflationEscalationPct: runtime.Decimal | null
+  enforcementMode: string | null
+  watchUtilizationPct: runtime.Decimal | null
+  revisionNo: number | null
+  submittedById: string | null
+  submittedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  approvedAt: Date | null
+  lockedAt: Date | null
 }
 
 export type BudgetHeaderMaxAggregateOutputType = {
@@ -60,6 +81,19 @@ export type BudgetHeaderMaxAggregateOutputType = {
   approvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  versionType: string | null
+  parentBaselineBudgetId: string | null
+  planningFxRateUsdNgn: runtime.Decimal | null
+  inflationEscalationPct: runtime.Decimal | null
+  enforcementMode: string | null
+  watchUtilizationPct: runtime.Decimal | null
+  revisionNo: number | null
+  submittedById: string | null
+  submittedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  approvedAt: Date | null
+  lockedAt: Date | null
 }
 
 export type BudgetHeaderCountAggregateOutputType = {
@@ -74,16 +108,37 @@ export type BudgetHeaderCountAggregateOutputType = {
   approvedById: number
   createdAt: number
   updatedAt: number
+  versionType: number
+  parentBaselineBudgetId: number
+  planningFxRateUsdNgn: number
+  inflationEscalationPct: number
+  enforcementMode: number
+  watchUtilizationPct: number
+  revisionNo: number
+  submittedById: number
+  submittedAt: number
+  reviewedById: number
+  reviewedAt: number
+  approvedAt: number
+  lockedAt: number
   _all: number
 }
 
 
 export type BudgetHeaderAvgAggregateInputType = {
   fiscalYear?: true
+  planningFxRateUsdNgn?: true
+  inflationEscalationPct?: true
+  watchUtilizationPct?: true
+  revisionNo?: true
 }
 
 export type BudgetHeaderSumAggregateInputType = {
   fiscalYear?: true
+  planningFxRateUsdNgn?: true
+  inflationEscalationPct?: true
+  watchUtilizationPct?: true
+  revisionNo?: true
 }
 
 export type BudgetHeaderMinAggregateInputType = {
@@ -98,6 +153,19 @@ export type BudgetHeaderMinAggregateInputType = {
   approvedById?: true
   createdAt?: true
   updatedAt?: true
+  versionType?: true
+  parentBaselineBudgetId?: true
+  planningFxRateUsdNgn?: true
+  inflationEscalationPct?: true
+  enforcementMode?: true
+  watchUtilizationPct?: true
+  revisionNo?: true
+  submittedById?: true
+  submittedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  approvedAt?: true
+  lockedAt?: true
 }
 
 export type BudgetHeaderMaxAggregateInputType = {
@@ -112,6 +180,19 @@ export type BudgetHeaderMaxAggregateInputType = {
   approvedById?: true
   createdAt?: true
   updatedAt?: true
+  versionType?: true
+  parentBaselineBudgetId?: true
+  planningFxRateUsdNgn?: true
+  inflationEscalationPct?: true
+  enforcementMode?: true
+  watchUtilizationPct?: true
+  revisionNo?: true
+  submittedById?: true
+  submittedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  approvedAt?: true
+  lockedAt?: true
 }
 
 export type BudgetHeaderCountAggregateInputType = {
@@ -126,6 +207,19 @@ export type BudgetHeaderCountAggregateInputType = {
   approvedById?: true
   createdAt?: true
   updatedAt?: true
+  versionType?: true
+  parentBaselineBudgetId?: true
+  planningFxRateUsdNgn?: true
+  inflationEscalationPct?: true
+  enforcementMode?: true
+  watchUtilizationPct?: true
+  revisionNo?: true
+  submittedById?: true
+  submittedAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  approvedAt?: true
+  lockedAt?: true
   _all?: true
 }
 
@@ -227,6 +321,19 @@ export type BudgetHeaderGroupByOutputType = {
   approvedById: string | null
   createdAt: Date
   updatedAt: Date
+  versionType: string
+  parentBaselineBudgetId: string | null
+  planningFxRateUsdNgn: runtime.Decimal
+  inflationEscalationPct: runtime.Decimal
+  enforcementMode: string
+  watchUtilizationPct: runtime.Decimal
+  revisionNo: number
+  submittedById: string | null
+  submittedAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  approvedAt: Date | null
+  lockedAt: Date | null
   _count: BudgetHeaderCountAggregateOutputType | null
   _avg: BudgetHeaderAvgAggregateOutputType | null
   _sum: BudgetHeaderSumAggregateOutputType | null
@@ -264,9 +371,30 @@ export type BudgetHeaderWhereInput = {
   approvedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
+  versionType?: Prisma.StringFilter<"BudgetHeader"> | string
+  parentBaselineBudgetId?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFilter<"BudgetHeader"> | string
+  watchUtilizationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFilter<"BudgetHeader"> | number
+  submittedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  lockedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  submittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  parentBaseline?: Prisma.XOR<Prisma.BudgetHeaderNullableScalarRelationFilter, Prisma.BudgetHeaderWhereInput> | null
+  reforecastChildren?: Prisma.BudgetHeaderListRelationFilter
   lines?: Prisma.BudgetLineListRelationFilter
+  operationalDrivers?: Prisma.BudgetOperationalDriverListRelationFilter
+  virements?: Prisma.BudgetVirementListRelationFilter
+  overrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
+  targetPlans?: Prisma.ExecutiveTargetPlanListRelationFilter
 }
 
 export type BudgetHeaderOrderByWithRelationInput = {
@@ -281,9 +409,30 @@ export type BudgetHeaderOrderByWithRelationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  versionType?: Prisma.SortOrder
+  parentBaselineBudgetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  enforcementMode?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
+  submittedBy?: Prisma.UserOrderByWithRelationInput
+  reviewedBy?: Prisma.UserOrderByWithRelationInput
+  parentBaseline?: Prisma.BudgetHeaderOrderByWithRelationInput
+  reforecastChildren?: Prisma.BudgetHeaderOrderByRelationAggregateInput
   lines?: Prisma.BudgetLineOrderByRelationAggregateInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverOrderByRelationAggregateInput
+  virements?: Prisma.BudgetVirementOrderByRelationAggregateInput
+  overrideLogs?: Prisma.BudgetOverrideLogOrderByRelationAggregateInput
+  targetPlans?: Prisma.ExecutiveTargetPlanOrderByRelationAggregateInput
 }
 
 export type BudgetHeaderWhereUniqueInput = Prisma.AtLeast<{
@@ -301,9 +450,30 @@ export type BudgetHeaderWhereUniqueInput = Prisma.AtLeast<{
   approvedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
+  versionType?: Prisma.StringFilter<"BudgetHeader"> | string
+  parentBaselineBudgetId?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFilter<"BudgetHeader"> | string
+  watchUtilizationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFilter<"BudgetHeader"> | number
+  submittedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  lockedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  submittedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  parentBaseline?: Prisma.XOR<Prisma.BudgetHeaderNullableScalarRelationFilter, Prisma.BudgetHeaderWhereInput> | null
+  reforecastChildren?: Prisma.BudgetHeaderListRelationFilter
   lines?: Prisma.BudgetLineListRelationFilter
+  operationalDrivers?: Prisma.BudgetOperationalDriverListRelationFilter
+  virements?: Prisma.BudgetVirementListRelationFilter
+  overrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
+  targetPlans?: Prisma.ExecutiveTargetPlanListRelationFilter
 }, "id" | "budgetCode">
 
 export type BudgetHeaderOrderByWithAggregationInput = {
@@ -318,6 +488,19 @@ export type BudgetHeaderOrderByWithAggregationInput = {
   approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  versionType?: Prisma.SortOrder
+  parentBaselineBudgetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  enforcementMode?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BudgetHeaderCountOrderByAggregateInput
   _avg?: Prisma.BudgetHeaderAvgOrderByAggregateInput
   _max?: Prisma.BudgetHeaderMaxOrderByAggregateInput
@@ -340,6 +523,19 @@ export type BudgetHeaderScalarWhereWithAggregatesInput = {
   approvedById?: Prisma.UuidNullableWithAggregatesFilter<"BudgetHeader"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BudgetHeader"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BudgetHeader"> | Date | string
+  versionType?: Prisma.StringWithAggregatesFilter<"BudgetHeader"> | string
+  parentBaselineBudgetId?: Prisma.UuidNullableWithAggregatesFilter<"BudgetHeader"> | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalWithAggregatesFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalWithAggregatesFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringWithAggregatesFilter<"BudgetHeader"> | string
+  watchUtilizationPct?: Prisma.DecimalWithAggregatesFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntWithAggregatesFilter<"BudgetHeader"> | number
+  submittedById?: Prisma.UuidNullableWithAggregatesFilter<"BudgetHeader"> | string | null
+  submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BudgetHeader"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableWithAggregatesFilter<"BudgetHeader"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BudgetHeader"> | Date | string | null
+  approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BudgetHeader"> | Date | string | null
+  lockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BudgetHeader"> | Date | string | null
 }
 
 export type BudgetHeaderCreateInput = {
@@ -352,9 +548,27 @@ export type BudgetHeaderCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderUncheckedCreateInput = {
@@ -369,7 +583,25 @@ export type BudgetHeaderUncheckedCreateInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderUpdateInput = {
@@ -382,9 +614,27 @@ export type BudgetHeaderUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateInput = {
@@ -399,7 +649,25 @@ export type BudgetHeaderUncheckedUpdateInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderCreateManyInput = {
@@ -414,6 +682,19 @@ export type BudgetHeaderCreateManyInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
 }
 
 export type BudgetHeaderUpdateManyMutationInput = {
@@ -426,6 +707,16 @@ export type BudgetHeaderUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BudgetHeaderUncheckedUpdateManyInput = {
@@ -440,6 +731,19 @@ export type BudgetHeaderUncheckedUpdateManyInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BudgetHeaderListRelationFilter = {
@@ -450,6 +754,11 @@ export type BudgetHeaderListRelationFilter = {
 
 export type BudgetHeaderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BudgetHeaderNullableScalarRelationFilter = {
+  is?: Prisma.BudgetHeaderWhereInput | null
+  isNot?: Prisma.BudgetHeaderWhereInput | null
 }
 
 export type BudgetHeaderCountOrderByAggregateInput = {
@@ -464,10 +773,27 @@ export type BudgetHeaderCountOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  versionType?: Prisma.SortOrder
+  parentBaselineBudgetId?: Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  enforcementMode?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  lockedAt?: Prisma.SortOrder
 }
 
 export type BudgetHeaderAvgOrderByAggregateInput = {
   fiscalYear?: Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
 }
 
 export type BudgetHeaderMaxOrderByAggregateInput = {
@@ -482,6 +808,19 @@ export type BudgetHeaderMaxOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  versionType?: Prisma.SortOrder
+  parentBaselineBudgetId?: Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  enforcementMode?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  lockedAt?: Prisma.SortOrder
 }
 
 export type BudgetHeaderMinOrderByAggregateInput = {
@@ -496,10 +835,27 @@ export type BudgetHeaderMinOrderByAggregateInput = {
   approvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  versionType?: Prisma.SortOrder
+  parentBaselineBudgetId?: Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  enforcementMode?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
+  submittedById?: Prisma.SortOrder
+  submittedAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
+  lockedAt?: Prisma.SortOrder
 }
 
 export type BudgetHeaderSumOrderByAggregateInput = {
   fiscalYear?: Prisma.SortOrder
+  planningFxRateUsdNgn?: Prisma.SortOrder
+  inflationEscalationPct?: Prisma.SortOrder
+  watchUtilizationPct?: Prisma.SortOrder
+  revisionNo?: Prisma.SortOrder
 }
 
 export type BudgetHeaderScalarRelationFilter = {
@@ -521,6 +877,20 @@ export type BudgetHeaderCreateNestedManyWithoutApprovedByInput = {
   connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
 }
 
+export type BudgetHeaderCreateNestedManyWithoutSubmittedByInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput> | Prisma.BudgetHeaderCreateWithoutSubmittedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManySubmittedByInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
+export type BudgetHeaderCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput> | Prisma.BudgetHeaderCreateWithoutReviewedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyReviewedByInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
 export type BudgetHeaderUncheckedCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutCreatedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutCreatedByInput> | Prisma.BudgetHeaderCreateWithoutCreatedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutCreatedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutCreatedByInput[]
@@ -532,6 +902,20 @@ export type BudgetHeaderUncheckedCreateNestedManyWithoutApprovedByInput = {
   create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutApprovedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutApprovedByInput> | Prisma.BudgetHeaderCreateWithoutApprovedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutApprovedByInput[]
   connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutApprovedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutApprovedByInput[]
   createMany?: Prisma.BudgetHeaderCreateManyApprovedByInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
+export type BudgetHeaderUncheckedCreateNestedManyWithoutSubmittedByInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput> | Prisma.BudgetHeaderCreateWithoutSubmittedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManySubmittedByInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
+export type BudgetHeaderUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput> | Prisma.BudgetHeaderCreateWithoutReviewedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyReviewedByInputEnvelope
   connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
 }
 
@@ -563,6 +947,34 @@ export type BudgetHeaderUpdateManyWithoutApprovedByNestedInput = {
   deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
 }
 
+export type BudgetHeaderUpdateManyWithoutSubmittedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput> | Prisma.BudgetHeaderCreateWithoutSubmittedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutSubmittedByInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutSubmittedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManySubmittedByInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutSubmittedByInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutSubmittedByInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutSubmittedByInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutSubmittedByInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
+}
+
+export type BudgetHeaderUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput> | Prisma.BudgetHeaderCreateWithoutReviewedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyReviewedByInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutReviewedByInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
+}
+
 export type BudgetHeaderUncheckedUpdateManyWithoutCreatedByNestedInput = {
   create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutCreatedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutCreatedByInput> | Prisma.BudgetHeaderCreateWithoutCreatedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutCreatedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutCreatedByInput[]
@@ -591,12 +1003,98 @@ export type BudgetHeaderUncheckedUpdateManyWithoutApprovedByNestedInput = {
   deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
 }
 
+export type BudgetHeaderUncheckedUpdateManyWithoutSubmittedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput> | Prisma.BudgetHeaderCreateWithoutSubmittedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutSubmittedByInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutSubmittedByInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutSubmittedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManySubmittedByInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutSubmittedByInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutSubmittedByInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutSubmittedByInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutSubmittedByInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
+}
+
+export type BudgetHeaderUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput> | Prisma.BudgetHeaderCreateWithoutReviewedByInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput | Prisma.BudgetHeaderCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyReviewedByInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutReviewedByInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
+}
+
+export type BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedCreateWithoutReforecastChildrenInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReforecastChildrenInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+}
+
+export type BudgetHeaderCreateNestedManyWithoutParentBaselineInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput> | Prisma.BudgetHeaderCreateWithoutParentBaselineInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput | Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyParentBaselineInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
+export type BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput> | Prisma.BudgetHeaderCreateWithoutParentBaselineInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput | Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyParentBaselineInputEnvelope
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+}
+
 export type NullableEnumBusinessDivisionFieldUpdateOperationsInput = {
   set?: $Enums.BusinessDivision | null
 }
 
 export type EnumBudgetStatusFieldUpdateOperationsInput = {
   set?: $Enums.BudgetStatus
+}
+
+export type BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedCreateWithoutReforecastChildrenInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutReforecastChildrenInput
+  upsert?: Prisma.BudgetHeaderUpsertWithoutReforecastChildrenInput
+  disconnect?: Prisma.BudgetHeaderWhereInput | boolean
+  delete?: Prisma.BudgetHeaderWhereInput | boolean
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutReforecastChildrenInput, Prisma.BudgetHeaderUpdateWithoutReforecastChildrenInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutReforecastChildrenInput>
+}
+
+export type BudgetHeaderUpdateManyWithoutParentBaselineNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput> | Prisma.BudgetHeaderCreateWithoutParentBaselineInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput | Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutParentBaselineInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutParentBaselineInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyParentBaselineInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutParentBaselineInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutParentBaselineInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutParentBaselineInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutParentBaselineInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
+}
+
+export type BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput> | Prisma.BudgetHeaderCreateWithoutParentBaselineInput[] | Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput[]
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput | Prisma.BudgetHeaderCreateOrConnectWithoutParentBaselineInput[]
+  upsert?: Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutParentBaselineInput | Prisma.BudgetHeaderUpsertWithWhereUniqueWithoutParentBaselineInput[]
+  createMany?: Prisma.BudgetHeaderCreateManyParentBaselineInputEnvelope
+  set?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  disconnect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  delete?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  connect?: Prisma.BudgetHeaderWhereUniqueInput | Prisma.BudgetHeaderWhereUniqueInput[]
+  update?: Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutParentBaselineInput | Prisma.BudgetHeaderUpdateWithWhereUniqueWithoutParentBaselineInput[]
+  updateMany?: Prisma.BudgetHeaderUpdateManyWithWhereWithoutParentBaselineInput | Prisma.BudgetHeaderUpdateManyWithWhereWithoutParentBaselineInput[]
+  deleteMany?: Prisma.BudgetHeaderScalarWhereInput | Prisma.BudgetHeaderScalarWhereInput[]
 }
 
 export type BudgetHeaderCreateNestedOneWithoutLinesInput = {
@@ -613,6 +1111,66 @@ export type BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutLinesInput, Prisma.BudgetHeaderUpdateWithoutLinesInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutLinesInput>
 }
 
+export type BudgetHeaderCreateNestedOneWithoutTargetPlansInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedCreateWithoutTargetPlansInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutTargetPlansInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+}
+
+export type BudgetHeaderUpdateOneWithoutTargetPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedCreateWithoutTargetPlansInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutTargetPlansInput
+  upsert?: Prisma.BudgetHeaderUpsertWithoutTargetPlansInput
+  disconnect?: Prisma.BudgetHeaderWhereInput | boolean
+  delete?: Prisma.BudgetHeaderWhereInput | boolean
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutTargetPlansInput, Prisma.BudgetHeaderUpdateWithoutTargetPlansInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutTargetPlansInput>
+}
+
+export type BudgetHeaderCreateNestedOneWithoutOperationalDriversInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedCreateWithoutOperationalDriversInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutOperationalDriversInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+}
+
+export type BudgetHeaderUpdateOneRequiredWithoutOperationalDriversNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedCreateWithoutOperationalDriversInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutOperationalDriversInput
+  upsert?: Prisma.BudgetHeaderUpsertWithoutOperationalDriversInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutOperationalDriversInput, Prisma.BudgetHeaderUpdateWithoutOperationalDriversInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutOperationalDriversInput>
+}
+
+export type BudgetHeaderCreateNestedOneWithoutVirementsInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedCreateWithoutVirementsInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutVirementsInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+}
+
+export type BudgetHeaderUpdateOneRequiredWithoutVirementsNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedCreateWithoutVirementsInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutVirementsInput
+  upsert?: Prisma.BudgetHeaderUpsertWithoutVirementsInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutVirementsInput, Prisma.BudgetHeaderUpdateWithoutVirementsInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutVirementsInput>
+}
+
+export type BudgetHeaderCreateNestedOneWithoutOverrideLogsInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedCreateWithoutOverrideLogsInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutOverrideLogsInput
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+}
+
+export type BudgetHeaderUpdateOneWithoutOverrideLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedCreateWithoutOverrideLogsInput>
+  connectOrCreate?: Prisma.BudgetHeaderCreateOrConnectWithoutOverrideLogsInput
+  upsert?: Prisma.BudgetHeaderUpsertWithoutOverrideLogsInput
+  disconnect?: Prisma.BudgetHeaderWhereInput | boolean
+  delete?: Prisma.BudgetHeaderWhereInput | boolean
+  connect?: Prisma.BudgetHeaderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetHeaderUpdateToOneWithWhereWithoutOverrideLogsInput, Prisma.BudgetHeaderUpdateWithoutOverrideLogsInput>, Prisma.BudgetHeaderUncheckedUpdateWithoutOverrideLogsInput>
+}
+
 export type BudgetHeaderCreateWithoutCreatedByInput = {
   id?: string
   budgetCode: string
@@ -623,8 +1181,26 @@ export type BudgetHeaderCreateWithoutCreatedByInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderUncheckedCreateWithoutCreatedByInput = {
@@ -638,7 +1214,25 @@ export type BudgetHeaderUncheckedCreateWithoutCreatedByInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderCreateOrConnectWithoutCreatedByInput = {
@@ -661,8 +1255,26 @@ export type BudgetHeaderCreateWithoutApprovedByInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderUncheckedCreateWithoutApprovedByInput = {
@@ -676,7 +1288,25 @@ export type BudgetHeaderUncheckedCreateWithoutApprovedByInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
   lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderCreateOrConnectWithoutApprovedByInput = {
@@ -686,6 +1316,154 @@ export type BudgetHeaderCreateOrConnectWithoutApprovedByInput = {
 
 export type BudgetHeaderCreateManyApprovedByInputEnvelope = {
   data: Prisma.BudgetHeaderCreateManyApprovedByInput | Prisma.BudgetHeaderCreateManyApprovedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type BudgetHeaderCreateWithoutSubmittedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutSubmittedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutSubmittedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput>
+}
+
+export type BudgetHeaderCreateManySubmittedByInputEnvelope = {
+  data: Prisma.BudgetHeaderCreateManySubmittedByInput | Prisma.BudgetHeaderCreateManySubmittedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type BudgetHeaderCreateWithoutReviewedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutReviewedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput>
+}
+
+export type BudgetHeaderCreateManyReviewedByInputEnvelope = {
+  data: Prisma.BudgetHeaderCreateManyReviewedByInput | Prisma.BudgetHeaderCreateManyReviewedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -720,6 +1498,19 @@ export type BudgetHeaderScalarWhereInput = {
   approvedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BudgetHeader"> | Date | string
+  versionType?: Prisma.StringFilter<"BudgetHeader"> | string
+  parentBaselineBudgetId?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFilter<"BudgetHeader"> | string
+  watchUtilizationPct?: Prisma.DecimalFilter<"BudgetHeader"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFilter<"BudgetHeader"> | number
+  submittedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  submittedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"BudgetHeader"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
+  lockedAt?: Prisma.DateTimeNullableFilter<"BudgetHeader"> | Date | string | null
 }
 
 export type BudgetHeaderUpsertWithWhereUniqueWithoutApprovedByInput = {
@@ -738,6 +1529,272 @@ export type BudgetHeaderUpdateManyWithWhereWithoutApprovedByInput = {
   data: Prisma.XOR<Prisma.BudgetHeaderUpdateManyMutationInput, Prisma.BudgetHeaderUncheckedUpdateManyWithoutApprovedByInput>
 }
 
+export type BudgetHeaderUpsertWithWhereUniqueWithoutSubmittedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedUpdateWithoutSubmittedByInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutSubmittedByInput>
+}
+
+export type BudgetHeaderUpdateWithWhereUniqueWithoutSubmittedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutSubmittedByInput, Prisma.BudgetHeaderUncheckedUpdateWithoutSubmittedByInput>
+}
+
+export type BudgetHeaderUpdateManyWithWhereWithoutSubmittedByInput = {
+  where: Prisma.BudgetHeaderScalarWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateManyMutationInput, Prisma.BudgetHeaderUncheckedUpdateManyWithoutSubmittedByInput>
+}
+
+export type BudgetHeaderUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedCreateWithoutReviewedByInput>
+}
+
+export type BudgetHeaderUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutReviewedByInput, Prisma.BudgetHeaderUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type BudgetHeaderUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.BudgetHeaderScalarWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateManyMutationInput, Prisma.BudgetHeaderUncheckedUpdateManyWithoutReviewedByInput>
+}
+
+export type BudgetHeaderCreateWithoutReforecastChildrenInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutReforecastChildrenInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutReforecastChildrenInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedCreateWithoutReforecastChildrenInput>
+}
+
+export type BudgetHeaderCreateWithoutParentBaselineInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutParentBaselineInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutParentBaselineInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput>
+}
+
+export type BudgetHeaderCreateManyParentBaselineInputEnvelope = {
+  data: Prisma.BudgetHeaderCreateManyParentBaselineInput | Prisma.BudgetHeaderCreateManyParentBaselineInput[]
+  skipDuplicates?: boolean
+}
+
+export type BudgetHeaderUpsertWithoutReforecastChildrenInput = {
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedUpdateWithoutReforecastChildrenInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedCreateWithoutReforecastChildrenInput>
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+export type BudgetHeaderUpdateToOneWithWhereWithoutReforecastChildrenInput = {
+  where?: Prisma.BudgetHeaderWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutReforecastChildrenInput, Prisma.BudgetHeaderUncheckedUpdateWithoutReforecastChildrenInput>
+}
+
+export type BudgetHeaderUpdateWithoutReforecastChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutReforecastChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUpsertWithWhereUniqueWithoutParentBaselineInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedUpdateWithoutParentBaselineInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedCreateWithoutParentBaselineInput>
+}
+
+export type BudgetHeaderUpdateWithWhereUniqueWithoutParentBaselineInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutParentBaselineInput, Prisma.BudgetHeaderUncheckedUpdateWithoutParentBaselineInput>
+}
+
+export type BudgetHeaderUpdateManyWithWhereWithoutParentBaselineInput = {
+  where: Prisma.BudgetHeaderScalarWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateManyMutationInput, Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineInput>
+}
+
 export type BudgetHeaderCreateWithoutLinesInput = {
   id?: string
   budgetCode: string
@@ -748,8 +1805,26 @@ export type BudgetHeaderCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderUncheckedCreateWithoutLinesInput = {
@@ -764,6 +1839,24 @@ export type BudgetHeaderUncheckedCreateWithoutLinesInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
 }
 
 export type BudgetHeaderCreateOrConnectWithoutLinesInput = {
@@ -792,8 +1885,26 @@ export type BudgetHeaderUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateWithoutLinesInput = {
@@ -808,6 +1919,600 @@ export type BudgetHeaderUncheckedUpdateWithoutLinesInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderCreateWithoutTargetPlansInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutTargetPlansInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutTargetPlansInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedCreateWithoutTargetPlansInput>
+}
+
+export type BudgetHeaderUpsertWithoutTargetPlansInput = {
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedUpdateWithoutTargetPlansInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedCreateWithoutTargetPlansInput>
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+export type BudgetHeaderUpdateToOneWithWhereWithoutTargetPlansInput = {
+  where?: Prisma.BudgetHeaderWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutTargetPlansInput, Prisma.BudgetHeaderUncheckedUpdateWithoutTargetPlansInput>
+}
+
+export type BudgetHeaderUpdateWithoutTargetPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutTargetPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderCreateWithoutOperationalDriversInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutOperationalDriversInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutOperationalDriversInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedCreateWithoutOperationalDriversInput>
+}
+
+export type BudgetHeaderUpsertWithoutOperationalDriversInput = {
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedUpdateWithoutOperationalDriversInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedCreateWithoutOperationalDriversInput>
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+export type BudgetHeaderUpdateToOneWithWhereWithoutOperationalDriversInput = {
+  where?: Prisma.BudgetHeaderWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutOperationalDriversInput, Prisma.BudgetHeaderUncheckedUpdateWithoutOperationalDriversInput>
+}
+
+export type BudgetHeaderUpdateWithoutOperationalDriversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutOperationalDriversInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderCreateWithoutVirementsInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutVirementsInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutVirementsInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedCreateWithoutVirementsInput>
+}
+
+export type BudgetHeaderUpsertWithoutVirementsInput = {
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedUpdateWithoutVirementsInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedCreateWithoutVirementsInput>
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+export type BudgetHeaderUpdateToOneWithWhereWithoutVirementsInput = {
+  where?: Prisma.BudgetHeaderWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutVirementsInput, Prisma.BudgetHeaderUncheckedUpdateWithoutVirementsInput>
+}
+
+export type BudgetHeaderUpdateWithoutVirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutVirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderCreateWithoutOverrideLogsInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedBudgetsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedBudgetsInput
+  submittedBy?: Prisma.UserCreateNestedOneWithoutBudgetsSubmittedInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutBudgetsReviewedInput
+  parentBaseline?: Prisma.BudgetHeaderCreateNestedOneWithoutReforecastChildrenInput
+  reforecastChildren?: Prisma.BudgetHeaderCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderUncheckedCreateWithoutOverrideLogsInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedCreateNestedManyWithoutParentBaselineInput
+  lines?: Prisma.BudgetLineUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  virements?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutBudgetHeaderInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedCreateNestedManyWithoutLinkedBudgetHeaderInput
+}
+
+export type BudgetHeaderCreateOrConnectWithoutOverrideLogsInput = {
+  where: Prisma.BudgetHeaderWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedCreateWithoutOverrideLogsInput>
+}
+
+export type BudgetHeaderUpsertWithoutOverrideLogsInput = {
+  update: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedUpdateWithoutOverrideLogsInput>
+  create: Prisma.XOR<Prisma.BudgetHeaderCreateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedCreateWithoutOverrideLogsInput>
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+export type BudgetHeaderUpdateToOneWithWhereWithoutOverrideLogsInput = {
+  where?: Prisma.BudgetHeaderWhereInput
+  data: Prisma.XOR<Prisma.BudgetHeaderUpdateWithoutOverrideLogsInput, Prisma.BudgetHeaderUncheckedUpdateWithoutOverrideLogsInput>
+}
+
+export type BudgetHeaderUpdateWithoutOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderCreateManyCreatedByInput = {
@@ -821,6 +2526,19 @@ export type BudgetHeaderCreateManyCreatedByInput = {
   approvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
 }
 
 export type BudgetHeaderCreateManyApprovedByInput = {
@@ -834,6 +2552,71 @@ export type BudgetHeaderCreateManyApprovedByInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+}
+
+export type BudgetHeaderCreateManySubmittedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+}
+
+export type BudgetHeaderCreateManyReviewedByInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  parentBaselineBudgetId?: string | null
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
 }
 
 export type BudgetHeaderUpdateWithoutCreatedByInput = {
@@ -846,8 +2629,26 @@ export type BudgetHeaderUpdateWithoutCreatedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateWithoutCreatedByInput = {
@@ -861,7 +2662,25 @@ export type BudgetHeaderUncheckedUpdateWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateManyWithoutCreatedByInput = {
@@ -875,6 +2694,19 @@ export type BudgetHeaderUncheckedUpdateManyWithoutCreatedByInput = {
   approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BudgetHeaderUpdateWithoutApprovedByInput = {
@@ -887,8 +2719,26 @@ export type BudgetHeaderUpdateWithoutApprovedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateWithoutApprovedByInput = {
@@ -902,7 +2752,25 @@ export type BudgetHeaderUncheckedUpdateWithoutApprovedByInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
   lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
 }
 
 export type BudgetHeaderUncheckedUpdateManyWithoutApprovedByInput = {
@@ -916,6 +2784,315 @@ export type BudgetHeaderUncheckedUpdateManyWithoutApprovedByInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type BudgetHeaderUpdateWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateManyWithoutSubmittedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type BudgetHeaderUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  parentBaseline?: Prisma.BudgetHeaderUpdateOneWithoutReforecastChildrenNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  parentBaselineBudgetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type BudgetHeaderCreateManyParentBaselineInput = {
+  id?: string
+  budgetCode: string
+  name: string
+  fiscalYear: number
+  divisionScope?: $Enums.BusinessDivision | null
+  status?: $Enums.BudgetStatus
+  notes?: string | null
+  createdById: string
+  approvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  versionType?: string
+  planningFxRateUsdNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: string
+  watchUtilizationPct?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: number
+  submittedById?: string | null
+  submittedAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  lockedAt?: Date | string | null
+}
+
+export type BudgetHeaderUpdateWithoutParentBaselineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedBudgetsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedBudgetsNestedInput
+  submittedBy?: Prisma.UserUpdateOneWithoutBudgetsSubmittedNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutBudgetsReviewedNestedInput
+  reforecastChildren?: Prisma.BudgetHeaderUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateWithoutParentBaselineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reforecastChildren?: Prisma.BudgetHeaderUncheckedUpdateManyWithoutParentBaselineNestedInput
+  lines?: Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  operationalDrivers?: Prisma.BudgetOperationalDriverUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  virements?: Prisma.BudgetVirementUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetHeaderNestedInput
+  targetPlans?: Prisma.ExecutiveTargetPlanUncheckedUpdateManyWithoutLinkedBudgetHeaderNestedInput
+}
+
+export type BudgetHeaderUncheckedUpdateManyWithoutParentBaselineInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fiscalYear?: Prisma.IntFieldUpdateOperationsInput | number
+  divisionScope?: Prisma.NullableEnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision | null
+  status?: Prisma.EnumBudgetStatusFieldUpdateOperationsInput | $Enums.BudgetStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  versionType?: Prisma.StringFieldUpdateOperationsInput | string
+  planningFxRateUsdNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  inflationEscalationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  enforcementMode?: Prisma.StringFieldUpdateOperationsInput | string
+  watchUtilizationPct?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisionNo?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -924,11 +3101,21 @@ export type BudgetHeaderUncheckedUpdateManyWithoutApprovedByInput = {
  */
 
 export type BudgetHeaderCountOutputType = {
+  reforecastChildren: number
   lines: number
+  operationalDrivers: number
+  virements: number
+  overrideLogs: number
+  targetPlans: number
 }
 
 export type BudgetHeaderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reforecastChildren?: boolean | BudgetHeaderCountOutputTypeCountReforecastChildrenArgs
   lines?: boolean | BudgetHeaderCountOutputTypeCountLinesArgs
+  operationalDrivers?: boolean | BudgetHeaderCountOutputTypeCountOperationalDriversArgs
+  virements?: boolean | BudgetHeaderCountOutputTypeCountVirementsArgs
+  overrideLogs?: boolean | BudgetHeaderCountOutputTypeCountOverrideLogsArgs
+  targetPlans?: boolean | BudgetHeaderCountOutputTypeCountTargetPlansArgs
 }
 
 /**
@@ -944,8 +3131,43 @@ export type BudgetHeaderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
 /**
  * BudgetHeaderCountOutputType without action
  */
+export type BudgetHeaderCountOutputTypeCountReforecastChildrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+/**
+ * BudgetHeaderCountOutputType without action
+ */
 export type BudgetHeaderCountOutputTypeCountLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BudgetLineWhereInput
+}
+
+/**
+ * BudgetHeaderCountOutputType without action
+ */
+export type BudgetHeaderCountOutputTypeCountOperationalDriversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetOperationalDriverWhereInput
+}
+
+/**
+ * BudgetHeaderCountOutputType without action
+ */
+export type BudgetHeaderCountOutputTypeCountVirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetVirementWhereInput
+}
+
+/**
+ * BudgetHeaderCountOutputType without action
+ */
+export type BudgetHeaderCountOutputTypeCountOverrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetOverrideLogWhereInput
+}
+
+/**
+ * BudgetHeaderCountOutputType without action
+ */
+export type BudgetHeaderCountOutputTypeCountTargetPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExecutiveTargetPlanWhereInput
 }
 
 
@@ -961,9 +3183,30 @@ export type BudgetHeaderSelect<ExtArgs extends runtime.Types.Extensions.Internal
   approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  versionType?: boolean
+  parentBaselineBudgetId?: boolean
+  planningFxRateUsdNgn?: boolean
+  inflationEscalationPct?: boolean
+  enforcementMode?: boolean
+  watchUtilizationPct?: boolean
+  revisionNo?: boolean
+  submittedById?: boolean
+  submittedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  approvedAt?: boolean
+  lockedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
+  reforecastChildren?: boolean | Prisma.BudgetHeader$reforecastChildrenArgs<ExtArgs>
   lines?: boolean | Prisma.BudgetHeader$linesArgs<ExtArgs>
+  operationalDrivers?: boolean | Prisma.BudgetHeader$operationalDriversArgs<ExtArgs>
+  virements?: boolean | Prisma.BudgetHeader$virementsArgs<ExtArgs>
+  overrideLogs?: boolean | Prisma.BudgetHeader$overrideLogsArgs<ExtArgs>
+  targetPlans?: boolean | Prisma.BudgetHeader$targetPlansArgs<ExtArgs>
   _count?: boolean | Prisma.BudgetHeaderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["budgetHeader"]>
 
@@ -979,8 +3222,24 @@ export type BudgetHeaderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  versionType?: boolean
+  parentBaselineBudgetId?: boolean
+  planningFxRateUsdNgn?: boolean
+  inflationEscalationPct?: boolean
+  enforcementMode?: boolean
+  watchUtilizationPct?: boolean
+  revisionNo?: boolean
+  submittedById?: boolean
+  submittedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  approvedAt?: boolean
+  lockedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
 }, ExtArgs["result"]["budgetHeader"]>
 
 export type BudgetHeaderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -995,8 +3254,24 @@ export type BudgetHeaderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  versionType?: boolean
+  parentBaselineBudgetId?: boolean
+  planningFxRateUsdNgn?: boolean
+  inflationEscalationPct?: boolean
+  enforcementMode?: boolean
+  watchUtilizationPct?: boolean
+  revisionNo?: boolean
+  submittedById?: boolean
+  submittedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  approvedAt?: boolean
+  lockedAt?: boolean
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
 }, ExtArgs["result"]["budgetHeader"]>
 
 export type BudgetHeaderSelectScalar = {
@@ -1011,22 +3286,49 @@ export type BudgetHeaderSelectScalar = {
   approvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  versionType?: boolean
+  parentBaselineBudgetId?: boolean
+  planningFxRateUsdNgn?: boolean
+  inflationEscalationPct?: boolean
+  enforcementMode?: boolean
+  watchUtilizationPct?: boolean
+  revisionNo?: boolean
+  submittedById?: boolean
+  submittedAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  approvedAt?: boolean
+  lockedAt?: boolean
 }
 
-export type BudgetHeaderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetCode" | "name" | "fiscalYear" | "divisionScope" | "status" | "notes" | "createdById" | "approvedById" | "createdAt" | "updatedAt", ExtArgs["result"]["budgetHeader"]>
+export type BudgetHeaderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetCode" | "name" | "fiscalYear" | "divisionScope" | "status" | "notes" | "createdById" | "approvedById" | "createdAt" | "updatedAt" | "versionType" | "parentBaselineBudgetId" | "planningFxRateUsdNgn" | "inflationEscalationPct" | "enforcementMode" | "watchUtilizationPct" | "revisionNo" | "submittedById" | "submittedAt" | "reviewedById" | "reviewedAt" | "approvedAt" | "lockedAt", ExtArgs["result"]["budgetHeader"]>
 export type BudgetHeaderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
+  reforecastChildren?: boolean | Prisma.BudgetHeader$reforecastChildrenArgs<ExtArgs>
   lines?: boolean | Prisma.BudgetHeader$linesArgs<ExtArgs>
+  operationalDrivers?: boolean | Prisma.BudgetHeader$operationalDriversArgs<ExtArgs>
+  virements?: boolean | Prisma.BudgetHeader$virementsArgs<ExtArgs>
+  overrideLogs?: boolean | Prisma.BudgetHeader$overrideLogsArgs<ExtArgs>
+  targetPlans?: boolean | Prisma.BudgetHeader$targetPlansArgs<ExtArgs>
   _count?: boolean | Prisma.BudgetHeaderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BudgetHeaderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
 }
 export type BudgetHeaderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BudgetHeader$approvedByArgs<ExtArgs>
+  submittedBy?: boolean | Prisma.BudgetHeader$submittedByArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.BudgetHeader$reviewedByArgs<ExtArgs>
+  parentBaseline?: boolean | Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>
 }
 
 export type $BudgetHeaderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1034,7 +3336,15 @@ export type $BudgetHeaderPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     createdBy: Prisma.$UserPayload<ExtArgs>
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
+    submittedBy: Prisma.$UserPayload<ExtArgs> | null
+    reviewedBy: Prisma.$UserPayload<ExtArgs> | null
+    parentBaseline: Prisma.$BudgetHeaderPayload<ExtArgs> | null
+    reforecastChildren: Prisma.$BudgetHeaderPayload<ExtArgs>[]
     lines: Prisma.$BudgetLinePayload<ExtArgs>[]
+    operationalDrivers: Prisma.$BudgetOperationalDriverPayload<ExtArgs>[]
+    virements: Prisma.$BudgetVirementPayload<ExtArgs>[]
+    overrideLogs: Prisma.$BudgetOverrideLogPayload<ExtArgs>[]
+    targetPlans: Prisma.$ExecutiveTargetPlanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1048,6 +3358,39 @@ export type $BudgetHeaderPayload<ExtArgs extends runtime.Types.Extensions.Intern
     approvedById: string | null
     createdAt: Date
     updatedAt: Date
+    /**
+     * BASELINE | REFORECAST | ROLLING | SUPPLEMENTARY. A reforecast points back
+     * at the baseline it supersedes through `parentBaselineBudgetId`.
+     */
+    versionType: string
+    parentBaselineBudgetId: string | null
+    /**
+     * Planning assumption: NGN per USD used to translate USD-denominated lines.
+     */
+    planningFxRateUsdNgn: runtime.Decimal
+    /**
+     * Year-on-year inflationary escalation applied to non-driver lines.
+     */
+    inflationEscalationPct: runtime.Decimal
+    /**
+     * How the pre-spend guard treats a request that exceeds this budget:
+     * ADVISORY_WARNING | SOFT_BLOCK_REQUIRES_CFO_OVERRIDE | STRICT_HARD_CAP.
+     */
+    enforcementMode: string
+    /**
+     * Utilisation percentage at which the guard starts flagging WATCH.
+     */
+    watchUtilizationPct: runtime.Decimal
+    /**
+     * Monotonic revision counter — bumped on every material edit to a live budget.
+     */
+    revisionNo: number
+    submittedById: string | null
+    submittedAt: Date | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    approvedAt: Date | null
+    lockedAt: Date | null
   }, ExtArgs["result"]["budgetHeader"]>
   composites: {}
 }
@@ -1444,7 +3787,15 @@ export interface Prisma__BudgetHeaderClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.BudgetHeader$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  submittedBy<T extends Prisma.BudgetHeader$submittedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$submittedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewedBy<T extends Prisma.BudgetHeader$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  parentBaseline<T extends Prisma.BudgetHeader$parentBaselineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$parentBaselineArgs<ExtArgs>>): Prisma.Prisma__BudgetHeaderClient<runtime.Types.Result.GetResult<Prisma.$BudgetHeaderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reforecastChildren<T extends Prisma.BudgetHeader$reforecastChildrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$reforecastChildrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetHeaderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lines<T extends Prisma.BudgetHeader$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  operationalDrivers<T extends Prisma.BudgetHeader$operationalDriversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$operationalDriversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetOperationalDriverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virements<T extends Prisma.BudgetHeader$virementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$virementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetVirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overrideLogs<T extends Prisma.BudgetHeader$overrideLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$overrideLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetOverrideLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  targetPlans<T extends Prisma.BudgetHeader$targetPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeader$targetPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExecutiveTargetPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1485,6 +3836,19 @@ export interface BudgetHeaderFieldRefs {
   readonly approvedById: Prisma.FieldRef<"BudgetHeader", 'String'>
   readonly createdAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
+  readonly versionType: Prisma.FieldRef<"BudgetHeader", 'String'>
+  readonly parentBaselineBudgetId: Prisma.FieldRef<"BudgetHeader", 'String'>
+  readonly planningFxRateUsdNgn: Prisma.FieldRef<"BudgetHeader", 'Decimal'>
+  readonly inflationEscalationPct: Prisma.FieldRef<"BudgetHeader", 'Decimal'>
+  readonly enforcementMode: Prisma.FieldRef<"BudgetHeader", 'String'>
+  readonly watchUtilizationPct: Prisma.FieldRef<"BudgetHeader", 'Decimal'>
+  readonly revisionNo: Prisma.FieldRef<"BudgetHeader", 'Int'>
+  readonly submittedById: Prisma.FieldRef<"BudgetHeader", 'String'>
+  readonly submittedAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
+  readonly reviewedById: Prisma.FieldRef<"BudgetHeader", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
+  readonly approvedAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
+  readonly lockedAt: Prisma.FieldRef<"BudgetHeader", 'DateTime'>
 }
     
 
@@ -1905,6 +4269,87 @@ export type BudgetHeader$approvedByArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * BudgetHeader.submittedBy
+ */
+export type BudgetHeader$submittedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * BudgetHeader.reviewedBy
+ */
+export type BudgetHeader$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * BudgetHeader.parentBaseline
+ */
+export type BudgetHeader$parentBaselineArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetHeader
+   */
+  select?: Prisma.BudgetHeaderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetHeader
+   */
+  omit?: Prisma.BudgetHeaderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetHeaderInclude<ExtArgs> | null
+  where?: Prisma.BudgetHeaderWhereInput
+}
+
+/**
+ * BudgetHeader.reforecastChildren
+ */
+export type BudgetHeader$reforecastChildrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetHeader
+   */
+  select?: Prisma.BudgetHeaderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetHeader
+   */
+  omit?: Prisma.BudgetHeaderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetHeaderInclude<ExtArgs> | null
+  where?: Prisma.BudgetHeaderWhereInput
+  orderBy?: Prisma.BudgetHeaderOrderByWithRelationInput | Prisma.BudgetHeaderOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetHeaderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetHeaderScalarFieldEnum | Prisma.BudgetHeaderScalarFieldEnum[]
+}
+
+/**
  * BudgetHeader.lines
  */
 export type BudgetHeader$linesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1926,6 +4371,102 @@ export type BudgetHeader$linesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.BudgetLineScalarFieldEnum | Prisma.BudgetLineScalarFieldEnum[]
+}
+
+/**
+ * BudgetHeader.operationalDrivers
+ */
+export type BudgetHeader$operationalDriversArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetOperationalDriver
+   */
+  select?: Prisma.BudgetOperationalDriverSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetOperationalDriver
+   */
+  omit?: Prisma.BudgetOperationalDriverOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetOperationalDriverInclude<ExtArgs> | null
+  where?: Prisma.BudgetOperationalDriverWhereInput
+  orderBy?: Prisma.BudgetOperationalDriverOrderByWithRelationInput | Prisma.BudgetOperationalDriverOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetOperationalDriverWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetOperationalDriverScalarFieldEnum | Prisma.BudgetOperationalDriverScalarFieldEnum[]
+}
+
+/**
+ * BudgetHeader.virements
+ */
+export type BudgetHeader$virementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetVirement
+   */
+  select?: Prisma.BudgetVirementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetVirement
+   */
+  omit?: Prisma.BudgetVirementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetVirementInclude<ExtArgs> | null
+  where?: Prisma.BudgetVirementWhereInput
+  orderBy?: Prisma.BudgetVirementOrderByWithRelationInput | Prisma.BudgetVirementOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetVirementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetVirementScalarFieldEnum | Prisma.BudgetVirementScalarFieldEnum[]
+}
+
+/**
+ * BudgetHeader.overrideLogs
+ */
+export type BudgetHeader$overrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetOverrideLog
+   */
+  select?: Prisma.BudgetOverrideLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetOverrideLog
+   */
+  omit?: Prisma.BudgetOverrideLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetOverrideLogInclude<ExtArgs> | null
+  where?: Prisma.BudgetOverrideLogWhereInput
+  orderBy?: Prisma.BudgetOverrideLogOrderByWithRelationInput | Prisma.BudgetOverrideLogOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetOverrideLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetOverrideLogScalarFieldEnum | Prisma.BudgetOverrideLogScalarFieldEnum[]
+}
+
+/**
+ * BudgetHeader.targetPlans
+ */
+export type BudgetHeader$targetPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExecutiveTargetPlan
+   */
+  select?: Prisma.ExecutiveTargetPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExecutiveTargetPlan
+   */
+  omit?: Prisma.ExecutiveTargetPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExecutiveTargetPlanInclude<ExtArgs> | null
+  where?: Prisma.ExecutiveTargetPlanWhereInput
+  orderBy?: Prisma.ExecutiveTargetPlanOrderByWithRelationInput | Prisma.ExecutiveTargetPlanOrderByWithRelationInput[]
+  cursor?: Prisma.ExecutiveTargetPlanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExecutiveTargetPlanScalarFieldEnum | Prisma.ExecutiveTargetPlanScalarFieldEnum[]
 }
 
 /**

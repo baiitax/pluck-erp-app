@@ -12,6 +12,7 @@ import { runQuery } from '@/lib/data-result';
 import { db } from '@/lib/db';
 import { defaultYearFor, parseSeason, parseYear, resolvePeriod } from '@/lib/period';
 import { moneyCompact } from '@/lib/money';
+import { COST_BUCKET_TO_GL_CODE, guardForRequest, loadGuardContext } from '@/services/fpa/pre-spend';
 
 export const metadata: Metadata = { title: 'Expenses' };
 
@@ -44,7 +45,19 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
         period.start, period.end,
       ),
     ]);
-    return { expenses, pending, categories, buckets };
+    //  Budget guard annotation for the pending queue: shows each approver the
+    //  budget verdict (OK/WATCH/WARN/BLOCK/NO_BUDGET) before they sign off.
+    const guardCtx = await loadGuardContext(period.start.getUTCFullYear()).catch(() => null);
+    const pendingGuard = new Map<string, { status: string; message: string; allow: boolean; requiresCfoOverride: boolean } | null>();
+    if (guardCtx) {
+      for (const e of pending) {
+        const code = COST_BUCKET_TO_GL_CODE[e.costBucket] ?? null;
+        const div = e.category?.name?.toLowerCase().includes('farm') ? 'POULTRY_FARM' : 'CORPORATE_HQ';
+        const g = guardForRequest(guardCtx, { glAccountCode: code, division: div, amountNgn: e.amountNgn });
+        pendingGuard.set(e.id, { status: g.status, message: g.message, allow: g.allow, requiresCfoOverride: g.requiresCfoOverride });
+      }
+    }
+    return { expenses, pending, categories, buckets, pendingGuard };
   }, 'Expenses');
 
   return (
@@ -74,6 +87,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
               id: e.id, ref: e.expenseRef, description: e.description, amountNgn: e.amountNgn.toString(), date: e.expenseDate.toLocaleDateString('en-GB'),
               vendor: e.vendorName ?? '—', bucket: e.costBucket.replaceAll('_', ' '), by: e.expenseBy.fullName, category: e.category.name,
               selfCaptured: e.expenseById === session.userId,
+              budgetGuard: res.data.pendingGuard.get(e.id) ?? null,
             }))}
             canApprove={canApprove}
             decideAction={decideExpenseAction}

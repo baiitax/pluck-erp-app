@@ -24,7 +24,7 @@ export interface BoardTargetFormRow {
   formulaHint: string;
   division: 'AGRO_EXPORT' | 'POULTRY_FARM' | 'CORPORATE_HQ' | null;
   direction: 'HIGHER_IS_BETTER' | 'LOWER_IS_BETTER' | 'TARGET_BAND';
-  unit: 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN';
+  unit: 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN' | 'MT';
   targetValue: string;
   warningThreshold: string;
   criticalThreshold: string;
@@ -48,7 +48,7 @@ const TABS: Array<{ id: Tab; label: string; hint: string }> = [
 ];
 
 const UNIT_SUFFIX: Record<BoardTargetFormRow['unit'], string> = {
-  PERCENT: '%', DAYS: 'days', RATIO: '×', MONTHS: 'mo', USD: 'USD', NGN: '₦',
+  PERCENT: '%', DAYS: 'days', RATIO: '×', MONTHS: 'mo', USD: 'USD', NGN: '₦', MT: 'MT',
 };
 
 const DIRECTION_HINT: Record<BoardTargetFormRow['direction'], string> = {

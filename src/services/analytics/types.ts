@@ -29,7 +29,7 @@ export interface TargetEvaluationDto {
   warningThreshold: string | null;
   criticalThreshold: string | null;
   direction: 'HIGHER_IS_BETTER' | 'LOWER_IS_BETTER' | 'TARGET_BAND' | null;
-  unit: 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN' | null;
+  unit: 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN' | 'MT' | null;
   boardResolutionRef: string | null;
   favorableDelta: string | null;
   formattedDeltaLabel: string | null;

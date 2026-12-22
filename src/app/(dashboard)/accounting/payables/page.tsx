@@ -17,6 +17,7 @@ import { requireAccountingOrRedirect, sessionCan } from '@/lib/session';
 import { db } from '@/lib/db';
 import { money, toDecimal } from '@/lib/money';
 import { todayIso } from '@/lib/dates';
+import { guardForRequest, loadGuardContext } from '@/services/fpa/pre-spend';
 
 export const metadata: Metadata = { title: 'Payables' };
 
@@ -46,7 +47,7 @@ export default async function PayablesPage({
       where: status ? { status: status as never } : {},
       orderBy: [{ billDate: 'desc' }, { createdAt: 'desc' }],
       take: 150,
-      include: { supplier: { select: { id: true, name: true } }, lines: { select: { id: true } } },
+      include: { supplier: { select: { id: true, name: true } }, lines: { select: { id: true, glAccountId: true, division: true, lineSubtotal: true } } },
     }),
     db.bankAccount.findMany({ where: { isActive: true }, orderBy: { bankName: 'asc' }, select: { id: true, bankName: true, accountNumber: true } }),
   ]);
@@ -67,6 +68,28 @@ export default async function PayablesPage({
   }
 
   const totalOutstanding = bills.reduce((s, b) => (b.status === 'OPEN' || b.status === 'PARTIALLY_PAID' ? s.plus(outstandingOf(b)) : s), toDecimal(0));
+
+  //  Pre-spend budget guard for bills awaiting approval: annotate each pending
+  //  bill with the budget verdict on its largest expense line so the approver
+  //  sees the overrun BEFORE they post the bill to the GL.
+  const pendingBillIds = bills.filter((b) => b.status === 'PENDING_APPROVAL').map((b) => b.id);
+  const billGuards = new Map<string, { status: string; message: string; allow: boolean }>();
+  if (pendingBillIds.length > 0) {
+    try {
+      const guardCtx = await loadGuardContext(new Date().getUTCFullYear());
+      const glById = new Map((await db.glAccount.findMany({ where: { id: { in: bills.flatMap((b) => b.lines.map((l) => l.glAccountId)) } }, select: { id: true, accountCode: true } })).map((g) => [g.id, g.accountCode] as const));
+      for (const b of bills) {
+        if (b.status !== 'PENDING_APPROVAL' || b.lines.length === 0) continue;
+        let top = b.lines[0]!;
+        for (const l of b.lines) if (toDecimal(l.lineSubtotal).gt(toDecimal(top.lineSubtotal))) top = l;
+        const code = glById.get(top.glAccountId) ?? null;
+        const g = guardForRequest(guardCtx, { glAccountCode: code, division: top.division, amountNgn: toDecimal(top.lineSubtotal) });
+        billGuards.set(b.id, { status: g.status, message: g.message, allow: g.allow });
+      }
+    } catch {
+      // A guard failure must never block the payables page.
+    }
+  }
 
   const csvHref = `/api/accounting/export?report=ap-aging&endDate=${todayIso()}`;
   const pdfHref = `/api/pdf/accounting/vendor-bill-voucher?endDate=${todayIso()}`;
@@ -121,7 +144,15 @@ export default async function PayablesPage({
                     <td className="num px-3 py-2 text-right text-[12px] font-semibold tabular-nums text-slate-900">₦{toDecimal(b.netPayableToVendor).toFixed(2)}</td>
                     <td className="num px-3 py-2 text-right text-[11.5px] tabular-nums text-slate-700">₦{toDecimal(b.amountPaid).toFixed(2)}</td>
                     <td className="num px-3 py-2 text-right text-[12px] font-semibold tabular-nums text-[#2C4418]">₦{outstanding.toFixed(2)}</td>
-                    <td className="px-3 py-2"><Pill status={b.status} /></td>
+                    <td className="px-3 py-2">
+                      <Pill status={b.status} />
+                      {(() => {
+                        const g = billGuards.get(b.id);
+                        if (!g) return null;
+                        const tone = g.status === 'OK' ? 'bg-emerald-100 text-emerald-800' : g.status === 'BLOCK' ? 'bg-rose-100 text-rose-700' : g.status === 'NO_BUDGET' ? 'bg-slate-100 text-slate-600' : 'bg-amber-100 text-amber-800';
+                        return <span className={`ml-1 inline-flex rounded-full px-1.5 py-0.5 text-[10px] font-bold ${tone}`} title={g.message}>budget: {g.status}</span>;
+                      })()}
+                    </td>
                     <td className="px-3 py-2">
                       <div className="flex flex-wrap items-center justify-end gap-1.5">
                         {canApprove && b.status === 'PENDING_APPROVAL' && <ApproveVendorBillForm vendorBillId={b.id} />}

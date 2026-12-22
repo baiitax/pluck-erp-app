@@ -61,6 +61,11 @@ const ALWAYS_ALLOWED_PREFIXES: readonly string[] = ['/profile'];
 const FINANCE_ONLY_PREFIXES: readonly string[] = [
   '/',
   '/dashboard/executive',
+  // The executive target-setting workbench (0028) — DIRECTOR and CFO only.
+  // An ACCOUNTANT has FP&A preparation via the server actions and a read-only
+  // view of the accounting budget workbench, but the target-setting surface is
+  // an executive governance page, not a bookkeeping page.
+  '/dashboard/executive/targets',
   '/dashboard/liquidity',
   '/reports',
   '/sales/customer-payments',
@@ -178,6 +183,11 @@ export function canRoleAccessPath(role: Role, pathname: string): boolean {
   // backs the sidebar and the proxy.
   if (role === 'FARM_MANAGER') return isFarmManagerAllowedPath(pathname);
 
+  // The executive target-setting workbench is an executive governance page,
+  // but an ACCOUNTANT opens it READ-ONLY to review the governing plan and the
+  // budget-derived figures (FP&A preparation happens through the server
+  // actions, which gate every write on accounting.approve anyway).
+  if (pathname === '/dashboard/executive/targets' && role === 'ACCOUNTANT') return true;
   if (isFinanceOnlyPath(pathname) && !FINANCE_ROLES.includes(role)) return false;
   // The farm suite is closed to the export-side roles.
   if (isFarmPath(pathname) && !FARM_ROLES.includes(role)) return false;

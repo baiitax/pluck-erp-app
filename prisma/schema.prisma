@@ -453,6 +453,17 @@ model User {
   offboardingCreated          OffboardingCase[]            @relation("OffboardingCreatedBy")
   boardKpiTargetsUpdated      BoardKpiTarget[]             @relation("BoardKpiTargetUpdatedBy")
 
+  // ---- FP&A executive target-setting & budget engine (0028) ----
+  targetPlansCreated    ExecutiveTargetPlan[]        @relation("ExecTargetPlanCreatedBy")
+  targetPlansSubmitted  ExecutiveTargetPlan[]        @relation("ExecTargetPlanSubmittedBy")
+  targetPlansApproved   ExecutiveTargetPlan[]        @relation("ExecTargetPlanApprovedBy")
+  targetRevisionsMade   ExecutiveKpiTargetRevision[] @relation("ExecKpiRevisionChangedBy")
+  budgetsSubmitted      BudgetHeader[]               @relation("BudgetSubmittedBy")
+  budgetsReviewed       BudgetHeader[]               @relation("BudgetReviewedBy")
+  virementsRequested    BudgetVirement[]             @relation("BudgetVirementRequestedBy")
+  virementsReviewed     BudgetVirement[]             @relation("BudgetVirementReviewedBy")
+  budgetOverridesLogged BudgetOverrideLog[]          @relation("BudgetOverrideLoggedBy")
+
   @@index([role, isActive])
   @@map("users")
 }
@@ -2205,6 +2216,11 @@ model GlAccount {
   invoiceLines        AccountingInvoiceLine[]
   budgetLines         BudgetLine[]
   templateLines       RecurringJournalTemplateLine[]
+  // ---- FP&A enterprise budget engine (0028) ----
+  budgetDrivers          BudgetOperationalDriver[] @relation("BudgetDriverGlAccount")
+  virementsFrom          BudgetVirement[]          @relation("BudgetVirementFromGl")
+  virementsTo            BudgetVirement[]          @relation("BudgetVirementToGl")
+  budgetOverrideLogs     BudgetOverrideLog[]       @relation("BudgetOverrideLogGlAccount")
 
   @@index([division, accountType])
   @@index([parentAccountId])
@@ -2421,6 +2437,7 @@ model FiscalPeriod {
   softClosedBy User?        @relation("FiscalPeriodSoftClosedBy", fields: [softClosedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   hardLockedBy User?        @relation("FiscalPeriodHardLockedBy", fields: [hardLockedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
   budgetLines  BudgetLine[] @relation("BudgetLinePeriod")
+  budgetOverrideLogs BudgetOverrideLog[] @relation("BudgetOverrideLogPeriod")
 
   @@index([fiscalYear, startDate])
   @@index([status, startDate])
@@ -2536,7 +2553,12 @@ enum RecurringFrequency {
 /// Lifecycle of a budget header.
 enum BudgetStatus {
   DRAFT
+  IN_REVIEW
+  PENDING_APPROVAL
   ACTIVE_APPROVED
+  LOCKED_CLOSED
+  REJECTED
+  SUPERSEDED
   ARCHIVED
 }
 
@@ -3073,11 +3095,44 @@ model BudgetHeader {
   createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  createdBy  User         @relation("BudgetCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  approvedBy User?        @relation("BudgetApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
-  lines      BudgetLine[]
+  // ---- FP&A enterprise budget engine (migration 0028) — additive -----------
+  /// BASELINE | REFORECAST | ROLLING | SUPPLEMENTARY. A reforecast points back
+  /// at the baseline it supersedes through `parentBaselineBudgetId`.
+  versionType           String              @default("BASELINE") @map("version_type") @db.VarChar(24)
+  parentBaselineBudgetId String?            @map("parent_baseline_budget_id") @db.Uuid
+  /// Planning assumption: NGN per USD used to translate USD-denominated lines.
+  planningFxRateUsdNgn  Decimal             @default(1) @map("planning_fx_rate_usd_ngn") @db.Decimal(18, 4)
+  /// Year-on-year inflationary escalation applied to non-driver lines.
+  inflationEscalationPct Decimal            @default(0) @map("inflation_escalation_pct") @db.Decimal(6, 3)
+  /// How the pre-spend guard treats a request that exceeds this budget:
+  /// ADVISORY_WARNING | SOFT_BLOCK_REQUIRES_CFO_OVERRIDE | STRICT_HARD_CAP.
+  enforcementMode        String              @default("ADVISORY_WARNING") @map("enforcement_mode") @db.VarChar(40)
+  /// Utilisation percentage at which the guard starts flagging WATCH.
+  watchUtilizationPct    Decimal             @default(85) @map("watch_utilization_pct") @db.Decimal(6, 3)
+  /// Monotonic revision counter — bumped on every material edit to a live budget.
+  revisionNo             Int                 @default(1) @map("revision_no")
+  submittedById          String?             @map("submitted_by_id") @db.Uuid
+  submittedAt            DateTime?           @map("submitted_at") @db.Timestamptz(6)
+  reviewedById           String?             @map("reviewed_by_id") @db.Uuid
+  reviewedAt             DateTime?           @map("reviewed_at") @db.Timestamptz(6)
+  approvedAt             DateTime?           @map("approved_at") @db.Timestamptz(6)
+  lockedAt               DateTime?           @map("locked_at") @db.Timestamptz(6)
+
+  createdBy    User          @relation("BudgetCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  approvedBy   User?         @relation("BudgetApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  submittedBy  User?         @relation("BudgetSubmittedBy", fields: [submittedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  reviewedBy   User?         @relation("BudgetReviewedBy", fields: [reviewedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  parentBaseline BudgetHeader? @relation("BudgetReforecastParent", fields: [parentBaselineBudgetId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  reforecastChildren BudgetHeader[] @relation("BudgetReforecastParent")
+  lines        BudgetLine[]
+  operationalDrivers BudgetOperationalDriver[]
+  virements    BudgetVirement[]
+  overrideLogs BudgetOverrideLog[]
+  targetPlans  ExecutiveTargetPlan[] @relation("ExecutiveTargetPlanLinkedBudget")
 
   @@index([fiscalYear, status])
+  @@index([versionType])
+  @@index([parentBaselineBudgetId])
   @@map("budget_headers")
 }
 
@@ -3088,15 +3143,31 @@ model BudgetLine {
   glAccountId     String           @map("gl_account_id") @db.Uuid
   division        BusinessDivision @default(CORPORATE_HQ)
   fiscalPeriodId  String           @map("fiscal_period_id") @db.Uuid
+  /// The contractual ORIGINAL amount. Never rewritten by a virement.
   budgetAmountNgn Decimal          @map("budget_amount_ngn") @db.Decimal(20, 2)
   notes           String?          @db.VarChar(300)
 
-  budgetHeader BudgetHeader @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
-  glAccount    GlAccount    @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
-  fiscalPeriod FiscalPeriod @relation("BudgetLinePeriod", fields: [fiscalPeriodId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  // ---- FP&A enterprise budget engine (migration 0028) — additive -----------
+  /// Net of every approved virement touching this line (in = positive, out =
+  /// negative). CHECK: revised_amount_ngn = budget_amount_ngn + virement_net_ngn.
+  virementNetNgn    Decimal @default(0) @map("virement_net_ngn") @db.Decimal(20, 2)
+  /// The live spendable amount: original plus the virement net.
+  revisedAmountNgn  Decimal @default(0) @map("revised_amount_ngn") @db.Decimal(20, 2)
+  /// How the annual amount was spread across the 12 fiscal periods.
+  spreadMethod      String  @default("EVEN_12") @map("spread_method") @db.VarChar(40)
+  /// Analyst commentary explaining the variance, surfaced on the variance pack.
+  varianceCommentary String? @map("variance_commentary") @db.Text
+
+  budgetHeader    BudgetHeader            @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  glAccount       GlAccount               @relation(fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  fiscalPeriod    FiscalPeriod            @relation("BudgetLinePeriod", fields: [fiscalPeriodId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  virementsOut    BudgetVirement[]        @relation("BudgetVirementFromLine")
+  virementsIn     BudgetVirement[]        @relation("BudgetVirementToLine")
+  overrideLogs    BudgetOverrideLog[]
 
   @@unique([budgetHeaderId, glAccountId, division, fiscalPeriodId])
   @@index([fiscalPeriodId])
+  @@index([budgetHeaderId])
   @@map("budget_lines")
 }
 
@@ -4142,6 +4213,8 @@ enum KpiTargetUnit {
   MONTHS
   USD
   NGN
+  /// Metric tonnes — tonnage on the shelling floor and gum-lot shipments.
+  MT
 }
 
 /// A single Board-approved KPI target with its watch and critical thresholds.
@@ -4181,13 +4254,237 @@ model BoardKpiTarget {
   createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  // ---- FP&A executive target-setting engine (migration 0028) — additive -----
+  /// The plan this target row belongs to. NULL for a legacy standalone row.
+  planId               String? @map("plan_id") @db.Uuid
+  /// The stretch ("what excellence looks like") value, beyond the base target.
+  stretchTargetValue   Decimal? @map("stretch_target_value") @db.Decimal(18, 4)
+  /// TRUE when this value was DERIVED from the linked budget rather than typed.
+  isDerivedFromBudget  Boolean @default(false) @map("is_derived_from_budget")
+  /// The formula key that derived the value, e.g. GROSS_MARGIN_PCT.
+  derivedFormulaKey    String? @map("derived_formula_key") @db.VarChar(64)
+  /// Executive scorecard weight, 0–100. Weights are normalised across metrics.
+  scorecardWeight      Decimal @default(0) @map("scorecard_weight") @db.Decimal(6, 3)
+  /// The role accountable for this metric, e.g. FARM_MANAGER.
+  ownerRole            String? @map("owner_role") @db.VarChar(40)
+
   farmSite  FarmSite? @relation("BoardKpiTargetFarmSite", fields: [farmSiteId], references: [id], onUpdate: Cascade, onDelete: Restrict)
   updatedBy User?     @relation("BoardKpiTargetUpdatedBy", fields: [updatedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  plan      ExecutiveTargetPlan? @relation("ExecutiveTargetPlanTargets", fields: [planId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  revisions ExecutiveKpiTargetRevision[]
 
   @@index([metricKey, isActive])
   @@index([category, isActive])
   @@index([division, isActive])
   @@index([farmSiteId, isActive])
   @@index([fiscalYear])
+  @@index([planId])
+  @@index([isDerivedFromBudget])
   @@map("board_kpi_targets")
+}
+
+
+// ============================================================================
+//  FP&A: EXECUTIVE TARGET-SETTING ENGINE & ENTERPRISE BUDGET ENGINE (0028)
+// ============================================================================
+
+/// The lifecycle of an executive target plan.
+///
+///   DRAFT → PENDING_APPROVAL → ACTIVE_APPROVED → SUPERSEDED | ARCHIVED
+///
+/// Exactly ONE plan may be ACTIVE_APPROVED for a given (fiscal_year,
+/// division_scope) — enforced by `uq_exec_target_plans_active_scope`. Activating
+/// a plan supersedes the one it replaces rather than deleting it, so the
+/// historical target set stays queryable for variance-attribution.
+enum ExecutiveTargetPlanStatus {
+  DRAFT
+  PENDING_APPROVAL
+  ACTIVE_APPROVED
+  SUPERSEDED
+  ARCHIVED
+}
+
+/// The governing executive target plan for a fiscal year.
+///
+/// A plan carries the Board resolution it was set under, an optional link to
+/// the budget header that derives its financial targets, and a maker-checker
+/// approval lifecycle. The KPI values themselves live on `BoardKpiTarget` rows
+/// tagged with this plan's id — the plan is the envelope, not the values.
+model ExecutiveTargetPlan {
+  id                          String                      @id @default(uuid()) @db.Uuid
+  /// Human reference, `TGT-YYYY-XX`. Allocated under an advisory lock.
+  planRef                     String                      @unique @map("plan_ref") @db.VarChar(40)
+  name                        String                      @db.VarChar(160)
+  fiscalYear                  Int                         @map("fiscal_year")
+  /// NULL = group-wide plan covering every division.
+  divisionScope               BusinessDivision?           @map("division_scope")
+  status                      ExecutiveTargetPlanStatus   @default(DRAFT)
+  /// Board resolution / memo this plan was set under, e.g. BRD-2026-Q4-01.
+  boardResolutionRef          String                      @map("board_resolution_ref") @db.VarChar(80)
+  /// The mandate narrative printed on the target-mandate PDF.
+  mandateNarrative            String?                     @map("mandate_narrative") @db.Text
+  /// Optional: the budget header whose values derive the financial targets.
+  linkedBudgetHeaderId        String?                     @map("linked_budget_header_id") @db.Uuid
+  /// When TRUE, `syncTargetsFromBudgetAction` re-derives the financial metrics
+  /// from the linked budget whenever the budget is approved.
+  autoSyncFinancialTargets    Boolean                     @default(false) @map("auto_sync_financial_targets")
+  /// For a reforecast plan: the baseline plan it supersedes.
+  parentBaselinePlanId        String?                     @map("parent_baseline_plan_id") @db.Uuid
+  effectiveFrom               DateTime?                   @map("effective_from") @db.Date
+  effectiveTo                 DateTime?                   @map("effective_to") @db.Date
+  notes                       String?                     @db.Text
+  version                     Int                         @default(1)
+  createdById                 String                      @map("created_by_id") @db.Uuid
+  submittedById               String?                     @map("submitted_by_id") @db.Uuid
+  submittedAt                 DateTime?                   @map("submitted_at") @db.Timestamptz(6)
+  approvedById                String?                     @map("approved_by_id") @db.Uuid
+  approvedAt                  DateTime?                   @map("approved_at") @db.Timestamptz(6)
+  archivedAt                  DateTime?                     @map("archived_at") @db.Timestamptz(6)
+  createdAt                   DateTime                    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                   DateTime                    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  createdBy           User                        @relation("ExecTargetPlanCreatedBy", fields: [createdById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  submittedBy         User?                       @relation("ExecTargetPlanSubmittedBy", fields: [submittedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  approvedBy          User?                       @relation("ExecTargetPlanApprovedBy", fields: [approvedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  linkedBudgetHeader  BudgetHeader?               @relation("ExecutiveTargetPlanLinkedBudget", fields: [linkedBudgetHeaderId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  parentBaselinePlan  ExecutiveTargetPlan?        @relation("ExecTargetPlanParent", fields: [parentBaselinePlanId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  childPlans          ExecutiveTargetPlan[]       @relation("ExecTargetPlanParent")
+  targets             BoardKpiTarget[]            @relation("ExecutiveTargetPlanTargets")
+  revisions           ExecutiveKpiTargetRevision[]
+
+  @@index([fiscalYear, status])
+  @@index([divisionScope])
+  @@map("executive_target_plans")
+}
+
+/// Immutable trail of every KPI target value change, whether typed by an
+/// executive or derived from a budget sync.
+model ExecutiveKpiTargetRevision {
+  id                    String   @id @default(uuid()) @db.Uuid
+  planId                String   @map("plan_id") @db.Uuid
+  boardKpiTargetId      String?  @map("board_kpi_target_id") @db.Uuid
+  metricKey             String   @map("metric_key") @db.VarChar(64)
+  revisionNo            Int      @default(1) @map("revision_no")
+  previousTargetValue   Decimal? @map("previous_target_value") @db.Decimal(18, 4)
+  newTargetValue        Decimal  @map("new_target_value") @db.Decimal(18, 4)
+  previousWarning       Decimal? @map("previous_warning") @db.Decimal(18, 4)
+  newWarning            Decimal? @map("new_warning") @db.Decimal(18, 4)
+  previousCritical      Decimal? @map("previous_critical") @db.Decimal(18, 4)
+  newCritical           Decimal? @map("new_critical") @db.Decimal(18, 4)
+  changeReason          String   @map("change_reason") @db.VarChar(400)
+  /// MANUAL | BUDGET_DERIVED | SEED | SYNC | IMPORT
+  source                String   @default("MANUAL") @db.VarChar(40)
+  changedById           String?  @map("changed_by_id") @db.Uuid
+  createdAt             DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  plan           ExecutiveTargetPlan @relation(fields: [planId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  boardKpiTarget BoardKpiTarget?     @relation(fields: [boardKpiTargetId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  changedBy      User?               @relation("ExecKpiRevisionChangedBy", fields: [changedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([planId, metricKey, revisionNo])
+  @@index([metricKey, createdAt])
+  @@map("executive_kpi_target_revisions")
+}
+
+/// The non-financial volume driver layer beneath a budget: FOB containers of
+/// gum arabic, hen-days in lay, egg crates, milling tonnes. A driver compiles
+/// DOWN to GL budget lines via its rate.
+model BudgetOperationalDriver {
+  id                String           @id @default(uuid()) @db.Uuid
+  budgetHeaderId    String           @map("budget_header_id") @db.Uuid
+  /// Stable machine key, e.g. FOB_CONTAINER, HEN_DAY, EGG_CRATE, MILLING_TONNE.
+  driverKey         String           @map("driver_key") @db.VarChar(64)
+  label             String           @db.VarChar(160)
+  unit              String           @db.VarChar(24)
+  division          BusinessDivision @default(CORPORATE_HQ)
+  driverQuantity    Decimal          @default(0) @map("driver_quantity") @db.Decimal(18, 4)
+  rateNgn           Decimal          @default(0) @map("rate_ngn") @db.Decimal(18, 4)
+  rateUsd           Decimal?         @map("rate_usd") @db.Decimal(18, 4)
+  glAccountId       String?          @map("gl_account_id") @db.Uuid
+  glAccountCode     String?          @map("gl_account_code") @db.VarChar(20)
+  /// FULL_YEAR | MONTHLY | SEASONAL | QUARTERLY
+  periodScope       String           @default("FULL_YEAR") @map("period_scope") @db.VarChar(20)
+  notes             String?          @db.Text
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  budgetHeader BudgetHeader @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  glAccount    GlAccount?   @relation("BudgetDriverGlAccount", fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@unique([budgetHeaderId, driverKey, division])
+  @@index([budgetHeaderId])
+  @@map("budget_operational_drivers")
+}
+
+/// A maker-checker budget transfer: reduce one line's revised amount, increase
+/// another's, by the same amount. Reference `VIR-YYMM-XXX`.
+model BudgetVirement {
+  id               String           @id @default(uuid()) @db.Uuid
+  virementRef      String           @unique @map("virement_ref") @db.VarChar(40)
+  budgetHeaderId   String           @map("budget_header_id") @db.Uuid
+  fromBudgetLineId String?          @map("from_budget_line_id") @db.Uuid
+  toBudgetLineId   String?          @map("to_budget_line_id") @db.Uuid
+  fromGlAccountId  String?          @map("from_gl_account_id") @db.Uuid
+  toGlAccountId    String?          @map("to_gl_account_id") @db.Uuid
+  fromDivision     BusinessDivision @default(CORPORATE_HQ) @map("from_division")
+  toDivision       BusinessDivision @default(CORPORATE_HQ) @map("to_division")
+  amountNgn        Decimal          @map("amount_ngn") @db.Decimal(20, 2)
+  reason           String           @db.VarChar(400)
+  status           ApprovalStatus   @default(PENDING)
+  requestedById    String           @map("requested_by_id") @db.Uuid
+  reviewedById     String?          @map("reviewed_by_id") @db.Uuid
+  reviewedAt       DateTime?        @map("reviewed_at") @db.Timestamptz(6)
+  approvalNotes    String?          @map("approval_notes") @db.Text
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  budgetHeader BudgetHeader  @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  fromLine     BudgetLine?   @relation("BudgetVirementFromLine", fields: [fromBudgetLineId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  toLine       BudgetLine?   @relation("BudgetVirementToLine", fields: [toBudgetLineId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  fromGl       GlAccount?    @relation("BudgetVirementFromGl", fields: [fromGlAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  toGl         GlAccount?    @relation("BudgetVirementToGl", fields: [toGlAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  requestedBy  User          @relation("BudgetVirementRequestedBy", fields: [requestedById], references: [id], onUpdate: Cascade, onDelete: Restrict)
+  reviewedBy   User?         @relation("BudgetVirementReviewedBy", fields: [reviewedById], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([budgetHeaderId, status])
+  @@index([requestedById])
+  @@map("budget_virements")
+}
+
+/// Every pre-spend budget guard evaluation that needed (or was refused) an
+/// override — an immutable record of what was asked, against which budget,
+/// under which enforcement mode, and whether a CFO override was granted.
+model BudgetOverrideLog {
+  id                  String            @id @default(uuid()) @db.Uuid
+  budgetHeaderId      String?           @map("budget_header_id") @db.Uuid
+  budgetLineId        String?           @map("budget_line_id") @db.Uuid
+  glAccountId         String?           @map("gl_account_id") @db.Uuid
+  division            BusinessDivision? @map("division")
+  fiscalYear          Int?              @map("fiscal_year")
+  fiscalPeriodId      String?           @map("fiscal_period_id") @db.Uuid
+  requestedAmountNgn  Decimal           @default(0) @map("requested_amount_ngn") @db.Decimal(20, 2)
+  availableBudgetNgn  Decimal           @default(0) @map("available_budget_ngn") @db.Decimal(20, 2)
+  utilizationPct      Decimal?          @map("utilization_pct") @db.Decimal(8, 3)
+  /// OK | WATCH | WARN | BLOCK | NO_BUDGET
+  guardStatus         String            @map("guard_status") @db.VarChar(40)
+  /// ADVISORY_WARNING | SOFT_BLOCK_REQUIRES_CFO_OVERRIDE | STRICT_HARD_CAP
+  enforcementMode     String            @map("enforcement_mode") @db.VarChar(40)
+  overrideGranted     Boolean           @default(false) @map("override_granted")
+  sourceType          String            @map("source_type") @db.VarChar(60)
+  sourceRef           String?           @map("source_ref") @db.VarChar(80)
+  sourceId            String?           @map("source_id") @db.Uuid
+  reason              String?           @db.VarChar(400)
+  actorId             String?           @map("actor_id") @db.Uuid
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  budgetHeader BudgetHeader? @relation(fields: [budgetHeaderId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  budgetLine   BudgetLine?   @relation(fields: [budgetLineId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  glAccount    GlAccount?    @relation("BudgetOverrideLogGlAccount", fields: [glAccountId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  fiscalPeriod FiscalPeriod? @relation("BudgetOverrideLogPeriod", fields: [fiscalPeriodId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  actor        User?         @relation("BudgetOverrideLoggedBy", fields: [actorId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  @@index([budgetHeaderId, createdAt])
+  @@index([sourceType, sourceRef])
+  @@index([glAccountId, fiscalPeriodId])
+  @@map("budget_override_logs")
 }

@@ -491,7 +491,12 @@ export const ModelName = {
   PerformanceAppraisal: 'PerformanceAppraisal',
   DisciplinaryCase: 'DisciplinaryCase',
   OffboardingCase: 'OffboardingCase',
-  BoardKpiTarget: 'BoardKpiTarget'
+  BoardKpiTarget: 'BoardKpiTarget',
+  ExecutiveTargetPlan: 'ExecutiveTargetPlan',
+  ExecutiveKpiTargetRevision: 'ExecutiveKpiTargetRevision',
+  BudgetOperationalDriver: 'BudgetOperationalDriver',
+  BudgetVirement: 'BudgetVirement',
+  BudgetOverrideLog: 'BudgetOverrideLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -507,7 +512,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase" | "boardKpiTarget"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase" | "boardKpiTarget" | "executiveTargetPlan" | "executiveKpiTargetRevision" | "budgetOperationalDriver" | "budgetVirement" | "budgetOverrideLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7541,6 +7546,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ExecutiveTargetPlan: {
+      payload: Prisma.$ExecutiveTargetPlanPayload<ExtArgs>
+      fields: Prisma.ExecutiveTargetPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExecutiveTargetPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExecutiveTargetPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.ExecutiveTargetPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExecutiveTargetPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        findMany: {
+          args: Prisma.ExecutiveTargetPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>[]
+        }
+        create: {
+          args: Prisma.ExecutiveTargetPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        createMany: {
+          args: Prisma.ExecutiveTargetPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExecutiveTargetPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.ExecutiveTargetPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        update: {
+          args: Prisma.ExecutiveTargetPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExecutiveTargetPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExecutiveTargetPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExecutiveTargetPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExecutiveTargetPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveTargetPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.ExecutiveTargetPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExecutiveTargetPlan>
+        }
+        groupBy: {
+          args: Prisma.ExecutiveTargetPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExecutiveTargetPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExecutiveTargetPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExecutiveTargetPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExecutiveKpiTargetRevision: {
+      payload: Prisma.$ExecutiveKpiTargetRevisionPayload<ExtArgs>
+      fields: Prisma.ExecutiveKpiTargetRevisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExecutiveKpiTargetRevisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExecutiveKpiTargetRevisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        findFirst: {
+          args: Prisma.ExecutiveKpiTargetRevisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExecutiveKpiTargetRevisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        findMany: {
+          args: Prisma.ExecutiveKpiTargetRevisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>[]
+        }
+        create: {
+          args: Prisma.ExecutiveKpiTargetRevisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        createMany: {
+          args: Prisma.ExecutiveKpiTargetRevisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExecutiveKpiTargetRevisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>[]
+        }
+        delete: {
+          args: Prisma.ExecutiveKpiTargetRevisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        update: {
+          args: Prisma.ExecutiveKpiTargetRevisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExecutiveKpiTargetRevisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExecutiveKpiTargetRevisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExecutiveKpiTargetRevisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExecutiveKpiTargetRevisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExecutiveKpiTargetRevisionPayload>
+        }
+        aggregate: {
+          args: Prisma.ExecutiveKpiTargetRevisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExecutiveKpiTargetRevision>
+        }
+        groupBy: {
+          args: Prisma.ExecutiveKpiTargetRevisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExecutiveKpiTargetRevisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExecutiveKpiTargetRevisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExecutiveKpiTargetRevisionCountAggregateOutputType> | number
+        }
+      }
+    }
+    BudgetOperationalDriver: {
+      payload: Prisma.$BudgetOperationalDriverPayload<ExtArgs>
+      fields: Prisma.BudgetOperationalDriverFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BudgetOperationalDriverFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BudgetOperationalDriverFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        findFirst: {
+          args: Prisma.BudgetOperationalDriverFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BudgetOperationalDriverFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        findMany: {
+          args: Prisma.BudgetOperationalDriverFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>[]
+        }
+        create: {
+          args: Prisma.BudgetOperationalDriverCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        createMany: {
+          args: Prisma.BudgetOperationalDriverCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BudgetOperationalDriverCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>[]
+        }
+        delete: {
+          args: Prisma.BudgetOperationalDriverDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        update: {
+          args: Prisma.BudgetOperationalDriverUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        deleteMany: {
+          args: Prisma.BudgetOperationalDriverDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BudgetOperationalDriverUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BudgetOperationalDriverUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>[]
+        }
+        upsert: {
+          args: Prisma.BudgetOperationalDriverUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOperationalDriverPayload>
+        }
+        aggregate: {
+          args: Prisma.BudgetOperationalDriverAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBudgetOperationalDriver>
+        }
+        groupBy: {
+          args: Prisma.BudgetOperationalDriverGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetOperationalDriverGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BudgetOperationalDriverCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetOperationalDriverCountAggregateOutputType> | number
+        }
+      }
+    }
+    BudgetVirement: {
+      payload: Prisma.$BudgetVirementPayload<ExtArgs>
+      fields: Prisma.BudgetVirementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BudgetVirementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BudgetVirementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        findFirst: {
+          args: Prisma.BudgetVirementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BudgetVirementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        findMany: {
+          args: Prisma.BudgetVirementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>[]
+        }
+        create: {
+          args: Prisma.BudgetVirementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        createMany: {
+          args: Prisma.BudgetVirementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BudgetVirementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>[]
+        }
+        delete: {
+          args: Prisma.BudgetVirementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        update: {
+          args: Prisma.BudgetVirementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        deleteMany: {
+          args: Prisma.BudgetVirementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BudgetVirementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BudgetVirementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>[]
+        }
+        upsert: {
+          args: Prisma.BudgetVirementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetVirementPayload>
+        }
+        aggregate: {
+          args: Prisma.BudgetVirementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBudgetVirement>
+        }
+        groupBy: {
+          args: Prisma.BudgetVirementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetVirementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BudgetVirementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetVirementCountAggregateOutputType> | number
+        }
+      }
+    }
+    BudgetOverrideLog: {
+      payload: Prisma.$BudgetOverrideLogPayload<ExtArgs>
+      fields: Prisma.BudgetOverrideLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BudgetOverrideLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BudgetOverrideLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        findFirst: {
+          args: Prisma.BudgetOverrideLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BudgetOverrideLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        findMany: {
+          args: Prisma.BudgetOverrideLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>[]
+        }
+        create: {
+          args: Prisma.BudgetOverrideLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        createMany: {
+          args: Prisma.BudgetOverrideLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BudgetOverrideLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>[]
+        }
+        delete: {
+          args: Prisma.BudgetOverrideLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        update: {
+          args: Prisma.BudgetOverrideLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.BudgetOverrideLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BudgetOverrideLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BudgetOverrideLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.BudgetOverrideLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetOverrideLogPayload>
+        }
+        aggregate: {
+          args: Prisma.BudgetOverrideLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBudgetOverrideLog>
+        }
+        groupBy: {
+          args: Prisma.BudgetOverrideLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetOverrideLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BudgetOverrideLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BudgetOverrideLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -9124,7 +9499,20 @@ export const BudgetHeaderScalarFieldEnum = {
   createdById: 'createdById',
   approvedById: 'approvedById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  versionType: 'versionType',
+  parentBaselineBudgetId: 'parentBaselineBudgetId',
+  planningFxRateUsdNgn: 'planningFxRateUsdNgn',
+  inflationEscalationPct: 'inflationEscalationPct',
+  enforcementMode: 'enforcementMode',
+  watchUtilizationPct: 'watchUtilizationPct',
+  revisionNo: 'revisionNo',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  approvedAt: 'approvedAt',
+  lockedAt: 'lockedAt'
 } as const
 
 export type BudgetHeaderScalarFieldEnum = (typeof BudgetHeaderScalarFieldEnum)[keyof typeof BudgetHeaderScalarFieldEnum]
@@ -9137,7 +9525,11 @@ export const BudgetLineScalarFieldEnum = {
   division: 'division',
   fiscalPeriodId: 'fiscalPeriodId',
   budgetAmountNgn: 'budgetAmountNgn',
-  notes: 'notes'
+  notes: 'notes',
+  virementNetNgn: 'virementNetNgn',
+  revisedAmountNgn: 'revisedAmountNgn',
+  spreadMethod: 'spreadMethod',
+  varianceCommentary: 'varianceCommentary'
 } as const
 
 export type BudgetLineScalarFieldEnum = (typeof BudgetLineScalarFieldEnum)[keyof typeof BudgetLineScalarFieldEnum]
@@ -9715,10 +10107,136 @@ export const BoardKpiTargetScalarFieldEnum = {
   version: 'version',
   updatedById: 'updatedById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  planId: 'planId',
+  stretchTargetValue: 'stretchTargetValue',
+  isDerivedFromBudget: 'isDerivedFromBudget',
+  derivedFormulaKey: 'derivedFormulaKey',
+  scorecardWeight: 'scorecardWeight',
+  ownerRole: 'ownerRole'
 } as const
 
 export type BoardKpiTargetScalarFieldEnum = (typeof BoardKpiTargetScalarFieldEnum)[keyof typeof BoardKpiTargetScalarFieldEnum]
+
+
+export const ExecutiveTargetPlanScalarFieldEnum = {
+  id: 'id',
+  planRef: 'planRef',
+  name: 'name',
+  fiscalYear: 'fiscalYear',
+  divisionScope: 'divisionScope',
+  status: 'status',
+  boardResolutionRef: 'boardResolutionRef',
+  mandateNarrative: 'mandateNarrative',
+  linkedBudgetHeaderId: 'linkedBudgetHeaderId',
+  autoSyncFinancialTargets: 'autoSyncFinancialTargets',
+  parentBaselinePlanId: 'parentBaselinePlanId',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  notes: 'notes',
+  version: 'version',
+  createdById: 'createdById',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExecutiveTargetPlanScalarFieldEnum = (typeof ExecutiveTargetPlanScalarFieldEnum)[keyof typeof ExecutiveTargetPlanScalarFieldEnum]
+
+
+export const ExecutiveKpiTargetRevisionScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  boardKpiTargetId: 'boardKpiTargetId',
+  metricKey: 'metricKey',
+  revisionNo: 'revisionNo',
+  previousTargetValue: 'previousTargetValue',
+  newTargetValue: 'newTargetValue',
+  previousWarning: 'previousWarning',
+  newWarning: 'newWarning',
+  previousCritical: 'previousCritical',
+  newCritical: 'newCritical',
+  changeReason: 'changeReason',
+  source: 'source',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ExecutiveKpiTargetRevisionScalarFieldEnum = (typeof ExecutiveKpiTargetRevisionScalarFieldEnum)[keyof typeof ExecutiveKpiTargetRevisionScalarFieldEnum]
+
+
+export const BudgetOperationalDriverScalarFieldEnum = {
+  id: 'id',
+  budgetHeaderId: 'budgetHeaderId',
+  driverKey: 'driverKey',
+  label: 'label',
+  unit: 'unit',
+  division: 'division',
+  driverQuantity: 'driverQuantity',
+  rateNgn: 'rateNgn',
+  rateUsd: 'rateUsd',
+  glAccountId: 'glAccountId',
+  glAccountCode: 'glAccountCode',
+  periodScope: 'periodScope',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetOperationalDriverScalarFieldEnum = (typeof BudgetOperationalDriverScalarFieldEnum)[keyof typeof BudgetOperationalDriverScalarFieldEnum]
+
+
+export const BudgetVirementScalarFieldEnum = {
+  id: 'id',
+  virementRef: 'virementRef',
+  budgetHeaderId: 'budgetHeaderId',
+  fromBudgetLineId: 'fromBudgetLineId',
+  toBudgetLineId: 'toBudgetLineId',
+  fromGlAccountId: 'fromGlAccountId',
+  toGlAccountId: 'toGlAccountId',
+  fromDivision: 'fromDivision',
+  toDivision: 'toDivision',
+  amountNgn: 'amountNgn',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  approvalNotes: 'approvalNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BudgetVirementScalarFieldEnum = (typeof BudgetVirementScalarFieldEnum)[keyof typeof BudgetVirementScalarFieldEnum]
+
+
+export const BudgetOverrideLogScalarFieldEnum = {
+  id: 'id',
+  budgetHeaderId: 'budgetHeaderId',
+  budgetLineId: 'budgetLineId',
+  glAccountId: 'glAccountId',
+  division: 'division',
+  fiscalYear: 'fiscalYear',
+  fiscalPeriodId: 'fiscalPeriodId',
+  requestedAmountNgn: 'requestedAmountNgn',
+  availableBudgetNgn: 'availableBudgetNgn',
+  utilizationPct: 'utilizationPct',
+  guardStatus: 'guardStatus',
+  enforcementMode: 'enforcementMode',
+  overrideGranted: 'overrideGranted',
+  sourceType: 'sourceType',
+  sourceRef: 'sourceRef',
+  sourceId: 'sourceId',
+  reason: 'reason',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type BudgetOverrideLogScalarFieldEnum = (typeof BudgetOverrideLogScalarFieldEnum)[keyof typeof BudgetOverrideLogScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -10903,6 +11421,20 @@ export type ListEnumKpiTargetUnitFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'ExecutiveTargetPlanStatus'
+ */
+export type EnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExecutiveTargetPlanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ExecutiveTargetPlanStatus[]'
+ */
+export type ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExecutiveTargetPlanStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -11161,6 +11693,11 @@ export type GlobalOmitConfig = {
   disciplinaryCase?: Prisma.DisciplinaryCaseOmit
   offboardingCase?: Prisma.OffboardingCaseOmit
   boardKpiTarget?: Prisma.BoardKpiTargetOmit
+  executiveTargetPlan?: Prisma.ExecutiveTargetPlanOmit
+  executiveKpiTargetRevision?: Prisma.ExecutiveKpiTargetRevisionOmit
+  budgetOperationalDriver?: Prisma.BudgetOperationalDriverOmit
+  budgetVirement?: Prisma.BudgetVirementOmit
+  budgetOverrideLog?: Prisma.BudgetOverrideLogOmit
 }
 
 /* Types for Logging */

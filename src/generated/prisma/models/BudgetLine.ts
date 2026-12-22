@@ -28,10 +28,14 @@ export type AggregateBudgetLine = {
 
 export type BudgetLineAvgAggregateOutputType = {
   budgetAmountNgn: runtime.Decimal | null
+  virementNetNgn: runtime.Decimal | null
+  revisedAmountNgn: runtime.Decimal | null
 }
 
 export type BudgetLineSumAggregateOutputType = {
   budgetAmountNgn: runtime.Decimal | null
+  virementNetNgn: runtime.Decimal | null
+  revisedAmountNgn: runtime.Decimal | null
 }
 
 export type BudgetLineMinAggregateOutputType = {
@@ -42,6 +46,10 @@ export type BudgetLineMinAggregateOutputType = {
   fiscalPeriodId: string | null
   budgetAmountNgn: runtime.Decimal | null
   notes: string | null
+  virementNetNgn: runtime.Decimal | null
+  revisedAmountNgn: runtime.Decimal | null
+  spreadMethod: string | null
+  varianceCommentary: string | null
 }
 
 export type BudgetLineMaxAggregateOutputType = {
@@ -52,6 +60,10 @@ export type BudgetLineMaxAggregateOutputType = {
   fiscalPeriodId: string | null
   budgetAmountNgn: runtime.Decimal | null
   notes: string | null
+  virementNetNgn: runtime.Decimal | null
+  revisedAmountNgn: runtime.Decimal | null
+  spreadMethod: string | null
+  varianceCommentary: string | null
 }
 
 export type BudgetLineCountAggregateOutputType = {
@@ -62,16 +74,24 @@ export type BudgetLineCountAggregateOutputType = {
   fiscalPeriodId: number
   budgetAmountNgn: number
   notes: number
+  virementNetNgn: number
+  revisedAmountNgn: number
+  spreadMethod: number
+  varianceCommentary: number
   _all: number
 }
 
 
 export type BudgetLineAvgAggregateInputType = {
   budgetAmountNgn?: true
+  virementNetNgn?: true
+  revisedAmountNgn?: true
 }
 
 export type BudgetLineSumAggregateInputType = {
   budgetAmountNgn?: true
+  virementNetNgn?: true
+  revisedAmountNgn?: true
 }
 
 export type BudgetLineMinAggregateInputType = {
@@ -82,6 +102,10 @@ export type BudgetLineMinAggregateInputType = {
   fiscalPeriodId?: true
   budgetAmountNgn?: true
   notes?: true
+  virementNetNgn?: true
+  revisedAmountNgn?: true
+  spreadMethod?: true
+  varianceCommentary?: true
 }
 
 export type BudgetLineMaxAggregateInputType = {
@@ -92,6 +116,10 @@ export type BudgetLineMaxAggregateInputType = {
   fiscalPeriodId?: true
   budgetAmountNgn?: true
   notes?: true
+  virementNetNgn?: true
+  revisedAmountNgn?: true
+  spreadMethod?: true
+  varianceCommentary?: true
 }
 
 export type BudgetLineCountAggregateInputType = {
@@ -102,6 +130,10 @@ export type BudgetLineCountAggregateInputType = {
   fiscalPeriodId?: true
   budgetAmountNgn?: true
   notes?: true
+  virementNetNgn?: true
+  revisedAmountNgn?: true
+  spreadMethod?: true
+  varianceCommentary?: true
   _all?: true
 }
 
@@ -199,6 +231,10 @@ export type BudgetLineGroupByOutputType = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal
   notes: string | null
+  virementNetNgn: runtime.Decimal
+  revisedAmountNgn: runtime.Decimal
+  spreadMethod: string
+  varianceCommentary: string | null
   _count: BudgetLineCountAggregateOutputType | null
   _avg: BudgetLineAvgAggregateOutputType | null
   _sum: BudgetLineSumAggregateOutputType | null
@@ -232,9 +268,16 @@ export type BudgetLineWhereInput = {
   fiscalPeriodId?: Prisma.UuidFilter<"BudgetLine"> | string
   budgetAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
+  virementNetNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFilter<"BudgetLine"> | string
+  varianceCommentary?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
   budgetHeader?: Prisma.XOR<Prisma.BudgetHeaderScalarRelationFilter, Prisma.BudgetHeaderWhereInput>
   glAccount?: Prisma.XOR<Prisma.GlAccountScalarRelationFilter, Prisma.GlAccountWhereInput>
   fiscalPeriod?: Prisma.XOR<Prisma.FiscalPeriodScalarRelationFilter, Prisma.FiscalPeriodWhereInput>
+  virementsOut?: Prisma.BudgetVirementListRelationFilter
+  virementsIn?: Prisma.BudgetVirementListRelationFilter
+  overrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
 }
 
 export type BudgetLineOrderByWithRelationInput = {
@@ -245,9 +288,16 @@ export type BudgetLineOrderByWithRelationInput = {
   fiscalPeriodId?: Prisma.SortOrder
   budgetAmountNgn?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+  spreadMethod?: Prisma.SortOrder
+  varianceCommentary?: Prisma.SortOrderInput | Prisma.SortOrder
   budgetHeader?: Prisma.BudgetHeaderOrderByWithRelationInput
   glAccount?: Prisma.GlAccountOrderByWithRelationInput
   fiscalPeriod?: Prisma.FiscalPeriodOrderByWithRelationInput
+  virementsOut?: Prisma.BudgetVirementOrderByRelationAggregateInput
+  virementsIn?: Prisma.BudgetVirementOrderByRelationAggregateInput
+  overrideLogs?: Prisma.BudgetOverrideLogOrderByRelationAggregateInput
 }
 
 export type BudgetLineWhereUniqueInput = Prisma.AtLeast<{
@@ -262,9 +312,16 @@ export type BudgetLineWhereUniqueInput = Prisma.AtLeast<{
   fiscalPeriodId?: Prisma.UuidFilter<"BudgetLine"> | string
   budgetAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
+  virementNetNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFilter<"BudgetLine"> | string
+  varianceCommentary?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
   budgetHeader?: Prisma.XOR<Prisma.BudgetHeaderScalarRelationFilter, Prisma.BudgetHeaderWhereInput>
   glAccount?: Prisma.XOR<Prisma.GlAccountScalarRelationFilter, Prisma.GlAccountWhereInput>
   fiscalPeriod?: Prisma.XOR<Prisma.FiscalPeriodScalarRelationFilter, Prisma.FiscalPeriodWhereInput>
+  virementsOut?: Prisma.BudgetVirementListRelationFilter
+  virementsIn?: Prisma.BudgetVirementListRelationFilter
+  overrideLogs?: Prisma.BudgetOverrideLogListRelationFilter
 }, "id" | "budgetHeaderId_glAccountId_division_fiscalPeriodId">
 
 export type BudgetLineOrderByWithAggregationInput = {
@@ -275,6 +332,10 @@ export type BudgetLineOrderByWithAggregationInput = {
   fiscalPeriodId?: Prisma.SortOrder
   budgetAmountNgn?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+  spreadMethod?: Prisma.SortOrder
+  varianceCommentary?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BudgetLineCountOrderByAggregateInput
   _avg?: Prisma.BudgetLineAvgOrderByAggregateInput
   _max?: Prisma.BudgetLineMaxOrderByAggregateInput
@@ -293,6 +354,10 @@ export type BudgetLineScalarWhereWithAggregatesInput = {
   fiscalPeriodId?: Prisma.UuidWithAggregatesFilter<"BudgetLine"> | string
   budgetAmountNgn?: Prisma.DecimalWithAggregatesFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"BudgetLine"> | string | null
+  virementNetNgn?: Prisma.DecimalWithAggregatesFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalWithAggregatesFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringWithAggregatesFilter<"BudgetLine"> | string
+  varianceCommentary?: Prisma.StringNullableWithAggregatesFilter<"BudgetLine"> | string | null
 }
 
 export type BudgetLineCreateInput = {
@@ -300,9 +365,16 @@ export type BudgetLineCreateInput = {
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
   budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
   glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
   fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineUncheckedCreateInput = {
@@ -313,6 +385,13 @@ export type BudgetLineUncheckedCreateInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineUpdateInput = {
@@ -320,9 +399,16 @@ export type BudgetLineUpdateInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
   glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
   fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateInput = {
@@ -333,6 +419,13 @@ export type BudgetLineUncheckedUpdateInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineCreateManyInput = {
@@ -343,6 +436,10 @@ export type BudgetLineCreateManyInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
 }
 
 export type BudgetLineUpdateManyMutationInput = {
@@ -350,6 +447,10 @@ export type BudgetLineUpdateManyMutationInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetLineUncheckedUpdateManyInput = {
@@ -360,6 +461,10 @@ export type BudgetLineUncheckedUpdateManyInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetLineListRelationFilter = {
@@ -387,10 +492,16 @@ export type BudgetLineCountOrderByAggregateInput = {
   fiscalPeriodId?: Prisma.SortOrder
   budgetAmountNgn?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+  spreadMethod?: Prisma.SortOrder
+  varianceCommentary?: Prisma.SortOrder
 }
 
 export type BudgetLineAvgOrderByAggregateInput = {
   budgetAmountNgn?: Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
 }
 
 export type BudgetLineMaxOrderByAggregateInput = {
@@ -401,6 +512,10 @@ export type BudgetLineMaxOrderByAggregateInput = {
   fiscalPeriodId?: Prisma.SortOrder
   budgetAmountNgn?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+  spreadMethod?: Prisma.SortOrder
+  varianceCommentary?: Prisma.SortOrder
 }
 
 export type BudgetLineMinOrderByAggregateInput = {
@@ -411,10 +526,21 @@ export type BudgetLineMinOrderByAggregateInput = {
   fiscalPeriodId?: Prisma.SortOrder
   budgetAmountNgn?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+  spreadMethod?: Prisma.SortOrder
+  varianceCommentary?: Prisma.SortOrder
 }
 
 export type BudgetLineSumOrderByAggregateInput = {
   budgetAmountNgn?: Prisma.SortOrder
+  virementNetNgn?: Prisma.SortOrder
+  revisedAmountNgn?: Prisma.SortOrder
+}
+
+export type BudgetLineNullableScalarRelationFilter = {
+  is?: Prisma.BudgetLineWhereInput | null
+  isNot?: Prisma.BudgetLineWhereInput | null
 }
 
 export type BudgetLineCreateNestedManyWithoutGlAccountInput = {
@@ -543,13 +669,68 @@ export type BudgetLineUncheckedUpdateManyWithoutBudgetHeaderNestedInput = {
   deleteMany?: Prisma.BudgetLineScalarWhereInput | Prisma.BudgetLineScalarWhereInput[]
 }
 
+export type BudgetLineCreateNestedOneWithoutVirementsOutInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsOutInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutVirementsOutInput
+  connect?: Prisma.BudgetLineWhereUniqueInput
+}
+
+export type BudgetLineCreateNestedOneWithoutVirementsInInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsInInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsInInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutVirementsInInput
+  connect?: Prisma.BudgetLineWhereUniqueInput
+}
+
+export type BudgetLineUpdateOneWithoutVirementsOutNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsOutInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutVirementsOutInput
+  upsert?: Prisma.BudgetLineUpsertWithoutVirementsOutInput
+  disconnect?: Prisma.BudgetLineWhereInput | boolean
+  delete?: Prisma.BudgetLineWhereInput | boolean
+  connect?: Prisma.BudgetLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetLineUpdateToOneWithWhereWithoutVirementsOutInput, Prisma.BudgetLineUpdateWithoutVirementsOutInput>, Prisma.BudgetLineUncheckedUpdateWithoutVirementsOutInput>
+}
+
+export type BudgetLineUpdateOneWithoutVirementsInNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsInInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsInInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutVirementsInInput
+  upsert?: Prisma.BudgetLineUpsertWithoutVirementsInInput
+  disconnect?: Prisma.BudgetLineWhereInput | boolean
+  delete?: Prisma.BudgetLineWhereInput | boolean
+  connect?: Prisma.BudgetLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetLineUpdateToOneWithWhereWithoutVirementsInInput, Prisma.BudgetLineUpdateWithoutVirementsInInput>, Prisma.BudgetLineUncheckedUpdateWithoutVirementsInInput>
+}
+
+export type BudgetLineCreateNestedOneWithoutOverrideLogsInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedCreateWithoutOverrideLogsInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutOverrideLogsInput
+  connect?: Prisma.BudgetLineWhereUniqueInput
+}
+
+export type BudgetLineUpdateOneWithoutOverrideLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.BudgetLineCreateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedCreateWithoutOverrideLogsInput>
+  connectOrCreate?: Prisma.BudgetLineCreateOrConnectWithoutOverrideLogsInput
+  upsert?: Prisma.BudgetLineUpsertWithoutOverrideLogsInput
+  disconnect?: Prisma.BudgetLineWhereInput | boolean
+  delete?: Prisma.BudgetLineWhereInput | boolean
+  connect?: Prisma.BudgetLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BudgetLineUpdateToOneWithWhereWithoutOverrideLogsInput, Prisma.BudgetLineUpdateWithoutOverrideLogsInput>, Prisma.BudgetLineUncheckedUpdateWithoutOverrideLogsInput>
+}
+
 export type BudgetLineCreateWithoutGlAccountInput = {
   id?: string
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
   budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
   fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineUncheckedCreateWithoutGlAccountInput = {
@@ -559,6 +740,13 @@ export type BudgetLineUncheckedCreateWithoutGlAccountInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineCreateOrConnectWithoutGlAccountInput = {
@@ -598,6 +786,10 @@ export type BudgetLineScalarWhereInput = {
   fiscalPeriodId?: Prisma.UuidFilter<"BudgetLine"> | string
   budgetAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
+  virementNetNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFilter<"BudgetLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFilter<"BudgetLine"> | string
+  varianceCommentary?: Prisma.StringNullableFilter<"BudgetLine"> | string | null
 }
 
 export type BudgetLineCreateWithoutFiscalPeriodInput = {
@@ -605,8 +797,15 @@ export type BudgetLineCreateWithoutFiscalPeriodInput = {
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
   budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
   glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineUncheckedCreateWithoutFiscalPeriodInput = {
@@ -616,6 +815,13 @@ export type BudgetLineUncheckedCreateWithoutFiscalPeriodInput = {
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineCreateOrConnectWithoutFiscalPeriodInput = {
@@ -649,8 +855,15 @@ export type BudgetLineCreateWithoutBudgetHeaderInput = {
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
   glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
   fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineUncheckedCreateWithoutBudgetHeaderInput = {
@@ -660,6 +873,13 @@ export type BudgetLineUncheckedCreateWithoutBudgetHeaderInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
 }
 
 export type BudgetLineCreateOrConnectWithoutBudgetHeaderInput = {
@@ -688,6 +908,246 @@ export type BudgetLineUpdateManyWithWhereWithoutBudgetHeaderInput = {
   data: Prisma.XOR<Prisma.BudgetLineUpdateManyMutationInput, Prisma.BudgetLineUncheckedUpdateManyWithoutBudgetHeaderInput>
 }
 
+export type BudgetLineCreateWithoutVirementsOutInput = {
+  id?: string
+  division?: $Enums.BusinessDivision
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
+  glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
+  fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
+}
+
+export type BudgetLineUncheckedCreateWithoutVirementsOutInput = {
+  id?: string
+  budgetHeaderId: string
+  glAccountId: string
+  division?: $Enums.BusinessDivision
+  fiscalPeriodId: string
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
+}
+
+export type BudgetLineCreateOrConnectWithoutVirementsOutInput = {
+  where: Prisma.BudgetLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsOutInput>
+}
+
+export type BudgetLineCreateWithoutVirementsInInput = {
+  id?: string
+  division?: $Enums.BusinessDivision
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
+  glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
+  fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogCreateNestedManyWithoutBudgetLineInput
+}
+
+export type BudgetLineUncheckedCreateWithoutVirementsInInput = {
+  id?: string
+  budgetHeaderId: string
+  glAccountId: string
+  division?: $Enums.BusinessDivision
+  fiscalPeriodId: string
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedCreateNestedManyWithoutBudgetLineInput
+}
+
+export type BudgetLineCreateOrConnectWithoutVirementsInInput = {
+  where: Prisma.BudgetLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsInInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsInInput>
+}
+
+export type BudgetLineUpsertWithoutVirementsOutInput = {
+  update: Prisma.XOR<Prisma.BudgetLineUpdateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedUpdateWithoutVirementsOutInput>
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsOutInput>
+  where?: Prisma.BudgetLineWhereInput
+}
+
+export type BudgetLineUpdateToOneWithWhereWithoutVirementsOutInput = {
+  where?: Prisma.BudgetLineWhereInput
+  data: Prisma.XOR<Prisma.BudgetLineUpdateWithoutVirementsOutInput, Prisma.BudgetLineUncheckedUpdateWithoutVirementsOutInput>
+}
+
+export type BudgetLineUpdateWithoutVirementsOutInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
+  glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
+  fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
+}
+
+export type BudgetLineUncheckedUpdateWithoutVirementsOutInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetHeaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  glAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
+}
+
+export type BudgetLineUpsertWithoutVirementsInInput = {
+  update: Prisma.XOR<Prisma.BudgetLineUpdateWithoutVirementsInInput, Prisma.BudgetLineUncheckedUpdateWithoutVirementsInInput>
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutVirementsInInput, Prisma.BudgetLineUncheckedCreateWithoutVirementsInInput>
+  where?: Prisma.BudgetLineWhereInput
+}
+
+export type BudgetLineUpdateToOneWithWhereWithoutVirementsInInput = {
+  where?: Prisma.BudgetLineWhereInput
+  data: Prisma.XOR<Prisma.BudgetLineUpdateWithoutVirementsInInput, Prisma.BudgetLineUncheckedUpdateWithoutVirementsInInput>
+}
+
+export type BudgetLineUpdateWithoutVirementsInInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
+  glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
+  fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
+}
+
+export type BudgetLineUncheckedUpdateWithoutVirementsInInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetHeaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  glAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
+}
+
+export type BudgetLineCreateWithoutOverrideLogsInput = {
+  id?: string
+  division?: $Enums.BusinessDivision
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  budgetHeader: Prisma.BudgetHeaderCreateNestedOneWithoutLinesInput
+  glAccount: Prisma.GlAccountCreateNestedOneWithoutBudgetLinesInput
+  fiscalPeriod: Prisma.FiscalPeriodCreateNestedOneWithoutBudgetLinesInput
+  virementsOut?: Prisma.BudgetVirementCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementCreateNestedManyWithoutToLineInput
+}
+
+export type BudgetLineUncheckedCreateWithoutOverrideLogsInput = {
+  id?: string
+  budgetHeaderId: string
+  glAccountId: string
+  division?: $Enums.BusinessDivision
+  fiscalPeriodId: string
+  budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutFromLineInput
+  virementsIn?: Prisma.BudgetVirementUncheckedCreateNestedManyWithoutToLineInput
+}
+
+export type BudgetLineCreateOrConnectWithoutOverrideLogsInput = {
+  where: Prisma.BudgetLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedCreateWithoutOverrideLogsInput>
+}
+
+export type BudgetLineUpsertWithoutOverrideLogsInput = {
+  update: Prisma.XOR<Prisma.BudgetLineUpdateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedUpdateWithoutOverrideLogsInput>
+  create: Prisma.XOR<Prisma.BudgetLineCreateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedCreateWithoutOverrideLogsInput>
+  where?: Prisma.BudgetLineWhereInput
+}
+
+export type BudgetLineUpdateToOneWithWhereWithoutOverrideLogsInput = {
+  where?: Prisma.BudgetLineWhereInput
+  data: Prisma.XOR<Prisma.BudgetLineUpdateWithoutOverrideLogsInput, Prisma.BudgetLineUncheckedUpdateWithoutOverrideLogsInput>
+}
+
+export type BudgetLineUpdateWithoutOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
+  glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
+  fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+}
+
+export type BudgetLineUncheckedUpdateWithoutOverrideLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetHeaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  glAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
+  fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
+  budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+}
+
 export type BudgetLineCreateManyGlAccountInput = {
   id?: string
   budgetHeaderId: string
@@ -695,6 +1155,10 @@ export type BudgetLineCreateManyGlAccountInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
 }
 
 export type BudgetLineUpdateWithoutGlAccountInput = {
@@ -702,8 +1166,15 @@ export type BudgetLineUpdateWithoutGlAccountInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
   fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateWithoutGlAccountInput = {
@@ -713,6 +1184,13 @@ export type BudgetLineUncheckedUpdateWithoutGlAccountInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateManyWithoutGlAccountInput = {
@@ -722,6 +1200,10 @@ export type BudgetLineUncheckedUpdateManyWithoutGlAccountInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetLineCreateManyFiscalPeriodInput = {
@@ -731,6 +1213,10 @@ export type BudgetLineCreateManyFiscalPeriodInput = {
   division?: $Enums.BusinessDivision
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
 }
 
 export type BudgetLineUpdateWithoutFiscalPeriodInput = {
@@ -738,8 +1224,15 @@ export type BudgetLineUpdateWithoutFiscalPeriodInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   budgetHeader?: Prisma.BudgetHeaderUpdateOneRequiredWithoutLinesNestedInput
   glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateWithoutFiscalPeriodInput = {
@@ -749,6 +1242,13 @@ export type BudgetLineUncheckedUpdateWithoutFiscalPeriodInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateManyWithoutFiscalPeriodInput = {
@@ -758,6 +1258,10 @@ export type BudgetLineUncheckedUpdateManyWithoutFiscalPeriodInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BudgetLineCreateManyBudgetHeaderInput = {
@@ -767,6 +1271,10 @@ export type BudgetLineCreateManyBudgetHeaderInput = {
   fiscalPeriodId: string
   budgetAmountNgn: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
+  virementNetNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: string
+  varianceCommentary?: string | null
 }
 
 export type BudgetLineUpdateWithoutBudgetHeaderInput = {
@@ -774,8 +1282,15 @@ export type BudgetLineUpdateWithoutBudgetHeaderInput = {
   division?: Prisma.EnumBusinessDivisionFieldUpdateOperationsInput | $Enums.BusinessDivision
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   glAccount?: Prisma.GlAccountUpdateOneRequiredWithoutBudgetLinesNestedInput
   fiscalPeriod?: Prisma.FiscalPeriodUpdateOneRequiredWithoutBudgetLinesNestedInput
+  virementsOut?: Prisma.BudgetVirementUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateWithoutBudgetHeaderInput = {
@@ -785,6 +1300,13 @@ export type BudgetLineUncheckedUpdateWithoutBudgetHeaderInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementsOut?: Prisma.BudgetVirementUncheckedUpdateManyWithoutFromLineNestedInput
+  virementsIn?: Prisma.BudgetVirementUncheckedUpdateManyWithoutToLineNestedInput
+  overrideLogs?: Prisma.BudgetOverrideLogUncheckedUpdateManyWithoutBudgetLineNestedInput
 }
 
 export type BudgetLineUncheckedUpdateManyWithoutBudgetHeaderInput = {
@@ -794,8 +1316,59 @@ export type BudgetLineUncheckedUpdateManyWithoutBudgetHeaderInput = {
   fiscalPeriodId?: Prisma.StringFieldUpdateOperationsInput | string
   budgetAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  virementNetNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  revisedAmountNgn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  spreadMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  varianceCommentary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type BudgetLineCountOutputType
+ */
+
+export type BudgetLineCountOutputType = {
+  virementsOut: number
+  virementsIn: number
+  overrideLogs: number
+}
+
+export type BudgetLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  virementsOut?: boolean | BudgetLineCountOutputTypeCountVirementsOutArgs
+  virementsIn?: boolean | BudgetLineCountOutputTypeCountVirementsInArgs
+  overrideLogs?: boolean | BudgetLineCountOutputTypeCountOverrideLogsArgs
+}
+
+/**
+ * BudgetLineCountOutputType without action
+ */
+export type BudgetLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetLineCountOutputType
+   */
+  select?: Prisma.BudgetLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BudgetLineCountOutputType without action
+ */
+export type BudgetLineCountOutputTypeCountVirementsOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetVirementWhereInput
+}
+
+/**
+ * BudgetLineCountOutputType without action
+ */
+export type BudgetLineCountOutputTypeCountVirementsInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetVirementWhereInput
+}
+
+/**
+ * BudgetLineCountOutputType without action
+ */
+export type BudgetLineCountOutputTypeCountOverrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BudgetOverrideLogWhereInput
+}
 
 
 export type BudgetLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -806,9 +1379,17 @@ export type BudgetLineSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   fiscalPeriodId?: boolean
   budgetAmountNgn?: boolean
   notes?: boolean
+  virementNetNgn?: boolean
+  revisedAmountNgn?: boolean
+  spreadMethod?: boolean
+  varianceCommentary?: boolean
   budgetHeader?: boolean | Prisma.BudgetHeaderDefaultArgs<ExtArgs>
   glAccount?: boolean | Prisma.GlAccountDefaultArgs<ExtArgs>
   fiscalPeriod?: boolean | Prisma.FiscalPeriodDefaultArgs<ExtArgs>
+  virementsOut?: boolean | Prisma.BudgetLine$virementsOutArgs<ExtArgs>
+  virementsIn?: boolean | Prisma.BudgetLine$virementsInArgs<ExtArgs>
+  overrideLogs?: boolean | Prisma.BudgetLine$overrideLogsArgs<ExtArgs>
+  _count?: boolean | Prisma.BudgetLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["budgetLine"]>
 
 export type BudgetLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -819,6 +1400,10 @@ export type BudgetLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   fiscalPeriodId?: boolean
   budgetAmountNgn?: boolean
   notes?: boolean
+  virementNetNgn?: boolean
+  revisedAmountNgn?: boolean
+  spreadMethod?: boolean
+  varianceCommentary?: boolean
   budgetHeader?: boolean | Prisma.BudgetHeaderDefaultArgs<ExtArgs>
   glAccount?: boolean | Prisma.GlAccountDefaultArgs<ExtArgs>
   fiscalPeriod?: boolean | Prisma.FiscalPeriodDefaultArgs<ExtArgs>
@@ -832,6 +1417,10 @@ export type BudgetLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   fiscalPeriodId?: boolean
   budgetAmountNgn?: boolean
   notes?: boolean
+  virementNetNgn?: boolean
+  revisedAmountNgn?: boolean
+  spreadMethod?: boolean
+  varianceCommentary?: boolean
   budgetHeader?: boolean | Prisma.BudgetHeaderDefaultArgs<ExtArgs>
   glAccount?: boolean | Prisma.GlAccountDefaultArgs<ExtArgs>
   fiscalPeriod?: boolean | Prisma.FiscalPeriodDefaultArgs<ExtArgs>
@@ -845,13 +1434,21 @@ export type BudgetLineSelectScalar = {
   fiscalPeriodId?: boolean
   budgetAmountNgn?: boolean
   notes?: boolean
+  virementNetNgn?: boolean
+  revisedAmountNgn?: boolean
+  spreadMethod?: boolean
+  varianceCommentary?: boolean
 }
 
-export type BudgetLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetHeaderId" | "glAccountId" | "division" | "fiscalPeriodId" | "budgetAmountNgn" | "notes", ExtArgs["result"]["budgetLine"]>
+export type BudgetLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "budgetHeaderId" | "glAccountId" | "division" | "fiscalPeriodId" | "budgetAmountNgn" | "notes" | "virementNetNgn" | "revisedAmountNgn" | "spreadMethod" | "varianceCommentary", ExtArgs["result"]["budgetLine"]>
 export type BudgetLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   budgetHeader?: boolean | Prisma.BudgetHeaderDefaultArgs<ExtArgs>
   glAccount?: boolean | Prisma.GlAccountDefaultArgs<ExtArgs>
   fiscalPeriod?: boolean | Prisma.FiscalPeriodDefaultArgs<ExtArgs>
+  virementsOut?: boolean | Prisma.BudgetLine$virementsOutArgs<ExtArgs>
+  virementsIn?: boolean | Prisma.BudgetLine$virementsInArgs<ExtArgs>
+  overrideLogs?: boolean | Prisma.BudgetLine$overrideLogsArgs<ExtArgs>
+  _count?: boolean | Prisma.BudgetLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BudgetLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   budgetHeader?: boolean | Prisma.BudgetHeaderDefaultArgs<ExtArgs>
@@ -870,6 +1467,9 @@ export type $BudgetLinePayload<ExtArgs extends runtime.Types.Extensions.Internal
     budgetHeader: Prisma.$BudgetHeaderPayload<ExtArgs>
     glAccount: Prisma.$GlAccountPayload<ExtArgs>
     fiscalPeriod: Prisma.$FiscalPeriodPayload<ExtArgs>
+    virementsOut: Prisma.$BudgetVirementPayload<ExtArgs>[]
+    virementsIn: Prisma.$BudgetVirementPayload<ExtArgs>[]
+    overrideLogs: Prisma.$BudgetOverrideLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -877,8 +1477,28 @@ export type $BudgetLinePayload<ExtArgs extends runtime.Types.Extensions.Internal
     glAccountId: string
     division: $Enums.BusinessDivision
     fiscalPeriodId: string
+    /**
+     * The contractual ORIGINAL amount. Never rewritten by a virement.
+     */
     budgetAmountNgn: runtime.Decimal
     notes: string | null
+    /**
+     * Net of every approved virement touching this line (in = positive, out =
+     * negative). CHECK: revised_amount_ngn = budget_amount_ngn + virement_net_ngn.
+     */
+    virementNetNgn: runtime.Decimal
+    /**
+     * The live spendable amount: original plus the virement net.
+     */
+    revisedAmountNgn: runtime.Decimal
+    /**
+     * How the annual amount was spread across the 12 fiscal periods.
+     */
+    spreadMethod: string
+    /**
+     * Analyst commentary explaining the variance, surfaced on the variance pack.
+     */
+    varianceCommentary: string | null
   }, ExtArgs["result"]["budgetLine"]>
   composites: {}
 }
@@ -1276,6 +1896,9 @@ export interface Prisma__BudgetLineClient<T, Null = never, ExtArgs extends runti
   budgetHeader<T extends Prisma.BudgetHeaderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetHeaderDefaultArgs<ExtArgs>>): Prisma.Prisma__BudgetHeaderClient<runtime.Types.Result.GetResult<Prisma.$BudgetHeaderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   glAccount<T extends Prisma.GlAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GlAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__GlAccountClient<runtime.Types.Result.GetResult<Prisma.$GlAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   fiscalPeriod<T extends Prisma.FiscalPeriodDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FiscalPeriodDefaultArgs<ExtArgs>>): Prisma.Prisma__FiscalPeriodClient<runtime.Types.Result.GetResult<Prisma.$FiscalPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  virementsOut<T extends Prisma.BudgetLine$virementsOutArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetLine$virementsOutArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetVirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  virementsIn<T extends Prisma.BudgetLine$virementsInArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetLine$virementsInArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetVirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overrideLogs<T extends Prisma.BudgetLine$overrideLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BudgetLine$overrideLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetOverrideLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1312,6 +1935,10 @@ export interface BudgetLineFieldRefs {
   readonly fiscalPeriodId: Prisma.FieldRef<"BudgetLine", 'String'>
   readonly budgetAmountNgn: Prisma.FieldRef<"BudgetLine", 'Decimal'>
   readonly notes: Prisma.FieldRef<"BudgetLine", 'String'>
+  readonly virementNetNgn: Prisma.FieldRef<"BudgetLine", 'Decimal'>
+  readonly revisedAmountNgn: Prisma.FieldRef<"BudgetLine", 'Decimal'>
+  readonly spreadMethod: Prisma.FieldRef<"BudgetLine", 'String'>
+  readonly varianceCommentary: Prisma.FieldRef<"BudgetLine", 'String'>
 }
     
 
@@ -1710,6 +2337,78 @@ export type BudgetLineDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many BudgetLines to delete.
    */
   limit?: number
+}
+
+/**
+ * BudgetLine.virementsOut
+ */
+export type BudgetLine$virementsOutArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetVirement
+   */
+  select?: Prisma.BudgetVirementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetVirement
+   */
+  omit?: Prisma.BudgetVirementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetVirementInclude<ExtArgs> | null
+  where?: Prisma.BudgetVirementWhereInput
+  orderBy?: Prisma.BudgetVirementOrderByWithRelationInput | Prisma.BudgetVirementOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetVirementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetVirementScalarFieldEnum | Prisma.BudgetVirementScalarFieldEnum[]
+}
+
+/**
+ * BudgetLine.virementsIn
+ */
+export type BudgetLine$virementsInArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetVirement
+   */
+  select?: Prisma.BudgetVirementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetVirement
+   */
+  omit?: Prisma.BudgetVirementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetVirementInclude<ExtArgs> | null
+  where?: Prisma.BudgetVirementWhereInput
+  orderBy?: Prisma.BudgetVirementOrderByWithRelationInput | Prisma.BudgetVirementOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetVirementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetVirementScalarFieldEnum | Prisma.BudgetVirementScalarFieldEnum[]
+}
+
+/**
+ * BudgetLine.overrideLogs
+ */
+export type BudgetLine$overrideLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BudgetOverrideLog
+   */
+  select?: Prisma.BudgetOverrideLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BudgetOverrideLog
+   */
+  omit?: Prisma.BudgetOverrideLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetOverrideLogInclude<ExtArgs> | null
+  where?: Prisma.BudgetOverrideLogWhereInput
+  orderBy?: Prisma.BudgetOverrideLogOrderByWithRelationInput | Prisma.BudgetOverrideLogOrderByWithRelationInput[]
+  cursor?: Prisma.BudgetOverrideLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BudgetOverrideLogScalarFieldEnum | Prisma.BudgetOverrideLogScalarFieldEnum[]
 }
 
 /**

@@ -36,6 +36,7 @@ import { postAccountingJournal, utcDate, PostingError } from '@/services/account
 import { GL_CODE } from '@/services/accounting/types';
 import type { AccountingLeg } from '@/services/accounting/types';
 import type { BusinessDivision } from '@/services/accounting/types';
+import { evaluatePreSpendBudgetGuard, type EnforcementMode } from '@/services/fpa/enterprise-budget-engine';
 
 type Db = PrismaClient | Prisma.TransactionClient;
 
@@ -171,6 +172,67 @@ export async function approveVendorBill(
       throw new PostingError('BILL_NOT_PENDING', `Vendor bill ${bill.billRef} is already ${bill.status}.`);
     }
     const dual = assertDualControl({ role: actor.role, actorId: actor.userId, capturedById: bill.createdById, justification: input.justification ?? null });
+
+    //  PRE-SPEND BUDGET GUARD — approving a bill posts Dr Expense and commits
+    //  the spend. Evaluate the governing ACTIVE_APPROVED budget per bill line,
+    //  inside this serializable transaction, and log each verdict to the
+    //  override log; a BLOCK aborts the approval before anything is posted.
+    const fiscalYear = bill.billDate.getUTCFullYear();
+    const budgetHeader = await tx.budgetHeader.findFirst({
+      where: { fiscalYear, status: 'ACTIVE_APPROVED' },
+      orderBy: [{ divisionScope: 'asc' }],
+      select: { id: true, enforcementMode: true, watchUtilizationPct: true },
+    });
+    if (budgetHeader) {
+      for (const line of bill.lines) {
+        const lineBudget = await tx.budgetLine.findFirst({
+          where: { budgetHeaderId: budgetHeader.id, glAccountId: line.glAccountId, division: line.division },
+          select: { id: true, budgetAmountNgn: true, revisedAmountNgn: true },
+        });
+        const original = lineBudget ? toDecimal(lineBudget.budgetAmountNgn) : toDecimal(0);
+        const revised = lineBudget ? toDecimal(lineBudget.revisedAmountNgn) : toDecimal(0);
+        const budgetNgn = revised.isZero() && !original.isZero() ? original : revised;
+        const spent = await tx.$queryRawUnsafe<Array<{ amount: string }>>(
+          `SELECT COALESCE(SUM(jl.debit_ngn - jl.credit_ngn), 0)::text AS amount
+             FROM public.journal_lines jl
+             JOIN public.journal_entries je ON je.id = jl.journal_entry_id
+            WHERE jl.gl_account_id = $1::uuid AND jl.division = $2::"BusinessDivision"
+              AND EXTRACT(YEAR FROM je.entry_date)::int = $3`,
+          line.glAccountId, line.division, fiscalYear,
+        );
+        const guard = evaluatePreSpendBudgetGuard({
+          requestedAmountNgn: line.lineSubtotal,
+          budgetNgn,
+          actualToDateNgn: toDecimal(spent[0]?.amount ?? 0).abs(),
+          enforcementMode: budgetHeader.enforcementMode as EnforcementMode,
+          watchUtilizationPct: budgetHeader.watchUtilizationPct,
+          cfoOverrideGranted: false,
+        });
+        await tx.budgetOverrideLog.create({
+          data: {
+            budgetHeaderId: budgetHeader.id,
+            budgetLineId: lineBudget?.id ?? null,
+            glAccountId: line.glAccountId,
+            division: line.division,
+            fiscalYear,
+            requestedAmountNgn: toDecimal(line.lineSubtotal).toFixed(2),
+            availableBudgetNgn: guard.availableBeforeNgn.toFixed(2),
+            utilizationPct: guard.utilizationAfterPct ? guard.utilizationAfterPct.toFixed(3) : null,
+            guardStatus: guard.status,
+            enforcementMode: guard.enforcementMode,
+            overrideGranted: false,
+            sourceType: 'VENDOR_BILL_APPROVAL',
+            sourceRef: bill.billRef,
+            sourceId: bill.id,
+            reason: input.justification ?? null,
+            actorId: actor.userId,
+          },
+        });
+        if (!guard.allow) {
+          throw new PostingError('BUDGET_GUARD_BLOCKED', `Budget guard blocked ${bill.billRef}: ${guard.message}`);
+        }
+      }
+    }
 
     // Build the journal: per-line expense debits + VAT/WHT legs.
     const legs: AccountingLeg[] = [];

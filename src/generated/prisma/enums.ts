@@ -601,7 +601,12 @@ export type RecurringFrequency = (typeof RecurringFrequency)[keyof typeof Recurr
 
 export const BudgetStatus = {
   DRAFT: 'DRAFT',
+  IN_REVIEW: 'IN_REVIEW',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
   ACTIVE_APPROVED: 'ACTIVE_APPROVED',
+  LOCKED_CLOSED: 'LOCKED_CLOSED',
+  REJECTED: 'REJECTED',
+  SUPERSEDED: 'SUPERSEDED',
   ARCHIVED: 'ARCHIVED'
 } as const
 
@@ -828,7 +833,19 @@ export const KpiTargetUnit = {
   RATIO: 'RATIO',
   MONTHS: 'MONTHS',
   USD: 'USD',
-  NGN: 'NGN'
+  NGN: 'NGN',
+  MT: 'MT'
 } as const
 
 export type KpiTargetUnit = (typeof KpiTargetUnit)[keyof typeof KpiTargetUnit]
+
+
+export const ExecutiveTargetPlanStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  ACTIVE_APPROVED: 'ACTIVE_APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ExecutiveTargetPlanStatus = (typeof ExecutiveTargetPlanStatus)[keyof typeof ExecutiveTargetPlanStatus]

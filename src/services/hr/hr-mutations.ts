@@ -33,6 +33,7 @@ import { utcDate } from '@/services/accounting/posting-engine';
 import { PostingError } from '@/services/accounting/posting-engine';
 import { recordAuditLog } from '@/services/audit-service';
 import { REF_FAMILY, bucketGlCode } from '@/services/hr/hr-codes';
+import { evaluatePreSpendBudgetGuard, type EnforcementMode } from '@/services/fpa/enterprise-budget-engine';
 import {
   assertHrDualControl,
   decideApproval,
@@ -1441,6 +1442,78 @@ export async function transitionRequisition(input: MoveRequisitionInput, actor: 
     }
     if ((input.action === 'REJECT' || input.action === 'CANCEL') && (input.note ?? '').trim().length < 4) {
       throw new PostingError('REASON_REQUIRED', 'Write why the requisition is being stopped.');
+    }
+
+    //  PRE-SPEND BUDGET GUARD — approving a requisition commits the annual
+    //  budgeted salary against the 6110 workforce line of the governing
+    //  ACTIVE_APPROVED budget. Evaluate inside this transaction, log the
+    //  verdict, and refuse a BLOCK before the status moves.
+    if (input.action === 'APPROVE') {
+      const fiscalYear = new Date().getUTCFullYear();
+      const header = await tx.budgetHeader.findFirst({
+        where: { fiscalYear, status: 'ACTIVE_APPROVED' },
+        orderBy: [{ divisionScope: 'asc' }],
+        select: { id: true, enforcementMode: true, watchUtilizationPct: true },
+      });
+      if (header) {
+        const gl = await tx.glAccount.findFirst({ where: { accountCode: '6110' }, select: { id: true } });
+        let budgetNgn = toDecimal(0);
+        let actualNgn = toDecimal(0);
+        let lineId: string | null = null;
+        if (gl) {
+          const line = await tx.budgetLine.findFirst({
+            where: { budgetHeaderId: header.id, glAccountId: gl.id, division: req.division },
+            select: { id: true, budgetAmountNgn: true, revisedAmountNgn: true },
+          });
+          lineId = line?.id ?? null;
+          if (line) {
+            const original = toDecimal(line.budgetAmountNgn);
+            const revised = toDecimal(line.revisedAmountNgn);
+            budgetNgn = revised.isZero() && !original.isZero() ? original : revised;
+          }
+          const spent = await tx.$queryRawUnsafe<Array<{ amount: string }>>(
+            `SELECT COALESCE(SUM(jl.debit_ngn - jl.credit_ngn), 0)::text AS amount
+               FROM public.journal_lines jl
+               JOIN public.journal_entries je ON je.id = jl.journal_entry_id
+              WHERE jl.gl_account_id = $1::uuid AND jl.division = $2::"BusinessDivision"
+                AND EXTRACT(YEAR FROM je.entry_date)::int = $3`,
+            gl.id, req.division, fiscalYear,
+          );
+          actualNgn = toDecimal(spent[0]?.amount ?? 0).abs();
+        }
+        const requested = toDecimal(req.budgetedSalaryNgn).times(req.headcount);
+        const guard = evaluatePreSpendBudgetGuard({
+          requestedAmountNgn: requested,
+          budgetNgn,
+          actualToDateNgn: actualNgn,
+          enforcementMode: header.enforcementMode as EnforcementMode,
+          watchUtilizationPct: header.watchUtilizationPct,
+          cfoOverrideGranted: false,
+        });
+        await tx.budgetOverrideLog.create({
+          data: {
+            budgetHeaderId: header.id,
+            budgetLineId: lineId,
+            glAccountId: gl?.id ?? null,
+            division: req.division,
+            fiscalYear,
+            requestedAmountNgn: requested.toFixed(2),
+            availableBudgetNgn: guard.availableBeforeNgn.toFixed(2),
+            utilizationPct: guard.utilizationAfterPct ? guard.utilizationAfterPct.toFixed(3) : null,
+            guardStatus: guard.status,
+            enforcementMode: guard.enforcementMode,
+            overrideGranted: false,
+            sourceType: 'JOB_REQUISITION_APPROVAL',
+            sourceRef: req.requisitionRef,
+            sourceId: req.id,
+            reason: input.note ?? null,
+            actorId: actor.userId,
+          },
+        });
+        if (!guard.allow) {
+          throw new PostingError('BUDGET_GUARD_BLOCKED', `Budget guard blocked ${req.requisitionRef}: ${guard.message}`);
+        }
+      }
     }
 
     const now = new Date();

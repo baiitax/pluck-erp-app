@@ -12,7 +12,7 @@ import { createExpenseAction } from '@/actions/treasury';
 import { createExpenseCategoryAction } from '@/actions/factory';
 
 type Cat = { id: string; name: string; costBucket: string };
-type PendingRow = { id: string; ref: string; description: string; amountNgn: string; date: string; vendor: string; bucket: string; by: string; category: string; selfCaptured: boolean };
+type PendingRow = { id: string; ref: string; description: string; amountNgn: string; date: string; vendor: string; bucket: string; by: string; category: string; selfCaptured: boolean; budgetGuard?: { status: string; message: string; allow: boolean; requiresCfoOverride?: boolean } | null };
 type RowDraft = { categoryId: string; description: string; amountNgn: string; vendorName: string };
 
 const TABS = [
@@ -84,10 +84,26 @@ export default function ExpenseTabs({
                 <div className="min-w-0">
                   <p className="text-[12px] font-bold text-cfo-ink">{p.ref} · ₦{Number(p.amountNgn).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
                   <p className="text-[11px] text-cfo-muted">{p.description} · {p.category} · {p.bucket} · {p.date} · by {p.by}</p>
+                  {p.budgetGuard && (
+                    <p className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      p.budgetGuard.status === 'OK' ? 'bg-emerald-100 text-emerald-800'
+                      : p.budgetGuard.status === 'BLOCK' ? 'bg-rose-100 text-rose-700'
+                      : p.budgetGuard.status === 'NO_BUDGET' ? 'bg-slate-100 text-slate-600'
+                      : 'bg-amber-100 text-amber-800'
+                    }`} title={p.budgetGuard.message}>budget: {p.budgetGuard.status}</p>
+                  )}
                 </div>
                 {canApprove ? (
                   <div className="flex items-center gap-1.5">
-                    <ApproveButton action={decideAction} id={p.id} decision="APPROVED" selfCaptured={p.selfCaptured} />
+                    <ApproveButton
+                      action={decideAction}
+                      id={p.id}
+                      decision="APPROVED"
+                      selfCaptured={p.selfCaptured}
+                      guardBlocked={p.budgetGuard?.status === 'BLOCK'}
+                      guardRequiresOverride={p.budgetGuard?.requiresCfoOverride === true}
+                      guardMessage={p.budgetGuard?.message}
+                    />
                     <ApproveButton action={decideAction} id={p.id} decision="REJECTED" />
                   </div>
                 ) : <span className="text-[11px] text-cfo-muted">CFO/Director approval required</span>}
@@ -131,7 +147,17 @@ export default function ExpenseTabs({
   );
 }
 
-function ApproveButton({ action, id, decision, selfCaptured }: { action: (fd: FormData) => Promise<void>; id: string; decision: 'APPROVED' | 'REJECTED'; selfCaptured?: boolean }) {
+function ApproveButton({
+  action, id, decision, selfCaptured, guardBlocked, guardRequiresOverride, guardMessage,
+}: {
+  action: (fd: FormData) => Promise<void>;
+  id: string;
+  decision: 'APPROVED' | 'REJECTED';
+  selfCaptured?: boolean;
+  guardBlocked?: boolean;
+  guardRequiresOverride?: boolean;
+  guardMessage?: string;
+}) {
   const [pending, setPending] = useState(false);
   async function go() {
     // Self-approval by a director requires a written justification; ask before
@@ -142,12 +168,32 @@ function ApproveButton({ action, id, decision, selfCaptured }: { action: (fd: Fo
       if (j === null) return;
       justification = j.trim();
     }
+    //  Pre-spend budget guard: a blocked approval needs a CFO / Director
+    //  override (the server refuses a non-executive's checkbox). A strict hard
+    //  cap cannot be overridden at all — say so rather than letting the click
+    //  bounce off the server.
+    let budgetOverride = false;
+    if (decision === 'APPROVED' && guardBlocked) {
+      if (!guardRequiresOverride) {
+        window.alert(`This expense is blocked by the budget hard cap. ${guardMessage ?? ''}`.trim());
+        return;
+      }
+      const ok = window.confirm(`Budget guard BLOCK: ${guardMessage ?? 'the line is exhausted.'}\n\nGrant a CFO/Director budget override and approve anyway?`);
+      if (!ok) return;
+      budgetOverride = true;
+    }
     setPending(true);
     const fd = new FormData();
     fd.set('id', id);
     fd.set('decision', decision);
     if (justification) fd.set('selfApprovalReason', justification);
-    await action(fd);
+    if (budgetOverride) fd.set('budgetOverride', 'YES');
+    try {
+      await action(fd);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      window.alert(msg.slice(0, 400));
+    }
     setPending(false);
   }
   const isApprove = decision === 'APPROVED';

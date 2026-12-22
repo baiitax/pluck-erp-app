@@ -41,7 +41,7 @@ import type { BusinessDivision } from '@/generated/prisma/enums';
 // ---------------------------------------------------------------------------
 
 export type KpiDirection = 'HIGHER_IS_BETTER' | 'LOWER_IS_BETTER' | 'TARGET_BAND';
-export type KpiUnit = 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN';
+export type KpiUnit = 'PERCENT' | 'DAYS' | 'RATIO' | 'MONTHS' | 'USD' | 'NGN' | 'MT';
 export type KpiStatus = 'ON_TARGET' | 'WATCH' | 'BREACH' | 'NO_DATA';
 
 export type KpiCategory = 'AGRO_EXPORT' | 'POULTRY_FARM' | 'WORKING_CAPITAL' | 'GROUP_FINANCIAL';
@@ -737,6 +737,8 @@ export function formatFavorableDelta(
         return `${value.toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toFixed(2)}×`;
       case 'MONTHS':
         return `${value.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1)} mo`;
+      case 'MT':
+        return `${value.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1)} MT`;
       case 'USD':
         return `$${value.toDecimalPlaces(0, Decimal.ROUND_HALF_UP).toFixed(0)}`;
       default:
@@ -954,6 +956,26 @@ export function evaluateMetricsAgainstTargets(
 //  Read helpers
 // ---------------------------------------------------------------------------
 
+/**
+ * Load the GOVERNING target set for a reporting scope.
+ *
+ * This is the loader the dashboards call. It routes through the executive
+ * target engine so an ACTIVE_APPROVED target plan governs the KPI cards,
+ * ratio ribbons, chart reference lines and breach badges; when no plan is
+ * active it returns the evergreen `board_kpi_targets` rows (never a hardcoded
+ * constant). Kept here as a thin wrapper so existing imports of
+ * `loadBoardKpiTargets` keep their meaning, while new code can call this.
+ */
+export async function loadGoverningTargets(scope: {
+  division?: BusinessDivision | null;
+  farmSiteId?: string | null;
+  fiscalYear?: number | null;
+} = {}): Promise<{ targets: BoardTargetRow[]; governedByPlan: boolean }> {
+  const { getActiveExecutiveTargets } = await import('@/services/fpa/executive-target-engine');
+  const bundle = await getActiveExecutiveTargets(scope);
+  return { targets: bundle.targets, governedByPlan: bundle.governedByPlan };
+}
+
 /** Load every active target row (one query — the drawer and the resolver share it). */
 export async function loadBoardKpiTargets(options: { includeInactive?: boolean } = {}): Promise<BoardTargetRow[]> {
   const rows = await db.boardKpiTarget.findMany({
@@ -996,6 +1018,8 @@ export function formatMetricValue(value: Decimal | null, unit: KpiUnit | null): 
       return `${value.toDecimalPlaces(2, Decimal.ROUND_HALF_UP).toFixed(2)}×`;
     case 'MONTHS':
       return `${value.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1)} mo`;
+    case 'MT':
+      return `${value.toDecimalPlaces(1, Decimal.ROUND_HALF_UP).toFixed(1)} MT`;
     case 'USD':
       return money(value).toDecimalPlaces(0, Decimal.ROUND_HALF_UP).toFixed(0).replace(/^(-?)(\d)/, (_m, sign: string, digit: string) => `${sign}$${digit}`).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     default:

@@ -29,7 +29,7 @@ import {
   buildCfoControlCenter,
   loadAnalyticsContext,
 } from '@/services/analytics/cfo-executive-analytics';
-import { loadBoardKpiTargets } from '@/services/analytics/board-targets-engine';
+import { loadGoverningTargets } from '@/services/analytics/board-targets-engine';
 import { loadControlAccountBalances } from '@/services/analytics/ledger-queries';
 import { db } from '@/lib/db';
 
@@ -70,7 +70,10 @@ export default async function ControlCenterPage({
       '1610', '1620', '1630', '1690', '1550', '1560', '1569', '2110', '2210', '2330', '2340', '2350', '2360',
     ]);
     const payload = buildCfoControlCenter(ctx, glBalances);
-    const boardRows = await loadBoardKpiTargets().catch(() => []);
+    //  The governing target set — an ACTIVE_APPROVED target plan wins over the
+    //  evergreen seed, so an edit on /dashboard/executive/targets is reflected
+    //  here on the next render (cards, ribbons, reference lines, breach badges).
+    const boardRows = await loadGoverningTargets({ fiscalYear: year }).then((b) => b.targets).catch(() => []);
     const sites = await db.farmSite
       .findMany({ where: { isActive: true }, orderBy: { siteCode: 'asc' }, select: { id: true, siteCode: true, name: true } })
       .catch(() => []);

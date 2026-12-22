@@ -1772,6 +1772,23 @@ export type EnumKpiTargetUnitWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
 }
 
+export type EnumExecutiveTargetPlanStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExecutiveTargetPlanStatus | Prisma.EnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel> | $Enums.ExecutiveTargetPlanStatus
+}
+
+export type EnumExecutiveTargetPlanStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExecutiveTargetPlanStatus | Prisma.EnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExecutiveTargetPlanStatusWithAggregatesFilter<$PrismaModel> | $Enums.ExecutiveTargetPlanStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -3483,6 +3500,23 @@ export type NestedEnumKpiTargetUnitWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKpiTargetUnitFilter<$PrismaModel>
+}
+
+export type NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExecutiveTargetPlanStatus | Prisma.EnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel> | $Enums.ExecutiveTargetPlanStatus
+}
+
+export type NestedEnumExecutiveTargetPlanStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ExecutiveTargetPlanStatus | Prisma.EnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ExecutiveTargetPlanStatus[] | Prisma.ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumExecutiveTargetPlanStatusWithAggregatesFilter<$PrismaModel> | $Enums.ExecutiveTargetPlanStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumExecutiveTargetPlanStatusFilter<$PrismaModel>
 }
 
 
