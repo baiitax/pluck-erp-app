@@ -22,7 +22,7 @@
   // Prisma 7's query compiler is a WASM module; workerd must import it as a
   // compiled module (see docs/CLOUDFLARE.md §2 for the failure this avoids).
   "rules": [
-    { "type": "CompiledWasm", "globs": ["**/*.wasm"] }
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }
   ],
   // PostgreSQL via Hyperdrive — caching MUST stay disabled so every
   // SELECT ... FOR UPDATE and trigger read sees committed state
@@ -34,7 +34,7 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "<REPLACE_WITH_HYPERDRIVE_ID>"
+      "id": "edca0679a9244b42b1f6ddff87bbeec8"
     }
   ],
   // Documents, attachments and brand assets. This is the SAME physical
@@ -57,7 +57,7 @@
   "kv_namespaces": [
     {
       "binding": "ERP_SECURITY_KV",
-      "id": "<REPLACE_WITH_ERP_SECURITY_KV_ID>"
+      "id": "321d8d6a209a435fa770c1ba11868af6"
     }
   ],
   // Non-secret runtime configuration. DATABASE_URL is deliberately absent:

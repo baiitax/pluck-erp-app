@@ -4,8 +4,10 @@
  *  ---------------------------------------------------------------------------
  *  Kept free of Next.js request-scoped APIs so it can be imported by:
  *    - `src/lib/auth.ts`          (Server Components / Actions)
- *    - `src/proxy.ts`             (the Next.js 16 request proxy, Node runtime)
  *    - `src/lib/route-access.ts`  (shared role / route predicates)
+ *  The Edge middleware (`src/middleware.ts`) verifies via the Web Crypto
+ *  twin in `@/lib/session-token-edge` (identical wire format), because
+ *  the Edge runtime has no `node:crypto`.
  *
  *  Token format: `base64url(payload).base64url(HMAC-SHA256(payload, secret))`
  *  Verification uses `timingSafeEqual`; expired or malformed tokens are null.

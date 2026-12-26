@@ -99,19 +99,25 @@ if (wrangler) {
   );
 
   // Live Hyperdrive caching verification (only when credentials are present).
+  // Uses `wrangler hyperdrive get` — the REST single-config route does not
+  // exist (40401), while the CLI reads the same account state reliably.
   const apiToken = process.env.CF_API_TOKEN?.trim();
   const accountId = process.env.CF_ACCOUNT_ID?.trim();
   if (hyperdrive?.id && !hyperdrivePlaceholder && apiToken && accountId) {
     try {
-      const res = await fetch(
-        `https://api.cloudflare.com/client/v4/accounts/${accountId}/workers/hyperdrive/${hyperdrive.id}`,
-        { headers: { Authorization: `Bearer ${apiToken}` } },
-      );
-      const body = await res.json().catch(() => null);
-      const disabled = body?.result?.caching?.disabled === true;
-      check('Hyperdrive caching is DISABLED (live API)', disabled, `caching=${JSON.stringify(body?.result?.caching)}`, {});
+      const { execFileSync } = await import('node:child_process');
+      const out = execFileSync('npx', ['wrangler', 'hyperdrive', 'get', hyperdrive.id], {
+        cwd: root,
+        encoding: 'utf8',
+        timeout: 120_000,
+        env: { ...process.env, CLOUDFLARE_API_TOKEN: apiToken, CLOUDFLARE_ACCOUNT_ID: accountId },
+      });
+      const jsonStart = out.indexOf('{');
+      const parsed = JSON.parse(out.slice(jsonStart, out.lastIndexOf('}') + 1));
+      const disabled = parsed?.caching?.disabled === true;
+      check('Hyperdrive caching is DISABLED (live)', disabled, `caching=${JSON.stringify(parsed?.caching)}`, {});
     } catch (error) {
-      check('Hyperdrive caching is DISABLED (live API)', false, `API check failed: ${String(error).slice(0, 120)}`);
+      check('Hyperdrive caching is DISABLED (live)', false, `live check failed: ${String(error).slice(0, 160)}`);
     }
   } else if (!hyperdrivePlaceholder) {
     console.log('  SKIP  Hyperdrive live caching check — set CF_API_TOKEN + CF_ACCOUNT_ID to verify');

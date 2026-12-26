@@ -1,8 +1,15 @@
 /**
  * ============================================================================
- *  REQUEST PROXY (Next.js 16 `proxy.ts` — the middleware successor)
+ *  REQUEST GUARD (Edge middleware)
  *  ---------------------------------------------------------------------------
- *  Runs on the Node.js runtime for every request that is not a static asset.
+ *  Runs on the Edge runtime for every request that is not a static asset.
+ *  NOTE: this file is deliberately named `middleware.ts`, not Next 16's
+ *  `proxy.ts` — `proxy.ts` is pinned to the Node.js runtime, which the
+ *  OpenNext/Cloudflare Workers deployment cannot package. Legacy
+ *  `middleware.ts` still executes on the Edge runtime in Next 16, and
+ *  token verification therefore uses the Web Crypto twin in
+ *  `@/lib/session-token-edge` (identical wire format to the Node signer
+ *  in `@/lib/session-token`).
  *
  *  Responsibilities (Module A edge guard):
  *    1. Unauthenticated request to a protected route
@@ -14,7 +21,7 @@
  *    4. Authenticated user opening /login (or another auth page)
  *         → 302 their role landing page
  *
- *  The proxy only verifies the SIGNED cookie (HMAC, no DB round-trip). The
+ *  The middleware only verifies the SIGNED cookie (HMAC, no DB round-trip). The
  *  (dashboard) layout re-checks the database row on every render via
  *  `requireUserOrRedirect`, so a deactivated or re-roled user loses access
  *  immediately even while an old cookie is still valid.
@@ -23,7 +30,7 @@
 
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { verifySessionToken } from '@/lib/session-token';
+import { verifySessionTokenEdge } from '@/lib/session-token-edge';
 import {
   decideAuthenticatedRoute,
   isBypassPath,
@@ -31,13 +38,13 @@ import {
   loginRedirectFor,
 } from '@/lib/route-access';
 
-export function proxy(request: NextRequest): NextResponse {
+export async function middleware(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
 
   if (isBypassPath(pathname)) return NextResponse.next();
 
   const token = request.cookies.get('pluck_session')?.value;
-  const session = verifySessionToken(token);
+  const session = await verifySessionTokenEdge(token);
 
   // A stale or deactivated cookie must never trap a user in a login/landing
   // redirect loop. The login page remains available for reauthentication.
