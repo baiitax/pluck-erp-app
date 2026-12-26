@@ -26,7 +26,9 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 
 import { db } from '@/lib/db';
-import { clientAddress, hit, LOGIN_LIMITS, peek, reset } from '@/lib/rate-limit';
+import { LOGIN_LIMITS } from '@/lib/rate-limit';
+import { getRequestAttribution } from '@/lib/request-ip';
+import { edgeSecurityKv } from '@/services/technical/edge-security-kv';
 import {
   authenticateUser,
   clearSessionCookie,
@@ -80,15 +82,28 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
   // per source address. The timeout message is deliberately the same shape as
   // any other sign-in failure so it does not confirm the account exists.
   const headersList = await headers();
-  const ip = clientAddress(headersList);
+  // CF-Connecting-IP first (Cloudflare-set); cf-ray/ipcountry ride into the
+  // audit trail below. Counters are served by edge-security-kv: PostgreSQL
+  // rate_limit_counters stays authoritative, KV mirrors peeks across isolates.
+  const attribution = getRequestAttribution(headersList);
+  const ip = attribution.ipAddress;
   const accountKey = identifier.trim().toLowerCase();
   const throttleMessage = 'Too many sign-in attempts. Wait a few minutes and try again.';
 
-  const ipLimit = await peek('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
+  // Durable IP quarantine (SecurityIpBlock) — checked before any counter so a
+  // blocked source is refused even inside a fresh window. Fail-open: a PG
+  // outage must not lock out the whole company; counters below still apply.
+  try {
+    if (await edgeSecurityKv.isIpBlocked(ip)) return { error: throttleMessage };
+  } catch {
+    /* fall through to counters */
+  }
+
+  const ipLimit = await edgeSecurityKv.peekCounter('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
   if (!ipLimit.allowed) return { error: throttleMessage };
-  const accountRecent = await peek('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
+  const accountRecent = await edgeSecurityKv.peekCounter('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
   if (!accountRecent.allowed) return { error: throttleMessage };
-  const accountDaily = await peek('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
+  const accountDaily = await edgeSecurityKv.peekCounter('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
   if (!accountDaily.allowed) return { error: throttleMessage };
 
   // `authenticateUser` resolves email, full staff code or the bare numeric
@@ -98,14 +113,21 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
   if (!check) {
     // Count the FAILURE, not the attempt: a valid sign-in clears the account's
     // counters so an office of shared terminals is never locked out by typos.
-    await hit('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
-    await hit('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
-    await hit('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
+    const ipHit = await edgeSecurityKv.hitCounter('login:ip', ip, LOGIN_LIMITS.ip.limit, LOGIN_LIMITS.ip.windowSeconds);
+    await edgeSecurityKv.hitCounter('login:account', accountKey, LOGIN_LIMITS.account.limit, LOGIN_LIMITS.account.windowSeconds);
+    await edgeSecurityKv.hitCounter('login:account:daily', accountKey, LOGIN_LIMITS.accountDaily.limit, LOGIN_LIMITS.accountDaily.windowSeconds);
+    // Exhausting the per-IP budget escalates to a durable quarantine with
+    // edge attribution, so the block survives window rollovers and isolates.
+    if (!ipHit.allowed && ip !== 'unknown') {
+      await edgeSecurityKv
+        .blockIp(ip, { reason: 'login-ip-limit', ttlSeconds: LOGIN_LIMITS.ip.windowSeconds, attribution })
+        .catch(() => undefined);
+    }
     return { error: 'Invalid credentials or inactive account.' };
   }
   const { user } = check;
-  await reset('login:account', accountKey);
-  await reset('login:account:daily', accountKey);
+  await edgeSecurityKv.resetCounter('login:account', accountKey);
+  await edgeSecurityKv.resetCounter('login:account:daily', accountKey);
 
   const token = createSessionToken({
     userId: user.id,
@@ -130,6 +152,9 @@ export async function loginAction(prev: ActionState, formData: FormData): Promis
       mustChangePassword: check.mustChangePassword,
       role: user.role,
     },
+    ipAddress: ip,
+    requestId: attribution.requestId,
+    countryCode: attribution.countryCode,
   });
 
   if (check.mustChangePassword) redirect('/profile?forcePasswordReset=1');
@@ -168,6 +193,15 @@ export async function logoutAction(): Promise<void> {
 
 /** Recovery is disabled until secure delivery and token invalidation exist. */
 export async function requestPasswordResetAction(_prev: ActionState, _formData: FormData): Promise<ActionState> {
+  // Recovery stays disabled, but a quarantined source is refused through the
+  // same distributed gate as sign-in (and the attempt is forensically logged).
+  try {
+    const attribution = getRequestAttribution(await headers());
+    const blocked = await edgeSecurityKv.isIpBlocked(attribution.ipAddress).catch(() => null);
+    await edgeSecurityKv.recordSecurityEventSafe('PASSWORD_RESET_REQUEST', attribution, { blocked: Boolean(blocked) });
+  } catch {
+    /* headers unavailable in this runtime: recovery remains disabled anyway */
+  }
   return { error: 'Self-service recovery is unavailable. Contact your administrator for assistance.' };
 }
 

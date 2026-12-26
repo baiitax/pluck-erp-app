@@ -1427,6 +1427,8 @@ model AuditLog {
   beforeJson Json?    @map("before_json")
   afterJson  Json?    @map("after_json")
   ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  requestId  String?  @map("request_id") @db.VarChar(80)
+  countryCode String? @map("country_code") @db.VarChar(2)
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   actor User? @relation("AuditActor", fields: [actorId], references: [id], onUpdate: Cascade, onDelete: Restrict)
@@ -4487,4 +4489,81 @@ model BudgetOverrideLog {
   @@index([sourceType, sourceRef])
   @@index([glAccountId, fiscalPeriodId])
   @@map("budget_override_logs")
+}
+
+// ============================================================================
+//  CLOUDFLARE EDGE SECURITY & ENCRYPTED BACKUP LEDGER (migration 0029)
+//  ----------------------------------------------------------------------------
+//  PostgreSQL stays authoritative in the Workers runtime: KV mirrors the
+//  quarantine/flag state for edge reads, these tables persist it. Backup rows
+//  are written by the pg_dump container / GitHub workflow, never by a Worker
+//  (V8 isolates cannot spawn pg_dump).
+// ============================================================================
+
+model SecurityIpBlock {
+  id        String    @id @default(uuid()) @db.Uuid
+  ipAddress String    @unique @map("ip_address") @db.VarChar(64)
+  reason    String    @default("manual") @db.VarChar(200)
+  blockedBy String?   @map("blocked_by") @db.VarChar(120)
+  expiresAt DateTime? @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("security_ip_blocks")
+}
+
+model SecurityEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  eventType   String   @map("event_type") @db.VarChar(60)
+  ipAddress   String?  @map("ip_address") @db.VarChar(64)
+  countryCode String?  @map("country_code") @db.VarChar(2)
+  cfRay       String?  @map("cf_ray") @db.VarChar(80)
+  actorId     String?  @map("actor_id") @db.Uuid
+  detail      Json     @default("{}")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([ipAddress, createdAt(sort: Desc)])
+  @@map("security_events")
+}
+
+model EdgeFlag {
+  key       String   @id @db.VarChar(120)
+  value     Json     @default("{}")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("edge_flags")
+}
+
+model BackupArchiveRecord {
+  id          String            @id @default(uuid()) @db.Uuid
+  r2Key       String            @unique @map("r2_key") @db.VarChar(500)
+  sha256      String            @db.VarChar(64)
+  sizeBytes   BigInt            @default(0) @map("size_bytes")
+  status      String            @default("UPLOADED") @db.VarChar(30)
+  encryption  String            @default("age-x25519") @db.VarChar(40)
+  source      String            @default("container") @db.VarChar(40)
+  detail      String?
+  verifiedAt  DateTime?         @map("verified_at") @db.Timestamptz(6)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  restoreRuns RestoreDrillRun[]
+
+  @@index([createdAt(sort: Desc)])
+  @@map("backup_archive_records")
+}
+
+model RestoreDrillRun {
+  id         String               @id @default(uuid()) @db.Uuid
+  backupId   String?              @map("backup_archive_id") @db.Uuid
+  backup     BackupArchiveRecord? @relation(fields: [backupId], references: [id], onDelete: SetNull)
+  r2Key      String?              @map("r2_key") @db.VarChar(500)
+  status     String               @default("STARTED") @db.VarChar(30)
+  detail     String?
+  startedAt  DateTime             @default(now()) @map("started_at") @db.Timestamptz(6)
+  finishedAt DateTime?            @map("finished_at") @db.Timestamptz(6)
+  createdAt  DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt(sort: Desc)])
+  @@map("restore_drill_runs")
 }

@@ -1,0 +1,33 @@
+{
+  // pluck-backup — cron-triggered pg_dump container -> encrypted R2 backups.
+  // Deploy: cd ops/cloudflare-backup-container && wrangler deploy
+  // Secrets: wrangler secret put DIRECT_DATABASE_URL | AGE_RECIPIENT |
+  // RCLONE_CONFIG_R2_ACCESS_KEY_ID | RCLONE_CONFIG_R2_SECRET_ACCESS_KEY |
+  // RCLONE_CONFIG_R2_ENDPOINT | RESTORE_CHECK_DATABASE_URL (optional)
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "pluck-backup",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "BackupContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": { "dockerfile": "./Dockerfile" }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "BACKUP", "class_name": "BackupContainer" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["BackupContainer"] }
+  ],
+  "triggers": { "crons": ["0 */6 * * *"] },
+  "vars": {
+    "BACKUP_SOURCE": "container",
+    "RCLONE_REMOTE": "r2:pluck-erp-backups"
+  }
+}

@@ -1,8 +1,14 @@
 # Deploying Pluck ERP on Cloudflare
 
-Status: **containers chosen and wired**. The Node build runs unchanged inside a
-Cloudflare Container; a small Worker routes traffic to it. Neon stays the database.
-Vercel remains live as the fallback until the Worker hostname takes over.
+Status: **SUPERSEDED by the OpenNext Workers migration (2026-12-26)**. The app now
+runs as a Cloudflare Worker (`@opennextjs/cloudflare`, `nodejs_compat`) with
+PostgreSQL reached through Hyperdrive (caching disabled), files in R2 and edge
+security state in KV — see `docs/CLOUDFLARE_MIGRATION_RUNBOOK.md`. The rest of this
+document is kept as the historical record of why the container architecture was
+chosen first, and of the Prisma workerd-WASM failure mode to re-check after the
+OpenNext cutover. The app-container Worker (`cf/worker.ts`) and root `Dockerfile`
+were removed in that migration; the `pluck-documents` snapshot Worker and the
+pg_dump backup container remain.
 
 ---
 

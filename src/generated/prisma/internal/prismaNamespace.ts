@@ -496,7 +496,12 @@ export const ModelName = {
   ExecutiveKpiTargetRevision: 'ExecutiveKpiTargetRevision',
   BudgetOperationalDriver: 'BudgetOperationalDriver',
   BudgetVirement: 'BudgetVirement',
-  BudgetOverrideLog: 'BudgetOverrideLog'
+  BudgetOverrideLog: 'BudgetOverrideLog',
+  SecurityIpBlock: 'SecurityIpBlock',
+  SecurityEvent: 'SecurityEvent',
+  EdgeFlag: 'EdgeFlag',
+  BackupArchiveRecord: 'BackupArchiveRecord',
+  RestoreDrillRun: 'RestoreDrillRun'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -512,7 +517,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase" | "boardKpiTarget" | "executiveTargetPlan" | "executiveKpiTargetRevision" | "budgetOperationalDriver" | "budgetVirement" | "budgetOverrideLog"
+    modelProps: "user" | "approvalTicket" | "product" | "productCleanPrice" | "productCostTemplate" | "supplier" | "customer" | "stockPurchase" | "supplierAdvance" | "dailyCleaningLog" | "cleanProductTransfer" | "stockCount" | "stockReconciliation" | "purchaseOrder" | "customerPayment" | "dispatch" | "wasteSale" | "productWasteNrvRate" | "fxRate" | "bankAccount" | "bankClosingBalance" | "bankInstruction" | "imprestTransaction" | "expenseCategory" | "expense" | "corporatePayable" | "payableSettlement" | "fixedAsset" | "fixedAssetDepreciation" | "investment" | "auditLog" | "passwordResetToken" | "powderMillingLog" | "exportLedger" | "exportDocument" | "imprestAccount" | "farmSite" | "farmManager" | "poultryHouse" | "flockBatch" | "farmInputItem" | "farmInputTransaction" | "feedMillingRun" | "dailyFlockLog" | "dailyEggCollection" | "eggRoomStock" | "vaccinationSchedule" | "farmSaleOrder" | "farmSaleLine" | "glAccount" | "journalEntry" | "journalLine" | "farmDailyReport" | "fiscalPeriod" | "taxCode" | "recurringJournalTemplate" | "recurringJournalTemplateLine" | "bankStatementImport" | "bankStatementFeedLine" | "bankFeedAllocation" | "bankFeedRule" | "vendorBill" | "vendorBillLine" | "vendorBillPayment" | "vendorBillPaymentAllocation" | "vendorCreditNote" | "accountingInvoice" | "accountingInvoiceLine" | "accountingInvoiceReceipt" | "customerCreditNote" | "budgetHeader" | "budgetLine" | "bankTransaction" | "bankReconciliation" | "sharedDocumentLink" | "employee" | "employeeGuarantor" | "employeeKycDocument" | "jobRequisition" | "jobCandidate" | "shiftAttendance" | "pieceRateWorkSheet" | "pieceRateWorkLine" | "leaveRequest" | "staffLoan" | "staffLoanRepayment" | "payrollStatutoryConfig" | "payeTaxBand" | "payrollRun" | "payslip" | "payrollStatutoryRemittance" | "performanceAppraisal" | "disciplinaryCase" | "offboardingCase" | "boardKpiTarget" | "executiveTargetPlan" | "executiveKpiTargetRevision" | "budgetOperationalDriver" | "budgetVirement" | "budgetOverrideLog" | "securityIpBlock" | "securityEvent" | "edgeFlag" | "backupArchiveRecord" | "restoreDrillRun"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7916,6 +7921,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SecurityIpBlock: {
+      payload: Prisma.$SecurityIpBlockPayload<ExtArgs>
+      fields: Prisma.SecurityIpBlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SecurityIpBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SecurityIpBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        findFirst: {
+          args: Prisma.SecurityIpBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SecurityIpBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        findMany: {
+          args: Prisma.SecurityIpBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>[]
+        }
+        create: {
+          args: Prisma.SecurityIpBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        createMany: {
+          args: Prisma.SecurityIpBlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SecurityIpBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>[]
+        }
+        delete: {
+          args: Prisma.SecurityIpBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        update: {
+          args: Prisma.SecurityIpBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.SecurityIpBlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SecurityIpBlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SecurityIpBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.SecurityIpBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityIpBlockPayload>
+        }
+        aggregate: {
+          args: Prisma.SecurityIpBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSecurityIpBlock>
+        }
+        groupBy: {
+          args: Prisma.SecurityIpBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityIpBlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SecurityIpBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityIpBlockCountAggregateOutputType> | number
+        }
+      }
+    }
+    SecurityEvent: {
+      payload: Prisma.$SecurityEventPayload<ExtArgs>
+      fields: Prisma.SecurityEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SecurityEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SecurityEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SecurityEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SecurityEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        findMany: {
+          args: Prisma.SecurityEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+        }
+        create: {
+          args: Prisma.SecurityEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        createMany: {
+          args: Prisma.SecurityEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SecurityEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SecurityEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        update: {
+          args: Prisma.SecurityEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SecurityEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SecurityEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SecurityEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SecurityEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SecurityEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSecurityEvent>
+        }
+        groupBy: {
+          args: Prisma.SecurityEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SecurityEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SecurityEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    EdgeFlag: {
+      payload: Prisma.$EdgeFlagPayload<ExtArgs>
+      fields: Prisma.EdgeFlagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EdgeFlagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EdgeFlagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        findFirst: {
+          args: Prisma.EdgeFlagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EdgeFlagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        findMany: {
+          args: Prisma.EdgeFlagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>[]
+        }
+        create: {
+          args: Prisma.EdgeFlagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        createMany: {
+          args: Prisma.EdgeFlagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EdgeFlagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>[]
+        }
+        delete: {
+          args: Prisma.EdgeFlagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        update: {
+          args: Prisma.EdgeFlagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        deleteMany: {
+          args: Prisma.EdgeFlagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EdgeFlagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EdgeFlagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>[]
+        }
+        upsert: {
+          args: Prisma.EdgeFlagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EdgeFlagPayload>
+        }
+        aggregate: {
+          args: Prisma.EdgeFlagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEdgeFlag>
+        }
+        groupBy: {
+          args: Prisma.EdgeFlagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EdgeFlagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EdgeFlagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EdgeFlagCountAggregateOutputType> | number
+        }
+      }
+    }
+    BackupArchiveRecord: {
+      payload: Prisma.$BackupArchiveRecordPayload<ExtArgs>
+      fields: Prisma.BackupArchiveRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BackupArchiveRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BackupArchiveRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.BackupArchiveRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BackupArchiveRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        findMany: {
+          args: Prisma.BackupArchiveRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>[]
+        }
+        create: {
+          args: Prisma.BackupArchiveRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        createMany: {
+          args: Prisma.BackupArchiveRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BackupArchiveRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.BackupArchiveRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        update: {
+          args: Prisma.BackupArchiveRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.BackupArchiveRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BackupArchiveRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BackupArchiveRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.BackupArchiveRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BackupArchiveRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.BackupArchiveRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBackupArchiveRecord>
+        }
+        groupBy: {
+          args: Prisma.BackupArchiveRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BackupArchiveRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BackupArchiveRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BackupArchiveRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    RestoreDrillRun: {
+      payload: Prisma.$RestoreDrillRunPayload<ExtArgs>
+      fields: Prisma.RestoreDrillRunFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RestoreDrillRunFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RestoreDrillRunFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        findFirst: {
+          args: Prisma.RestoreDrillRunFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RestoreDrillRunFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        findMany: {
+          args: Prisma.RestoreDrillRunFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>[]
+        }
+        create: {
+          args: Prisma.RestoreDrillRunCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        createMany: {
+          args: Prisma.RestoreDrillRunCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RestoreDrillRunCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>[]
+        }
+        delete: {
+          args: Prisma.RestoreDrillRunDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        update: {
+          args: Prisma.RestoreDrillRunUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        deleteMany: {
+          args: Prisma.RestoreDrillRunDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RestoreDrillRunUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RestoreDrillRunUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>[]
+        }
+        upsert: {
+          args: Prisma.RestoreDrillRunUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RestoreDrillRunPayload>
+        }
+        aggregate: {
+          args: Prisma.RestoreDrillRunAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRestoreDrillRun>
+        }
+        groupBy: {
+          args: Prisma.RestoreDrillRunGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RestoreDrillRunGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RestoreDrillRunCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RestoreDrillRunCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -8592,6 +8967,8 @@ export const AuditLogScalarFieldEnum = {
   beforeJson: 'beforeJson',
   afterJson: 'afterJson',
   ipAddress: 'ipAddress',
+  requestId: 'requestId',
+  countryCode: 'countryCode',
   createdAt: 'createdAt'
 } as const
 
@@ -10239,6 +10616,72 @@ export const BudgetOverrideLogScalarFieldEnum = {
 export type BudgetOverrideLogScalarFieldEnum = (typeof BudgetOverrideLogScalarFieldEnum)[keyof typeof BudgetOverrideLogScalarFieldEnum]
 
 
+export const SecurityIpBlockScalarFieldEnum = {
+  id: 'id',
+  ipAddress: 'ipAddress',
+  reason: 'reason',
+  blockedBy: 'blockedBy',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SecurityIpBlockScalarFieldEnum = (typeof SecurityIpBlockScalarFieldEnum)[keyof typeof SecurityIpBlockScalarFieldEnum]
+
+
+export const SecurityEventScalarFieldEnum = {
+  id: 'id',
+  eventType: 'eventType',
+  ipAddress: 'ipAddress',
+  countryCode: 'countryCode',
+  cfRay: 'cfRay',
+  actorId: 'actorId',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
+
+
+export const EdgeFlagScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EdgeFlagScalarFieldEnum = (typeof EdgeFlagScalarFieldEnum)[keyof typeof EdgeFlagScalarFieldEnum]
+
+
+export const BackupArchiveRecordScalarFieldEnum = {
+  id: 'id',
+  r2Key: 'r2Key',
+  sha256: 'sha256',
+  sizeBytes: 'sizeBytes',
+  status: 'status',
+  encryption: 'encryption',
+  source: 'source',
+  detail: 'detail',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BackupArchiveRecordScalarFieldEnum = (typeof BackupArchiveRecordScalarFieldEnum)[keyof typeof BackupArchiveRecordScalarFieldEnum]
+
+
+export const RestoreDrillRunScalarFieldEnum = {
+  id: 'id',
+  backupId: 'backupId',
+  r2Key: 'r2Key',
+  status: 'status',
+  detail: 'detail',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RestoreDrillRunScalarFieldEnum = (typeof RestoreDrillRunScalarFieldEnum)[keyof typeof RestoreDrillRunScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -11435,6 +11878,20 @@ export type ListEnumExecutiveTargetPlanStatusFieldRefInput<$PrismaModel> = Field
 
 
 /**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -11698,6 +12155,11 @@ export type GlobalOmitConfig = {
   budgetOperationalDriver?: Prisma.BudgetOperationalDriverOmit
   budgetVirement?: Prisma.BudgetVirementOmit
   budgetOverrideLog?: Prisma.BudgetOverrideLogOmit
+  securityIpBlock?: Prisma.SecurityIpBlockOmit
+  securityEvent?: Prisma.SecurityEventOmit
+  edgeFlag?: Prisma.EdgeFlagOmit
+  backupArchiveRecord?: Prisma.BackupArchiveRecordOmit
+  restoreDrillRun?: Prisma.RestoreDrillRunOmit
 }
 
 /* Types for Logging */

@@ -1,3 +1,4 @@
+import { getRequestAttribution } from '@/lib/request-ip';
 import { NextResponse } from 'next/server';
 
 import { writeAudit } from '@/lib/audit';
@@ -89,7 +90,9 @@ export async function POST(request: Request, context: { params: Promise<{ type: 
         sha256: result.sha256,
         bytes: result.bytes,
       },
-      ipAddress: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null,
+      ipAddress: getRequestAttribution(request.headers).ipAddress,
+      requestId: getRequestAttribution(request.headers).requestId,
+      countryCode: getRequestAttribution(request.headers).countryCode,
     });
   } catch (error) {
     console.warn('[documents] snapshot created but audit write failed', error);

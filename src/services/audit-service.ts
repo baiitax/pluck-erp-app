@@ -39,6 +39,10 @@ export interface RecordAuditLogInput {
   after?: unknown;
   /** Optional request origin for network-level forensics. */
   ipAddress?: string | null;
+  /** Cloudflare Ray ID (cf-ray); stored as audit_logs.request_id. */
+  requestId?: string | null;
+  /** Client country (cf-ipcountry ISO-2); stored as audit_logs.country_code. */
+  countryCode?: string | null;
 }
 
 /**
@@ -65,6 +69,8 @@ export async function recordAuditLog(
       ...(beforeJson !== undefined ? { beforeJson } : {}),
       ...(afterJson !== undefined ? { afterJson } : {}),
       ...(entry.ipAddress ? { ipAddress: entry.ipAddress.slice(0, 64) } : {}),
+      ...(entry.requestId ? { requestId: entry.requestId.slice(0, 80) } : {}),
+      ...(entry.countryCode ? { countryCode: entry.countryCode.slice(0, 2).toUpperCase() } : {}),
     },
     select: { id: true, createdAt: true },
   });
@@ -88,6 +94,8 @@ export async function recordAuditLogMany(
     beforeJson: toJsonValue(entry.before) ?? undefined,
     afterJson: toJsonValue(entry.after) ?? undefined,
     ipAddress: entry.ipAddress ? entry.ipAddress.slice(0, 64) : null,
+    requestId: entry.requestId ? entry.requestId.slice(0, 80) : null,
+    countryCode: entry.countryCode ? entry.countryCode.slice(0, 2).toUpperCase() : null,
   }));
 
   const result = await tx.auditLog.createMany({ data: rows });

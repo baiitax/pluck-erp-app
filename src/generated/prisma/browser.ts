@@ -642,3 +642,28 @@ export type BudgetVirement = Prisma.BudgetVirementModel
  * under which enforcement mode, and whether a CFO override was granted.
  */
 export type BudgetOverrideLog = Prisma.BudgetOverrideLogModel
+/**
+ * Model SecurityIpBlock
+ * 
+ */
+export type SecurityIpBlock = Prisma.SecurityIpBlockModel
+/**
+ * Model SecurityEvent
+ * 
+ */
+export type SecurityEvent = Prisma.SecurityEventModel
+/**
+ * Model EdgeFlag
+ * 
+ */
+export type EdgeFlag = Prisma.EdgeFlagModel
+/**
+ * Model BackupArchiveRecord
+ * 
+ */
+export type BackupArchiveRecord = Prisma.BackupArchiveRecordModel
+/**
+ * Model RestoreDrillRun
+ * 
+ */
+export type RestoreDrillRun = Prisma.RestoreDrillRunModel

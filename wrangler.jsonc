@@ -1,31 +1,67 @@
 {
+  // ==========================================================================
+  //  PLUCK AGRO ERP — Cloudflare Workers (OpenNext) configuration
+  //  Build/deploy: `npm run deploy:cf` (opennextjs-cloudflare build + deploy)
+  //  Provisioning commands for every binding below are documented in
+  //  docs/CLOUDFLARE_MIGRATION_RUNBOOK.md. Secrets are NEVER declared here:
+  //  use `wrangler secret put <NAME>` (AUTH_SECRET, CRON_SECRET,
+  //  PLUCK_DATABASE_URL fallback, DIRECT_DATABASE_URL,
+  //  DOCUMENTS_ARCHIVE_SECRET, DB_SSL_CA).
+  // ==========================================================================
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pluck-erp",
-  // Routing/lifecycle Worker only. The Next.js app runs in the container below,
-  // so nothing here bundles application code.
-  "main": "cf/worker.ts",
-  "compatibility_date": "2026-11-16",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  "containers": [
+  // OpenNext static assets (public/ + .next/static) served by the ASSETS binding.
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  // Prisma 7's query compiler is a WASM module; workerd must import it as a
+  // compiled module (see docs/CLOUDFLARE.md §2 for the failure this avoids).
+  "rules": [
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"] }
+  ],
+  // PostgreSQL via Hyperdrive — caching MUST stay disabled so every
+  // SELECT ... FOR UPDATE and trigger read sees committed state
+  // (scripts/check-cloudflare-config.mjs fails the deploy otherwise).
+  // Create with:
+  //   wrangler hyperdrive create pluck-postgres \
+  //     --connection-string="$DIRECT_DATABASE_URL" --caching-disabled
+  // then replace the placeholder id below with the returned UUID.
+  "hyperdrive": [
     {
-      "class_name": "PluckApp",
-      "scheduling_policy": "durable_object",
-      "images": {
-        "base": { "dockerfile": "./Dockerfile" }
-      }
+      "binding": "HYPERDRIVE",
+      "id": "<REPLACE_WITH_HYPERDRIVE_ID>"
     }
   ],
-  "durable_objects": {
-    "bindings": [{ "name": "PLUCK_APP", "class_name": "PluckApp" }]
-  },
-  "exports": {
-    "PluckApp": { "type": "durable-object", "storage": "sqlite" }
-  },
-  // Nightly database keepalive, replacing the Vercel cron once Vercel is retired.
-  // cf/worker.ts#scheduled forwards it to /api/cron/keepalive with CRON_SECRET.
-  "triggers": { "crons": ["0 3 * * *"] },
-  // Non-secret runtime configuration handed to the container.
-  // Secrets (PLUCK_DATABASE_URL, AUTH_SECRET, …) are set with `wrangler secret put`.
+  // Documents, attachments and brand assets. This is the SAME physical
+  // bucket the pluck-documents Worker serves public snapshot links from
+  // (cf/wrangler.documents.jsonc), so snapshots written by the app through
+  // src/lib/storage/r2-storage.ts are immediately servable at /d/:token.
+  "r2_buckets": [
+    {
+      "binding": "ERP_STORAGE_BUCKET",
+      "bucket_name": "pluck-erp-documents"
+    },
+    {
+      "binding": "ERP_BACKUPS_BUCKET",
+      "bucket_name": "pluck-erp-backups"
+    }
+  ],
+  // Distributed edge-security state (IP quarantine mirrors, rate-limit
+  // reflections, maintenance freeze). PostgreSQL remains authoritative.
+  // Create with: wrangler kv namespace create ERP_SECURITY_KV
+  "kv_namespaces": [
+    {
+      "binding": "ERP_SECURITY_KV",
+      "id": "<REPLACE_WITH_ERP_SECURITY_KV_ID>"
+    }
+  ],
+  // Non-secret runtime configuration. DATABASE_URL is deliberately absent:
+  // in Workers the connection string comes from the HYPERDRIVE binding.
   "vars": {
     "NEXT_PUBLIC_FUNCTIONAL_CURRENCY": "NGN",
     "SESSION_TTL_SECONDS": "28800",

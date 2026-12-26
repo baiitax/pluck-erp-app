@@ -1,6 +1,8 @@
 import 'server-only';
 import { spawn } from 'node:child_process';
 
+import { isCloudflareRuntime } from '@/lib/cloudflare';
+
 // Deliberately bounded for serverless response limits. A failed or truncated
 // dump is never offered as a valid backup. Provision a dedicated backup service
 // for databases that do not fit these limits.
@@ -27,11 +29,16 @@ export function directDatabaseUrl(): string | undefined {
 }
 
 export function backupConfigured(): boolean {
+  // Workers cannot spawn pg_dump and have no writable disk: in the
+  // Cloudflare runtime backups run in the pg_dump container (or the GitHub
+  // workflow twin) and land encrypted in R2 — see /settings/database ledger.
+  if (isCloudflareRuntime()) return false;
   return process.env.ENABLE_DATABASE_BACKUP_DOWNLOAD === 'true' && !!directDatabaseUrl();
 }
 
 /** Return a complete custom-format pg_dump, or fail without returning bytes. */
 export async function createDatabaseBackup(): Promise<Buffer> {
+  if (isCloudflareRuntime()) throw new Error('BACKUP_RUNS_AS_CONTAINER');
   if (!backupConfigured()) throw new Error('BACKUP_NOT_CONFIGURED');
   const url = new URL(directDatabaseUrl()!);
   if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname || !url.username || !url.pathname.slice(1)) throw new Error('BACKUP_CONNECTION_INVALID');
@@ -41,13 +48,13 @@ export async function createDatabaseBackup(): Promise<Buffer> {
   for (const key of url.searchParams.keys()) {
     if (key !== 'sslmode') throw new Error('BACKUP_CONNECTION_OPTIONS_UNSUPPORTED');
   }
-  const env: NodeJS.ProcessEnv = {
+  const env = {
     NODE_ENV: process.env.NODE_ENV, PATH: process.env.PATH, HOME: process.env.HOME,
     PGHOST: url.hostname, PGPORT: url.port || '5432',
     PGUSER: decodeURIComponent(url.username), PGPASSWORD: decodeURIComponent(url.password),
     PGDATABASE: decodeURIComponent(url.pathname.slice(1)), PGSSLMODE: sslmode,
     PGCONNECT_TIMEOUT: '8',
-  };
+  } as unknown as NodeJS.ProcessEnv;
   return new Promise((resolve, reject) => {
     const child = spawn('pg_dump', ['--format=custom', '--no-owner', '--no-acl'], { env, stdio: ['ignore', 'pipe', 'pipe'], shell: false });
     const chunks: Buffer[] = [];

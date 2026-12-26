@@ -14,6 +14,8 @@
 
 import { db } from '@/lib/db';
 import { warmDatabase, type WarmupResult } from '@/lib/db-resilience';
+import { databaseRuntimeKind } from '@/lib/db';
+import { getCloudflareBindings } from '@/lib/cloudflare';
 
 export interface DatabaseHealth extends WarmupResult {
   checkedAt: string;
@@ -81,4 +83,87 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealth> {
       ...(typeof rawCode === 'string' ? { code: rawCode } : {}),
     };
   }
+}
+
+/**
+ * ============================================================================
+ *  EDGE DATABASE HEALTH — Hyperdrive-era diagnostics for /settings/database
+ * ----------------------------------------------------------------------------
+ *  Workers have no local disk and no `ops/.db-runtime.vault.enc` to read, so
+ *  connection health is proven against PostgreSQL itself: a `SELECT 1`
+ *  latency, connection/lock pressure, trigger presence and dead-tuple bloat.
+ *  Every probe is read-only, schema-qualified and individually fault-tolerant
+ *  (a missing probe degrades to null, never a page crash).
+ * ============================================================================
+ */
+
+export interface EdgeDatabaseHealth {
+  runtime: 'cloudflare-workers' | 'node';
+  hyperdriveBound: boolean;
+  /** SELECT 1 round-trip latency in ms, or null when unreachable. */
+  latencyMs: number | null;
+  checkedAt: string;
+  database?: string;
+  /** Rows visible in pg_stat_activity through the pooler (lower bound). */
+  visibleConnections: number | null;
+  /** Locks currently waiting to be granted. */
+  blockedLocks: number | null;
+  /** Active quarantined addresses (security_ip_blocks). */
+  quarantinedIps: number | null;
+  /** Critical PL/pgSQL triggers confirmed present. */
+  triggersPresent: string[];
+  /** Worst dead-tuple accumulations (table-bloat signal). */
+  bloatTop: Array<{ table: string; deadTuples: number }>;
+}
+
+async function probe<T>(sql: string): Promise<T | null> {
+  try {
+    const rows = await db.$queryRawUnsafe<T[]>(sql);
+    return rows[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getEdgeDatabaseHealth(): Promise<EdgeDatabaseHealth> {
+  const checkedAt = new Date().toISOString();
+  const warm = await warmDatabase(db as unknown as { $queryRawUnsafe: <T>(q: string, ...v: unknown[]) => Promise<T> });
+  const base: EdgeDatabaseHealth = {
+    runtime: databaseRuntimeKind(),
+    hyperdriveBound: Boolean(getCloudflareBindings()?.HYPERDRIVE),
+    latencyMs: warm.ok ? warm.latencyMs : null,
+    checkedAt,
+    visibleConnections: null,
+    blockedLocks: null,
+    quarantinedIps: null,
+    triggersPresent: [],
+    bloatTop: [],
+  };
+  if (!warm.ok) return base;
+
+  const [dbRow, connRow, lockRow, ipRow, triggerRows, bloatRows] = await Promise.all([
+    probe<{ database: string }>(`SELECT current_database() AS database`),
+    probe<{ n: string }>(`SELECT count(*)::text AS n FROM pg_stat_activity`),
+    probe<{ n: string }>(`SELECT count(*)::text AS n FROM pg_locks WHERE NOT granted`),
+    probe<{ n: string }>(`SELECT count(*)::text AS n FROM public.security_ip_blocks WHERE expires_at IS NULL OR expires_at > now()`),
+    db.$queryRawUnsafe<Array<{ trigger_name: string }>>(
+      `SELECT trigger_name FROM information_schema.triggers
+       WHERE trigger_schema = 'public'
+         AND trigger_name IN ('trg_audit_logs_immutable', 'trg_journal_lines_balanced')`,
+    ).catch(() => [] as Array<{ trigger_name: string }>),
+    db.$queryRawUnsafe<Array<{ relname: string; dead: string }>>(
+      `SELECT relname, n_dead_tup::text AS dead FROM pg_stat_user_tables
+       WHERE schemaname = 'public' ORDER BY n_dead_tup DESC LIMIT 5`,
+    ).catch(() => [] as Array<{ relname: string; dead: string }>),
+  ]);
+
+  return {
+    ...base,
+    database: dbRow?.database,
+    visibleConnections: connRow ? Number(connRow.n) : null,
+    blockedLocks: lockRow ? Number(lockRow.n) : null,
+    quarantinedIps: ipRow ? Number(ipRow.n) : null,
+    triggersPresent: (triggerRows ?? []).map((r) => r.trigger_name),
+    bloatTop: (bloatRows ?? []).map((r) => ({ table: r.relname, deadTuples: Number(r.dead) })),
+  };
 }

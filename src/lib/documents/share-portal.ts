@@ -26,6 +26,7 @@ import 'server-only';
  */
 
 import { writeAudit } from '@/lib/audit';
+import { edgeSecurityKv } from '@/services/technical/edge-security-kv';
 import { db } from '@/lib/db';
 import { findDoc } from '@/lib/documents/registry';
 import type { DocType } from '@/lib/documents/loaders';
@@ -221,6 +222,8 @@ export interface CreateShareInput {
   actorId: string;
   actorRole: Role;
   ipAddress?: string | null;
+  requestId?: string | null;
+  countryCode?: string | null;
 }
 
 export type CreateShareOutcome =
@@ -287,6 +290,8 @@ export async function createShareLink(input: CreateShareInput): Promise<CreateSh
             expiresAt: expiresAt ? expiresAt.toISOString() : null,
           },
           ipAddress: input.ipAddress ?? null,
+          requestId: input.requestId ?? null,
+          countryCode: input.countryCode ?? null,
         });
         return row;
       });
@@ -368,6 +373,17 @@ export async function resolveShareLink(token: string, now = new Date()): Promise
     if (pinLocked(tokenHash, now.getTime())) {
       return { state: 'PIN_LOCKED', link, retryAfterSeconds: pinLockSecondsRemaining(tokenHash, now.getTime()) };
     }
+    // Distributed lockout (KV mirror + PG counters): a 5-strike lock earned
+    // on any isolate/edge location applies here too. Fail-open to the sync
+    // limiter if the store is unreachable.
+    try {
+      const distributed = await edgeSecurityKv.checkPinLockout(tokenHash);
+      if (distributed.locked) {
+        return { state: 'PIN_LOCKED', link, retryAfterSeconds: Math.max(distributed.retryAfterSeconds, 1) };
+      }
+    } catch {
+      /* sync limiter above remains authoritative for grants */
+    }
     return { state: 'PIN_REQUIRED', link };
   }
   return { state: 'ACTIVE', link };
@@ -385,11 +401,17 @@ export async function unlockShare(
   const matched = await verifySharePin(pin, row.pinCodeHash);
   if (matched) {
     clearFailedPins(tokenHash);
+    await edgeSecurityKv.clearPinFailures(tokenHash).catch(() => undefined);
     return { ok: true };
   }
-  // Record the failure against the limiter and audit it.
+  // Record the failure against BOTH limiters (in-isolate sync + distributed
+  // KV/PG) and audit it. Either one locking is enough to lock.
   const { recordFailedPin } = await import('@/lib/documents/share-token');
-  const result = recordFailedPin(tokenHash);
+  const syncResult = recordFailedPin(tokenHash);
+  const distributed = await edgeSecurityKv.recordPinFailure(tokenHash).catch(() => null);
+  const result = distributed
+    ? { locked: syncResult.locked || distributed.locked, remaining: Math.min(syncResult.remaining, distributed.remaining) }
+    : syncResult;
   try {
     await writeAudit(db, {
       actorId: null,
@@ -419,6 +441,8 @@ export async function revokeShareLink(input: {
   actorId: string;
   actorRole: Role;
   ipAddress?: string | null;
+  requestId?: string | null;
+  countryCode?: string | null;
 }): Promise<{ ok: boolean; error?: string }> {
   const row = await db.sharedDocumentLink.findUnique({ where: { id: input.id }, select: { id: true, shareRef: true, documentKind: true, sourceEntityId: true, revokedAt: true } });
   if (!row) return { ok: false, error: 'NOT_FOUND' };

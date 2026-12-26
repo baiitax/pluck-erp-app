@@ -71,9 +71,10 @@ export async function verifySharePin(pin: string, hash: string): Promise<boolean
 
 /**
  * Failed-PIN rate limiter. 5 wrong attempts on one token ⇒ locked for
- * `LOCK_MS` (15 minutes). Process-local by design: the share portal is a
- * single-region Node runtime and a lock that reset on deploy is preferable to
- * a schema table for the same job. Keys are the token HASH, never the token.
+ * `LOCK_MS` (15 minutes). This in-process limiter is the L1 tier: share-portal
+ * ALSO records every failure into edge-security-kv (PG counters + KV mirror),
+ * which is authoritative across Worker isolates/edge locations. Keys are the
+ * token HASH, never the token.
  */
 export const PIN_MAX_ATTEMPTS = 5;
 export const PIN_LOCK_MS = 15 * 60 * 1000;

@@ -3,8 +3,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // A self-contained server bundle for the Cloudflare container image
-  // (.next/standalone/server.js). Vercel ignores this and builds as usual.
+  // OpenNext (@opennextjs/cloudflare) reads the standard Next build output;
+  // 'standalone' is kept so `next start` parity is preserved for local
+  // container-style runs and the traced files below remain available.
   output: 'standalone',
   outputFileTracingIncludes: {
     // Prisma reads its generated client from disk at runtime; keep it in the
@@ -35,11 +36,11 @@ const nextConfig: NextConfig = {
     const cspFor = (frameAncestors: string) =>
       [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.vercel-insights.com",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https:",
         "font-src 'self' data:",
-        "connect-src 'self' https://*.vercel-insights.com",
+        "connect-src 'self'",
         "worker-src 'self' blob:",
         `frame-ancestors ${frameAncestors}`,
         "base-uri 'self'",
@@ -50,7 +51,8 @@ const nextConfig: NextConfig = {
 
     const base = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
-      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+      { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
       { key: 'X-DNS-Prefetch-Control', value: 'off' },
@@ -63,7 +65,7 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'Content-Security-Policy', value: cspFor("'none'") },
-          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           ...base,
         ],
       },
@@ -77,8 +79,28 @@ const nextConfig: NextConfig = {
           ...base,
         ],
       },
+      {
+        // Public share portal + report exports must never be indexed or
+        // leak referrers (tokens travel in the URL path).
+        source: '/share/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+      {
+        source: '/api/reports/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
     ];
   },
+  // Node drivers are bundled by OpenNext's Worker pass rather than webpack.
+  // pg + the Prisma adapter must stay importable from the request-scoped
+  // Hyperdrive pool in src/lib/db.ts inside workerd (nodejs_compat).
+  serverExternalPackages: ['pg', '@prisma/adapter-pg', '@prisma/client'],
   experimental: {
     // Server Actions payload ceiling for uploaded shipping documents (5 MB).
     serverActions: {

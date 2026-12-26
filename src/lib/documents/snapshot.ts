@@ -16,6 +16,7 @@
 
 import type { DocType } from '@/lib/documents/loaders';
 import { renderDocumentHtml } from '@/lib/documents/render-html';
+import { putObject, storageBackendKind } from '@/lib/storage/r2-storage';
 
 const MAX_SNAPSHOT_BYTES = 8 * 1024 * 1024;
 const FAILSAFE_MARKERS = ['DATA UNAVAILABLE', 'SOURCE QUERY FAILED'];
@@ -25,7 +26,22 @@ export type SnapshotOutcome =
   | { ok: false; error: string; status: number };
 
 export function snapshotConfigured(): boolean {
-  return Boolean(process.env.DOCUMENTS_WORKER_URL?.trim() && process.env.DOCUMENTS_ARCHIVE_SECRET?.trim());
+  // Direct R2 write (Cloudflare Workers runtime) OR the documents-Worker
+  // HTTP path (Node runtime). Both land in the same physical bucket, so a
+  // snapshot written either way is served by GET /d/:token on that Worker.
+  return (
+    storageBackendKind() === 'r2' ||
+    Boolean(process.env.DOCUMENTS_WORKER_URL?.trim() && process.env.DOCUMENTS_ARCHIVE_SECRET?.trim())
+  );
+}
+
+const TOKEN_ALPHABET = 'abcdefghijkmnopqrstuvwxyz23456789'; // no 0/1/l/o ambiguity
+
+/** Same token shape the pluck-documents Worker mints (26 chars). */
+function newSnapshotToken(): string {
+  const bytes = new Uint8Array(26);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => TOKEN_ALPHABET[b % TOKEN_ALPHABET.length]).join('');
 }
 
 /**
@@ -41,7 +57,8 @@ export async function createDocumentSnapshot(input: {
 }): Promise<SnapshotOutcome> {
   const workerUrl = process.env.DOCUMENTS_WORKER_URL?.trim();
   const secret = process.env.DOCUMENTS_ARCHIVE_SECRET?.trim();
-  if (!workerUrl || !secret) {
+  const directR2 = storageBackendKind() === 'r2';
+  if (!directR2 && !(workerUrl && secret)) {
     return { ok: false, error: 'SNAPSHOTS_NOT_CONFIGURED', status: 503 };
   }
 
@@ -59,10 +76,31 @@ export async function createDocumentSnapshot(input: {
   const bytes = Buffer.byteLength(selfContained, 'utf8');
   if (bytes > MAX_SNAPSHOT_BYTES) return { ok: false, error: 'SNAPSHOT_TOO_LARGE', status: 413 };
 
+  // Cloudflare path: write straight into R2 via the unified storage layer.
+  // The pluck-documents Worker serves the same key at /d/:token, so the
+  // public link shape is unchanged; without a Worker URL we fall back to
+  // the authenticated in-app gateway.
+  if (directR2) {
+    const token = newSnapshotToken();
+    const info = await putObject(`documents/${token}.html`, selfContained, {
+      contentType: 'text/html; charset=utf-8',
+      uploadedBy: input.archivedBy,
+      entityType: input.type,
+    });
+    return {
+      ok: true,
+      url: workerUrl ? `${workerUrl.replace(/\/$/, '')}/d/${token}` : `${input.origin}/api/files/documents/${token}.html`,
+      token,
+      sha256: info.metadata.sha256 ?? '',
+      bytes: info.size,
+      createdAt: info.uploadedAt ?? new Date().toISOString(),
+    };
+  }
+
   const query = new URLSearchParams({ type: input.type, ref: input.id, title: input.title, by: input.archivedBy });
   const response = await fetch(`${workerUrl.replace(/\/$/, '')}/_internal/documents?${query}`, {
     method: 'POST',
-    headers: { 'x-archive-secret': secret, 'content-type': 'text/html; charset=utf-8' },
+    headers: { 'x-archive-secret': secret ?? '', 'content-type': 'text/html; charset=utf-8' },
     body: selfContained,
   });
 

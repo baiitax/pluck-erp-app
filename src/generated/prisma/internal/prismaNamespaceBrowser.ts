@@ -150,7 +150,12 @@ export const ModelName = {
   ExecutiveKpiTargetRevision: 'ExecutiveKpiTargetRevision',
   BudgetOperationalDriver: 'BudgetOperationalDriver',
   BudgetVirement: 'BudgetVirement',
-  BudgetOverrideLog: 'BudgetOverrideLog'
+  BudgetOverrideLog: 'BudgetOverrideLog',
+  SecurityIpBlock: 'SecurityIpBlock',
+  SecurityEvent: 'SecurityEvent',
+  EdgeFlag: 'EdgeFlag',
+  BackupArchiveRecord: 'BackupArchiveRecord',
+  RestoreDrillRun: 'RestoreDrillRun'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -806,6 +811,8 @@ export const AuditLogScalarFieldEnum = {
   beforeJson: 'beforeJson',
   afterJson: 'afterJson',
   ipAddress: 'ipAddress',
+  requestId: 'requestId',
+  countryCode: 'countryCode',
   createdAt: 'createdAt'
 } as const
 
@@ -2451,6 +2458,72 @@ export const BudgetOverrideLogScalarFieldEnum = {
 } as const
 
 export type BudgetOverrideLogScalarFieldEnum = (typeof BudgetOverrideLogScalarFieldEnum)[keyof typeof BudgetOverrideLogScalarFieldEnum]
+
+
+export const SecurityIpBlockScalarFieldEnum = {
+  id: 'id',
+  ipAddress: 'ipAddress',
+  reason: 'reason',
+  blockedBy: 'blockedBy',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SecurityIpBlockScalarFieldEnum = (typeof SecurityIpBlockScalarFieldEnum)[keyof typeof SecurityIpBlockScalarFieldEnum]
+
+
+export const SecurityEventScalarFieldEnum = {
+  id: 'id',
+  eventType: 'eventType',
+  ipAddress: 'ipAddress',
+  countryCode: 'countryCode',
+  cfRay: 'cfRay',
+  actorId: 'actorId',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
+
+
+export const EdgeFlagScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EdgeFlagScalarFieldEnum = (typeof EdgeFlagScalarFieldEnum)[keyof typeof EdgeFlagScalarFieldEnum]
+
+
+export const BackupArchiveRecordScalarFieldEnum = {
+  id: 'id',
+  r2Key: 'r2Key',
+  sha256: 'sha256',
+  sizeBytes: 'sizeBytes',
+  status: 'status',
+  encryption: 'encryption',
+  source: 'source',
+  detail: 'detail',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BackupArchiveRecordScalarFieldEnum = (typeof BackupArchiveRecordScalarFieldEnum)[keyof typeof BackupArchiveRecordScalarFieldEnum]
+
+
+export const RestoreDrillRunScalarFieldEnum = {
+  id: 'id',
+  backupId: 'backupId',
+  r2Key: 'r2Key',
+  status: 'status',
+  detail: 'detail',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RestoreDrillRunScalarFieldEnum = (typeof RestoreDrillRunScalarFieldEnum)[keyof typeof RestoreDrillRunScalarFieldEnum]
 
 
 export const SortOrder = {

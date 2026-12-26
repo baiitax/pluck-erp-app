@@ -3,10 +3,12 @@
  *  RATE LIMITING — fixed-window counters held in the Postgres we already have
  *  ---------------------------------------------------------------------------
  *  The login action had no throttle of any kind: 12 wrong passwords in a row
- *  were accepted, each answered with the same generic error. Vercel's edge is
- *  not a WAF here and the app is serverless, so an in-process counter would
- *  reset on every cold start. This module keeps the counter in `public` —
- *  the same database every instance already talks to, using the same pool.
+ *  were accepted, each answered with the same generic error. Workers are
+ *  stateless across isolates, so an in-process counter would reset on every
+ *  cold start and differ per edge location. This module keeps the counter in
+ *  `public` — the same database every isolate already talks to (through
+ *  Hyperdrive on Cloudflare). edge-security-kv mirrors these counters into
+ *  Cloudflare KV for read-mostly peeks; PostgreSQL stays authoritative.
  *
  *  Model: fixed window per (scope, key). `hit()` increments and returns the
  *  count; `peek()` reads without incrementing. Callers decide the policy.
@@ -24,6 +26,7 @@
  */
 
 import { db } from '@/lib/db';
+import { getClientIp } from '@/lib/request-ip';
 
 export interface RateLimitResult {
   /** FALSE → the caller is over the limit. */
@@ -140,9 +143,11 @@ export const LOGIN_LIMITS = {
   ip: { limit: 30, windowSeconds: 15 * 60 },
 } as const;
 
-/** Best-effort client address from the platform's forwarded headers. */
+/**
+ * Authoritative client address. On Cloudflare this is `CF-Connecting-IP`
+ * (set by Cloudflare, unforgeable through the zone); forwarded headers are
+ * honoured only in local development. See @/lib/request-ip.
+ */
 export function clientAddress(headers: Headers): string {
-  const forwarded = headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0]!.trim();
-  return headers.get('x-real-ip') ?? headers.get('cf-connecting-ip') ?? 'unknown';
+  return getClientIp(headers);
 }

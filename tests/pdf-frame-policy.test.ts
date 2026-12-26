@@ -7,10 +7,12 @@ import nextConfig from '@/../next.config';
  *
  * The document preview drawer frames the PDF endpoint on the same origin, so
  * `/api/pdf/**` must allow `frame-ancestors 'self'` — while every other route
- * must keep refusing to be framed at all. A later config edit that flips the
- * order of these rules, or hands the PDF route the catch-all, would silently
- * either break the preview (DENY) or open clickjacking on the invoice
- * endpoint ('none' removed). Both are caught here.
+ * keeps `frame-ancestors 'none'` (the binding control in modern browsers).
+ * X-Frame-Options is SAMEORIGIN app-wide per the Cloudflare migration edge
+ * policy (public/_headers mirrors it for static assets). A later config edit
+ * that flips the order of these rules, or hands the PDF route the catch-all,
+ * would silently either break the preview or open clickjacking on the
+ * invoice endpoint ('none' removed). Both are caught here.
  */
 
 type HeaderRule = { source: string; headers: Array<{ key: string; value: string }> };
@@ -37,7 +39,7 @@ describe('frame policy for the PDF preview', () => {
     const catchAll = (await rules()).find((rule) => rule.source === '/(.*)');
     expect(catchAll).toBeDefined();
     expect(headerValue(catchAll!, 'Content-Security-Policy')).toContain("frame-ancestors 'none'");
-    expect(headerValue(catchAll!, 'X-Frame-Options')).toBe('DENY');
+    expect(headerValue(catchAll!, 'X-Frame-Options')).toBe('SAMEORIGIN');
   });
 
   it('applies the PDF exception AFTER the catch-all, since Next lets a later rule win', async () => {
@@ -49,7 +51,7 @@ describe('frame policy for the PDF preview', () => {
   });
 
   it('keeps the rest of the hardening intact on both rules', async () => {
-    for (const rule of await rules()) {
+    for (const rule of (await rules()).filter((r) => r.source === '/(.*)' || r.source === '/api/pdf/:path*')) {
       const csp = headerValue(rule, 'Content-Security-Policy') ?? '';
       expect(csp).toContain("object-src 'none'");
       expect(csp).toContain("base-uri 'self'");

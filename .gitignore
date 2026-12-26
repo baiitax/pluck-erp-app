@@ -42,3 +42,5 @@ docs/manuals/
 # Supabase's Root 2021 CA is a public trust anchor, not a secret — the PEM is
 # supplied through DB_SSL_CA at deploy time, so no copy is tracked in the repo.
 certs/
+.local-r2-dev/
+.dev.vars.*

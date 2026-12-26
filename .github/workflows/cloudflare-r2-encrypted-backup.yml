@@ -1,0 +1,58 @@
+# ============================================================================
+#  Encrypted PostgreSQL backup -> Cloudflare R2 (Option B: GitHub Actions)
+# ----------------------------------------------------------------------------
+#  Runs the IDENTICAL ops/cloudflare-backup-container/backup.sh as the
+#  Cloudflare Container path: pg_dump -> TOC-filtered restore verification ->
+#  age encryption -> upload `.dump.age` + `.sha256` to ERP_BACKUPS_BUCKET ->
+#  BackupArchiveRecord / RestoreDrillRun rows in PostgreSQL.
+#
+#  Ready-to-enable: scheduled runs stay dormant until the repository variable
+#  CF_BACKUP_ENABLED=true is set together with:
+#    secrets: DIRECT_DATABASE_URL, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
+#             R2_ENDPOINT (https://<account>.r2.cloudflarestorage.com),
+#             RESTORE_CHECK_DATABASE_URL (optional scratch DB)
+#    vars:    CF_BACKUP_ENABLED=true, AGE_RECIPIENT=age1…
+# ============================================================================
+name: Encrypted Postgres backup to Cloudflare R2
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-r2-encrypted-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: vars.CF_BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pg_dump 17, age and rclone
+        run: |
+          sudo apt-get update
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          sudo sh -c 'echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17 age rclone
+          pg_dump --version
+
+      - name: Dump, verify, encrypt and upload to R2
+        env:
+          DIRECT_DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+          AGE_RECIPIENT: ${{ vars.AGE_RECIPIENT }}
+          RESTORE_CHECK_DATABASE_URL: ${{ secrets.RESTORE_CHECK_DATABASE_URL }}
+          BACKUP_SOURCE: github-actions
+          RCLONE_REMOTE: r2:pluck-erp-backups
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          RCLONE_CONFIG_R2_ACL: private
+        run: bash ops/cloudflare-backup-container/backup.sh

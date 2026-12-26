@@ -1,0 +1,17 @@
+# Cloudflare edge headers for static assets (SSR responses get the same
+# policy from next.config.ts `headers()`). Paths use Cloudflare _headers
+# glob syntax; keep in sync with next.config.ts.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: no-referrer
+
+/share/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+
+/api/reports/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer

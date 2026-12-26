@@ -24,6 +24,7 @@
  * ============================================================================
  */
 
+import { getRequestAttribution } from '@/lib/request-ip';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { z } from 'zod';
@@ -88,9 +89,8 @@ function dayOf(iso: string): Date {
 
 async function requestIp(): Promise<string | null> {
   try {
-    const h = await headers();
-    const forwarded = h.get('x-forwarded-for');
-    return (forwarded ? forwarded.split(',')[0]?.trim() : h.get('x-real-ip')) ?? null;
+    const attribution = getRequestAttribution(await headers());
+    return attribution.ipAddress === 'unknown' ? null : attribution.ipAddress;
   } catch {
     return null;
   }

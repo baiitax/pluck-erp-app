@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { getCurrentUser } from '@/lib/auth';
 import { sameOrigin } from '@/lib/request-origin';
+import { getRequestAttribution } from '@/lib/request-ip';
 import {
   createShareLink,
   revokeShareLink,
@@ -69,7 +70,9 @@ export async function POST(request: Request): Promise<Response> {
     pin: data.pin || null,
     actorId: user.userId,
     actorRole: user.role,
-    ipAddress: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null,
+    ipAddress: getRequestAttribution(request.headers).ipAddress,
+    requestId: getRequestAttribution(request.headers).requestId,
+    countryCode: getRequestAttribution(request.headers).countryCode,
   });
   if (!outcome.ok) return NextResponse.json({ ok: false, error: outcome.error }, { status: outcome.status });
 
@@ -104,7 +107,9 @@ export async function DELETE(request: Request): Promise<Response> {
     id,
     actorId: user.userId,
     actorRole: user.role,
-    ipAddress: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null,
+    ipAddress: getRequestAttribution(request.headers).ipAddress,
+    requestId: getRequestAttribution(request.headers).requestId,
+    countryCode: getRequestAttribution(request.headers).countryCode,
   });
   if (!result.ok) return NextResponse.json({ ok: false, error: result.error ?? 'REVOKE_FAILED' }, { status: 404 });
   return NextResponse.json({ ok: true });

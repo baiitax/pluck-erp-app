@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 
 import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from 'pg';
 
 import { PrismaClient } from '@/generated/prisma/client';
 import { explicitPgTlsMode, toTransactionPooler } from '@/lib/database-url';
 import { RETRYABLE_READ_OPERATIONS, withDbRetry } from '@/lib/db-resilience';
+import { getCloudflareContextSafe, type CloudflareContextLike } from '@/lib/cloudflare';
 
 /**
  * Prisma client singleton for Next.js App Router.
@@ -60,7 +62,10 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 /** Vercel sets `VERCEL=1` in every Function. */
-const isServerless = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined;
+const isServerless =
+  process.env.VERCEL === '1' ||
+  process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined ||
+  process.env.CLOUDFLARE_WORKERS === '1';
 
 
 /**
@@ -89,7 +94,7 @@ function pgSslOption(connectionString: string): boolean | { rejectUnauthorized: 
 
   // PEM may be given inline (Vercel: no filesystem guarantee) or as a path
   // (local development, Docker image).
-  let ca = process.env.DB_SSL_CA?.replace(/\\n/g, '\n').trim();
+  let ca: string | undefined = process.env.DB_SSL_CA?.replace(/\\n/g, '\n').trim();
   if (ca && !ca.includes('BEGIN CERTIFICATE')) {
     try {
       ca = fs.readFileSync(ca, 'utf8');
@@ -223,6 +228,119 @@ function createPrismaClient(): PrismaClient {
 }
 
 /**
+ * ============================================================================
+ *  CLOUDFLARE WORKERS — REQUEST-SCOPED CLIENT (OpenNext + Hyperdrive)
+ * ----------------------------------------------------------------------------
+ *  workerd isolates are long-lived and shared across requests, but an open
+ *  TCP socket / pg Pool must never be: a pool created for request A and
+ *  reused by request B leaks sessions, transaction state and credentials
+ *  across tenants of the same isolate. So on Workers:
+ *
+ *    • the connection string comes from the Hyperdrive binding
+ *      (`env.HYPERDRIVE.connectionString`, caching disabled at provisioning
+ *      so SELECT … FOR UPDATE always sees committed state), falling back to
+ *      PLUCK_DATABASE_URL ?? DATABASE_URL for `wrangler dev` without one;
+ *    • each request gets its own `Pool({ max: 1, idleTimeoutMillis: 5000,
+ *      connectionTimeoutMillis: 10000 })` wrapped in `PrismaPg`, because an
+ *      isolate may handle many concurrent requests and Hyperdrive already
+ *      multiplexes origins efficiently (one connection per request);
+ *    • the client is cached in a WeakMap keyed by the OpenNext request
+ *      context object — that context is minted per request and stored in
+ *      AsyncLocalStorage by @opennextjs/cloudflare, so the cache entry dies
+ *      with the request. NOTHING is written to globalThis on this path;
+ *    • the pool is ended when it has been idle for 2s (timer reset on every
+ *      acquire, so an open transaction is never cut), and the end is
+ *      registered with `ctx.waitUntil(pool.end())` so the platform does not
+ *      freeze the isolate mid-teardown. If a later query arrives after the
+ *      pool ended (long-running render between queries), a fresh pool/client
+ *      is created transparently.
+ *
+ *  Hyperdrive keeps 100% of PostgreSQL semantics — row locks, triggers,
+ *  pgcrypto, btree_gist — because the Worker still talks real PostgreSQL;
+ *  only the connection establishment is accelerated. `caching: disabled`
+ *  is enforced by scripts/check-cloudflare-config.mjs at deploy time.
+ * ============================================================================
+ */
+interface RequestClientEntry {
+  client: PrismaClient;
+  pool: Pool;
+  ended: boolean;
+  endTimer: ReturnType<typeof setTimeout> | null;
+  resolveEnd: () => void;
+}
+
+const requestClients = new WeakMap<object, RequestClientEntry>();
+
+function requestScopedClient(cf: CloudflareContextLike): PrismaClient {
+  const key = cf as unknown as object;
+  const existing = requestClients.get(key);
+  if (existing && !existing.ended) return existing.client;
+
+  const connectionString =
+    cf.env.HYPERDRIVE?.connectionString ??
+    process.env.PLUCK_DATABASE_URL?.trim() ??
+    process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error(
+      '[pluck-agro/db] Cloudflare runtime has no HYPERDRIVE connectionString and DATABASE_URL is not set. ' +
+        'Create the Hyperdrive binding (see docs/CLOUDFLARE_MIGRATION_RUNBOOK.md) or set DATABASE_URL.',
+    );
+  }
+
+  const pool = new Pool({
+    connectionString: explicitPgTlsMode(connectionString),
+    max: 1,
+    idleTimeoutMillis: 5000,
+    connectionTimeoutMillis: 10000,
+  });
+  const adapter = new PrismaPg(pool);
+  const client = withReadRetry(
+    new PrismaClient({
+      adapter,
+      log: process.env.DB_LOG_QUERIES === '1' ? ['query', 'warn', 'error'] : ['error'],
+    }),
+  );
+
+  let resolveEnd: () => void = () => undefined;
+  const endPromise = new Promise<unknown>((resolve) => {
+    resolveEnd = () => resolve(undefined);
+  });
+
+  const entry: RequestClientEntry = { client, pool, ended: false, endTimer: null, resolveEnd };
+  const scheduleEnd = (delayMs: number) => {
+    if (entry.endTimer) clearTimeout(entry.endTimer);
+    entry.endTimer = setTimeout(() => {
+      entry.ended = true;
+      void pool
+        .end()
+        .catch(() => undefined)
+        .finally(() => entry.resolveEnd());
+    }, delayMs);
+    if (typeof entry.endTimer.unref === 'function') entry.endTimer.unref();
+  };
+  pool.on('acquire', () => {
+    if (entry.endTimer) clearTimeout(entry.endTimer);
+  });
+  pool.on('release', () => scheduleEnd(2_000));
+  scheduleEnd(30_000); // pool created but never queried
+
+  // Let the platform keep the isolate alive until teardown settles.
+  try {
+    cf.ctx?.waitUntil?.(endPromise);
+  } catch {
+    /* waitUntil is best-effort; idle timers still end the pool */
+  }
+
+  requestClients.set(key, entry);
+  return client;
+}
+
+/** Which database runtime this process is using (health pages, diagnostics). */
+export function databaseRuntimeKind(): 'cloudflare-workers' | 'node' {
+  return getCloudflareContextSafe() ? 'cloudflare-workers' : 'node';
+}
+
+/**
  * Every read survives a dropped connection.
  *
  * The extension intercepts model reads and read-only raw SQL and replays them
@@ -271,6 +389,9 @@ function lazyClient(): PrismaClient {
   let client: PrismaClient | undefined;
 
   const resolve = (): PrismaClient => {
+    // Cloudflare Workers: strictly per-request client (never globalThis).
+    const cf = getCloudflareContextSafe();
+    if (cf) return requestScopedClient(cf);
     if (client) return client;
     client = globalForPrisma.prisma ?? withReadRetry(createPrismaClient());
     if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = client;

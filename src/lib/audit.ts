@@ -19,6 +19,10 @@ export interface AuditEntryInput {
   after?: unknown;
   /** Request origin, when the caller can supply it (stock overrides record it). */
   ipAddress?: string | null;
+  /** Cloudflare Ray ID (cf-ray) for cross-system correlation, when present. */
+  requestId?: string | null;
+  /** Client country (cf-ipcountry, ISO-2), when present. */
+  countryCode?: string | null;
 }
 
 export async function writeAudit(db: Db, entry: AuditEntryInput): Promise<void> {
@@ -32,6 +36,8 @@ export async function writeAudit(db: Db, entry: AuditEntryInput): Promise<void> 
       beforeJson: (entry.before ?? undefined) as Prisma.InputJsonValue | undefined,
       afterJson: (entry.after ?? undefined) as Prisma.InputJsonValue | undefined,
       ipAddress: entry.ipAddress ?? null,
+      ...(entry.requestId ? { requestId: entry.requestId.slice(0, 80) } : {}),
+      ...(entry.countryCode ? { countryCode: entry.countryCode.slice(0, 2).toUpperCase() } : {}),
     },
   });
 }

@@ -35,6 +35,8 @@ export type AuditLogMinAggregateOutputType = {
   entityId: string | null
   action: string | null
   ipAddress: string | null
+  requestId: string | null
+  countryCode: string | null
   createdAt: Date | null
 }
 
@@ -46,6 +48,8 @@ export type AuditLogMaxAggregateOutputType = {
   entityId: string | null
   action: string | null
   ipAddress: string | null
+  requestId: string | null
+  countryCode: string | null
   createdAt: Date | null
 }
 
@@ -59,6 +63,8 @@ export type AuditLogCountAggregateOutputType = {
   beforeJson: number
   afterJson: number
   ipAddress: number
+  requestId: number
+  countryCode: number
   createdAt: number
   _all: number
 }
@@ -72,6 +78,8 @@ export type AuditLogMinAggregateInputType = {
   entityId?: true
   action?: true
   ipAddress?: true
+  requestId?: true
+  countryCode?: true
   createdAt?: true
 }
 
@@ -83,6 +91,8 @@ export type AuditLogMaxAggregateInputType = {
   entityId?: true
   action?: true
   ipAddress?: true
+  requestId?: true
+  countryCode?: true
   createdAt?: true
 }
 
@@ -96,6 +106,8 @@ export type AuditLogCountAggregateInputType = {
   beforeJson?: true
   afterJson?: true
   ipAddress?: true
+  requestId?: true
+  countryCode?: true
   createdAt?: true
   _all?: true
 }
@@ -182,6 +194,8 @@ export type AuditLogGroupByOutputType = {
   beforeJson: runtime.JsonValue | null
   afterJson: runtime.JsonValue | null
   ipAddress: string | null
+  requestId: string | null
+  countryCode: string | null
   createdAt: Date
   _count: AuditLogCountAggregateOutputType | null
   _min: AuditLogMinAggregateOutputType | null
@@ -216,6 +230,8 @@ export type AuditLogWhereInput = {
   beforeJson?: Prisma.JsonNullableFilter<"AuditLog">
   afterJson?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
   actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
@@ -230,6 +246,8 @@ export type AuditLogOrderByWithRelationInput = {
   beforeJson?: Prisma.SortOrderInput | Prisma.SortOrder
   afterJson?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   actor?: Prisma.UserOrderByWithRelationInput
 }
@@ -247,6 +265,8 @@ export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
   beforeJson?: Prisma.JsonNullableFilter<"AuditLog">
   afterJson?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
   actor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
@@ -261,6 +281,8 @@ export type AuditLogOrderByWithAggregationInput = {
   beforeJson?: Prisma.SortOrderInput | Prisma.SortOrder
   afterJson?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AuditLogCountOrderByAggregateInput
   _max?: Prisma.AuditLogMaxOrderByAggregateInput
@@ -280,6 +302,8 @@ export type AuditLogScalarWhereWithAggregatesInput = {
   beforeJson?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
   afterJson?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  countryCode?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
 }
 
@@ -292,6 +316,8 @@ export type AuditLogCreateInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
   actor?: Prisma.UserCreateNestedOneWithoutAuditLogsInput
 }
@@ -306,6 +332,8 @@ export type AuditLogUncheckedCreateInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
 }
 
@@ -318,6 +346,8 @@ export type AuditLogUpdateInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actor?: Prisma.UserUpdateOneWithoutAuditLogsNestedInput
 }
@@ -332,6 +362,8 @@ export type AuditLogUncheckedUpdateInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -345,6 +377,8 @@ export type AuditLogCreateManyInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
 }
 
@@ -357,6 +391,8 @@ export type AuditLogUpdateManyMutationInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -370,6 +406,8 @@ export type AuditLogUncheckedUpdateManyInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -393,6 +431,8 @@ export type AuditLogCountOrderByAggregateInput = {
   beforeJson?: Prisma.SortOrder
   afterJson?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -404,6 +444,8 @@ export type AuditLogMaxOrderByAggregateInput = {
   entityId?: Prisma.SortOrder
   action?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -415,6 +457,8 @@ export type AuditLogMinOrderByAggregateInput = {
   entityId?: Prisma.SortOrder
   action?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -473,6 +517,8 @@ export type AuditLogCreateWithoutActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
 }
 
@@ -485,6 +531,8 @@ export type AuditLogUncheckedCreateWithoutActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
 }
 
@@ -527,6 +575,8 @@ export type AuditLogScalarWhereInput = {
   beforeJson?: Prisma.JsonNullableFilter<"AuditLog">
   afterJson?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"AuditLog"> | Date | string
 }
 
@@ -539,6 +589,8 @@ export type AuditLogCreateManyActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
+  requestId?: string | null
+  countryCode?: string | null
   createdAt?: Date | string
 }
 
@@ -551,6 +603,8 @@ export type AuditLogUpdateWithoutActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -563,6 +617,8 @@ export type AuditLogUncheckedUpdateWithoutActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -575,6 +631,8 @@ export type AuditLogUncheckedUpdateManyWithoutActorInput = {
   beforeJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   afterJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -590,6 +648,8 @@ export type AuditLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   beforeJson?: boolean
   afterJson?: boolean
   ipAddress?: boolean
+  requestId?: boolean
+  countryCode?: boolean
   createdAt?: boolean
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
@@ -604,6 +664,8 @@ export type AuditLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   beforeJson?: boolean
   afterJson?: boolean
   ipAddress?: boolean
+  requestId?: boolean
+  countryCode?: boolean
   createdAt?: boolean
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
@@ -618,6 +680,8 @@ export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   beforeJson?: boolean
   afterJson?: boolean
   ipAddress?: boolean
+  requestId?: boolean
+  countryCode?: boolean
   createdAt?: boolean
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }, ExtArgs["result"]["auditLog"]>
@@ -632,10 +696,12 @@ export type AuditLogSelectScalar = {
   beforeJson?: boolean
   afterJson?: boolean
   ipAddress?: boolean
+  requestId?: boolean
+  countryCode?: boolean
   createdAt?: boolean
 }
 
-export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "actorId" | "actorRole" | "entityType" | "entityId" | "action" | "beforeJson" | "afterJson" | "ipAddress" | "createdAt", ExtArgs["result"]["auditLog"]>
+export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "actorId" | "actorRole" | "entityType" | "entityId" | "action" | "beforeJson" | "afterJson" | "ipAddress" | "requestId" | "countryCode" | "createdAt", ExtArgs["result"]["auditLog"]>
 export type AuditLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }
@@ -661,6 +727,8 @@ export type $AuditLogPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     beforeJson: runtime.JsonValue | null
     afterJson: runtime.JsonValue | null
     ipAddress: string | null
+    requestId: string | null
+    countryCode: string | null
     createdAt: Date
   }, ExtArgs["result"]["auditLog"]>
   composites: {}
@@ -1095,6 +1163,8 @@ export interface AuditLogFieldRefs {
   readonly beforeJson: Prisma.FieldRef<"AuditLog", 'Json'>
   readonly afterJson: Prisma.FieldRef<"AuditLog", 'Json'>
   readonly ipAddress: Prisma.FieldRef<"AuditLog", 'String'>
+  readonly requestId: Prisma.FieldRef<"AuditLog", 'String'>
+  readonly countryCode: Prisma.FieldRef<"AuditLog", 'String'>
   readonly createdAt: Prisma.FieldRef<"AuditLog", 'DateTime'>
 }
     
