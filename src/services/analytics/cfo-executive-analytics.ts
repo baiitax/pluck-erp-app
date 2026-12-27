@@ -83,6 +83,7 @@ import type {
   CfoControlCenterAnalytics,
   ControlTieOut,
   ExecutiveCommandAnalytics,
+  StocksReview,
   InventoryAuditRow,
   MetricProvenance,
   SimulatorBaseline,
@@ -454,6 +455,11 @@ async function emptyPayload(
       corporatePayablesNgn: zero, corporatePayablesOverdueNgn: zero, corporatePayablesMaturing30Ngn: zero,
       tradeCreditorsNgn: zero, totalPayablesNgn: zero, netWorkingCapitalNgn: zero,
     },
+    inventoriesBuild: {
+      openingRawValueNgn: zero, openingCleanValueNgn: zero, openingWasteValueNgn: zero,
+      openingTotalNgn: zero, purchasesKg: zero, purchasesValueNgn: zero,
+      evInventoriesNgn: zero, closingTotalNgn: zero,
+    },
     valuation: {
       fixedAssetsNgn: zero, inventoriesNgn: zero, supplierCreditNgn: zero, bankBalancesNgn: zero,
       receivablesNgn: zero, investmentsNgn: zero, corporatePayablesNgn: zero, tradeCreditorsNgn: zero,
@@ -477,6 +483,8 @@ async function emptyCosting(start: Date, end: Date): Promise<PeriodCosting> {
   return {
     periodStart: start, periodEnd: end, directFactoryPoolNgn: zero, totalRawConsumedKg: zero, totalCleanGeneratedKg: zero,
     totalDispatchedKg: zero, totalCogsNgn: zero, inventoryWriteOffNgn: zero, writeOffLines: [], unpostedWriteOffNgn: zero,
+    totalOpeningRawValueNgn: zero, totalOpeningCleanValueNgn: zero, totalOpeningWasteValueNgn: zero,
+    totalOpeningValueNgn: zero, totalPurchasesKg: zero, totalPurchasesValueNgn: zero,
     postedWriteOffNgn: zero, postedWriteOffRefs: [], unlinkedDispatchKg: zero, unsupportedRevenueAmount: zero,
     unlinkedPoMonths: [], unsupportedPoMonths: [], products: [], exceptions: [],
   };
@@ -1459,6 +1467,7 @@ export function buildExecutiveCommand(ctx: AnalyticsContext): ExecutiveCommandAn
   const strategicKpis: AnalyticalKpi[] = [...cfo.kpis];
 
   const dealDesk = buildDealDesk(ctx);
+  const stocksReview = buildStocksReview(ctx);
   const simBaseline = buildSimulatorBaseline(ctx, cfo);
   const signOff = ctx.signOff;
 
@@ -1472,6 +1481,7 @@ export function buildExecutiveCommand(ctx: AnalyticsContext): ExecutiveCommandAn
     container: containerStack,
     dealDesk,
     poultry: poultryMatrix,
+    stocksReview,
     simulatorInputs: simBaseline,
     provenance: cfo.provenance,
   };
@@ -1552,6 +1562,74 @@ function buildContainerStackFromCtx(ctx: AnalyticsContext): ContainerCostStack {
     targets: ctx.targets,
     scope: ctx.scope,
   });
+}
+
+/**
+ * Stocks ledger review. Reads the same costing + position the valuation
+ * payload was built from, so the Executive Dashboard shows exactly the
+ * build EV carries: opening store-stock value (reconciled balances at
+ * period start — the counted stock in store, whatever closing computes
+ * to) plus approved purchase stock in the period. Closing stock and the
+ * implied issued value are shown alongside so the build ties out.
+ */
+function buildStocksReview(ctx: AnalyticsContext): StocksReview {
+  const costing = ctx.current.costing;
+  const position = ctx.current.position;
+  const z = new Decimal(0);
+  const m2 = (v: Decimal) => v.toFixed(2);
+  const k3 = (v: Decimal) => v.toFixed(3);
+  const sumCost = (pick: (p: (typeof costing.products)[number]) => Decimal | undefined) =>
+    costing.products.reduce((a, p) => a.plus(pick(p) ?? z), z);
+  const build = ctx.current.payload.inventoriesBuild;
+  const openingRaw = build?.openingRawValueNgn ?? costing.totalOpeningRawValueNgn ?? sumCost((p) => p.openingRawValueNgn);
+  const openingClean = build?.openingCleanValueNgn ?? costing.totalOpeningCleanValueNgn ?? sumCost((p) => p.openingCleanValueNgn);
+  const openingWaste = build?.openingWasteValueNgn ?? costing.totalOpeningWasteValueNgn ?? sumCost((p) => p.openingWasteValueNgn);
+  const openingTotal = openingRaw.plus(openingClean).plus(openingWaste);
+  const purchasesValue = build?.purchasesValueNgn ?? costing.totalPurchasesValueNgn ?? sumCost((p) => p.purchasesValueNgn);
+  const purchasesKg = build?.purchasesKg ?? costing.totalPurchasesKg ?? sumCost((p) => p.purchasesKg);
+  const evInventories = openingTotal.plus(purchasesValue);
+  const closingRaw = sumCost((p) => p.closingRawValueNgn);
+  const closingClean = sumCost((p) => p.closingCleanValueNgn);
+  const closingWaste = sumCost((p) => p.closingWasteValueNgn);
+  const closingTotal = closingRaw.plus(closingClean).plus(closingWaste);
+
+  const pp = position.products;
+  const sumKg = (pick: (p: (typeof pp)[number]) => Decimal) => pp.reduce((a, p) => a.plus(pick(p)), z);
+  const stage = (
+    key: 'RAW' | 'CLEAN' | 'WASTE', label: string,
+    openingKg: Decimal, inflowKg: Decimal, outflowKg: Decimal, closingKg: Decimal,
+    openingValueNgn: Decimal, closingValueNgn: Decimal,
+  ): StocksReview['stages'][number] => ({
+    stage: key, label,
+    openingKg: k3(openingKg), inflowKg: k3(inflowKg), outflowKg: k3(outflowKg), closingKg: k3(closingKg),
+    openingValueNgn: m2(openingValueNgn), closingValueNgn: m2(closingValueNgn),
+  });
+
+  const farm = ctx.current.payload.farmValuation;
+  const exceptions = [...costing.exceptions, ...position.exceptions]
+    .slice(0, 6)
+    .map((e) => ({ code: e.code, severity: e.severity, message: e.message }));
+
+  return {
+    periodStart: costing.periodStart.toISOString().slice(0, 10),
+    periodEnd: costing.periodEnd.toISOString().slice(0, 10),
+    opening: { rawValueNgn: m2(openingRaw), cleanValueNgn: m2(openingClean), wasteValueNgn: m2(openingWaste), totalNgn: m2(openingTotal) },
+    purchases: { kg: k3(purchasesKg), valueNgn: m2(purchasesValue) },
+    evInventoriesNgn: m2(evInventories),
+    closing: { rawValueNgn: m2(closingRaw), cleanValueNgn: m2(closingClean), wasteValueNgn: m2(closingWaste), totalNgn: m2(closingTotal) },
+    issuedValueNgn: m2(evInventories.minus(closingTotal)),
+    stages: [
+      stage('RAW', 'Raw warehouse', sumKg((p) => p.rawOpeningKg), sumKg((p) => p.rawPurchasedKg), sumKg((p) => p.rawUsedKg), sumKg((p) => p.rawClosingKg), openingRaw, closingRaw),
+      stage('CLEAN', 'Clean finished stock', sumKg((p) => p.cleanOpeningKg), sumKg((p) => p.cleanGeneratedKg), sumKg((p) => p.cleanDispatchedKg), sumKg((p) => p.cleanClosingKg), openingClean, closingClean),
+      stage('WASTE', 'By-product waste stock', sumKg((p) => p.wasteOpeningKg), sumKg((p) => p.wasteGeneratedKg), sumKg((p) => p.wasteSoldKg), sumKg((p) => p.wasteClosingKg), openingWaste, closingWaste),
+    ],
+    farm: {
+      eggRoomStockNgn: m2(farm?.eggRoomStockNgn ?? z),
+      feedVetStoreNgn: m2(farm?.feedVetStoreNgn ?? z),
+      unavailable: farm?.unavailable ?? false,
+    },
+    exceptions,
+  };
 }
 
 function buildDealDesk(ctx: AnalyticsContext): ExecutiveCommandAnalytics['dealDesk'] {

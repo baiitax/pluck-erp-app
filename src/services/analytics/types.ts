@@ -561,6 +561,40 @@ export interface CfoControlCenterAnalytics {
   exceptions: Array<{ code: string; severity: 'DANGER' | 'WARNING' | 'INFO'; message: string; href: string }>;
 }
 
+export interface StocksReviewStage {
+  stage: 'RAW' | 'CLEAN' | 'WASTE';
+  label: string;
+  openingKg: string;
+  inflowKg: string;
+  outflowKg: string;
+  closingKg: string;
+  openingValueNgn: string;
+  closingValueNgn: string;
+}
+
+/**
+ * Stocks ledger review for the Executive Dashboard: the store-stock build
+ * the EV inventories line is made of — opening value (reconciled store
+ * balances at period start) + approved purchase stock in the period — with
+ * the closing stock alongside so the build can be audited:
+ * opening + purchases − issued/consumed = closing.
+ */
+export interface StocksReview {
+  periodStart: string;
+  periodEnd: string;
+  opening: { rawValueNgn: string; cleanValueNgn: string; wasteValueNgn: string; totalNgn: string };
+  purchases: { kg: string; valueNgn: string };
+  /** Opening + purchases — the inventories figure carried into enterprise value. */
+  evInventoriesNgn: string;
+  closing: { rawValueNgn: string; cleanValueNgn: string; wasteValueNgn: string; totalNgn: string };
+  /** Opening + purchases − closing: value consumed, milled out, dispatched or sold in the period (implied by the build). */
+  issuedValueNgn: string;
+  stages: StocksReviewStage[];
+  /** Poultry-division store stocks for the POULTRY_FARM view. */
+  farm: { eggRoomStockNgn: string; feedVetStoreNgn: string; unavailable: boolean };
+  exceptions: Array<{ code: string; severity: string; message: string }>;
+}
+
 export interface ExecutiveCommandAnalytics {
   scope: AnalyticsScopeInfo;
   /** Z1 */
@@ -585,6 +619,8 @@ export interface ExecutiveCommandAnalytics {
     supplierAdvanceCount: number;
   };
   poultry: PoultryMatrix;
+  /** Stocks ledger review — opening + purchases build behind EV inventories. */
+  stocksReview: StocksReview;
   /** Z4 */
   simulatorInputs: SimulatorBaseline;
   provenance: Record<string, MetricProvenance>;

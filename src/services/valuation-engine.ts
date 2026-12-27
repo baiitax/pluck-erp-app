@@ -6,7 +6,10 @@
  *  opinion:
  *
  *    EV = Fixed Assets (NBV)
- *       + Inventories (Raw + Clean + Waste at cost/NRV)
+ *       + Inventories — OPENING store-stock value (reconciled balances at
+ *         period start, at AVCO / IAS 2 unit cost / NRV) + approved PURCHASE
+ *         stock in the period. The closing balance-sheet stock is reported
+ *         alongside in every payload; it does not drive EV.
  *       + Supplier Credit (prepaid advances — current asset)
  *       + Bank Balances (NGN + USD revalued at closing FX)
  *       + Receivables (unpaid amount on APPROVED/COMPLETED sales POs)
@@ -115,7 +118,7 @@ export function computeEnterpriseValuation(input: ValuationInput): ValuationComp
 export function valuationBridge(v: ValuationComponents): ValuationBridgeStep[] {
   const steps: Array<{ label: string; amount: Decimal; kind: 'ADD' | 'SUBTRACT' }> = [
     { label: 'Fixed Assets (NBV)', amount: v.fixedAssetsNgn, kind: 'ADD' },
-    { label: 'Inventories', amount: v.inventoriesNgn, kind: 'ADD' },
+    { label: 'Inventories (Opening + Purchases)', amount: v.inventoriesNgn, kind: 'ADD' },
     { label: 'Supplier Credit (Advances)', amount: v.supplierCreditNgn, kind: 'ADD' },
     { label: 'Bank Balances', amount: v.bankBalancesNgn, kind: 'ADD' },
     { label: 'Trade Receivables', amount: v.receivablesNgn, kind: 'ADD' },
@@ -244,6 +247,24 @@ export interface ValuationPayload {
     tradeCreditorsNgn: Decimal;
     totalPayablesNgn: Decimal;
     netWorkingCapitalNgn: Decimal;
+  };
+  /**
+   * The stock build behind the EV inventories line: opening value (the
+   * reconciled store stock at period start, by stage) + approved purchases
+   * in the period = evInventoriesNgn, the figure carried into the bridge.
+   * closingTotalNgn is the balance-sheet closing stock (also in
+   * balanceSheet.inventories.totalNgn) — shown so the build is auditable:
+   * opening + purchases − issued/milled/sold = closing.
+   */
+  inventoriesBuild: {
+    openingRawValueNgn: Decimal;
+    openingCleanValueNgn: Decimal;
+    openingWasteValueNgn: Decimal;
+    openingTotalNgn: Decimal;
+    purchasesKg: Decimal;
+    purchasesValueNgn: Decimal;
+    evInventoriesNgn: Decimal;
+    closingTotalNgn: Decimal;
   };
   valuation: ValuationComponents;
   /** Poultry farm valuation — one figure from three ledgers (IAS 41 + IAS 2). */
@@ -466,7 +487,25 @@ export async function getValuationPayload(
   const rawValueNgn = money(costing.products.reduce((a, p) => a.plus(p.closingRawValueNgn), new Decimal(0)));
   const cleanValueNgn = money(costing.products.reduce((a, p) => a.plus(p.closingCleanValueNgn), new Decimal(0)));
   const wasteValueNgn = money(costing.products.reduce((a, p) => a.plus(p.closingWasteValueNgn), new Decimal(0)));
-  const inventoriesNgn = money(rawValueNgn.plus(cleanValueNgn).plus(wasteValueNgn));
+  const closingInventoriesNgn = money(rawValueNgn.plus(cleanValueNgn).plus(wasteValueNgn));
+
+  // ---- EV inventories build: opening store stock + purchase stock ----
+  // Opening is the reconciled balance physically in store at period start
+  // (posted counts included), valued at this period's unit values — it is
+  // anchored to the store, whatever the closing figure computes to. The EV
+  // inventories line captures that opening value plus the approved purchase
+  // stock bought in the period. The closing balance-sheet stock above is
+  // untouched and reported in inventoriesBuild.closingTotalNgn.
+  const sumProductField = (pick: (p: (typeof costing.products)[number]) => Decimal | undefined) =>
+    money(costing.products.reduce((a, p) => a.plus(pick(p) ?? new Decimal(0)), new Decimal(0)));
+  const openingRawValueNgn = money(costing.totalOpeningRawValueNgn ?? sumProductField((p) => p.openingRawValueNgn));
+  const openingCleanValueNgn = money(costing.totalOpeningCleanValueNgn ?? sumProductField((p) => p.openingCleanValueNgn));
+  const openingWasteValueNgn = money(costing.totalOpeningWasteValueNgn ?? sumProductField((p) => p.openingWasteValueNgn));
+  const openingTotalNgn = money(openingRawValueNgn.plus(openingCleanValueNgn).plus(openingWasteValueNgn));
+  const purchasesValueNgn = money(costing.totalPurchasesValueNgn ?? sumProductField((p) => p.purchasesValueNgn));
+  const purchasesKg = costing.totalPurchasesKg
+    ?? costing.products.reduce((a, p) => a.plus(p.purchasesKg ?? new Decimal(0)), new Decimal(0));
+  const evInventoriesNgn = money(openingTotalNgn.plus(purchasesValueNgn));
 
   // ---- Supplier position (advances = asset, trade creditors = liability) ----
   const supplierAdvancesNgn = money(supplierOverview.totals.prepaidAdvanceNgn);
@@ -479,7 +518,7 @@ export async function getValuationPayload(
   // ---- Strict Asset-Backed Enterprise Valuation ----
   const valuation = computeEnterpriseValuation({
     fixedAssetsNgn: fixedAssetsNgn.toFixed(2),
-    inventoriesNgn: inventoriesNgn.toFixed(2),
+    inventoriesNgn: evInventoriesNgn.toFixed(2),
     supplierCreditNgn: supplierAdvancesNgn.toFixed(2),
     bankBalancesNgn: bankBalancesNgn.toFixed(2),
     receivablesNgn: tradeReceivablesNgn.toFixed(2),
@@ -513,7 +552,7 @@ export async function getValuationPayload(
 
   const netWorkingCapitalNgn = money(
     tradeReceivablesNgn
-      .plus(inventoriesNgn)
+      .plus(evInventoriesNgn)
       .plus(supplierAdvancesNgn)
       .plus(bankBalancesNgn)
       .minus(corporatePayablesNgn)
@@ -733,7 +772,7 @@ export async function getValuationPayload(
         rawValueNgn,
         cleanValueNgn,
         wasteValueNgn,
-        totalNgn: inventoriesNgn,
+        totalNgn: closingInventoriesNgn,
       },
       supplierAdvancesNgn,
       investmentsNgn,
@@ -745,6 +784,16 @@ export async function getValuationPayload(
       tradeCreditorsNgn,
       totalPayablesNgn: valuation.totalLiabilitiesNgn,
       netWorkingCapitalNgn,
+    },
+    inventoriesBuild: {
+      openingRawValueNgn,
+      openingCleanValueNgn,
+      openingWasteValueNgn,
+      openingTotalNgn,
+      purchasesKg,
+      purchasesValueNgn,
+      evInventoriesNgn,
+      closingTotalNgn: closingInventoriesNgn,
     },
     valuation,
     /** Poultry farm valuation — one line, three ledgers (IAS 41 + IAS 2). */

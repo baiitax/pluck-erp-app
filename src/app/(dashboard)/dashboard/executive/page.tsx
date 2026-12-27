@@ -104,9 +104,11 @@ export default async function ExecutiveDashboard({
   const jumpNav = [
     { id: 'exec-1', label: '1 · Board breaches' },
     { id: 'exec-2', label: '2 · GP bridge' },
-    { id: 'exec-3', label: '3 · Container & deal desk' },
-    { id: 'exec-4', label: '4 · Stress test' },
+    { id: 'exec-3', label: '3 · Stocks ledger review' },
+    { id: 'exec-4', label: '4 · Container & deal desk' },
+    { id: 'exec-5', label: '5 · Stress test' },
   ];
+  const stocks = e.stocksReview;
 
   const gpSteps = e.gpBridge.steps.map((s) => ({ ...s, amountNgn: Number(s.amountNgn), runningNgn: Number(s.runningNgn) }));
   const container = e.container;
@@ -116,7 +118,7 @@ export default async function ExecutiveDashboard({
       <AnalyticsMasthead
         eyebrow="Executive Command Dashboard"
         title="Decision overview"
-        standfirst="Board-level breaches, the gross-profit bridge, container unit economics, the poultry site matrix and a live stress-test simulator — in one command surface."
+        standfirst="Board-level breaches, the gross-profit bridge, the stocks ledger review, container unit economics, the poultry site matrix and a live stress-test simulator — in one command surface."
         scope={e.scope}
         boardCounts={{
           onTarget: e.strategicKpis.filter((k) => k.target.status === 'ON_TARGET').length,
@@ -255,11 +257,103 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
       </section>
 
-      {/* ZONE 3 — Container economics, deal desk, poultry matrix */}
+      {/* ZONE 3 — Stocks ledger review */}
       <section id="exec-3" className="scroll-mt-16 space-y-4">
+        <InstitutionalChartFrame
+          index="03"
+          kicker="Stocks ledger review"
+          title="Opening stock + purchase stock build"
+          subtitle={`Opening store stock ${ngn(stocks.opening.totalNgn)} plus purchase stock ${ngn(stocks.purchases.valueNgn)} is the ${ngn(stocks.evInventoriesNgn)} carried into enterprise value; closing stock ${ngn(stocks.closing.totalNgn)} is shown so the build ties out.`}
+          footnote="Opening = reconciled store balances at the period start (posted stock counts included), valued at raw AVCO, clean IAS 2 unit cost and waste NRV — anchored to the counted stock in store, whatever closing computes to. Purchases = approved stock purchases in the period. Issued = opening + purchases − closing (stock milled, dispatched, sold or written off in the period, at value)."
+        >
+          {division === 'POULTRY_FARM' ? (
+            <div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { label: 'Egg room stock', value: ngn(stocks.farm.eggRoomStockNgn) },
+                  { label: 'Feed & vet store', value: ngn(stocks.farm.feedVetStoreNgn) },
+                ].map((v) => (
+                  <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+                    <p className="num mt-1 break-words text-[15px] font-bold text-cfo-ink">{v.value}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-[11px] text-cfo-muted">
+                Poultry-division store stocks at carrying value (IAS 2). The gum-arabic ledger below is the AGRO_EXPORT stock book.
+                {stocks.farm.unavailable ? ' Farm ledgers could not be read for this period.' : ''}
+              </p>
+            </div>
+          ) : (
+            <div>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                {[
+                  { label: 'Opening stock value', value: ngn(stocks.opening.totalNgn) },
+                  { label: `Purchases · ${Number(stocks.purchases.kg).toLocaleString('en-GB', { maximumFractionDigits: 0 })} kg`, value: ngn(stocks.purchases.valueNgn) },
+                  { label: 'Inventories in EV', value: ngn(stocks.evInventoriesNgn) },
+                  { label: 'Closing stock value', value: ngn(stocks.closing.totalNgn) },
+                  { label: 'Issued in period', value: ngn(stocks.issuedValueNgn) },
+                ].map((v) => (
+                  <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+                    <p className="num mt-1 break-words text-[15px] font-bold text-cfo-ink">{v.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 overflow-x-auto print:overflow-visible">
+                <table className="w-full border-collapse text-[12px]">
+                  <thead>
+                    <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                      <th className="py-2 pr-3">Stage</th>
+                      <th className="py-2 pr-3 text-right">Opening kg</th>
+                      <th className="py-2 pr-3 text-right">In kg</th>
+                      <th className="py-2 pr-3 text-right">Out kg</th>
+                      <th className="py-2 pr-3 text-right">Closing kg</th>
+                      <th className="py-2 pr-3 text-right">Opening ₦</th>
+                      <th className="py-2 text-right">Closing ₦</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {stocks.stages.map((s) => (
+                      <tr key={s.stage} className="border-b border-cfo-line">
+                        <td className="py-2 pr-3 font-semibold text-cfo-ink">{s.label}</td>
+                        <td className="num py-2 pr-3 text-right">{Number(s.openingKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
+                        <td className="num py-2 pr-3 text-right">{Number(s.inflowKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
+                        <td className="num py-2 pr-3 text-right">{Number(s.outflowKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
+                        <td className="num py-2 pr-3 text-right">{Number(s.closingKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
+                        <td className="num py-2 pr-3 text-right">{ngn(s.openingValueNgn)}</td>
+                        <td className="num py-2 text-right">{ngn(s.closingValueNgn)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-[11px] text-cfo-muted">Flows: raw in = purchased, out = milled · clean in = produced, out = dispatched · waste in = generated, out = sold.</p>
+              {stocks.exceptions.length > 0 ? (
+                <ul className="mt-3 divide-y divide-cfo-line border-t border-cfo-line">
+                  {stocks.exceptions.map((x, i) => (
+                    <li key={`${x.code}-${i}`} className="flex items-center justify-between gap-2 py-2">
+                      <span className="min-w-0 text-[12px] text-cfo-ink">{x.message}</span>
+                      <span className="num shrink-0 rounded bg-cfo-orange-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-cfo-orange">{x.code}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 border-t border-cfo-line pt-2.5 text-[11.5px] text-cfo-muted">No stock exceptions in the period.</p>
+              )}
+            </div>
+          )}
+          <Link href="/dashboard/stock" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+            Open the stock ledger <LuArrowRight aria-hidden />
+          </Link>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 4 — Container economics, deal desk, poultry matrix */}
+      <section id="exec-4" className="scroll-mt-16 space-y-4">
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <InstitutionalChartFrame
-            index="03"
+            index="04"
             kicker="Container unit economics"
             title={`One ${container.mtPerContainer} MT FCL container`}
             subtitle={`Realised FOB ${container.realizedFobUsdPerMt ? usd(container.realizedFobUsdPerMt) : '—'}/MT against a ${usd(container.targetFobUsdPerMt)}/MT target; breakeven ${usd(container.breakevenFobUsdPerMt)}/MT.`}
@@ -282,7 +376,7 @@ export default async function ExecutiveDashboard({
           </InstitutionalChartFrame>
 
           <InstitutionalChartFrame
-            index="03"
+            index="04"
             kicker="Deal desk"
             title="Pipeline, buyers and supplier advances"
             subtitle="Open purchase-order funnel by stage, the largest outstanding buyer balances, and advances out to suppliers."
@@ -323,7 +417,7 @@ export default async function ExecutiveDashboard({
         </div>
 
         <InstitutionalChartFrame
-          index="03"
+          index="04"
           kicker="Poultry site matrix"
           title="Farm-site operating matrix"
           subtitle="Hen-day, crate margin, FCR, mortality, dressing yield and feed runway, site by site."
@@ -341,7 +435,7 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
 
         <InstitutionalChartFrame
-          index="03"
+          index="04"
           kicker="Crate cost"
           title="Egg crate cost breakdown"
           subtitle="Where the cost of a crate of eggs is built from, per crate and as a share of the total."
@@ -351,10 +445,10 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
       </section>
 
-      {/* ZONE 4 — Stress-test simulator */}
-      <section id="exec-4" className="scroll-mt-16">
+      {/* ZONE 5 — Stress-test simulator */}
+      <section id="exec-5" className="scroll-mt-16">
         <InstitutionalChartFrame
-          index="04"
+          index="05"
           kicker="Stress test"
           title="Scenario simulator"
           subtitle="Slide six inputs — FX, FOB price, raw gum price, clean yield, feed cost and layer hen-day — and see the consolidated margin, container economics, crate margin, cash runway and projected enterprise value move."

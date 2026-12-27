@@ -379,6 +379,25 @@ export interface PeriodCostingProductRow {
   closingRawValueNgn: Decimal;
   closingWasteKg: Decimal;
   closingWasteValueNgn: Decimal;
+  /**
+   * Opening stock — the RECONCILED store balance at the period start (the
+   * inventory position's opening kg, which already carries every posted
+   * stock count), valued at this period's unit values. Opening is anchored
+   * to what is physically in store at the start of the period; it is never
+   * derived back from the closing figure, which can drift with movement
+   * capture. Opening + purchases is the stock the enterprise valuation
+   * captures (see valuation-engine).
+   */
+  openingRawKg: Decimal;
+  openingCleanKg: Decimal;
+  openingWasteKg: Decimal;
+  openingRawValueNgn: Decimal;
+  openingCleanValueNgn: Decimal;
+  openingWasteValueNgn: Decimal;
+  openingValueNgn: Decimal;
+  /** Approved stock purchases inside the period (invoice qty and value). */
+  purchasesKg: Decimal;
+  purchasesValueNgn: Decimal;
 }
 
 export interface WriteOffLine {
@@ -402,6 +421,14 @@ export interface PeriodCosting {
   totalCleanGeneratedKg: Decimal;
   totalDispatchedKg: Decimal;
   totalCogsNgn: Decimal;
+  /** Opening stock value by stage — reconciled store balances at period start. */
+  totalOpeningRawValueNgn: Decimal;
+  totalOpeningCleanValueNgn: Decimal;
+  totalOpeningWasteValueNgn: Decimal;
+  totalOpeningValueNgn: Decimal;
+  /** Approved stock purchases inside the period (kg and value at invoice). */
+  totalPurchasesKg: Decimal;
+  totalPurchasesValueNgn: Decimal;
   /** The write-off charged in the P&L: the posted STOCK_WRITE_OFF expense when
    *  one exists, otherwise the computed value of count resets posted with no
    *  value (adjustment_value_ngn null or 0). Zero when every count is valued. */
@@ -444,6 +471,8 @@ interface PoolRow {
  *      (expenses are not product-linked; the whole pool is allocated by
  *      clean-output share).
  *   4. Dispatched KG in the period, grouped by product.
+ *   6. Approved purchases INSIDE the period — the purchase stock added to
+ *      the opening store balance (the cumulative query in (2) feeds AVCO).
  *   5. Approved/completed POs in the period without a dispatch — mismatch
  *      control (`DISPATCH_REVENUE_MISMATCH`), never a silent substitution of
  *      PO tonnage for missing dispatches.
@@ -452,7 +481,7 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   const { db } = await import('@/lib/db');
   const { getInventoryPosition } = await import('./inventory-engine');
 
-  const [position, purchaseRows, poolRows, dispatchRows, poRows, resetRows, postedWriteOffRows] = await Promise.all([
+  const [position, purchaseRows, poolRows, dispatchRows, poRows, resetRows, postedWriteOffRows, inPeriodPurchaseRows] = await Promise.all([
     getInventoryPosition(periodStart, periodEnd),
     db.$queryRawUnsafe<CostingPurchaseRow[]>(
       `SELECT sp.product_id, SUM(sp.qty_kg)::text AS qty_kg, SUM(sp.total_ngn)::text AS total_ngn
@@ -569,6 +598,17 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
       periodStart,
       periodEnd,
     ),
+    // Approved purchases INSIDE the period — the purchase stock the opening
+    // balance is built up by. (The AVCO query above is cumulative to period
+    // end; this slice is what the period itself bought.)
+    db.$queryRawUnsafe<CostingPurchaseRow[]>(
+      `SELECT sp.product_id, SUM(sp.qty_kg)::text AS qty_kg, SUM(sp.total_ngn)::text AS total_ngn
+       FROM public.stock_purchases sp
+       WHERE sp.status = 'APPROVED' AND sp.purchase_date >= $1::date AND sp.purchase_date < $2::date
+       GROUP BY sp.product_id`,
+      periodStart,
+      periodEnd,
+    ),
   ]);
   void poolRows;
 
@@ -593,6 +633,11 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   const dispatchedByProduct = new Map<string, Decimal>();
   for (const r of dispatchRows) dispatchedByProduct.set(r.product_id, toDecimal(r.kg));
 
+  const purchasesByProduct = new Map<string, { qtyKg: Decimal; valueNgn: Decimal }>();
+  for (const r of inPeriodPurchaseRows) {
+    purchasesByProduct.set(r.product_id, { qtyKg: toDecimal(r.qty_kg), valueNgn: money(r.total_ngn) });
+  }
+
   // Product waste NRV is configurable on the product master.
   const nrvByProduct = new Map<string, Decimal>();
   {
@@ -606,6 +651,11 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
   let totalCleanGenerated = new Decimal(0);
   let totalDispatched = new Decimal(0);
   let totalCogs = new Decimal(0);
+  let totalOpeningRawValue = new Decimal(0);
+  let totalOpeningCleanValue = new Decimal(0);
+  let totalOpeningWasteValue = new Decimal(0);
+  let totalPurchasesKg = new Decimal(0);
+  let totalPurchasesValue = new Decimal(0);
 
   const rows: PeriodCostingProductRow[] = products.map((p) => {
     const rawAvco = avcoByProduct.get(p.productId) ?? new Decimal(0);
@@ -647,6 +697,22 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     const closingCleanValue = money(p.cleanClosingKg.times(assigned.cleanUnitCostPerKg));
     const closingWasteValue = money(p.wasteClosingKg.times(nrv));
 
+    // Opening stock value: the reconciled store balances at period start,
+    // valued at this period's unit values (raw AVCO, clean IAS 2 unit cost,
+    // waste NRV). Anchored to the counted store stock — independent of the
+    // closing figure above, which is reported alongside for the build.
+    const openingRawValue = money(p.rawOpeningKg.times(rawAvco));
+    const openingCleanValue = money(p.cleanOpeningKg.times(assigned.cleanUnitCostPerKg));
+    const openingWasteValue = money(p.wasteOpeningKg.times(nrv));
+    const openingValue = money(openingRawValue.plus(openingCleanValue).plus(openingWasteValue));
+    const purchases = purchasesByProduct.get(p.productId) ?? { qtyKg: new Decimal(0), valueNgn: new Decimal(0) };
+
+    totalOpeningRawValue = totalOpeningRawValue.plus(openingRawValue);
+    totalOpeningCleanValue = totalOpeningCleanValue.plus(openingCleanValue);
+    totalOpeningWasteValue = totalOpeningWasteValue.plus(openingWasteValue);
+    totalPurchasesKg = totalPurchasesKg.plus(purchases.qtyKg);
+    totalPurchasesValue = totalPurchasesValue.plus(purchases.valueNgn);
+
     return {
       productId: p.productId,
       legacyCode: p.legacyCode,
@@ -669,6 +735,15 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
       closingRawValueNgn: closingRawValue,
       closingWasteKg: p.wasteClosingKg,
       closingWasteValueNgn: closingWasteValue,
+      openingRawKg: p.rawOpeningKg,
+      openingCleanKg: p.cleanOpeningKg,
+      openingWasteKg: p.wasteOpeningKg,
+      openingRawValueNgn: openingRawValue,
+      openingCleanValueNgn: openingCleanValue,
+      openingWasteValueNgn: openingWasteValue,
+      openingValueNgn: openingValue,
+      purchasesKg: purchases.qtyKg,
+      purchasesValueNgn: purchases.valueNgn,
     };
   });
 
@@ -853,6 +928,12 @@ export async function getPeriodCosting(periodStart: Date, periodEnd: Date): Prom
     totalCleanGeneratedKg: totalCleanGenerated,
     totalDispatchedKg: totalDispatched,
     totalCogsNgn: totalCogs,
+    totalOpeningRawValueNgn: totalOpeningRawValue,
+    totalOpeningCleanValueNgn: totalOpeningCleanValue,
+    totalOpeningWasteValueNgn: totalOpeningWasteValue,
+    totalOpeningValueNgn: money(totalOpeningRawValue.plus(totalOpeningCleanValue).plus(totalOpeningWasteValue)),
+    totalPurchasesKg,
+    totalPurchasesValueNgn: totalPurchasesValue,
     inventoryWriteOffNgn,
     writeOffLines,
     unpostedWriteOffNgn,
