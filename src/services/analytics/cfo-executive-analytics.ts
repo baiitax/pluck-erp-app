@@ -84,6 +84,7 @@ import type {
   ControlTieOut,
   ExecutiveCommandAnalytics,
   StocksReview,
+  SystemCommandAnalytics,
   InventoryAuditRow,
   MetricProvenance,
   SimulatorBaseline,
@@ -1482,6 +1483,7 @@ export function buildExecutiveCommand(ctx: AnalyticsContext): ExecutiveCommandAn
     dealDesk,
     poultry: poultryMatrix,
     stocksReview,
+    systemCommand: buildSystemCommand(ctx, Object.keys(cfo.provenance).length),
     simulatorInputs: simBaseline,
     provenance: cfo.provenance,
   };
@@ -1629,6 +1631,170 @@ function buildStocksReview(ctx: AnalyticsContext): StocksReview {
       unavailable: farm?.unavailable ?? false,
     },
     exceptions,
+  };
+}
+
+/**
+ * Tier-1 whole-system command panel: financial statements, budget
+ * execution, balance-sheet composition, cash by bank, working-capital
+ * aging, production flows, people and control integrity — every figure
+ * read from the context already loaded for this page, so the panel can
+ * never disagree with the zones around it.
+ */
+function buildSystemCommand(ctx: AnalyticsContext, provenanceCount: number): SystemCommandAnalytics {
+  const z = new Decimal(0);
+  const m2 = (v: Decimal) => v.toFixed(2);
+  const k3 = (v: Decimal) => v.toFixed(3);
+  const payload = ctx.current.payload;
+  const bs = payload.balanceSheet;
+  const val = payload.valuation;
+  const is = payload.incomeStatement;
+  const priorIs = ctx.prior.payload?.incomeStatement ?? null;
+
+  const deltaPct = (cur: Decimal, prior: Decimal | null): string | null => {
+    if (prior === null || prior.eq(0)) return null;
+    return `${cur.minus(prior).div(prior.abs()).times(100).toFixed(1)}%`;
+  };
+  const row = (
+    label: string,
+    cur: Decimal,
+    prior: Decimal | null,
+    emphasis: 'total' | 'profit' | null = null,
+  ) => ({ label, currentNgn: m2(cur), priorNgn: prior === null ? null : m2(prior), deltaPct: deltaPct(cur, prior), emphasis });
+
+  const netRevenue = is.exportRevenueNgn.plus(is.wasteRevenueNgn);
+  const priorNetRevenue = priorIs ? priorIs.exportRevenueNgn.plus(priorIs.wasteRevenueNgn) : null;
+  const neg = (v: Decimal | undefined) => (v === undefined ? null : v.negated());
+
+  const incomeStatement = [
+    row('Export revenue', is.exportRevenueNgn, priorIs?.exportRevenueNgn ?? null),
+    row('Waste sales revenue', is.wasteRevenueNgn, priorIs?.wasteRevenueNgn ?? null),
+    row('Net revenue', netRevenue, priorNetRevenue, 'total'),
+    row('COGS — raw gum', is.cogsRawNgn, priorIs?.cogsRawNgn ?? null),
+    row('COGS — conversion', is.cogsConversionNgn, priorIs?.cogsConversionNgn ?? null),
+    row('Less: waste NRV credit', is.cogsWasteNrvCreditNgn.negated(), priorIs ? priorIs.cogsWasteNrvCreditNgn.negated() : null),
+    row('COGS', is.cogsNgn, priorIs?.cogsNgn ?? null, 'total'),
+    row('Gross profit', is.grossProfitNgn, priorIs?.grossProfitNgn ?? null, 'profit'),
+    row('Export logistics', is.exportLogisticsNgn.negated(), neg(priorIs?.exportLogisticsNgn)),
+    row('Admin overhead', is.adminOverheadNgn.negated(), neg(priorIs?.adminOverheadNgn)),
+    row('Depreciation', is.depreciationNgn.negated(), neg(priorIs?.depreciationNgn)),
+    row('Stock write-off', is.stockWriteOffNgn.negated(), neg(priorIs?.stockWriteOffNgn)),
+    row('Director drawings', is.directorDrawNgn.negated(), neg(priorIs?.directorDrawNgn)),
+    row('Operating profit', is.operatingProfitNgn, priorIs?.operatingProfitNgn ?? null, 'profit'),
+    row('Net profit', is.netProfitNgn, priorIs?.netProfitNgn ?? null, 'profit'),
+  ];
+
+  const opexActual = is.exportLogisticsNgn.plus(is.adminOverheadNgn).plus(is.depreciationNgn);
+  const budgetLine = (label: string, budgetNgn: Decimal, actualNgn: Decimal) => ({
+    label,
+    budgetNgn: m2(budgetNgn),
+    actualNgn: m2(actualNgn),
+    pctUsed: budgetNgn.eq(0) ? null : `${actualNgn.div(budgetNgn).times(100).toFixed(1)}%`,
+  });
+
+  const pp = ctx.current.position.products;
+  const sumKg = (pick: (p: (typeof pp)[number]) => Decimal) => pp.reduce((a, p) => a.plus(pick(p)), z);
+  const rawUsed = sumKg((p) => p.rawUsedKg);
+  const cleanGenerated = sumKg((p) => p.cleanGeneratedKg);
+  const wasteGenerated = sumKg((p) => p.wasteGeneratedKg);
+
+  const seenExceptions: SystemCommandAnalytics['integrity']['exceptions'] = [];
+  const allExceptions = [
+    ...payload.exceptions.map((e) => ({ code: e.code, severity: String(e.severity), message: e.message })),
+    ...payload.inventoryExceptions.map((e) => ({ code: e.code, severity: String(e.severity), message: e.message })),
+    ...ctx.current.position.exceptions.map((e) => ({ code: e.code, severity: String(e.severity), message: e.message })),
+  ];
+  for (const e of allExceptions) {
+    const dup = seenExceptions.some((s) => s.code === e.code && s.message === e.message);
+    if (!dup) seenExceptions.push(e);
+    if (seenExceptions.length >= 12) break;
+  }
+
+  return {
+    pulse: {
+      enterpriseValueNgn: m2(val.enterpriseValueNgn),
+      totalAssetsNgn: m2(bs.totalAssetsNgn),
+      bankNgn: m2(bs.bankBalancesNgn),
+      netWorkingCapitalNgn: m2(bs.netWorkingCapitalNgn),
+      fxClosing: payload.fx.closing.toFixed(2),
+      fxAverage: payload.fx.average.toFixed(2),
+      fxDate: payload.fx.closingDate,
+    },
+    incomeStatement,
+    budget: {
+      available: ctx.budget.available,
+      label: ctx.budget.label,
+      lines: [
+        budgetLine('Revenue', ctx.budget.revenueNgn, netRevenue),
+        budgetLine('COGS', ctx.budget.cogsNgn, is.cogsNgn),
+        budgetLine('Operating expenses', ctx.budget.opexNgn, opexActual),
+      ],
+    },
+    balanceSheet: {
+      assets: [
+        { label: 'Bank balances', amountNgn: m2(val.bankBalancesNgn) },
+        { label: 'Trade receivables', amountNgn: m2(val.receivablesNgn) },
+        { label: 'Inventories (closing stock)', amountNgn: m2(bs.inventories.totalNgn) },
+        { label: 'Supplier advances', amountNgn: m2(val.supplierCreditNgn) },
+        { label: 'Investments', amountNgn: m2(val.investmentsNgn) },
+        { label: 'Fixed assets', amountNgn: m2(val.fixedAssetsNgn) },
+        { label: 'Biological assets (IAS 41)', amountNgn: m2(val.biologicalAssetsNgn) },
+        { label: 'Farm inventories (egg room + feed store)', amountNgn: m2(val.farmInventoriesNgn) },
+      ],
+      payables: [
+        { label: 'Corporate payables', amountNgn: m2(val.corporatePayablesNgn) },
+        { label: 'Trade creditors', amountNgn: m2(val.tradeCreditorsNgn) },
+      ],
+      totalAssetsNgn: m2(bs.totalAssetsNgn),
+      totalPayablesNgn: m2(bs.totalPayablesNgn),
+      overdueNgn: m2(bs.corporatePayablesOverdueNgn),
+      maturing30Ngn: m2(bs.corporatePayablesMaturing30Ngn),
+    },
+    bankAccounts: bs.bankBalances.map((b) => ({
+      bankName: b.bankName,
+      currency: b.currency,
+      balance: b.closingBalance,
+      balanceNgn: m2(b.closingBalanceNgn),
+    })),
+    cashTrend: ctx.cashSeries.map((c) => ({ key: c.key, balanceNgn: m2(c.balanceNgn) })),
+    receivables: {
+      totalNgn: m2(bs.receivablesNgn),
+      usd: bs.receivablesUsd.toFixed(2),
+      aging: payload.aging.map((a) => ({ label: a.label, amountNgn: m2(a.amountNgn), count: a.count })),
+    },
+    payables: {
+      corporateNgn: m2(bs.corporatePayablesNgn),
+      overdueNgn: m2(bs.corporatePayablesOverdueNgn),
+      maturing30Ngn: m2(bs.corporatePayablesMaturing30Ngn),
+      tradeCreditorsNgn: m2(bs.tradeCreditorsNgn),
+      statutoryNgn: m2(ctx.statutoryPayablesNgn),
+      aging: (ctx.payableAging ?? []).map((a) => ({
+        label: a.daysPastDue <= 0 ? 'Current — not yet due' : `${a.daysPastDue}+ days past due`,
+        amountNgn: m2(a.outstandingNgn),
+      })),
+    },
+    operations: {
+      rawPurchasedKg: k3(sumKg((p) => p.rawPurchasedKg)),
+      rawUsedKg: k3(rawUsed),
+      cleanGeneratedKg: k3(cleanGenerated),
+      cleanDispatchedKg: k3(sumKg((p) => p.cleanDispatchedKg)),
+      wasteGeneratedKg: k3(wasteGenerated),
+      wasteSoldKg: k3(sumKg((p) => p.wasteSoldKg)),
+      yieldPct: rawUsed.gt(0) ? cleanGenerated.div(rawUsed).times(100).toFixed(2) : null,
+      wastePct: rawUsed.gt(0) ? wasteGenerated.div(rawUsed).times(100).toFixed(2) : null,
+      closingRawKg: k3(ctx.current.position.totals.rawClosingKg),
+      closingCleanKg: k3(ctx.current.position.totals.cleanClosingKg),
+      closingWasteKg: k3(ctx.current.position.totals.wasteClosingKg),
+    },
+    people: { headcount: ctx.headcount, labourCostNgn: m2(ctx.labourCostNgn) },
+    integrity: {
+      bridgeTies: payload.bridgeCheck.ties,
+      bridgeGapNgn: m2(payload.bridgeCheck.bridgeGapNgn),
+      revenueSupported: is.revenueSupported,
+      unsupportedRevenueAmount: m2(is.unsupportedRevenueAmount),
+      exceptions: seenExceptions,
+      provenanceSources: provenanceCount,
+    },
   };
 }
 

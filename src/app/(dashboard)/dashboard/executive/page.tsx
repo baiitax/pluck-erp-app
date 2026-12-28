@@ -109,6 +109,10 @@ export default async function ExecutiveDashboard({
     { id: 'exec-5', label: '5 · Stress test' },
   ];
   const stocks = e.stocksReview;
+  const sc = e.systemCommand;
+  const kgFmt = (v: string) => Number(v).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+  const cashMax = Math.max(1, ...sc.cashTrend.map((c) => Math.abs(Number(c.balanceNgn))));
+  const netProfitRow = sc.incomeStatement.find((r) => r.label === 'Net profit');
 
   const gpSteps = e.gpBridge.steps.map((s) => ({ ...s, amountNgn: Number(s.amountNgn), runningNgn: Number(s.runningNgn) }));
   const container = e.container;
@@ -135,6 +139,27 @@ export default async function ExecutiveDashboard({
         boardSites={sites}
         canGovernBoard={canGovernBoard}
       />
+
+      {/* ENTERPRISE PULSE — the whole business on one line */}
+      <section id="exec-0" className="scroll-mt-16 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" aria-label="Enterprise pulse">
+        {[
+          { label: 'Enterprise value', value: ngn(sc.pulse.enterpriseValueNgn), sub: 'assets less payables' },
+          { label: 'Total assets', value: ngn(sc.pulse.totalAssetsNgn), sub: 'carrying value' },
+          { label: 'Bank balances', value: ngn(sc.pulse.bankNgn), sub: `${sc.bankAccounts.length} account${sc.bankAccounts.length === 1 ? '' : 's'}` },
+          { label: 'Net working capital', value: ngn(sc.pulse.netWorkingCapitalNgn), sub: 'receivables + stock − payables' },
+          {
+            label: `FX closing · ${sc.pulse.fxDate}`,
+            value: `₦${Number(sc.pulse.fxClosing).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/$`,
+            sub: `period average ₦${Number(sc.pulse.fxAverage).toLocaleString('en-GB', { maximumFractionDigits: 0 })}/$`,
+          },
+        ].map((v) => (
+          <div key={v.label} className="rounded-xl border border-cfo-line bg-white p-3 shadow-sm">
+            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+            <p className="num mt-1 break-words text-[16px] font-bold text-cfo-ink">{v.value}</p>
+            <p className="num mt-0.5 text-[10.5px] text-cfo-muted">{v.sub}</p>
+          </div>
+        ))}
+      </section>
 
       {/* ZONE 1 — Board breaches & sign-off */}
       <section id="exec-1" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -257,10 +282,185 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
       </section>
 
-      {/* ZONE 3 — Stocks ledger review */}
+      {/* ZONE 3 — Financial command: P&L, budget, balance sheet, cash */}
       <section id="exec-3" className="scroll-mt-16 space-y-4">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <InstitutionalChartFrame
+            index="03"
+            kicker="Income statement"
+            title="Profit & loss vs prior period"
+            subtitle="Posted-ledger revenue, COGS and overheads for the selected period against the prior comparable period."
+            footnote="Export revenue is USD POs translated at the period average FX plus NGN POs; waste NRV credit reduces COGS. Stock write-off is the carrying value removed by unvalued count resets in the period."
+          >
+            <div className="overflow-x-auto print:overflow-visible">
+              <table className="w-full border-collapse text-[12px]">
+                <thead>
+                  <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                    <th className="py-2 pr-3">Line</th>
+                    <th className="py-2 pr-3 text-right">Current ₦</th>
+                    <th className="py-2 pr-3 text-right">Prior ₦</th>
+                    <th className="py-2 text-right">Δ %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sc.incomeStatement.map((r) => (
+                    <tr key={r.label} className={`border-b border-cfo-line ${r.emphasis === 'profit' ? 'bg-cfo-surface-2/70 font-bold text-cfo-ink' : r.emphasis === 'total' ? 'font-bold text-cfo-ink' : 'text-cfo-ink'}`}>
+                      <td className="py-1.5 pr-3">{r.label}</td>
+                      <td className="num py-1.5 pr-3 text-right">{ngn(r.currentNgn)}</td>
+                      <td className="num py-1.5 pr-3 text-right text-cfo-muted">{r.priorNgn === null ? '—' : ngn(r.priorNgn)}</td>
+                      <td className="num py-1.5 text-right text-cfo-muted">{r.deltaPct ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </InstitutionalChartFrame>
+
+          <div className="space-y-4">
+            <InstitutionalChartFrame
+              index="03"
+              kicker="Budget execution"
+              title="Actual vs FP&A budget"
+              subtitle={sc.budget.available ? `Budget: ${sc.budget.label}. Utilisation over 100% is flagged red.` : 'No FP&A budget is loaded for this period.'}
+              footnote={sc.budget.available ? 'Operating expenses actual = export logistics + admin overhead + depreciation from the income statement above.' : 'Load a budget under Accounting → Budgets and the same period will show utilisation here.'}
+            >
+              {sc.budget.available ? (
+                <ul className="space-y-3">
+                  {sc.budget.lines.map((l) => {
+                    const pctNum = l.pctUsed === null ? null : Number(l.pctUsed.replace('%', ''));
+                    return (
+                      <li key={l.label}>
+                        <div className="flex items-baseline justify-between gap-2 text-[12px]">
+                          <span className="font-semibold text-cfo-ink">{l.label}</span>
+                          <span className="num text-cfo-muted">{l.pctUsed ?? '—'} of {ngn(l.budgetNgn)}</span>
+                        </div>
+                        <div className="num mt-1 flex justify-between text-[11px] text-cfo-muted">
+                          <span>actual {ngn(l.actualNgn)}</span>
+                          <span>budget {ngn(l.budgetNgn)}</span>
+                        </div>
+                        <div className="mt-1.5 h-2 rounded-full bg-cfo-surface-2">
+                          <div
+                            className={`h-2 rounded-full ${pctNum !== null && pctNum > 100 ? 'bg-cfo-red' : 'bg-cfo-green'}`}
+                            style={{ width: `${pctNum === null ? 0 : Math.min(100, Math.max(0, pctNum))}%` }}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="rounded-lg border border-cfo-line bg-cfo-surface-2 px-3 py-2.5 text-[12px] text-cfo-ink">
+                  No budget lines are loaded for this period yet.
+                </p>
+              )}
+              <Link href="/accounting/budgets" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+                Open FP&A budgets <LuArrowRight aria-hidden />
+              </Link>
+            </InstitutionalChartFrame>
+
+            <InstitutionalChartFrame
+              index="03"
+              kicker="Cash & bank"
+              title="Cash by bank account"
+              subtitle="Closing balances per bank account and the month-end cash trend."
+              footnote="USD accounts are translated at the closing FX rate for the ₦ equivalent column."
+            >
+              {sc.bankAccounts.length === 0 ? (
+                <p className="rounded-lg border border-cfo-line bg-cfo-surface-2 px-3 py-2.5 text-[12px] text-cfo-ink">No bank accounts with closing balances.</p>
+              ) : (
+                <div className="overflow-x-auto print:overflow-visible">
+                  <table className="w-full border-collapse text-[12px]">
+                    <thead>
+                      <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                        <th className="py-2 pr-3">Bank</th>
+                        <th className="py-2 pr-3 text-right">Balance</th>
+                        <th className="py-2 text-right">₦ equiv</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sc.bankAccounts.map((b) => (
+                        <tr key={`${b.bankName}-${b.currency}`} className="border-b border-cfo-line text-cfo-ink">
+                          <td className="py-1.5 pr-3 font-semibold">{b.bankName} <span className="num font-normal text-cfo-muted">{b.currency}</span></td>
+                          <td className="num py-1.5 pr-3 text-right">{Number(b.balance).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
+                          <td className="num py-1.5 text-right">{ngn(b.balanceNgn)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {sc.cashTrend.length > 0 ? (
+                <ul className="mt-3 space-y-1 border-t border-cfo-line pt-3">
+                  {sc.cashTrend.map((c) => (
+                    <li key={c.key} className="flex items-center gap-2 text-[11px]">
+                      <span className="num w-16 shrink-0 text-cfo-muted">{c.key}</span>
+                      <span className="h-2.5 rounded-sm bg-cfo-green" style={{ width: `${Math.max(1, (Math.abs(Number(c.balanceNgn)) / cashMax) * 100)}%` }} />
+                      <span className="num shrink-0 text-cfo-ink">{ngn(c.balanceNgn)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <Link href="/treasury/banks" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+                Open treasury & bank accounts <LuArrowRight aria-hidden />
+              </Link>
+            </InstitutionalChartFrame>
+          </div>
+        </div>
+
         <InstitutionalChartFrame
           index="03"
+          kicker="Balance sheet"
+          title="What the business owns and owes"
+          subtitle="Carrying-value composition at the reporting date. Enterprise value is total assets less the payables below."
+          footnote={Number(sc.balanceSheet.overdueNgn) > 0 ? `Overdue corporate payables of ${ngn(sc.balanceSheet.overdueNgn)} need settlement attention — see Zone 5.` : 'No corporate payables are overdue at the reporting date.'}
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">Assets</p>
+              <ul className="mt-1.5 divide-y divide-cfo-line text-[12px]">
+                {sc.balanceSheet.assets.map((a) => (
+                  <li key={a.label} className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-cfo-ink">{a.label}</span>
+                    <span className="num font-semibold text-cfo-ink">{ngn(a.amountNgn)}</span>
+                  </li>
+                ))}
+                <li className="flex items-center justify-between gap-2 py-1.5 font-bold text-cfo-ink">
+                  <span>Total assets</span>
+                  <span className="num">{ngn(sc.balanceSheet.totalAssetsNgn)}</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">Payables</p>
+              <ul className="mt-1.5 divide-y divide-cfo-line text-[12px]">
+                {sc.balanceSheet.payables.map((a) => (
+                  <li key={a.label} className="flex items-center justify-between gap-2 py-1.5">
+                    <span className="text-cfo-ink">{a.label}</span>
+                    <span className="num font-semibold text-cfo-ink">{ngn(a.amountNgn)}</span>
+                  </li>
+                ))}
+                <li className="flex items-center justify-between gap-2 py-1.5">
+                  <span className="text-cfo-ink">Of which: overdue</span>
+                  <span className={`num font-semibold ${Number(sc.balanceSheet.overdueNgn) > 0 ? 'text-cfo-red' : 'text-cfo-ink'}`}>{ngn(sc.balanceSheet.overdueNgn)}</span>
+                </li>
+                <li className="flex items-center justify-between gap-2 py-1.5">
+                  <span className="text-cfo-ink">Of which: maturing ≤ 30 days</span>
+                  <span className="num font-semibold text-cfo-ink">{ngn(sc.balanceSheet.maturing30Ngn)}</span>
+                </li>
+                <li className="flex items-center justify-between gap-2 py-1.5 font-bold text-cfo-ink">
+                  <span>Total payables (= EV deduction)</span>
+                  <span className="num">{ngn(sc.balanceSheet.totalPayablesNgn)}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 4 — Stocks ledger review */}
+      <section id="exec-4" className="scroll-mt-16 space-y-4">
+        <InstitutionalChartFrame
+          index="04"
           kicker="Stocks ledger review"
           title="Opening stock + purchase stock build"
           subtitle={`Opening store stock ${ngn(stocks.opening.totalNgn)} plus purchase stock ${ngn(stocks.purchases.valueNgn)} is the ${ngn(stocks.evInventoriesNgn)} carried into enterprise value; closing stock ${ngn(stocks.closing.totalNgn)} is shown so the build ties out.`}
@@ -349,11 +549,87 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
       </section>
 
-      {/* ZONE 4 — Container economics, deal desk, poultry matrix */}
-      <section id="exec-4" className="scroll-mt-16 space-y-4">
+      {/* ZONE 5 — Working capital & settlements */}
+      <section id="exec-5" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <InstitutionalChartFrame
+          index="05"
+          kicker="Receivables"
+          title="Customer balances & aging"
+          subtitle={`Outstanding ₦${Number(sc.receivables.totalNgn).toLocaleString('en-GB', { maximumFractionDigits: 0 })} plus $${Number(sc.receivables.usd).toLocaleString('en-US', { maximumFractionDigits: 0 })} USD-denominated, aged at the reporting date.`}
+          footnote="Buyer-level detail and DSO badges are in Zone 6 (Deal desk). Collection follows the aging below, oldest first."
+        >
+          {sc.receivables.aging.length === 0 ? (
+            <p className="rounded-lg border border-cfo-line bg-cfo-surface-2 px-3 py-2.5 text-[12px] text-cfo-ink">No outstanding receivable balances.</p>
+          ) : (
+            <div className="overflow-x-auto print:overflow-visible">
+              <table className="w-full border-collapse text-[12px]">
+                <thead>
+                  <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                    <th className="py-2 pr-3">Bucket</th>
+                    <th className="py-2 pr-3 text-right">Invoices</th>
+                    <th className="py-2 text-right">Amount ₦</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sc.receivables.aging.map((a) => (
+                    <tr key={a.label} className="border-b border-cfo-line text-cfo-ink">
+                      <td className="py-1.5 pr-3 font-semibold">{a.label}</td>
+                      <td className="num py-1.5 pr-3 text-right">{a.count}</td>
+                      <td className="num py-1.5 text-right">{ngn(a.amountNgn)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <Link href="/accounting/receivables" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+            Open receivables & invoices <LuArrowRight aria-hidden />
+          </Link>
+        </InstitutionalChartFrame>
+
+        <InstitutionalChartFrame
+          index="05"
+          kicker="Payables & statutory"
+          title="Supplier, creditor & statutory balances"
+          subtitle="What is owed, how much is overdue, and what falls due within 30 days."
+          footnote="Aging is days past due on corporate payables at the reporting date."
+          tone={Number(sc.payables.overdueNgn) > 0 ? 'alert' : 'default'}
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {[
+              { label: 'Corporate payables', value: ngn(sc.payables.corporateNgn), tone: 'text-cfo-ink' },
+              { label: 'Overdue now', value: ngn(sc.payables.overdueNgn), tone: Number(sc.payables.overdueNgn) > 0 ? 'text-cfo-red' : 'text-cfo-ink' },
+              { label: 'Maturing ≤ 30d', value: ngn(sc.payables.maturing30Ngn), tone: 'text-cfo-ink' },
+              { label: 'Trade creditors', value: ngn(sc.payables.tradeCreditorsNgn), tone: 'text-cfo-ink' },
+              { label: 'Statutory (VAT/WHT)', value: ngn(sc.payables.statutoryNgn), tone: 'text-cfo-ink' },
+            ].map((v) => (
+              <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+                <p className={`num mt-1 break-words text-[14px] font-bold ${v.tone}`}>{v.value}</p>
+              </div>
+            ))}
+          </div>
+          {sc.payables.aging.length > 0 ? (
+            <ul className="mt-3 divide-y divide-cfo-line text-[12px]">
+              {sc.payables.aging.map((a) => (
+                <li key={a.label} className="flex items-center justify-between gap-2 py-1.5">
+                  <span className="text-cfo-ink">{a.label}</span>
+                  <span className="num font-semibold text-cfo-ink">{ngn(a.amountNgn)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <Link href="/accounting/payables" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+            Open payables & bills <LuArrowRight aria-hidden />
+          </Link>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 6 — Container economics, deal desk, poultry matrix */}
+      <section id="exec-6" className="scroll-mt-16 space-y-4">
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <InstitutionalChartFrame
-            index="04"
+            index="06"
             kicker="Container unit economics"
             title={`One ${container.mtPerContainer} MT FCL container`}
             subtitle={`Realised FOB ${container.realizedFobUsdPerMt ? usd(container.realizedFobUsdPerMt) : '—'}/MT against a ${usd(container.targetFobUsdPerMt)}/MT target; breakeven ${usd(container.breakevenFobUsdPerMt)}/MT.`}
@@ -376,7 +652,7 @@ export default async function ExecutiveDashboard({
           </InstitutionalChartFrame>
 
           <InstitutionalChartFrame
-            index="04"
+            index="06"
             kicker="Deal desk"
             title="Pipeline, buyers and supplier advances"
             subtitle="Open purchase-order funnel by stage, the largest outstanding buyer balances, and advances out to suppliers."
@@ -417,7 +693,7 @@ export default async function ExecutiveDashboard({
         </div>
 
         <InstitutionalChartFrame
-          index="04"
+          index="06"
           kicker="Poultry site matrix"
           title="Farm-site operating matrix"
           subtitle="Hen-day, crate margin, FCR, mortality, dressing yield and feed runway, site by site."
@@ -435,7 +711,7 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
 
         <InstitutionalChartFrame
-          index="04"
+          index="06"
           kicker="Crate cost"
           title="Egg crate cost breakdown"
           subtitle="Where the cost of a crate of eggs is built from, per crate and as a share of the total."
@@ -445,10 +721,162 @@ export default async function ExecutiveDashboard({
         </InstitutionalChartFrame>
       </section>
 
-      {/* ZONE 5 — Stress-test simulator */}
-      <section id="exec-5" className="scroll-mt-16">
+      {/* ZONE 7 — Operations & people */}
+      <section id="exec-7" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <InstitutionalChartFrame
-          index="05"
+          index="07"
+          kicker="Production & stock movement"
+          title="From raw gum to dispatched clean — this period"
+          subtitle="Approved purchases milled through cleaning into clean output, dispatched, with by-product waste generated and sold. Kilograms across all products."
+          footnote="Closing kilograms are the live store balances after every posted count — a zero here means the stores are empty until new movements post."
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {[
+              { label: 'Raw purchased', value: `${kgFmt(sc.operations.rawPurchasedKg)} kg` },
+              { label: 'Raw milled', value: `${kgFmt(sc.operations.rawUsedKg)} kg` },
+              { label: `Clean produced · yield ${sc.operations.yieldPct === null ? '—' : `${sc.operations.yieldPct}%`}`, value: `${kgFmt(sc.operations.cleanGeneratedKg)} kg` },
+              { label: 'Clean dispatched', value: `${kgFmt(sc.operations.cleanDispatchedKg)} kg` },
+              { label: `Waste generated · ${sc.operations.wastePct === null ? '—' : `${sc.operations.wastePct}%`}`, value: `${kgFmt(sc.operations.wasteGeneratedKg)} kg` },
+              { label: 'Waste sold', value: `${kgFmt(sc.operations.wasteSoldKg)} kg` },
+            ].map((v) => (
+              <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
+                <p className="num mt-1 break-words text-[14px] font-bold text-cfo-ink">{v.value}</p>
+              </div>
+            ))}
+          </div>
+          <p className="num mt-3 border-t border-cfo-line pt-2.5 text-[11.5px] text-cfo-muted">
+            Closing store stock now: raw {kgFmt(sc.operations.closingRawKg)} kg · clean {kgFmt(sc.operations.closingCleanKg)} kg · waste {kgFmt(sc.operations.closingWasteKg)} kg (stage detail in Zone 4).
+          </p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/inventory/daily-cleaning" className="inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+              Daily cleaning <LuArrowRight aria-hidden />
+            </Link>
+            <Link href="/logistics/dispatches" className="inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+              Dispatches <LuArrowRight aria-hidden />
+            </Link>
+            <Link href="/procurement/stock-purchases" className="inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+              Stock purchases <LuArrowRight aria-hidden />
+            </Link>
+          </div>
+        </InstitutionalChartFrame>
+
+        <InstitutionalChartFrame
+          index="07"
+          kicker="People"
+          title="Headcount & labour cost"
+          subtitle="Active workforce and the labour cost carried in the period."
+          footnote="Payroll detail, attendance and leave sit in HR & Payroll — this card is the executive summary only."
+        >
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">Headcount</p>
+              <p className="num mt-1 text-[18px] font-bold text-cfo-ink">{sc.people.headcount}</p>
+            </div>
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">Labour cost (period)</p>
+              <p className="num mt-1 break-words text-[18px] font-bold text-cfo-ink">{ngn(sc.people.labourCostNgn)}</p>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/hr" className="inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+              HR dashboard <LuArrowRight aria-hidden />
+            </Link>
+            <Link href="/hr/payroll" className="inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+              Payroll <LuArrowRight aria-hidden />
+            </Link>
+          </div>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 8 — Risk, exceptions & control integrity */}
+      <section id="exec-8" className="scroll-mt-16">
+        <InstitutionalChartFrame
+          index="08"
+          kicker="Risk & data integrity"
+          title="Exceptions and control tie-outs"
+          subtitle="Live ledger exceptions plus the mechanical checks that prove the numbers on this page tie together."
+          footnote={`Provenance: ${sc.integrity.provenanceSources} metric sources feed this dashboard; every KPI card traces to its posted-ledger source.`}
+          tone={sc.integrity.exceptions.length > 0 || !sc.integrity.bridgeTies ? 'alert' : 'default'}
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">EV bridge tie-out</p>
+              <p className={`num mt-1 text-[14px] font-bold ${sc.integrity.bridgeTies ? 'text-cfo-green' : 'text-cfo-red'}`}>
+                {sc.integrity.bridgeTies ? 'Ties ✓' : `Gap ${ngn(sc.integrity.bridgeGapNgn)}`}
+              </p>
+            </div>
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">Revenue supported</p>
+              <p className={`num mt-1 text-[14px] font-bold ${sc.integrity.revenueSupported ? 'text-cfo-green' : 'text-cfo-red'}`}>
+                {sc.integrity.revenueSupported ? 'Fully shipped ✓' : `Unsupported ${ngn(sc.integrity.unsupportedRevenueAmount)}`}
+              </p>
+            </div>
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">Open exceptions</p>
+              <p className="num mt-1 text-[14px] font-bold text-cfo-ink">{sc.integrity.exceptions.length}</p>
+            </div>
+            <div className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">Board breaches</p>
+              <p className="num mt-1 text-[14px] font-bold text-cfo-ink">{e.boardBreaches.length} at watch/breach</p>
+            </div>
+          </div>
+          {sc.integrity.exceptions.length > 0 ? (
+            <ul className="mt-3 divide-y divide-cfo-line border-t border-cfo-line">
+              {sc.integrity.exceptions.map((x, i) => (
+                <li key={`${x.code}-${i}`} className="flex items-center justify-between gap-2 py-2">
+                  <span className="min-w-0 text-[12px] text-cfo-ink">{x.message}</span>
+                  <span className="num shrink-0 rounded bg-cfo-orange-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-cfo-orange">{x.code}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 border-t border-cfo-line pt-2.5 text-[11.5px] text-cfo-muted">No ledger exceptions are open for this period.</p>
+          )}
+          <Link href="/accounting" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-cfo-green print:hidden">
+            Open books health <LuArrowRight aria-hidden />
+          </Link>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 9 — Whole-system map */}
+      <section id="exec-9" className="scroll-mt-16">
+        <InstitutionalChartFrame
+          index="09"
+          kicker="System map"
+          title="Every part of the business, one line each"
+          subtitle="Headline figure per module area — tap through to the operating page behind it."
+          footnote="Figures are the same posted-ledger reads used by the zones above; the map never computes its own numbers."
+        >
+          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+            {[
+              { label: 'Executive Analytics', figure: `EV ${ngn(sc.pulse.enterpriseValueNgn)}`, href: '/dashboard/executive' },
+              { label: 'Procurement & Suppliers', figure: `Advances out ${ngn(e.dealDesk.supplierAdvancesNgn)}`, href: '/procurement/stock-purchases' },
+              { label: 'Poultry Farm', figure: `Group hen-day ${pct(e.poultry.group.henDayPct)}`, href: '/farm' },
+              { label: 'Milling & Warehouse', figure: `Closing raw ${kgFmt(sc.operations.closingRawKg)} kg · clean ${kgFmt(sc.operations.closingCleanKg)} kg`, href: '/inventory/reconciliation' },
+              { label: 'Sales & Export', figure: `${kgFmt(String(e.gpBridge.inputs.currentDispatchedKg))} kg dispatched`, href: '/sales/purchase-orders' },
+              { label: 'Treasury & Capital', figure: `Bank ${ngn(sc.pulse.bankNgn)} · ${sc.bankAccounts.length} accounts`, href: '/treasury/banks' },
+              { label: 'Accounting & GL', figure: `Net profit ${netProfitRow ? ngn(netProfitRow.currentNgn) : '—'}`, href: '/accounting' },
+              { label: 'HR & Payroll', figure: `${sc.people.headcount} staff · ${ngn(sc.people.labourCostNgn)} labour`, href: '/hr' },
+              { label: 'Documents & Reports', figure: 'Management report & closing pack', href: '/reports/management' },
+              { label: 'Finance & Governance', figure: `${e.signOff.total} approvals open · ${sc.integrity.exceptions.length} exceptions`, href: '/finance/payables' },
+            ].map((t) => (
+              <Link key={t.label} href={t.href} className="group rounded-xl border border-cfo-line bg-white p-3 transition hover:border-cfo-green print:hidden">
+                <p className="flex items-center justify-between gap-2 text-[12px] font-bold text-cfo-ink">
+                  {t.label}
+                  <LuArrowRight aria-hidden className="shrink-0 text-cfo-muted transition group-hover:text-cfo-green" />
+                </p>
+                <p className="num mt-1 break-words text-[11px] text-cfo-muted">{t.figure}</p>
+              </Link>
+            ))}
+          </div>
+        </InstitutionalChartFrame>
+      </section>
+
+      {/* ZONE 10 — Stress-test simulator */}
+      <section id="exec-10" className="scroll-mt-16">
+        <InstitutionalChartFrame
+          index="10"
           kicker="Stress test"
           title="Scenario simulator"
           subtitle="Slide six inputs — FX, FOB price, raw gum price, clean yield, feed cost and layer hen-day — and see the consolidated margin, container economics, crate margin, cash runway and projected enterprise value move."

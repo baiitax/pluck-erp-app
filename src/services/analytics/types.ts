@@ -595,6 +595,92 @@ export interface StocksReview {
   exceptions: Array<{ code: string; severity: string; message: string }>;
 }
 
+/**
+ * Tier-1 whole-system command panel for the Executive Dashboard. Every
+ * figure is derived from the SAME analytics context the rest of the page
+ * reads (valuation payload, costing, inventory position, budget, aging,
+ * headcount) — no separate query path, so the panel can never disagree
+ * with the zones around it. Amounts are stringified Decimals (NGN, 2dp);
+ * kilograms are 3dp strings; `deltaPct` is null when there is no prior
+ * period or the prior base is zero.
+ */
+export interface SystemCommandAnalytics {
+  /** Enterprise pulse strip under the masthead. */
+  pulse: {
+    enterpriseValueNgn: string;
+    totalAssetsNgn: string;
+    bankNgn: string;
+    netWorkingCapitalNgn: string;
+    fxClosing: string;
+    fxAverage: string;
+    fxDate: string;
+  };
+  /** Income statement lines, current vs prior period. */
+  incomeStatement: Array<{
+    label: string;
+    currentNgn: string;
+    priorNgn: string | null;
+    deltaPct: string | null;
+    emphasis: 'total' | 'profit' | null;
+  }>;
+  /** Budget execution against the loaded FP&A budget for the period. */
+  budget: {
+    available: boolean;
+    label: string;
+    lines: Array<{ label: string; budgetNgn: string; actualNgn: string; pctUsed: string | null }>;
+  };
+  /** Balance-sheet composition at the reporting date. */
+  balanceSheet: {
+    assets: Array<{ label: string; amountNgn: string }>;
+    payables: Array<{ label: string; amountNgn: string }>;
+    totalAssetsNgn: string;
+    totalPayablesNgn: string;
+    overdueNgn: string;
+    maturing30Ngn: string;
+  };
+  /** Cash by bank account. */
+  bankAccounts: Array<{ bankName: string; currency: string; balance: string; balanceNgn: string }>;
+  /** Month-end bank balance trend (NGN) for the cash sparkline. */
+  cashTrend: Array<{ key: string; balanceNgn: string }>;
+  receivables: {
+    totalNgn: string;
+    usd: string;
+    aging: Array<{ label: string; amountNgn: string; count: number }>;
+  };
+  payables: {
+    corporateNgn: string;
+    overdueNgn: string;
+    maturing30Ngn: string;
+    tradeCreditorsNgn: string;
+    statutoryNgn: string;
+    aging: Array<{ label: string; amountNgn: string }>;
+  };
+  /** Production & stock flows for the period (sums across products). */
+  operations: {
+    rawPurchasedKg: string;
+    rawUsedKg: string;
+    cleanGeneratedKg: string;
+    cleanDispatchedKg: string;
+    wasteGeneratedKg: string;
+    wasteSoldKg: string;
+    yieldPct: string | null;
+    wastePct: string | null;
+    closingRawKg: string;
+    closingCleanKg: string;
+    closingWasteKg: string;
+  };
+  people: { headcount: number; labourCostNgn: string };
+  /** Control integrity: EV bridge tie-out, revenue support, live exceptions. */
+  integrity: {
+    bridgeTies: boolean;
+    bridgeGapNgn: string;
+    revenueSupported: boolean;
+    unsupportedRevenueAmount: string;
+    exceptions: Array<{ code: string; severity: string; message: string }>;
+    provenanceSources: number;
+  };
+}
+
 export interface ExecutiveCommandAnalytics {
   scope: AnalyticsScopeInfo;
   /** Z1 */
@@ -621,6 +707,8 @@ export interface ExecutiveCommandAnalytics {
   poultry: PoultryMatrix;
   /** Stocks ledger review — opening + purchases build behind EV inventories. */
   stocksReview: StocksReview;
+  /** Tier-1 whole-system command: financials, working capital, operations, people, integrity. */
+  systemCommand: SystemCommandAnalytics;
   /** Z4 */
   simulatorInputs: SimulatorBaseline;
   provenance: Record<string, MetricProvenance>;
