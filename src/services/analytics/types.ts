@@ -605,6 +605,27 @@ export interface StocksReviewWasteProduct {
   closingValueNgn: string;
 }
 
+/** One stage line of the warehouse valuation ledger for a product. */
+export interface StocksReviewLedgerStage {
+  stage: 'RAW' | 'CLEAN' | 'WASTE';
+  label: string;
+  closingKg: string;
+  unitCostNgn: string;
+  closingValueNgn: string;
+}
+
+/**
+ * Warehouse inventory valuation ledger: physical closing balance, IAS 2
+ * unit cost and balance-sheet value per product × stage — the asset view
+ * of the same closing stock the stage summary aggregates.
+ */
+export interface StocksReviewLedgerProduct {
+  productId: string;
+  productName: string;
+  yieldPct: string | null;
+  stages: StocksReviewLedgerStage[];
+}
+
 export interface StocksReview {
   periodStart: string;
   periodEnd: string;
@@ -618,6 +639,8 @@ export interface StocksReview {
   stages: StocksReviewStage[];
   /** Waste base by product type × grade (the detail behind the WASTE stage). */
   wasteByProduct: StocksReviewWasteProduct[];
+  /** Valuation ledger: closing kg × IAS 2 unit cost per product × stage. */
+  valuationLedger: StocksReviewLedgerProduct[];
   /** Poultry-division store stocks for the POULTRY_FARM view. */
   farm: { eggRoomStockNgn: string; feedVetStoreNgn: string; unavailable: boolean };
   exceptions: Array<{ code: string; severity: string; message: string }>;

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LuArrowRight } from 'react-icons/lu';
+import { LuArrowRight, LuWarehouse } from 'react-icons/lu';
 
 import AnalyticalKpiGrid from '@/components/analytics/AnalyticalKpiGrid';
 import AnalyticsMasthead from '@/components/analytics/AnalyticsMasthead';
@@ -32,6 +32,16 @@ const ngn = (v: string) => {
   return `${n < 0 ? '−' : ''}₦${Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 };
 const usd = (v: string) => `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+const compactNgn = (v: string) => {
+  const n = Number(v);
+  const a = Math.abs(n);
+  const s = n < 0 ? '−' : '';
+  if (a >= 1e9) return `${s}₦${(a / 1e9).toFixed(2)}B`;
+  if (a >= 1e6) return `${s}₦${(a / 1e6).toFixed(2)}M`;
+  if (a >= 1e3) return `${s}₦${(a / 1e3).toFixed(1)}K`;
+  return `${s}₦${a.toFixed(2)}`;
+};
+const kg2 = (v: string) => Number(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default async function ExecutiveDashboard({
   searchParams,
@@ -140,27 +150,55 @@ export default async function ExecutiveDashboard({
         canGovernBoard={canGovernBoard}
       />
 
-      {/* ENTERPRISE PULSE — the whole business on one line */}
-      <section id="exec-0" className="scroll-mt-16 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5" aria-label="Enterprise pulse">
-        {[
-          { label: 'Enterprise value', value: ngn(sc.pulse.enterpriseValueNgn), sub: 'assets less payables' },
-          { label: 'Total assets', value: ngn(sc.pulse.totalAssetsNgn), sub: 'carrying value' },
-          { label: 'Bank balances', value: ngn(sc.pulse.bankNgn), sub: `${sc.bankAccounts.length} account${sc.bankAccounts.length === 1 ? '' : 's'}` },
-          { label: 'Net working capital', value: ngn(sc.pulse.netWorkingCapitalNgn), sub: 'receivables + stock − payables' },
-          {
-            label: `FX closing · ${sc.pulse.fxDate}`,
-            value: `₦${Number(sc.pulse.fxClosing).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/$`,
-            sub: `period average ₦${Number(sc.pulse.fxAverage).toLocaleString('en-GB', { maximumFractionDigits: 0 })}/$`,
-          },
-        ].map((v) => (
-          <div key={v.label} className="rounded-xl border border-cfo-line bg-white p-3 shadow-sm">
-            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
-            <p className="num mt-1 break-words text-[16px] font-bold text-cfo-ink">{v.value}</p>
-            <p className="num mt-0.5 text-[10.5px] text-cfo-muted">{v.sub}</p>
-          </div>
-        ))}
-      </section>
+      {/* ENTERPRISE PULSE — KPI cards + EV hero */}
+      <section id="exec-0" className="scroll-mt-16 space-y-3" aria-label="Enterprise pulse">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+          {[
+            { label: 'Enterprise Value', value: compactNgn(sc.pulse.enterpriseValueNgn), full: ngn(sc.pulse.enterpriseValueNgn), caption: 'Total assets less total payables', tone: 'text-slate-900' },
+            { label: 'Total Assets', value: compactNgn(sc.pulse.totalAssetsNgn), full: ngn(sc.pulse.totalAssetsNgn), caption: 'Carrying value of all assets', tone: 'text-sky-600' },
+            { label: 'Cash at Bank', value: compactNgn(sc.pulse.bankNgn), full: ngn(sc.pulse.bankNgn), caption: 'Closing balances across all accounts', tone: 'text-emerald-600' },
+            { label: 'Net Working Capital', value: compactNgn(sc.pulse.netWorkingCapitalNgn), full: ngn(sc.pulse.netWorkingCapitalNgn), caption: '(Cash + A/R + Inventory + Advances) − Payables', tone: Number(sc.pulse.netWorkingCapitalNgn) < 0 ? 'text-rose-600' : 'text-emerald-600' },
+            { label: `FX Closing · ${sc.pulse.fxDate}`, value: `₦${Number(sc.pulse.fxClosing).toLocaleString('en-GB', { maximumFractionDigits: 0 })}`, full: `₦${Number(sc.pulse.fxClosing).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/$`, caption: `Period average ₦${Number(sc.pulse.fxAverage).toLocaleString('en-GB', { maximumFractionDigits: 0 })}/$`, tone: 'text-slate-700' },
+          ].map((c) => (
+            <div key={c.label} className="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm" title={c.full}>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">{c.label}</p>
+              <p className={`mt-1.5 break-words text-[24px] font-extrabold leading-tight ${c.tone}`}>{c.value}</p>
+              <p className="mt-1 text-[11px] italic text-slate-400">{c.caption}</p>
+            </div>
+          ))}
+        </div>
 
+        <div className="grid gap-3 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="rounded-2xl bg-slate-900 p-5 text-white shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-slate-900">Asset Bridge</span>
+              <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-200">EV = Assets − Payables</span>
+            </div>
+            <p className="mt-4 text-center text-[12px] font-bold uppercase tracking-[0.2em] text-slate-300">Enterprise Value (EV)</p>
+            <p className="mt-1 break-words text-center text-[32px] font-extrabold leading-tight text-amber-400">{ngn(sc.pulse.enterpriseValueNgn)}</p>
+            <dl className="mt-4 space-y-1.5 border-t border-white/10 pt-3 text-[12px]">
+              <div className="flex items-center justify-between gap-3"><dt className="text-slate-300">Total assets</dt><dd className="num font-semibold">{ngn(sc.pulse.totalAssetsNgn)}</dd></div>
+              <div className="flex items-center justify-between gap-3"><dt className="text-slate-300">Less: total payables</dt><dd className="num font-semibold text-rose-300">−{ngn(sc.balanceSheet.totalPayablesNgn)}</dd></div>
+              <div className="flex items-center justify-between gap-3"><dt className="text-slate-300">Inventories in EV (opening + purchases)</dt><dd className="num font-semibold text-amber-300">{ngn(stocks.evInventoriesNgn)}</dd></div>
+            </dl>
+            <p className="mt-3 text-[10.5px] italic leading-relaxed text-slate-400">Formula: EV = Total Assets − Total Payables. Stock enters EV at opening store value plus purchase stock — see the valuation ledger in Zone 4.</p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-emerald-500 bg-white p-5 text-center shadow-sm">
+            <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">Asset Floor</span>
+            <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.16em] text-slate-600">Adjusted NAV (Equity Floor)</p>
+            <p className="mt-1.5 break-words text-[26px] font-extrabold leading-tight text-emerald-600" title={ngn(sc.pulse.enterpriseValueNgn)}>{compactNgn(sc.pulse.enterpriseValueNgn)}</p>
+            <p className="mt-3 text-[11px] italic leading-relaxed text-slate-400">Formula: (Fixed Assets + Cash + Inventory + A/R + Advances) − Payables</p>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 border-t-4 border-t-sky-500 bg-white p-5 text-center shadow-sm">
+            <span className="inline-block rounded-full bg-sky-100 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-sky-700">Liquidity Metric</span>
+            <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.16em] text-slate-600">Net Working Capital</p>
+            <p className="mt-1.5 break-words text-[26px] font-extrabold leading-tight text-slate-900" title={ngn(sc.pulse.netWorkingCapitalNgn)}>{compactNgn(sc.pulse.netWorkingCapitalNgn)}</p>
+            <p className="mt-3 text-[11px] italic leading-relaxed text-slate-400">Formula: (Cash + A/R + Inventory + Advances) − Payables. Negative NWC means payables fund the operating cycle — watch the Zone 5 aging.</p>
+          </div>
+        </div>
+      </section>
       {/* ZONE 1 — Board breaches & sign-off */}
       <section id="exec-1" className="scroll-mt-16 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <InstitutionalChartFrame
@@ -486,49 +524,70 @@ export default async function ExecutiveDashboard({
             </div>
           ) : (
             <div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
                 {[
-                  { label: 'Opening stock value', value: ngn(stocks.opening.totalNgn) },
-                  { label: `Purchases · ${Number(stocks.purchases.kg).toLocaleString('en-GB', { maximumFractionDigits: 0 })} kg`, value: ngn(stocks.purchases.valueNgn) },
-                  { label: 'Inventories in EV', value: ngn(stocks.evInventoriesNgn) },
-                  { label: 'Closing stock value', value: ngn(stocks.closing.totalNgn) },
-                  { label: 'Issued in period', value: ngn(stocks.issuedValueNgn) },
+                  { label: 'Opening Stock Value', value: compactNgn(stocks.opening.totalNgn), full: ngn(stocks.opening.totalNgn), caption: 'reconciled store balances at period start', tone: 'text-sky-600' },
+                  { label: `Purchases · ${kgFmt(stocks.purchases.kg)} kg`, value: compactNgn(stocks.purchases.valueNgn), full: ngn(stocks.purchases.valueNgn), caption: 'approved stock purchases in period', tone: 'text-amber-500' },
+                  { label: 'Inventories in EV', value: compactNgn(stocks.evInventoriesNgn), full: ngn(stocks.evInventoriesNgn), caption: 'opening + purchases carried into EV', tone: 'text-violet-600' },
+                  { label: 'Closing Stock Value', value: compactNgn(stocks.closing.totalNgn), full: ngn(stocks.closing.totalNgn), caption: 'physical store balances at period end', tone: 'text-emerald-600' },
+                  { label: 'Issued in Period', value: compactNgn(stocks.issuedValueNgn), full: ngn(stocks.issuedValueNgn), caption: 'opening + purchases − closing', tone: 'text-rose-600' },
                 ].map((v) => (
-                  <div key={v.label} className="rounded-lg border border-cfo-line bg-cfo-surface-2/60 p-2.5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">{v.label}</p>
-                    <p className="num mt-1 break-words text-[15px] font-bold text-cfo-ink">{v.value}</p>
+                  <div key={v.label} className="rounded-2xl border border-slate-200 bg-white p-3.5 text-center shadow-sm" title={v.full}>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">{v.label}</p>
+                    <p className={`mt-1 break-words text-[19px] font-extrabold leading-tight ${v.tone}`}>{v.value}</p>
+                    <p className="mt-0.5 text-[10.5px] italic text-slate-400">{v.caption}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 overflow-x-auto print:overflow-visible">
-                <table className="w-full border-collapse text-[12px]">
-                  <thead>
-                    <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
-                      <th className="py-2 pr-3">Stage</th>
-                      <th className="py-2 pr-3 text-right">Opening kg</th>
-                      <th className="py-2 pr-3 text-right">In kg</th>
-                      <th className="py-2 pr-3 text-right">Out kg</th>
-                      <th className="py-2 pr-3 text-right">Closing kg</th>
-                      <th className="py-2 pr-3 text-right">Opening ₦</th>
-                      <th className="py-2 text-right">Closing ₦</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {stocks.stages.map((s) => (
-                      <tr key={s.stage} className="border-b border-cfo-line">
-                        <td className="py-2 pr-3 font-semibold text-cfo-ink">{s.label}</td>
-                        <td className="num py-2 pr-3 text-right">{Number(s.openingKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
-                        <td className="num py-2 pr-3 text-right">{Number(s.inflowKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
-                        <td className="num py-2 pr-3 text-right">{Number(s.outflowKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
-                        <td className="num py-2 pr-3 text-right">{Number(s.closingKg).toLocaleString('en-GB', { maximumFractionDigits: 0 })}</td>
-                        <td className="num py-2 pr-3 text-right">{ngn(s.openingValueNgn)}</td>
-                        <td className="num py-2 text-right">{ngn(s.closingValueNgn)}</td>
+
+              <div className="mt-4 overflow-hidden rounded-xl border border-cfo-line">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-3 text-white">
+                  <p className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.08em]">
+                    <LuWarehouse aria-hidden className="text-amber-400" /> Warehouse Inventory Valuation Ledger
+                  </p>
+                  <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-900">IAS 2 Balance Sheet Assets</span>
+                </div>
+                <div className="overflow-x-auto print:overflow-visible">
+                  <table className="w-full border-collapse text-[12.5px]">
+                    <thead>
+                      <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                        <th className="px-3 py-2.5">Product Category</th>
+                        <th className="px-3 py-2.5">Inventory Stage</th>
+                        <th className="px-3 py-2.5 text-right">Physical Balance (KG)</th>
+                        <th className="px-3 py-2.5 text-right">IAS 2 Unit Cost (₦/KG)</th>
+                        <th className="px-3 py-2.5 text-right text-sky-600">Balance Sheet Value (₦)</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {stocks.valuationLedger.map((prod) => prod.stages.map((s, i) => (
+                        <tr key={`${prod.productId}-${s.stage}`} className="border-b border-cfo-line">
+                          {i === 0 ? (
+                            <td rowSpan={3} className="border-r border-cfo-line bg-cfo-surface-2/50 px-3 py-3 text-center align-middle">
+                              <p className="text-[13px] font-extrabold text-cfo-ink">{prod.productName}</p>
+                              {prod.yieldPct ? (
+                                <span className="mt-1 inline-block rounded-md bg-slate-600 px-2 py-0.5 text-[10px] font-bold text-white">Yield: {prod.yieldPct}</span>
+                              ) : null}
+                            </td>
+                          ) : null}
+                          <td className="px-3 py-2">
+                            <span className={`inline-block rounded-md px-2.5 py-1 text-[11px] font-bold ${s.stage === 'RAW' ? 'bg-amber-400 text-slate-900' : s.stage === 'CLEAN' ? 'bg-emerald-600 text-white' : 'bg-slate-500 text-white'}`}>{s.label}</span>
+                          </td>
+                          <td className="num px-3 py-2 text-right font-semibold text-cfo-ink">{kg2(s.closingKg)} KG</td>
+                          <td className="num px-3 py-2 text-right text-cfo-muted">{ngn(s.unitCostNgn)}</td>
+                          <td className="num px-3 py-2 text-right font-bold text-cfo-ink">{ngn(s.closingValueNgn)}</td>
+                        </tr>
+                      )))}
+                    </tbody>
+                    <tfoot>
+                      <tr className="bg-cfo-surface-2/60">
+                        <td colSpan={4} className="px-3 py-3 text-right text-[12px] font-extrabold uppercase tracking-wide text-cfo-ink">Total Asset Inventory Carrying Value</td>
+                        <td className="num px-3 py-3 text-right text-[15px] font-extrabold text-cfo-ink">{ngn(stocks.closing.totalNgn)}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
               </div>
-              <p className="mt-2 text-[11px] text-cfo-muted">Flows: raw in = purchased, out = milled · clean in = produced, out = dispatched · waste in = generated, out = sold.</p>
+              <p className="mt-2 text-[11px] text-cfo-muted">Unit costs: raw at AVCO, clean at IAS 2 unit cost, waste at NRV. Physical balances are the counted store positions at the reporting date; the stage flows behind them (opening / in / out) and the waste-by-grade detail follow below.</p>
               {stocks.wasteByProduct.length > 0 ? (
                 <div className="mt-4 border-t border-cfo-line pt-3">
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">Waste base by product type</p>

@@ -85,6 +85,8 @@ import type {
   ControlTieOut,
   ExecutiveCommandAnalytics,
   StocksReview,
+  StocksReviewWasteProduct,
+  StocksReviewLedgerProduct,
   SystemCommandAnalytics,
   InventoryAuditRow,
   MetricProvenance,
@@ -1624,6 +1626,39 @@ function buildWasteByProduct(ctx: AnalyticsContext): StocksReviewWasteProduct[] 
  * implied issued value are shown alongside so the build ties out.
  */
 
+/**
+ * Warehouse valuation ledger rows: closing kg × IAS 2 unit cost per
+ * product × stage, from the same position + costing the stage summary
+ * aggregates. Every product is listed; empty stores show ₦0.00 rows.
+ */
+function buildValuationLedger(ctx: AnalyticsContext): StocksReviewLedgerProduct[] {
+  const costing = ctx.current.costing;
+  const position = ctx.current.position;
+  const z = new Decimal(0);
+  const m2 = (v: Decimal) => v.toFixed(2);
+  const k3 = (v: Decimal) => v.toFixed(3);
+  const cell = (stage: 'RAW' | 'CLEAN' | 'WASTE', label: string, kg: Decimal, unit: Decimal, value: Decimal) => ({
+    stage,
+    label,
+    closingKg: k3(kg),
+    unitCostNgn: m2(unit),
+    closingValueNgn: m2(value),
+  });
+  return position.products.map((p) => {
+    const c = costing.products.find((r) => r.productId === p.productId);
+    return {
+      productId: p.productId,
+      productName: p.name,
+      yieldPct: p.rawUsedKg.gt(0) ? p.yieldPct : null,
+      stages: [
+        cell('RAW', 'Raw Material Stock', p.rawClosingKg, c?.rawAvcoPerKg ?? z, c?.closingRawValueNgn ?? z),
+        cell('CLEAN', 'Finished Clean Inventory', p.cleanClosingKg, c?.cleanUnitCostPerKg ?? z, c?.closingCleanValueNgn ?? z),
+        cell('WASTE', 'Processing Waste Holdings', p.wasteClosingKg, c?.wasteNrvPerKg ?? z, c?.closingWasteValueNgn ?? z),
+      ],
+    };
+  });
+}
+
 function buildStocksReview(ctx: AnalyticsContext): StocksReview {
   const costing = ctx.current.costing;
   const position = ctx.current.position;
@@ -1676,6 +1711,7 @@ function buildStocksReview(ctx: AnalyticsContext): StocksReview {
       stage('WASTE', 'By-product waste stock', sumKg((p) => p.wasteOpeningKg), sumKg((p) => p.wasteGeneratedKg), sumKg((p) => p.wasteSoldKg), sumKg((p) => p.wasteClosingKg), openingWaste, closingWaste),
     ],
     wasteByProduct: buildWasteByProduct(ctx),
+    valuationLedger: buildValuationLedger(ctx),
     farm: {
       eggRoomStockNgn: m2(farm?.eggRoomStockNgn ?? z),
       feedVetStoreNgn: m2(farm?.feedVetStoreNgn ?? z),
