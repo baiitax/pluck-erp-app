@@ -507,7 +507,9 @@ describe('wrangler + OpenNext configuration', () => {
     expect(cfg.compatibility_flags).toContain('nodejs_compat');
     expect(cfg.assets.binding).toBe('ASSETS');
     expect(cfg.hyperdrive[0]?.binding).toBe('HYPERDRIVE');
-    expect(cfg.hyperdrive[0]?.id).toContain('REPLACE_WITH');
+    // The placeholder has been replaced with the provisioned Hyperdrive id.
+    expect(cfg.hyperdrive[0]?.id).toMatch(/^[0-9a-f]{32}$/);
+    expect(cfg.hyperdrive[0]?.id).not.toContain('REPLACE_WITH');
     expect(cfg.r2_buckets.map((b) => b.binding)).toEqual(expect.arrayContaining(['ERP_STORAGE_BUCKET', 'ERP_BACKUPS_BUCKET']));
     expect(cfg.kv_namespaces[0]?.binding).toBe('ERP_SECURITY_KV');
     expect(cfg.rules.some((r) => r.type === 'CompiledWasm')).toBe(true);
@@ -562,9 +564,9 @@ describe('request-scoped Prisma (db.ts / prisma.ts)', () => {
   it('builds a per-request Hyperdrive pool and never caches it globally', () => {
     expect(dbSource).toContain('getCloudflareContextSafe()');
     expect(dbSource).toContain('HYPERDRIVE?.connectionString');
-    expect(dbSource).toContain('max: 1');
+    expect(dbSource).toContain('max: 4');
     expect(dbSource).toContain('idleTimeoutMillis: 5000');
-    expect(dbSource).toContain('connectionTimeoutMillis: 10000');
+    expect(dbSource).toContain('connectionTimeoutMillis: 40000');
     expect(dbSource).toContain('WeakMap');
     expect(dbSource).toContain('waitUntil');
     expect(dbSource).toContain('pool.end()');

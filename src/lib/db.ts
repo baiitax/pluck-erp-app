@@ -289,9 +289,9 @@ function requestScopedClient(cf: CloudflareContextLike): PrismaClient {
 
   const pool = new Pool({
     connectionString: explicitPgTlsMode(connectionString),
-    max: 1,
+    max: 4,
     idleTimeoutMillis: 5000,
-    connectionTimeoutMillis: 10000,
+    connectionTimeoutMillis: 40000,
   });
   const adapter = new PrismaPg(pool);
   const client = withReadRetry(
@@ -338,6 +338,17 @@ function requestScopedClient(cf: CloudflareContextLike): PrismaClient {
 /** Which database runtime this process is using (health pages, diagnostics). */
 export function databaseRuntimeKind(): 'cloudflare-workers' | 'node' {
   return getCloudflareContextSafe() ? 'cloudflare-workers' : 'node';
+}
+
+/**
+ * Every read survives a dropped connection.
+ *
+ * The extension intercepts model reads and read-only raw SQL and replays them
+ * through `withDbRetry`; `create`, `update`, `delete`, `upsert`, `*Many` and
+ * `$transaction` pass straight through, so no write can ever be duplicated by
+ * this layer.
+ *
+ * ThudflareContextSafe() ? 'cloudflare-workers' : 'node';
 }
 
 /**
