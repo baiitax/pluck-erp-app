@@ -579,6 +579,32 @@ export interface StocksReviewStage {
  * the closing stock alongside so the build can be audited:
  * opening + purchases − issued/consumed = closing.
  */
+/** One by-product grade inside a product's waste base. */
+export interface StocksReviewWasteGrade {
+  wasteGrade: string;
+  label: string;
+  openingKg: string;
+  generatedKg: string;
+  soldKg: string;
+  adjustmentKg: string;
+  closingKg: string;
+  /** Closing kg at the product's waste NRV rate. */
+  closingValueNgn: string;
+}
+
+/**
+ * Waste base breakdown by product type: every grade with movement in the
+ * period for one product, so the consolidated waste stage can be audited
+ * product by product, grade by grade. Products with no waste rows omitted.
+ */
+export interface StocksReviewWasteProduct {
+  productId: string;
+  productName: string;
+  grades: StocksReviewWasteGrade[];
+  closingKg: string;
+  closingValueNgn: string;
+}
+
 export interface StocksReview {
   periodStart: string;
   periodEnd: string;
@@ -590,6 +616,8 @@ export interface StocksReview {
   /** Opening + purchases − closing: value consumed, milled out, dispatched or sold in the period (implied by the build). */
   issuedValueNgn: string;
   stages: StocksReviewStage[];
+  /** Waste base by product type × grade (the detail behind the WASTE stage). */
+  wasteByProduct: StocksReviewWasteProduct[];
   /** Poultry-division store stocks for the POULTRY_FARM view. */
   farm: { eggRoomStockNgn: string; feedVetStoreNgn: string; unavailable: boolean };
   exceptions: Array<{ code: string; severity: string; message: string }>;

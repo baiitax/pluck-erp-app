@@ -529,6 +529,54 @@ export default async function ExecutiveDashboard({
                 </table>
               </div>
               <p className="mt-2 text-[11px] text-cfo-muted">Flows: raw in = purchased, out = milled · clean in = produced, out = dispatched · waste in = generated, out = sold.</p>
+              {stocks.wasteByProduct.length > 0 ? (
+                <div className="mt-4 border-t border-cfo-line pt-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cfo-muted">Waste base by product type</p>
+                  <p className="mt-1 text-[11px] text-cfo-muted">
+                    By-product stock per product and grade: opening + generated − sold ± adjustments = closing, valued at each product&apos;s waste NRV rate. Only grades with movement in the period are listed.
+                  </p>
+                  {stocks.wasteByProduct.map((w) => (
+                    <div key={w.productId} className="mt-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-[12.5px] font-bold text-cfo-ink">{w.productName}</p>
+                        <p className="num text-[11.5px] text-cfo-muted">
+                          closing {kgFmt(w.closingKg)} kg · {ngn(w.closingValueNgn)}
+                        </p>
+                      </div>
+                      <div className="mt-1.5 overflow-x-auto print:overflow-visible">
+                        <table className="w-full border-collapse text-[12px]">
+                          <thead>
+                            <tr className="border-b border-cfo-line text-left text-[10px] font-bold uppercase tracking-[0.1em] text-cfo-muted">
+                              <th className="py-2 pr-3">Grade</th>
+                              <th className="py-2 pr-3 text-right">Opening kg</th>
+                              <th className="py-2 pr-3 text-right">Generated kg</th>
+                              <th className="py-2 pr-3 text-right">Sold kg</th>
+                              <th className="py-2 pr-3 text-right">Adj kg</th>
+                              <th className="py-2 pr-3 text-right">Closing kg</th>
+                              <th className="py-2 text-right">Closing ₦</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {w.grades.map((g) => (
+                              <tr key={g.wasteGrade} className="border-b border-cfo-line text-cfo-ink">
+                                <td className="py-1.5 pr-3 font-semibold">{g.label}</td>
+                                <td className="num py-1.5 pr-3 text-right">{kgFmt(g.openingKg)}</td>
+                                <td className="num py-1.5 pr-3 text-right">{kgFmt(g.generatedKg)}</td>
+                                <td className="num py-1.5 pr-3 text-right">{kgFmt(g.soldKg)}</td>
+                                <td className="num py-1.5 pr-3 text-right">{kgFmt(g.adjustmentKg)}</td>
+                                <td className="num py-1.5 pr-3 text-right font-semibold">{kgFmt(g.closingKg)}</td>
+                                <td className="num py-1.5 text-right">{ngn(g.closingValueNgn)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-3 border-t border-cfo-line pt-2.5 text-[11.5px] text-cfo-muted">No waste movements recorded for any product in this period.</p>
+              )}
               {stocks.exceptions.length > 0 ? (
                 <ul className="mt-3 divide-y divide-cfo-line border-t border-cfo-line">
                   {stocks.exceptions.map((x, i) => (

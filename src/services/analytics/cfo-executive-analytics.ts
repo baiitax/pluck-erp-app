@@ -19,6 +19,7 @@
  */
 
 import { Decimal, money, roundTo, toDecimal } from '@/lib/money';
+import { wasteGradeLabel } from '@/services/stock-reconciliation-engine';
 import type { BusinessDivision } from '@/generated/prisma/enums';
 import { db } from '@/lib/db';
 import { getClosingFxRate, getPeriodAverageFxRate } from '@/services/fx-engine';
@@ -1567,6 +1568,54 @@ function buildContainerStackFromCtx(ctx: AnalyticsContext): ContainerCostStack {
 }
 
 /**
+ * Waste base by product type × grade — the detail behind the WASTE stage.
+ * Every grade row in the position had movement in the window (the reducer
+ * only creates the accumulator on a generated/sold/adjustment event), so
+ * all rows are listed, including grades whose flows net to zero after a
+ * count reset closed the balance. Product closing value is the costing
+ * engine's own figure; grade values are closing kg at the product NRV rate.
+ */
+function buildWasteByProduct(ctx: AnalyticsContext): StocksReviewWasteProduct[] {
+  const costing = ctx.current.costing;
+  const position = ctx.current.position;
+  const z = new Decimal(0);
+  const m2 = (v: Decimal) => v.toFixed(2);
+  const k3 = (v: Decimal) => v.toFixed(3);
+  const gradeOrder = [
+    'RED_GUM', 'DANGER', 'STONE_GUM', 'TSAKI', 'DUST', 'GRADE_3', 'POWDER', 'GRADE_2_SPECIAL', 'UNSEEN_LOSS',
+  ];
+  return position.products
+    .map((p) => {
+      const c = costing.products.find((r) => r.productId === p.productId);
+      const nrv = c?.wasteNrvPerKg ?? z;
+      const grades = p.wasteByGrade
+        .slice()
+        .sort((a, b) => gradeOrder.indexOf(String(a.wasteGrade)) - gradeOrder.indexOf(String(b.wasteGrade)))
+        .map((g) => ({
+          wasteGrade: String(g.wasteGrade),
+          label:
+            String(g.wasteGrade) === 'UNSEEN_LOSS'
+              ? 'Unseen Loss (control cell)'
+              : wasteGradeLabel(String(g.wasteGrade)),
+          openingKg: k3(g.openingKg),
+          generatedKg: k3(g.generatedKg),
+          soldKg: k3(g.soldKg),
+          adjustmentKg: k3(g.adjustmentKg),
+          closingKg: k3(g.closingKg),
+          closingValueNgn: m2(money(g.closingKg.times(nrv))),
+        }));
+      return {
+        productId: p.productId,
+        productName: p.name,
+        grades,
+        closingKg: k3(p.wasteClosingKg),
+        closingValueNgn: m2(c?.closingWasteValueNgn ?? z),
+      };
+    })
+    .filter((w) => w.grades.length > 0);
+}
+
+/**
  * Stocks ledger review. Reads the same costing + position the valuation
  * payload was built from, so the Executive Dashboard shows exactly the
  * build EV carries: opening store-stock value (reconciled balances at
@@ -1574,6 +1623,7 @@ function buildContainerStackFromCtx(ctx: AnalyticsContext): ContainerCostStack {
  * to) plus approved purchase stock in the period. Closing stock and the
  * implied issued value are shown alongside so the build ties out.
  */
+
 function buildStocksReview(ctx: AnalyticsContext): StocksReview {
   const costing = ctx.current.costing;
   const position = ctx.current.position;
@@ -1625,6 +1675,7 @@ function buildStocksReview(ctx: AnalyticsContext): StocksReview {
       stage('CLEAN', 'Clean finished stock', sumKg((p) => p.cleanOpeningKg), sumKg((p) => p.cleanGeneratedKg), sumKg((p) => p.cleanDispatchedKg), sumKg((p) => p.cleanClosingKg), openingClean, closingClean),
       stage('WASTE', 'By-product waste stock', sumKg((p) => p.wasteOpeningKg), sumKg((p) => p.wasteGeneratedKg), sumKg((p) => p.wasteSoldKg), sumKg((p) => p.wasteClosingKg), openingWaste, closingWaste),
     ],
+    wasteByProduct: buildWasteByProduct(ctx),
     farm: {
       eggRoomStockNgn: m2(farm?.eggRoomStockNgn ?? z),
       feedVetStoreNgn: m2(farm?.feedVetStoreNgn ?? z),
